@@ -169,7 +169,9 @@ class SearchService:
         findings = []
         for rank, item in enumerate(record.ranked, 1):
             product = content.get(item["asin"])
-            allowed = product and self.field_allowed(product, "attributes", "mcp")
+            if not product or not self.field_allowed(product, "asin", "mcp"):
+                continue
+            allowed = self.field_allowed(product, "attributes", "mcp")
             findings.append(
                 ProductFinding(
                     rank=rank,
@@ -189,14 +191,14 @@ class SearchService:
                 )
             )
         status = record.outcome
-        if status == "success" and findings and all(f.name is None for f in findings):
+        if status == "success" and len(findings) < len(record.ranked):
             status = "permissions_unverified"
         return SearchResponse(
             search_id=record.id,
             title=request.query,
             results_url=f"{self.settings.app_base_url.rstrip('/')}/amzn/{record.id}",
             status=status,
-            result_count=len(findings),
+            result_count=len(record.ranked),
             searched_at=record.created_at,
             products=findings,
             message=MESSAGES[status],

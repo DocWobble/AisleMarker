@@ -84,7 +84,8 @@ def test_permissions_fail_closed_and_html_escaping(settings, store):
     with TestClient(create_app(settings, client=client)) as browser:
         result = browser.post("/api/search", json={"query": "dock"}).json()
         assert result["status"] == "permissions_unverified"
-        assert result["products"][0]["name"] is None
+        assert result["products"] == []
+        assert "B000000001" not in json.dumps(result)
         page = browser.get("/amzn/" + result["search_id"])
         assert "<script>alert(1)</script>" not in page.text
         assert "VERY_PRIVATE_TEST_KEY" not in page.text + json.dumps(result)

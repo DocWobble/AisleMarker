@@ -8,7 +8,7 @@ from pathlib import Path
 from sqlalchemy import delete, select
 
 from aislemarker.config import Settings
-from aislemarker.persistence import ContentCache, Event, SearchRecord, Store
+from aislemarker.persistence import CacheLease, ContentCache, Event, SearchRecord, Store
 
 
 def main():
@@ -68,6 +68,7 @@ def main():
         backup_store = Store(f"sqlite:///{target}")
         with backup_store.transaction(locked=True) as session:
             session.execute(delete(ContentCache))
+            session.execute(delete(CacheLease))
             for record in session.scalars(select(SearchRecord)):
                 record.ranked = [
                     {

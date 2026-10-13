@@ -113,7 +113,7 @@ class AmazonCreatorsCatalogProvider:
                         permitted_display_fields={"title", "brand", "attributes"}
                         if self.settings.creators_web_content_verified
                         else set(),
-                        permitted_mcp_fields={"title", "attributes"}
+                        permitted_mcp_fields={"asin", "title", "attributes"}
                         if self.settings.creators_mcp_content_verified
                         else set(),
                     )

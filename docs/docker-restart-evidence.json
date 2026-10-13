@@ -1,10 +1,10 @@
 {
   "runtime": "Docker; UID10001; persistent SQLite volume",
   "data_mode": "fixture",
-  "search_id": "H1xUUHm4SQyP",
+  "search_id": "PyJQ0dfScho6",
   "permalink_survived_process_restart": true,
   "provider_searches_before": 1,
   "provider_searches_after": 1,
   "page_status_after": 200,
-  "image_id": "sha256:d7f34c9b47a5e6dbb31393564dcdc9dd7eda2952aa5b100dbf7194416c5ec73c"
+  "image_id": "sha256:0b7a97d6914906d4ad59fc0f2228054e7cc55069268073677cbc9b46cab60d39"
 }
