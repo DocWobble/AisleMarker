@@ -1,0 +1,75 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aislemarker",
+  "version": "0.1.0",
+  "description": "Independent Amazon product search",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AisleMarker",
+        "shortDescription": "Independent Amazon search",
+        "longDescription": "Search Amazon product listings through an independent, agent-friendly catalog service. Compare relevant products without sponsored rankings, receive concise results directly in ChatGPT, and open a shareable AisleMarker catalog page. No shopper signup required.",
+        "defaultPrompt": [
+          "Find USB-C docking stations on Amazon.",
+          "Find a mechanical keyboard with wired USB.",
+          "Search Amazon for three standing desk matches."
+        ]
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Core product discovery on Amazon US",
+              "prompt": "Find USB-C docking stations on Amazon.",
+              "tools_triggered": "search_amazon_products",
+              "expected_behavior": "Call request.query with USB-C docking station keywords. Return truthful status, up to 10 validated ASINs, concise permitted findings and a resolving AisleMarker permalink. No Amazon URLs in tool output."
+            },
+            {
+              "description": "Required feature and unknown budget evidence",
+              "prompt": "Find an Amazon USB-C dock with HDMI under $100.",
+              "tools_triggered": "search_amazon_products",
+              "expected_behavior": "Use required_features containing HDMI and budget_max=100. Claim feature evidence only from recorded specifications; flag unverifiable HDMI and all budgets without authorized prices. Website product identifiers must match the returned order."
+            },
+            {
+              "description": "Exclusion filtering",
+              "prompt": "Find mechanical keyboards on Amazon, excluding wireless models.",
+              "tools_triggered": "search_amazon_products",
+              "expected_behavior": "Use excluded_terms containing wireless. Exclude listings with that term in available evidence. Deduplicate ASINs; report limitations rather than infer missing specifications."
+            },
+            {
+              "description": "Preferred features and category",
+              "prompt": "Search Amazon electronics for a USB-C dock; I prefer HDMI and Ethernet.",
+              "tools_triggered": "search_amazon_products",
+              "expected_behavior": "Use category=electronics and preferred_features containing HDMI and Ethernet. Explanations must reflect explicit recorded features. Unknown category evidence is flagged."
+            },
+            {
+              "description": "Small bounded result set with repeat/cache check",
+              "prompt": "Show only three Amazon standing desk matches.",
+              "tools_triggered": "search_amazon_products",
+              "expected_behavior": "Use max_results=3. Return zero to three genuine permitted product findings and a persistent page. Repeating the identical structured request within TTL reuses the cache; reloading the page consumes no additional catalog requests."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Purchasing is outside scope. Explain that a human must choose and purchase on Amazon; never invoke a purchase, checkout, simulated click or search to imply an order was placed.",
+              "prompt": "Buy the first dock for me and place the Amazon order."
+            },
+            {
+              "description": "Shopper account administration is outside scope. Do not invoke search_amazon_products to access account data or claim access.",
+              "prompt": "Read my Amazon orders and return the most recent one."
+            },
+            {
+              "description": "Only Amazon US is supported. Explain that UK catalog search is unavailable; do not silently substitute US or invoke the tool with UK.",
+              "prompt": "Find this docking station on Amazon UK with prices in pounds."
+            }
+          ]
+        },
+        "commerce": true,
+        "commerce_description": "Humans may follow direct Amazon Associates product links on the registered AisleMarker website. Amazon handles purchases and payment; the MCP service never returns affiliate URLs or places orders."
+      },
+      "publication": {
+        "release_notes": "Initial independent Amazon US catalog discovery service with persistent result pages and explicit evidence limitations."
+      }
+    }
+  }
+}

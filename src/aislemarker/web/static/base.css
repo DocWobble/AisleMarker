@@ -1,0 +1,11 @@
+/* Functional scaffolding only; replace using operator mockups. */
+:root {font-family: system-ui, sans-serif; color-scheme: light dark; line-height: 1.5;}
+body {max-width: 64rem; margin: auto; padding: 1rem;}
+header, footer, article {padding-block: 1rem; border-bottom: 1px solid currentColor;}
+label {display: block; margin-top: .75rem;}
+input {box-sizing: border-box; max-width: 100%; width: 32rem; padding: .5rem; font: inherit;}
+button {display: block; padding: .6rem 1rem; margin-top: 1rem; font: inherit;}
+summary {cursor: pointer; padding-block: .75rem;}
+dt {font-weight: bold;} dd {margin-inline-start: 1rem; overflow-wrap: anywhere;}
+a {text-underline-offset: .2em;} :focus-visible {outline: 3px solid Highlight; outline-offset: 3px;}
+.products {padding-inline-start: 1.5rem;} p {max-width: 75ch;}

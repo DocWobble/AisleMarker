@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Search Amazon US</h1><p>Find relevant organic listings, with unconfirmed requirements clearly marked.</p>
+{% include 'search.html' %}
+{% if settings.catalog_provider == 'fixture' %}<p role="status">Development fixture mode. Results are test data, not live Amazon listings.</p>{% endif %}
+{% if trends %}<section><h2>Popular searches</h2><ol>{% for label,count in trends %}<li>{{ label }} ({{ count }} searches)</li>{% endfor %}</ol></section>{% endif %}
+{% endblock %}

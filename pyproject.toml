@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[project]
+name = "aislemarker"
+version = "0.1.0"
+description = "Independent Amazon catalog search"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "mcp>=1.26,<2", "pydantic-settings>=2.7,<3", "httpx>=0.28,<1", "sqlalchemy>=2.0,<3", "alembic>=1.14,<2", "jinja2>=3.1,<4", "psycopg[binary]>=3.2,<4"]
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2", "ruff>=0.9,<1"]
+[project.scripts]
+aislemarker = "aislemarker.cli:main"
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+[tool.ruff]
+line-length = 110

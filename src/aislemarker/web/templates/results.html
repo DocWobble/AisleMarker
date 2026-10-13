@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block content %}
+<h1>{{ parameters.query }}</h1><p>{{ message }}</p><p>Search recorded {{ record.created_at }} · Source: {{ record.provider }}</p>
+{% if fixture %}<p role="status"><strong>TEST FIXTURE RESULTS — not live Amazon catalog data. Do not purchase these illustrative identifiers.</strong></p>{% endif %}
+<details><summary>Search parameters</summary><dl>{% for key,value in parameters.items() %}{% if value %}<dt>{{ key }}</dt><dd>{{ value }}</dd>{% endif %}{% endfor %}</dl></details>
+{% if expired %}<p role="status">Product content expired or is unavailable. Stored identifiers and order are retained; no current specifications are claimed. Start a new search to request fresh results.</p>{% endif %}
+<ol class="products">{% for item in items %}<li>
+<article><h2>{{ item.title or ('Product ' ~ item.asin) }}</h2><p>ASIN: {{ item.asin }}</p>{% if item.retrieved_at %}<p>Catalog retrieved: {{ item.retrieved_at }} · Source: {{ item.source }}</p>{% endif %}<p>{{ item.reason }}</p>
+{% if item.unverified %}<p>Unverified requirements: {{ item.unverified|join('; ') }}</p>{% endif %}
+<dl>{% for key,value in item.attributes.items() %}<dt>{{ key }}</dt><dd>{{ value }}</dd>{% endfor %}</dl>
+{% if item.link %}<a href="{{ item.link }}" rel="sponsored" data-search-id="{{ record.id }}" data-asin="{{ item.asin }}">View product on Amazon</a>
+{% else %}<p>Amazon link unavailable until attribution and current product content are configured.</p>{% endif %}</article></li>
+{% else %}<li>No products to display.</li>{% endfor %}</ol>
+<h2>Search again</h2>{% include 'search.html' %}
+{% endblock %}

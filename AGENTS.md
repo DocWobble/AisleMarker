@@ -1,0 +1,3 @@
+# AisleMarker
+Read /home/director/CURRENT_PRIORITY.md and follow the parent mail instructions.
+Build a single backend-first service. Preserve search_amazon_products and /amzn/{search_id} across provider changes. MCP responses contain no Amazon links. No LLM, automated Amazon visits, redirects to Amazon, or checkout automation. Fixtures are tests/development only and must be visibly labeled. Provider content permissions are fail-closed and channel-specific. Count every potentially consumed request; never refund ambiguous failures. Keep secrets out of outputs and logs. Run uv run pytest and uv run ruff check before release. Record actual evidence and unverified external gates in docs/RELEASE_READINESS.md. UI is provisional until operator mockups arrive.

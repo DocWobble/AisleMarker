@@ -1,0 +1,20 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Catalog provider is unavailable. No placeholder results were generated. 0 results. https://aislemarker.xyz/amzn/TOBJSMFZxU18"
+    }
+  ],
+  "structuredContent": {
+    "search_id": "TOBJSMFZxU18",
+    "title": "usb-c docking stations",
+    "results_url": "https://aislemarker.xyz/amzn/TOBJSMFZxU18",
+    "status": "provider_unavailable",
+    "result_count": 0,
+    "searched_at": "2026-10-13T23:19:45.811870Z",
+    "products": [],
+    "message": "Catalog provider is unavailable. No placeholder results were generated.",
+    "data_mode": "live"
+  },
+  "isError": true
+}
