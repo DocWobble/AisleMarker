@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-10-15T00:08:29.089039+00:00",
+  "plugin_enabled": true,
+  "registered_server": "cloudflare-api",
+  "url": "https://mcp.cloudflare.com/mcp",
+  "uses_rejected_environment_token": false,
+  "authentication": "OAuth consent pending",
+  "requested_scopes": [
+    "offline_access",
+    "user:read",
+    "account:read",
+    "zone.read",
+    "dns.read"
+  ],
+  "live_account_read": "not yet verified",
+  "browser_control": "unavailable in this session"
+}
