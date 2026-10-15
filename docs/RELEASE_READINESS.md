@@ -28,3 +28,7 @@ All Amazon anchors are inspected as HTML strings. No tests or scripts visit an a
 A local discovery: passed; public discovery pending. B genuine catalog retrieval: blocked by key. C deterministic ranking: passed for covered explicit evidence/unknown/negative cases. D permalink/reload: passed locally. E attribution structure: passed fixtures; real account attribution pending. F hard ceilings: passed local concurrency/outage checks. G persistence/migration: passed fixture/restart checks. H telemetry: passed, with sales expressly separate. I trend privacy/escaping/secrets: passed for tested cases. J public installation/fresh ChatGPT search: pending.
 
 Do not call this production-ready or commission-bearing until the live path and real Associates tag are verified. No automated test proves directory approval, Associates review, official eligibility or settled money.
+
+## Domain verification — 2026-10-14
+
+Live DNS confirms aislemarker.xyz delegates to gwen.ns.cloudflare.com and razvan.ns.cloudflare.com. Cloudflare SOA is present. Apex A, AAAA and CNAME lookups returned no answers, and HTTP/HTTPS homepage, healthz and MCP probes failed address resolution. Domain delegation is established; public service routing and HTTPS remain pending. The existing Cloudflare API token still returned 401 Invalid API Token. Sanitized evidence is in `domain-verification-2026-10-14.json`.

@@ -1,0 +1,106 @@
+{
+  "checked_at": "2026-10-15T00:03:57.420152+00:00",
+  "domain": "aislemarker.xyz",
+  "dns": {
+    "NS": {
+      "http_status": 200,
+      "dns_status": 0,
+      "answers": [
+        {
+          "name": "aislemarker.xyz",
+          "type": 2,
+          "TTL": 86400,
+          "data": "gwen.ns.cloudflare.com."
+        },
+        {
+          "name": "aislemarker.xyz",
+          "type": 2,
+          "TTL": 86400,
+          "data": "razvan.ns.cloudflare.com."
+        }
+      ],
+      "authority": []
+    },
+    "SOA": {
+      "http_status": 200,
+      "dns_status": 0,
+      "answers": [
+        {
+          "name": "aislemarker.xyz",
+          "type": 6,
+          "TTL": 1800,
+          "data": "gwen.ns.cloudflare.com. dns.cloudflare.com. 2417492910 10000 2400 604800 1800"
+        }
+      ],
+      "authority": []
+    },
+    "A": {
+      "http_status": 200,
+      "dns_status": 0,
+      "answers": [],
+      "authority": [
+        {
+          "name": "aislemarker.xyz",
+          "type": 6,
+          "TTL": 1800,
+          "data": "gwen.ns.cloudflare.com. dns.cloudflare.com. 2417492910 10000 2400 604800 1800"
+        }
+      ]
+    },
+    "AAAA": {
+      "http_status": 200,
+      "dns_status": 0,
+      "answers": [],
+      "authority": [
+        {
+          "name": "aislemarker.xyz",
+          "type": 6,
+          "TTL": 1800,
+          "data": "gwen.ns.cloudflare.com. dns.cloudflare.com. 2417492910 10000 2400 604800 1800"
+        }
+      ]
+    },
+    "CNAME": {
+      "http_status": 200,
+      "dns_status": 0,
+      "answers": [],
+      "authority": [
+        {
+          "name": "aislemarker.xyz",
+          "type": 6,
+          "TTL": 1800,
+          "data": "gwen.ns.cloudflare.com. dns.cloudflare.com. 2417492910 10000 2400 604800 1800"
+        }
+      ]
+    }
+  },
+  "http": {
+    "https://aislemarker.xyz/": {
+      "error_type": "ConnectError",
+      "message": "[Errno -5] No address associated with hostname"
+    },
+    "http://aislemarker.xyz/": {
+      "error_type": "ConnectError",
+      "message": "[Errno -5] No address associated with hostname"
+    },
+    "https://aislemarker.xyz/healthz": {
+      "error_type": "ConnectError",
+      "message": "[Errno -5] No address associated with hostname"
+    },
+    "https://aislemarker.xyz/mcp": {
+      "error_type": "ConnectError",
+      "message": "[Errno -5] No address associated with hostname"
+    }
+  },
+  "cloudflare_api": {
+    "http_status": 401,
+    "success": false,
+    "status": null,
+    "errors": [
+      {
+        "code": 1000,
+        "message": "Invalid API Token"
+      }
+    ]
+  }
+}
