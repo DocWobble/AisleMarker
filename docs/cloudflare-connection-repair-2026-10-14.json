@@ -4,7 +4,7 @@
   "registered_server": "cloudflare-api",
   "url": "https://mcp.cloudflare.com/mcp",
   "uses_rejected_environment_token": false,
-  "authentication": "OAuth consent pending",
+  "authentication": "OAuth login completed and saved",
   "requested_scopes": [
     "offline_access",
     "user:read",
@@ -12,6 +12,30 @@
     "zone.read",
     "dns.read"
   ],
-  "live_account_read": "not yet verified",
-  "browser_control": "unavailable in this session"
+  "live_account_read": {
+    "success": true,
+    "http_status": 200,
+    "zone": {
+      "id": "4982a5f3b16618847fbf7f24eb01ec51",
+      "name": "aislemarker.xyz",
+      "status": "active",
+      "name_servers": [
+        "gwen.ns.cloudflare.com",
+        "razvan.ns.cloudflare.com"
+      ],
+      "account": {
+        "id": "09b4c01af10eee5fbece1093672824c3",
+        "name": "Will@intelluric.org's Account"
+      }
+    }
+  },
+  "browser_control": "unavailable in this session",
+  "verified_at": "2026-10-15T00:14:03.330283+00:00",
+  "discovered_tools": [
+    "docs",
+    "search",
+    "whoami",
+    "execute"
+  ],
+  "verification_route": "Codex app-server MCP tool interface; saved OS OAuth credential; no model turn, no secret extraction"
 }

@@ -32,3 +32,7 @@ Do not call this production-ready or commission-bearing until the live path and 
 ## Domain verification — 2026-10-14
 
 Live DNS confirms aislemarker.xyz delegates to gwen.ns.cloudflare.com and razvan.ns.cloudflare.com. Cloudflare SOA is present. Apex A, AAAA and CNAME lookups returned no answers, and HTTP/HTTPS homepage, healthz and MCP probes failed address resolution. Domain delegation is established; public service routing and HTTPS remain pending. The existing Cloudflare API token still returned 401 Invalid API Token. Sanitized evidence is in `domain-verification-2026-10-14.json`.
+
+## Cloudflare access repaired — 2026-10-14
+
+The official cloudflare-api MCP server is now explicitly registered and OAuth-authenticated. Actual MCP tools/list discovery returned docs, search, whoami and execute. Using search then a read-only execute GET /zones filtered to aislemarker.xyz returned HTTP 200, success=true and zone status active. Account/zone/DNS read authorization is verified; the invalid environment API token is no longer a blocker for this MCP path. Production deployment, service DNS routing, catalog/affiliate credentials and deployment-specific write permissions remain separate gates. No Cloudflare resources were changed during verification.
