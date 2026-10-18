@@ -1,4 +1,4 @@
-> **Current runtime:** [single Cloudflare Worker + D1](docs/DEPLOYMENT.md), deployed at https://aislemarker.xyz. Genuine MCP catalog search, zero-call cache replay, selected-list publication and persisted website affiliate anchors are verified. Shared test allowance: five attempts consumed of ten; actual ChatGPT account acceptance remains pending. [Evidence and release gates](docs/RELEASE_READINESS.md).
+> **Current release — 2026-10-18:** Production Worker + D1, scoped anonymous OAuth, five public tools and immutable selected-list URLs are deployed and tested in actual ChatGPT. Catalog retrieval returned 94 unique cached candidates across two queries; the two-item published list contains only the selected items. Provider allowance: 10 consumed of 20. The complete source, build outputs, checkpoints and release evidence are mirrored to the private [DocWobble/AisleMarker](https://github.com/DocWobble/AisleMarker) repository. [Current verdict and submission gaps](docs/release-oracle/VERDICT.md); [mirror procedure](docs/GITHUB_MIRROR.md).
 
 # AisleMarker
 

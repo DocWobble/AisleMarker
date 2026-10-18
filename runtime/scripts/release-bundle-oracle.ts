@@ -1,7 +1,7 @@
 // Black-box checks of the exact deployed bundle. All outbound traffic is intercepted.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdtemp, rm, readFile, readdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
 
@@ -9,14 +9,15 @@ const root = resolve(import.meta.dirname, '../..');
 const bundle = resolve(root, 'dist/runtime/worker.mjs');
 let calls = 0;
 const checks: string[] = [];
-const mf = new Miniflare(convertV4MiniflareOptions({ workers: [{
+const persistence = await mkdtemp('/tmp/aislemarker-bundle-oracle-');
+const options = convertV4MiniflareOptions({ resourcePersistencePath: persistence, workers: [{
   name: 'fixture-entry', modules: true, compatibilityDate: '2026-10-18',
   script: `export default {fetch(request, env) { const url = new URL(request.url); url.protocol = 'https:'; url.host = 'aislemarker.xyz'; const headers = new Headers(request.headers); headers.set('host', 'aislemarker.xyz'); return env.COMPILED.fetch(new Request(url, {method: request.method, headers, body: request.body, redirect: 'manual'})); }}`,
   serviceBindings: { COMPILED: 'compiled-release' },
 }, { name: 'compiled-release',
   scriptPath: bundle, modules: true, compatibilityDate: '2026-10-18',
   compatibilityFlags: ['nodejs_compat', 'global_fetch_strictly_public'],
-  d1Databases: ['DB'], kvNamespaces: ['OAUTH_KV'],
+  d1Databases: {DB: 'fixture-database'}, kvNamespaces: {OAUTH_KV: 'fixture-oauth'},
   bindings: { SESSION_SECRET: 'TEST_FIXTURE_ONLY_SESSION_SECRET_32_BYTES',
     SERPAPI_API_KEY: 'TEST_FIXTURE_ONLY_KEY', AMAZON_ASSOCIATES_TAG: 'testfixture-20',
     LIVE_REQUESTS: 'true', DAILY_CAP: '4', MONTHLY_CAP: '4', LIFETIME_CAP: '4', WORKSPACE_CAP: '3' },
@@ -24,6 +25,9 @@ const mf = new Miniflare(convertV4MiniflareOptions({ workers: [{
     const url = new URL(request.url);
     assert.equal(url.hostname, 'serpapi.com', 'unexpected outbound destination');
     calls++;
+    if (url.searchParams.get('k')?.includes('RATE429')) return new Response('fixture throttled', {status: 429});
+    if (url.searchParams.get('k')?.includes('INTERRUPT')) throw new Error('TEST FIXTURE interrupted provider connection');
+    if (url.searchParams.get('k')?.includes('TIMEOUT')) return await new Promise<Response>(resolve => setTimeout(() => resolve(Response.json({organic_results: []})), 16000));
     if (url.searchParams.get('k')?.includes('FAIL')) return new Response('fixture failure', { status: 500 });
     if (url.searchParams.get('k')?.includes('MALFORMED')) return new Response('{bad');
     const n = url.searchParams.get('k')?.includes('SECOND') ? 2 : 1;
@@ -31,9 +35,10 @@ const mf = new Miniflare(convertV4MiniflareOptions({ workers: [{
       sponsored: false, extracted_price: n * 10, rating: 4.5,
       link: `https://www.amazon.com/dp/B00000000${n}` }] });
   },
-}] }));
-const db = await mf.getD1Database('DB', 'compiled-release');
-const compiled = await mf.getWorker('fixture-entry');
+}] });
+let mf = new Miniflare(options);
+let db = await mf.getD1Database('DB', 'compiled-release');
+let compiled = await mf.getWorker('fixture-entry');
 const request = (path: string, init: RequestInit = {}) => compiled.fetch(`http://127.0.0.1${path}`, {
   ...init, headers: { host: 'aislemarker.xyz', ...Object.fromEntries(new Headers(init.headers)) }, redirect: 'manual',
 });
@@ -139,18 +144,67 @@ try {
   await Promise.all(Array.from({ length: 6 }, async (_, i) => {
     const session = `TEST_FIXTURE_GLOBAL_${i}`;
     ok(await tool('open_workspace', { ...mutation(), action: 'create' }, attacker, session));
-    await tool('search_products', { ...mutation(), expected_draft_version: 0,
+    const r = await tool('search_products', { ...mutation(), expected_draft_version: 0,
       queries: [{ query_id: crypto.randomUUID(), query: `TEST FIXTURE MALFORMED ${i}`, max_results: 1 }], max_upstream_calls: 1 }, attacker, session);
+    assert.notEqual(r.status, 'success');
   }));
   assert.equal(calls, 4); assert.equal(await ledger(), 4);
   assert.equal(await (await request(oldPath)).text(), oldBody);
   checks.push('HTTP 500 and malformed responses charged; six-session owner/global floods bounded at 3/4; old page unchanged');
+  await db.prepare('DELETE FROM runtime_admission').run();
+  const state = ok(await tool('get_list_state', {contract_version: '3.0.0'}, owner));
+  const writes = [
+    tool('edit_list', {...mutation(), expected_draft_version: state.workspace.draft_version, product_refs: refs}, owner),
+    tool('edit_list', {...mutation(), expected_draft_version: state.workspace.draft_version, product_refs: [refs[0]]}, owner),
+    tool('publish_list', {...mutation(), expected_draft_version: state.workspace.draft_version, expected_revision: 1}, owner),
+  ];
+  const [writeResults] = await Promise.all([Promise.all(writes), Promise.all(Array.from({length: 8}, async () => {
+    const response = await request(oldPath); assert.equal(response.status, 200); assert.equal(await response.text(), oldBody);
+    ok(await tool('get_list_state', {contract_version: '3.0.0'}, owner));
+  }))]);
+  assert.equal(writeResults.filter(x => x.status === 'success').length, 1);
+  assert.equal(calls, 4); assert.equal(await ledger(), 4);
+  checks.push('Mixed concurrent edits/publication/private reads/public reads: exactly one versioned writer succeeds; old snapshot and spend unchanged');
+  const stableState = ok(await tool('get_list_state', {contract_version: '3.0.0'}, owner));
+  const partialArgs = {...mutation(), expected_draft_version: stableState.workspace.draft_version, expected_revision: 1};
+  const listsBefore = await db.prepare('SELECT count(*) AS n FROM runtime_lists').first<number>('n');
+  await db.prepare("CREATE TRIGGER fixture_finish_failure BEFORE UPDATE ON runtime_operations WHEN NEW.operation='publish' AND NEW.state='done' BEGIN SELECT RAISE(ABORT,'TEST FIXTURE finish failure'); END").run();
+  const partial = await tool('publish_list', partialArgs, owner); assert.notEqual(partial.status, 'success');
+  await db.prepare('DROP TRIGGER fixture_finish_failure').run();
+  assert.equal(await db.prepare('SELECT count(*) AS n FROM runtime_lists').first<number>('n'), listsBefore! + 1);
+  const retry = await tool('publish_list', partialArgs, owner); assert.notEqual(retry.status, 'success');
+  assert.equal(await db.prepare('SELECT count(*) AS n FROM runtime_lists').first<number>('n'), listsBefore! + 1);
+  assert.equal(await (await request(oldPath)).text(), oldBody);
+  checks.push('Injected D1 operation-finish failure after publication commit returns no false success; retry adds no snapshot and old page survives');
+  await mf.dispose(); mf = new Miniflare(options);
+  db = await mf.getD1Database('DB', 'compiled-release'); compiled = await mf.getWorker('fixture-entry');
+  assert.equal(await ledger(), 4, 'persisted ledger after restart');
+  assert.equal(await (await request(oldPath)).text(), oldBody);
+  ok(await tool('get_list_state', {contract_version: '3.0.0'}, owner));
+  assert.equal(await ledger(), 4); assert.equal(calls, 4);
+  checks.push('Actual workerd restart with persisted D1/KV retains OAuth access, workspace, old page and counted budget');
+  // A separate failure matrix starts with a clean fixture ledger, after the cap assertions above.
+  await db.prepare('DELETE FROM runtime_provider_requests').run();
+  await db.prepare('DELETE FROM runtime_admission').run();
+  const failures: Record<string, number> = {};
+  for (const fault of ['RATE429', 'INTERRUPT', 'TIMEOUT']) {
+    const current = ok(await tool('get_list_state', {contract_version: '3.0.0'}, owner));
+    const started = Date.now(), before = calls;
+    const result = await tool('search_products', {...mutation(), expected_draft_version: current.workspace.draft_version,
+      queries: [{query_id: crypto.randomUUID(), query: `TEST FIXTURE ${fault}`, max_results: 1}], max_upstream_calls: 1}, owner);
+    failures[fault] = Date.now() - started;
+    assert.notEqual(result.status, 'success'); assert.equal(calls, before + 1);
+    assert.ok(failures[fault] < 20000, 'provider failure must be bounded');
+    assert.equal(await (await request(oldPath)).text(), oldBody);
+  }
+  assert.equal(calls, 7); assert.equal(await ledger(), 3);
+  checks.push('Independent 429/interrupted-connection/15-second timeout matrix: one charged dispatch each, no retry, old publication unchanged');
   await db.prepare('UPDATE runtime_revisions SET expires_at=0 WHERE list_id=(SELECT id FROM runtime_lists WHERE slug=?)').bind(oldPath.slice(6)).run();
   const expired = await request(oldPath); assert.equal(expired.status, 410);
   assert.ok(!(await expired.text()).includes('TEST FIXTURE product'));
   checks.push('Expired public snapshot returns HTTP 410 without product content');
   const report = { observed_at: new Date().toISOString(), bundle_sha256: createHash('sha256').update(await readFile(bundle)).digest('hex'),
-    checks, fake_provider_dispatches: calls, provider_ledger_rows: await ledger(), real_provider_requests: 0, passed: true };
+    checks, fixture_notes: ['Entry shim preserves production URL and Host across the local transport; release bundle is unmodified.', 'Local admission windows are reset between waves. Budget-phase reservations survive concurrency and restart; only the independent failure matrix starts with an explicitly cleared fixture ledger.'], fake_provider_dispatches: calls, budget_phase_ledger_rows: 4, failure_phase_ledger_rows: await ledger(), failure_durations_ms: failures, real_provider_requests: 0, passed: true };
   await writeFile(resolve(root, 'docs/release-oracle/release-bundle-blackbox.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report, null, 2));
-} finally { await mf.dispose(); }
+} finally { await mf.dispose(); await rm(persistence, {recursive: true, force: true}); }

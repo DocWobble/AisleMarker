@@ -1,14 +1,28 @@
 {
-  "observed_at": "2026-10-18T16:48:06.030Z",
+  "observed_at": "2026-10-18T16:51:30.071Z",
   "bundle_sha256": "cf1f97b536a680e238749fbf03d0ea0c9b0d51e249c19524183b5bd937e1eff9",
   "checks": [
     "OAuth absent/forged bearer rejected; exact five tools; cross-grant read/edit/publish denied with zero spend",
     "Two-query cross-selection, ordered publication, replay, edit/republish immutability and original expiry",
     "HTTP 500 and malformed responses charged; six-session owner/global floods bounded at 3/4; old page unchanged",
+    "Mixed concurrent edits/publication/private reads/public reads: exactly one versioned writer succeeds; old snapshot and spend unchanged",
+    "Injected D1 operation-finish failure after publication commit returns no false success; retry adds no snapshot and old page survives",
+    "Actual workerd restart with persisted D1/KV retains OAuth access, workspace, old page and counted budget",
+    "Independent 429/interrupted-connection/15-second timeout matrix: one charged dispatch each, no retry, old publication unchanged",
     "Expired public snapshot returns HTTP 410 without product content"
   ],
-  "fake_provider_dispatches": 4,
-  "provider_ledger_rows": 4,
+  "fixture_notes": [
+    "Entry shim preserves production URL and Host across the local transport; release bundle is unmodified.",
+    "Local admission windows are reset between waves. Budget-phase reservations survive concurrency and restart; only the independent failure matrix starts with an explicitly cleared fixture ledger."
+  ],
+  "fake_provider_dispatches": 7,
+  "budget_phase_ledger_rows": 4,
+  "failure_phase_ledger_rows": 3,
+  "failure_durations_ms": {
+    "RATE429": 148,
+    "INTERRUPT": 150,
+    "TIMEOUT": 15171
+  },
   "real_provider_requests": 0,
   "passed": true
 }

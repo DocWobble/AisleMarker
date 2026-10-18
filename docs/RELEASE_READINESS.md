@@ -1,4 +1,21 @@
-# Current project status — 2026-10-17
+# Current project status — 2026-10-18
+
+**Stage: hardened production candidate with actual ChatGPT acceptance; public submission remains incomplete.** This dated section supersedes older status and allowance figures below.
+
+- Production uses the TypeScript Worker and D1 with scoped anonymous OAuth, PKCE and browser-bound consent; session metadata alone grants no access. Exactly five public tools are advertised.
+- Explicit publication creates a new immutable URL; replay is idempotent. Original source expiry is retained. Actual ChatGPT selection, reordering/removal and separate publications were independently checked in D1 and on public pages.
+- Searches retrieve catalog candidate sets, not a fixed two-item list: two original provider responses contained 60 records each. Defaults returned 20 candidates per query; an expanded cache-only run returned 48 + 46 = 94 unique candidates, enumerated in pages of 30/30/30/4. Known sponsored rows were excluded. This is a retrieved catalog subset, not all Amazon inventory.
+- The final ChatGPT publication is https://aislemarker.xyz/amzn/2htIoVvYCmXy . It contains exactly the requested two ASINs, revision 1. Original expiry: 2026-10-19T15:40:25.024Z. The owner separately confirmed both links and prices on the earlier two-item list; missing specifications remain explicitly unavailable.
+- Provider ledger: **10 completed of the authorized cumulative 20; 10 remain**. A hard lifetime cap prevents date rollover from granting more credits. The new release-bundle checks use intercepted fake calls only.
+- Production bundle SHA-256: `cf1f97b536a680e238749fbf03d0ea0c9b0d51e249c19524183b5bd937e1eff9`. An isolated offline checkpoint rebuild reproduced the bundle and assets exactly. The compiled-bundle oracle passed authorization, budgets, concurrency, immutable publication, injected D1 finish failure, process restart, provider failures and expiry checks.
+- Private GitHub mirror: [DocWobble/AisleMarker](https://github.com/DocWobble/AisleMarker). Source, historical evidence, deployment checkpoints, generated bundles, development packages and the partial demo recording are included. Credentials, dependency trees and live databases are excluded.
+- A complete hosted workflow video, publisher/domain verification and successful portal tool/skill scans and attestations remain submission gates. The partial public-list recording is not a full ChatGPT demo. Public package preflight rejects the missing recording URL.
+
+The [release verdict](release-oracle/VERDICT.md) identifies expected/actual evidence and limits. Full validation counts and metadata-specific rechecks are in [validation-current.md](release-oracle/validation-current.md); package tests now pass 16/16. Historical source-only tests are distinguished from checks against the final compiled bundle.
+
+---
+
+# Historical project status — 2026-10-17
 
 **Stage: working personal-account prototype proven in ChatGPT; public submission is deferred.**
 
