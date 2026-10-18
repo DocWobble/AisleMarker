@@ -7,7 +7,7 @@ Annotations:
 ```json
 {
   "readOnlyHint": false,
-  "destructiveHint": true,
+  "destructiveHint": false,
   "idempotentHint": true,
   "openWorldHint": true
 }

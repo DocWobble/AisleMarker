@@ -53,7 +53,8 @@ export function toolDefinitions() {
     inputSchema: z.toJSONSchema(schemas.input, { io: 'input' }),
     outputSchema: { ...z.toJSONSchema(schemas.output, { io: 'output' }), type: 'object' as const },
     annotations: {
-      readOnlyHint: name === 'get_list_state', destructiveHint: name === 'publish_list',
+      // Publication appends an immutable snapshot; no tool destroys prior data.
+      readOnlyHint: name === 'get_list_state', destructiveHint: false,
       // True is a contract obligation for injected handlers, not implemented persistence.
       idempotentHint: true, openWorldHint: ['search_products', 'get_product_details', 'publish_list'].includes(name),
     },
