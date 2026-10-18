@@ -29,6 +29,7 @@ A local copy must not override, summarize, paraphrase, or extend the canonical p
 
 ## Project guidance references
 
+- [GitHub synchronization requirements for every instance](docs/GITHUB_MIRROR.md)
 - [Local services and project references](/home/director/SYSTEM_SERVICES.md)
 - [Project overview](/home/director/aislemarker/README.md)
 - [Release evidence](/home/director/aislemarker/docs/RELEASE_READINESS.md)

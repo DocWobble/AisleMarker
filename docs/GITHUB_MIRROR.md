@@ -5,6 +5,37 @@ Owner instruction: mirror the complete AisleMarker build to private GitHub repos
 The repository was created private and its `main` branch was independently read back
 after the initial push. Local `origin` is `https://github.com/DocWobble/AisleMarker.git`.
 
+## Required workflow for every Codex instance
+
+This owner instruction applies to all present and future Codex instances working
+on this project, including subagents, separate conversations and Git worktrees.
+Read this document before changing the project. Synchronization is part of task
+completion, including documentation, tests, generated deliverables and evidence.
+
+At the start of work, inspect `git status`, `git worktree list`, the current branch
+and remote configuration; fetch `origin` and reconcile newer remote work without
+discarding local changes. Reuse the existing private repository. New clones and
+worktrees must retain the tracked AGENTS.md reference to this document.
+
+After every completed step, commit and push the reviewed project changes. Use
+`main` for coordinated work in the primary checkout. An isolated worktree may
+push its own named branch to this same private repository before integration;
+never leave its only copy local. Push the integrated result after merge. Never
+force-push, reset away another instance's work, or commit another active writer's
+unfinished files merely to obtain a clean status. Coordinate with that writer.
+
+Before reporting completion, run `python3 scripts/verify_github_sync.py`. It checks
+private visibility, every local worktree for uncommitted nonignored changes, and
+every local branch tip for reachability from GitHub's branch heads. Resolve any
+failure before claiming synchronization. If credentials, connectivity, conflicts
+or another active writer prevent synchronization, report the exact unsynced work
+and blocker; never describe a local commit or attempted push as backed up online.
+This is an explicit completion requirement, not an unattended auto-commit service.
+
+Ignored build outputs require explicit review and `git add -f` when first added.
+Keep necessary project deliverables in tracked paths; do not use `.gitignore` to
+hide unfinished project work. Continue excluding the private runtime data below.
+
 Include source, lockfiles, migrations, project guidance, submission assets, release
 evidence, generated Worker/assets, development archives, deployment checkpoint ZIPs,
 and review recording artifacts. `dist/` is normally ignored; these selected build
