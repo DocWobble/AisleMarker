@@ -11,7 +11,7 @@ export const query = z.strictObject({
   budget_max: z.number().positive().max(100000).optional(),
   min_rating: z.number().min(0).max(5).optional(), rating_comparison: z.enum(['gte', 'gt']).default('gte'),
   min_review_count: count.optional(), prime_only: z.boolean().default(false),
-  delivery_zip: z.string().regex(/^[0-9]{5}$/).describe('User-supplied US delivery ZIP. Default country US; ask for ZIP before searching; never infer it.').optional(),
+  delivery_zip: z.string().regex(/^[0-9]{5}$/).describe('Optional user-supplied US delivery ZIP. Ask only when delivery eligibility or local availability matters; never infer it.').optional(),
   sort: z.enum(['relevance', 'price_asc', 'price_desc', 'rating_desc', 'newest']).default('relevance'),
   exclude_sponsored: z.boolean().default(true),
   unknown_sponsorship: z.enum(['include_flagged', 'exclude']).default('include_flagged'),

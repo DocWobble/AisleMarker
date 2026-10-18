@@ -31,6 +31,9 @@ async function bounded(request:Request,limit=32768):Promise<Request> {
  const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
  return new Request(request,{body:bytes});
 }
+async function recordMetric(env:Env,event:'amazon_click'|'list_view') {
+ await env.DB.prepare('INSERT INTO runtime_site_metrics(day,event,count) VALUES (?,?,1) ON CONFLICT(day,event) DO UPDATE SET count=count+1').bind(new Date().toISOString().slice(0,10),event).run();
+}
 const application = {
  async fetch(original:Request,env:Env,ctx:ExecutionContext):Promise<Response> {
   const url=new URL(original.url);
@@ -92,10 +95,22 @@ const application = {
     if(credential&&data.status==='invalid_input')headers['Set-Cookie']='__Host-aislemarker=; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=0';
     return json(data,status,headers);
    }
-   if(url.pathname==='/api/events'&&request.method==='POST')return new Response(null,{status:204,headers:SECURITY});
+   if(url.pathname==='/api/events'&&request.method==='POST') {
+    if(!request.headers.get('content-type')?.includes('application/json'))return json({message:'JSON required.'},415);
+    let body:unknown;try {body=await request.json();}catch{return json({message:'Invalid event.'},400);}
+    if(!body||typeof body!=='object'||Array.isArray(body))return json({message:'Invalid event.'},400);
+    const event=body as Record<string,unknown>;
+    if(Object.keys(event).sort().join(',')!=='asin,search_id'||typeof event.search_id!=='string'||! /^[A-Za-z0-9_-]{12,80}$/.test(event.search_id)||typeof event.asin!=='string'||! /^[A-Z0-9]{10}$/.test(event.asin))return json({message:'Invalid event.'},400);
+    const service=adapter(env);
+    const list=await service.core.publicList(event.search_id);
+    if(list.status!=='active'||!list.items.some(item=>item&&typeof item==='object'&&!Array.isArray(item)&&item.asin===event.asin&&typeof item.amazonUrl==='string'))return json({message:'Invalid event.'},400);
+    await recordMetric(env,'amazon_click');
+    return new Response(null,{status:204,headers:SECURITY});
+   }
    if(url.pathname.startsWith('/amzn/')&&['GET','HEAD'].includes(request.method)) {
     const slug=url.pathname.slice(6);if(!/^[A-Za-z0-9_-]{12,80}$/.test(slug))return json({detail:'List not found'},404);
     const service=adapter(env),list=await service.core.publicList(slug);
+    if(request.method==='GET'&&list.status==='active')await recordMetric(env,'list_view');
     return new Response(request.method==='HEAD'?null:renderList(list,slug,env.AMAZON_ASSOCIATES_TAG),{status:list.status==='expired'?410:200,headers:{...SECURITY,'Content-Type':'text/html; charset=utf-8'}});
    }
    const asset=assets[url.pathname];

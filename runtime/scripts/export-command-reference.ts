@@ -77,7 +77,7 @@ const errors = Object.keys(errorMessages).map(errorCode => {
 const publicInstructions = `${instructions.split(/(?<=\.)\s+/).filter(sentence => {
   const lower = sentence.toLowerCase();
   return !lower.includes('legacy') && !lower.includes('fallback capabilities') && !lower.includes('no additional chatgpt user authentication');
-}).join(' ')} Use search_products with marketplace US and delivery_zip on every query. Only the five tools documented below are public. Connect through the anonymous OAuth 2.1 consent flow, requesting the \`aislemarker:workspace\` scope. This does not request a shopper identity, shopping account, profile or personal information; the host sends the bearer token automatically. The token identifies the grant subject within the service, while raw \`openai/session\` values are only correlation hints. Do not ask the user to handle tokens.`;
+}).join(' ')} Use search_products with marketplace US; include delivery_zip when supplied or needed for delivery-related constraints. Only the five tools documented below are public. Connect through the anonymous OAuth 2.1 consent flow, requesting the \`aislemarker:workspace\` scope. This does not request a shopper identity, shopping account, profile or personal information; the host sends the bearer token automatically. The token identifies the grant subject within the service, while raw \`openai/session\` values are only correlation hints. Do not ask the user to handle tokens.`;
 
 generated.set('commands.md', `# AisleMarker agent command reference
 

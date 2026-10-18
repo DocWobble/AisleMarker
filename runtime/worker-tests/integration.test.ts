@@ -365,3 +365,20 @@ it('retains production catalog facts, publication and replay for 24 hours from r
  expect((await h.create().core.publicList(slug)).status).toBe('expired');
  expect(h.calls()).toBe(1);
 });
+it('persists anonymous page views and only valid published-product clicks',async()=>{
+ const {h,data}=await searched();
+ const published=await h.create().call('publish_list',{...mutation(),workspace_id:data.workspace.workspace_id,expected_draft_version:data.workspace.draft_version,expected_revision:0},meta);
+ const result=published.structuredContent as any;
+ const url=result.publication?.results_url;
+ expect(url,JSON.stringify(result)).toBeTruthy();
+ const slug=new URL(url).pathname.split('/').pop();
+ const send=(body:unknown,origin='https://aislemarker.xyz')=>exports.default.fetch(new Request('https://aislemarker.xyz/api/events',{method:'POST',headers:{'content-type':'application/json',origin},body:JSON.stringify(body)}),env as Env,{} as ExecutionContext);
+ expect((await exports.default.fetch(new Request(url),env as Env,{} as ExecutionContext)).status).toBe(200);
+ expect((await exports.default.fetch(new Request(url,{method:'HEAD'}),env as Env,{} as ExecutionContext)).status).toBe(200);
+ expect((await send({search_id:slug,asin:'B000000001'})).status).toBe(204);
+ expect((await send({search_id:slug,asin:'B000000099'})).status).toBe(400);
+ expect((await send({search_id:slug,asin:'B000000001',visitor:'private'})).status).toBe(400);
+ expect((await send({search_id:slug,asin:'B000000001'},'https://other.example')).status).toBe(403);
+ expect((await send(null)).status).toBe(400);
+ expect((await db.prepare('SELECT event,count FROM runtime_site_metrics ORDER BY event').all()).results).toEqual([{event:'amazon_click',count:1},{event:'list_view',count:1}]);
+});

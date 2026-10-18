@@ -136,7 +136,7 @@ def register_routes(app):
                 (
                     "Network addresses are processed for abuse prevention and stored only as keyed short-lived "
                     "rate-limit counters by the application. Hosting providers may process security logs and backups "
-                    "under their own policies. The current Worker does not record page-view or affiliate-click analytics. "
+                    "under their own policies. The Worker records anonymous daily totals of active list-page views and validated Amazon-link clicks. No visitor or product identifiers are stored in these counters. "
                     "Amazon receives your browser request and website origin when you deliberately follow a product link."
                 ),
                 (

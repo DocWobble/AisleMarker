@@ -140,7 +140,7 @@
           "delivery_zip": {
             "type": "string",
             "pattern": "^[0-9]{5}$",
-            "description": "User-supplied US delivery ZIP. Default country US; ask for ZIP before searching; never infer it."
+            "description": "Optional user-supplied US delivery ZIP. Ask only when delivery eligibility or local availability matters; never infer it."
           },
           "sort": {
             "default": "relevance",

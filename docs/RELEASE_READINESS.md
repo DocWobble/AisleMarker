@@ -177,7 +177,7 @@ MCP initialization instructions and the search description now direct ChatGPT to
 - First remote cron completion is observed. Active-row scrubbing does **not** prove deletion from Cloudflare D1 Time Travel/managed backups; retention and source requirements remain unverified.
 - Genuine SerpApi retrieval and application-ledger allowance are proven. Independent provider-account balance, affiliate account standing/attribution, commissions and revenue remain unverified.
 - Newest sorting and optional labeled sponsored-result inclusion are implemented in v2 and regression-tested as described above. Live provider effectiveness remains bounded to observed evidence. The public homepage keeps its approved supported controls.
-- Homepage popularity panels still contain no activity-derived list aggregation. `/api/events` acknowledges without storing click analytics; those Python-only analytics are not migrated. Neither is needed for the requested catalog transaction path.
+- Homepage popularity panels still contain no activity-derived list aggregation. `/api/events` now stores anonymous daily click totals; see the 2026-10-18 telemetry update below. Neither is needed for the requested catalog transaction path.
 - No broad Git staging/commit, remote push, plugin packaging/submission or automatic paid refresh occurred. Existing mixed working-tree changes were preserved.
 
 ---
@@ -506,3 +506,28 @@ Updated the portable AisleMarker shopping skill and its contained `references/op
 The official-provider target is complete grocery-list planning across successive batches within actual runtime/provider capacity, rather than an arbitrary handful of query result sets. Current SerpApi request accounting, the ten-attempt testing ceiling and existing schema sizes remain unchanged; no unlimited provider access, checkout automation, structured quantity storage or implemented Fresh/SNAP backend filter is claimed. The same concise guidance was added to server initialization instructions; no submission/upload of a plugin package was performed.
 
 Validation for the instruction-only release: 66 contract tests, Worker TypeScript and contract drift checks passed; Python suite passed 81 tests with one PostgreSQL integration skip; Ruff passed. Portable skill YAML and the contained complete option reference were parsed and checked (PyYAML used in an isolated `uv run --with pyyaml` environment). Deployment succeeded and public MCP initialization independently returned the grocery/store/EBT, combined-list, capability-gap and metering guidance. No provider call was made and testing allowance was not changed. Actual ChatGPT loading of the source package remains unverified.
+
+## Anonymous website telemetry and optional ZIP (2026-10-18)
+
+The Worker now persists daily `amazon_click` and `list_view` totals in
+`runtime_site_metrics`. POST `/api/events` accepts only `search_id` and `asin`,
+validates an active publication and its linked product, and awaits D1 persistence
+before HTTP 204. Active list GETs increment views; HEAD and expired reads do not.
+Counters contain no visitor, product, list, IP or location identifiers. Privacy
+copy describes these counters. Daily click-through rate is clicks / list views;
+it measures event counts, not unique people, purchases or Amazon commissions.
+An operator can read them with:
+
+```sql
+SELECT day,
+ SUM(CASE WHEN event='list_view' THEN count ELSE 0 END) AS list_views,
+ SUM(CASE WHEN event='amazon_click' THEN count ELSE 0 END) AS amazon_clicks
+FROM runtime_site_metrics GROUP BY day ORDER BY day;
+```
+
+General catalog searches no longer require a ZIP question. Runtime discovery,
+input descriptions, generated command references and both packaged skills request
+ZIP only when delivery eligibility or local availability matters, and reuse an
+explicitly supplied ZIP without inferring location. No login or shopper profile
+was added. Validation: 97 Worker tests, 67 contract tests, Worker typechecking and
+contract drift checks passed; no catalog provider requests were used.
