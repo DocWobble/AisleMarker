@@ -23,7 +23,7 @@ def rank_products(products, request, preferred_weight=5, unknown_penalty=1):
     seen, ranked = set(), []
     for product in sorted(products, key=lambda p: (p.source_position or 100000, p.asin)):
         identity = (product.marketplace, product.asin)
-        if product.is_sponsored is not False or identity in seen:
+        if product.is_sponsored is True or identity in seen:
             continue
         seen.add(identity)
         evidence = " ".join([product.title or "", product.brand or "", *product.attributes.values()])
@@ -35,8 +35,13 @@ def rank_products(products, request, preferred_weight=5, unknown_penalty=1):
             continue
         matched = [f for f in request.required_features if evidence_matches(f, specs)]
         unknown = [f for f in request.required_features if f not in matched]
+        if product.is_sponsored is None:
+            unknown.append("Sponsorship status unverified")
         if request.budget_max is not None:
-            unknown.append(f"Budget ≤ ${request.budget_max:g}: authorized price unavailable")
+            if product.price is None:
+                unknown.append(f"Budget ≤ ${request.budget_max:g}: price unavailable")
+            elif product.price > request.budget_max:
+                continue
         if request.category and not evidence_matches(request.category, evidence):
             unknown.append(f"Category: {request.category}")
         preferred = [

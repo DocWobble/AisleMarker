@@ -1,9 +1,9 @@
-# AisleMarker public package draft
+# AisleMarker public submission package
 
-Source draft only. The HTTPS endpoint is the operator-specified deployment target, not a verified public integration. No submission archive has been declared ready.
+This directory contains the public MCP package source, currently version 0.2.0. The manifest carries owner-provided contact name William O’Brien, AisleMarker.xyz, existing support/privacy/terms routes, and US listing country. These supplied values are not independently verified publisher or legal-entity identity. The support page is recorded as displaying `hello@aislemarker.xyz`; the phone number is not exposed.
 
-Missing facts are deliberately absent: verified publisher identity, support contact, actual operator icons, supported listing countries, demo recording URL and verified public listing URLs. The website routes are implemented locally; public URL fields are added only after deployed content verification. There are five positive and three negative review cases in plugin.json. Their manifest expectations are authored review instructions, not executed ChatGPT outcomes.
+The intended public v3 surface has five explicit tools: `open_workspace`, `search_products`, `get_list_state`, `edit_list`, and `publish_list`. Connect through anonymous OAuth 2.1 consent for `aislemarker:workspace`; the host automatically sends its bearer token. The flow requests temporary workspace access, not shopper identity, a profile, shopping/Amazon account, payment details or checkout. The implementation's intended-host acceptance is not established by this source package.
 
-The supplied subtitle "Independent Amazon product search" is 33 characters; the current OpenAI 30-character limit requires a shorter subtitle. "Independent Amazon search" is the prepared draft.
+Read the generated [command index](skills/aislemarker-shopping/references/commands.md), then only the relevant per-tool reference and linked output schema. The package uses sponsored-result exclusion by default with the documented explicit inclusion behavior. Each explicit publication creates a new immutable URL. The endpoint URL is in [mcp.json](mcp.json); deployed five-tool discovery and host acceptance are not verified here.
 
-Finalize through scripts/package_plugin.py after resolving docs/SUBMISSION.md. No root .app.json or private app binding belongs in this public package.
+The package is not portal-validated or submitted. Public listing assets and a hosted demo recording have not been supplied. See [public submission status](../../docs/SUBMISSION.md) for evidence and remaining gates. Historical private-account prototype evidence is separate from this public package.

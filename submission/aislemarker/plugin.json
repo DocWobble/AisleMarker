@@ -1,14 +1,24 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "aislemarker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Independent Amazon product search",
+  "author": {
+    "name": "William O’Brien"
+  },
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "AisleMarker",
+        "logo": "assets/logo.png",
+        "composerIcon": "assets/composer.png",
+        "developerName": "William O’Brien",
         "shortDescription": "Independent Amazon search",
-        "longDescription": "Search Amazon product listings through an independent, agent-friendly catalog service. Compare relevant products without sponsored rankings, receive concise results directly in ChatGPT, and open a shareable AisleMarker catalog page. No shopper signup required.",
+        "websiteURL": "https://aislemarker.xyz",
+        "supportURL": "https://aislemarker.xyz/support",
+        "privacyPolicyURL": "https://aislemarker.xyz/privacy",
+        "termsOfServiceURL": "https://aislemarker.xyz/terms",
+        "longDescription": "Search Amazon US product listings through an independent, agent-friendly catalog service. Connect with anonymous OAuth 2.1 consent for temporary workspace access; the host sends the bearer token automatically. No shopper identity, shopping profile, Amazon account, payment details or checkout access is requested. Compare retrieved products using their available evidence, receive concise results directly in ChatGPT, and publish a new immutable shareable AisleMarker catalog page on each explicit publication. Known sponsored listings are excluded by default; unknown sponsorship is flagged, and explicit inclusion includes both sponsored and nonsponsored results. For additional product specifications, use ChatGPT’s own Google/web search, preferably manufacturer documentation. Keep external research cited separately from catalog facts. This release does not perform paid per-product detail searches.",
         "defaultPrompt": [
           "Find USB-C docking stations on Amazon.",
           "Find a mechanical keyboard with wired USB.",
@@ -19,34 +29,34 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Core product discovery on Amazon US",
-              "prompt": "Find USB-C docking stations on Amazon.",
-              "tools_triggered": "search_amazon_products",
-              "expected_behavior": "Call request.query with USB-C docking station keywords. Return truthful status, up to 10 validated ASINs, concise permitted findings and a resolving AisleMarker permalink. No Amazon URLs in tool output."
+              "description": "ZIP-aware catalog discovery with explicit publication",
+              "prompt": "For US delivery to 90042, find USB-C docking stations. Show the candidates, then publish my chosen products to one AisleMarker list.",
+              "tools_triggered": "search_products, edit_list, publish_list",
+              "expected_behavior": "Use marketplace US and delivery_zip 90042 with bounded max_upstream_calls. Preserve one session workspace across requests. Show evidence and limitations; edit and publish only the user-selected references after selection. Return a resolving AisleMarker URL. Never return Amazon destinations or claim checkout."
             },
             {
-              "description": "Required feature and unknown budget evidence",
-              "prompt": "Find an Amazon USB-C dock with HDMI under $100.",
-              "tools_triggered": "search_amazon_products",
-              "expected_behavior": "Use required_features containing HDMI and budget_max=100. Claim feature evidence only from recorded specifications; flag unverifiable HDMI and all budgets without authorized prices. Website product identifiers must match the returned order."
+              "description": "Hard constraints and unknown evidence",
+              "prompt": "For US ZIP 90042, find USB-C docks with HDMI under $100. Do not assume an unknown feature or price meets my requirements.",
+              "tools_triggered": "search_products",
+              "expected_behavior": "Use the v3 search_products request schema with required_features HDMI, budget_max 100 and delivery_zip 90042. Distinguish returned feature evidence and unverified requirements; unknown price cannot satisfy the budget. Report retrieved-subset limits and truthful empty or partial outcomes. Never silently raise request ceilings."
             },
             {
-              "description": "Exclusion filtering",
-              "prompt": "Find mechanical keyboards on Amazon, excluding wireless models.",
-              "tools_triggered": "search_amazon_products",
-              "expected_behavior": "Use excluded_terms containing wireless. Exclude listings with that term in available evidence. Deduplicate ASINs; report limitations rather than infer missing specifications."
+              "description": "Multi-batch list continuity and exclusions",
+              "prompt": "For US ZIP 90042, find wired mechanical keyboards, excluding wireless. Keep my selected keyboard, then find USB-C docks and combine my choices into one list.",
+              "tools_triggered": "search_products, get_list_state, edit_list, publish_list",
+              "expected_behavior": "Use excluded_terms wireless for keyboards and explicit ZIP on both searches. Keep or append draft membership deliberately across batches, recover prior product references without re-searching, and publish one ordered selection with the current draft version. Each explicit publication returns a new immutable URL; preserve earlier URLs."
             },
             {
-              "description": "Preferred features and category",
-              "prompt": "Search Amazon electronics for a USB-C dock; I prefer HDMI and Ethernet.",
-              "tools_triggered": "search_amazon_products",
-              "expected_behavior": "Use category=electronics and preferred_features containing HDMI and Ethernet. Explanations must reflect explicit recorded features. Unknown category evidence is flagged."
+              "description": "Independent grocery predicates and honest incomplete coverage",
+              "prompt": "For US ZIP 90042, find SNAP-eligible oats from Whole Foods. I do not require Prime. Explain if eligibility is missing rather than declaring my grocery list complete.",
+              "tools_triggered": "search_products",
+              "expected_behavior": "Use store whole_foods, snap_ebt_only true and delivery_zip 90042; do not set prime_only unless requested. Accept only explicit qualifying returned flags, disclose an empty filtered subset or missing evidence, and preserve unresolved needs. Do not claim exhaustive store inventory, basket EBT coverage, slots, fees or order availability."
             },
             {
-              "description": "Small bounded result set with repeat/cache check",
-              "prompt": "Show only three Amazon standing desk matches.",
-              "tools_triggered": "search_amazon_products",
-              "expected_behavior": "Use max_results=3. Return zero to three genuine permitted product findings and a persistent page. Repeating the identical structured request within TTL reuses the cache; reloading the page consumes no additional catalog requests."
+              "description": "Bounded selected publication and no-call reread",
+              "prompt": "For US ZIP 90042, show at most three sump pump matches. Once I choose two, publish just those two and show me the saved list again without another catalog search.",
+              "tools_triggered": "search_products, edit_list, publish_list, get_list_state",
+              "expected_behavior": "Use max_results 3, explicit ZIP and a bounded provider ceiling. Publish the two selected references in order with current version/revision. Reread state and the public page without new provider dispatch; preserve original source deadlines. Website contains affiliate disclosure and anchors for selected products only; MCP contains AisleMarker URLs and no Amazon destinations. Expired source content must be reported expired, never refreshed automatically."
             }
           ],
           "negative": [
@@ -68,7 +78,10 @@
         "commerce_description": "Humans may follow direct Amazon Associates product links on the registered AisleMarker website. Amazon handles purchases and payment; the MCP service never returns affiliate URLs or places orders."
       },
       "publication": {
-        "release_notes": "Initial independent Amazon US catalog discovery service with persistent result pages and explicit evidence limitations."
+        "countries": [
+          "US"
+        ],
+        "release_notes": "Public v3 package for independent Amazon US catalog discovery, explicit list editing and immutable selected-list publication."
       }
     }
   }

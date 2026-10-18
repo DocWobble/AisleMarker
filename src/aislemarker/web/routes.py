@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.exc import SQLAlchemyError
 
 from aislemarker.schemas import ProductSearchRequest
+from aislemarker.telemetry import top_groups
 
 ROOT = Path(__file__).parent
 TEMPLATES = Jinja2Templates(directory=ROOT / "templates")
@@ -30,7 +31,25 @@ def register_routes(app):
 
     @app.get("/", response_class=HTMLResponse)
     def home(request: Request):
-        return render(request, "home.html", trends=app.state.store.trends(app.state.settings.trend_min_count))
+        return render(
+            request,
+            "home.html",
+            top_groups=top_groups(app.state.store.trends(app.state.settings.trend_min_count, limit=100)),
+        )
+
+    @app.get("/about", response_class=HTMLResponse)
+    def about(request: Request):
+        return render(
+            request,
+            "policy.html",
+            title="About AisleMarker",
+            paragraphs=[
+                "The shortest route to the right shelf. AisleMarker turns product searches into clear, shareable shortlists.",
+                "Search by product, category and requirements. Known sponsored listings are excluded; missing specifications and unknown sponsorship are clearly marked.",
+                "Our top lists reflect recent AisleMarker search activity, with a minimum count before a category appears. We never invent popularity figures.",
+                "This is a live alpha. Catalog connections and some product data may be unavailable. Amazon handles all purchases; AisleMarker does not place orders or collect payment.",
+            ],
+        )
 
     @app.post("/api/search")
     async def search(payload: ProductSearchRequest):
@@ -97,28 +116,33 @@ def register_routes(app):
             title="Privacy",
             paragraphs=[
                 (
-                    "Searches create public, shareable results pages. Anyone with the link can read the search "
-                    "parameters. Do not enter names, addresses, private or sensitive information."
+                    "Catalog tool searches keep temporary private drafts. Explicit publication creates a public "
+                    "snapshot of selected products; the website button labelled Search & publish list explicitly "
+                    "publishes the returned selection. Anyone with the resulting link can read that snapshot. "
+                    "Do not enter names, street addresses, private or sensitive information."
                 ),
                 (
-                    "Search terms and constraints are sent to the configured catalog provider. "
-                    "We retain search parameters and ordered product identifiers so permalinks continue to resolve. "
-                    "Provider content expires within 24 hours or sooner. Operational events expire after "
-                    f"{app.state.settings.event_retention_days} days. No shopper account, tracking cookies, "
-                    "persistent visitor identifier, or conversation transcript is collected."
+                    "Search terms, delivery ZIP and requested constraints are sent to SerpApi for Amazon US catalog retrieval. "
+                    "The application stops serving product content at its original source deadline, within 24 hours, "
+                    "and scheduled cleanup removes expired operational product payloads. Request counters and minimal "
+                    "publication metadata remain for budget reconciliation and expiry responses."
                 ),
                 (
-                    "IP addresses are used in memory for short-lived abuse prevention. Infrastructure providers "
-                    "may keep security logs under their own policies. Amazon receives your browser request and "
-                    "website origin when you deliberately follow a product link."
+                    "A ChatGPT connection uses anonymous OAuth consent and opaque credentials; no shopper profile, "
+                    "Amazon account, payment details or conversation transcript is requested. The website uses an "
+                    "essential Secure, HttpOnly, SameSite cookie, lasting at most 24 hours, to protect a temporary "
+                    "workspace and safely recognize retries. It is not an advertising or tracking cookie."
                 ),
                 (
-                    "We collect aggregate search, page-view and link-click events. Public trends use a closed "
-                    "list of generic product categories and a minimum activity threshold. Clicks do not prove sales."
+                    "Network addresses are processed for abuse prevention and stored only as keyed short-lived "
+                    "rate-limit counters by the application. Hosting providers may process security logs and backups "
+                    "under their own policies. The current Worker does not record page-view or affiliate-click analytics. "
+                    "Amazon receives your browser request and website origin when you deliberately follow a product link."
                 ),
                 (
-                    "Contact support with a results URL to request deletion. Operators remove the record, linked "
-                    "events and orphaned content. Backups expire after 30 days."
+                    "Contact hello@aislemarker.xyz with a results URL for privacy or deletion assistance. "
+                    "Do not send workspace credentials or tokens. Infrastructure backup erasure is not represented "
+                    "as immediate deletion by this application."
                 ),
             ],
         )
@@ -154,6 +178,7 @@ def register_routes(app):
             "policy.html",
             title="Support",
             paragraphs=[
+                "Publisher contact: William O’Brien, hello@aislemarker.xyz (United States).",
                 "For search problems or deletion requests, include the AisleMarker results-page URL.",
                 "Purchase and order problems must be handled through Amazon.",
             ],

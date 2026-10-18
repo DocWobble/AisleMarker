@@ -63,6 +63,13 @@ class CatalogProduct(BaseModel):
     title: str | None = Field(default=None, max_length=500)
     brand: str | None = Field(default=None, max_length=200)
     attributes: dict[str, str] = Field(default_factory=dict)
+    description: str | None = None
+    price: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    currency: str = "USD"
+    rating: float | None = Field(default=None, ge=0, le=5, allow_inf_nan=False)
+    review_count: int | None = Field(default=None, ge=0)
+    image_url: str | None = None
+    source_data: dict = Field(default_factory=dict)
     source_position: int | None = Field(default=None, ge=1)
     is_sponsored: bool | None = None
     source: str
@@ -74,6 +81,7 @@ class CatalogProduct(BaseModel):
 
 class CatalogSearchResult(BaseModel):
     products: list[CatalogProduct]
+    snapshot_id: str | None = None
     source_request_id: str | None = None
 
 
@@ -90,6 +98,13 @@ class ProductFinding(BaseModel):
     name: str | None = None
     match_reason: str
     unverified_requirements: list[str]
+    description: str | None = None
+    price: float | None = None
+    currency: str = "USD"
+    rating: float | None = None
+    review_count: int | None = None
+    attributes: dict[str, str] = Field(default_factory=dict)
+    source_data: dict = Field(default_factory=dict)
 
 
 class SearchResponse(BaseModel):

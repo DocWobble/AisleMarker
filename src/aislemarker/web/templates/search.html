@@ -1,11 +1,3 @@
-<form id="search-form" action="/api/search" method="post">
-<label for="query">Product keywords</label><input id="query" name="query" required minlength="2" maxlength="160" autocomplete="off">
-<details><summary>Shopping requirements</summary>
-<label for="category">Category</label><input id="category" name="category" maxlength="60">
-<label for="budget">Maximum budget (USD)</label><input id="budget" name="budget_max" type="number" min="0.01" max="100000" step="0.01">
-<label for="required">Required features, comma separated</label><input id="required" name="required_features" maxlength="960">
-<label for="preferred">Preferred features, comma separated</label><input id="preferred" name="preferred_features" maxlength="960">
-<label for="excluded">Exclude terms, comma separated</label><input id="excluded" name="excluded_terms" maxlength="960">
-</details><button type="submit">Search</button><p id="search-status" role="status" aria-live="polite"></p>
-<noscript><p>This search form needs JavaScript. MCP and the JSON search API remain available.</p></noscript>
-</form><p>Searches create shareable pages. Please use product terms without personal or sensitive information.</p>
+<form id="search-form" action="/api/search" method="post"><div class="search-box"><label class="search-icon" for="query"><span class="sr-only">Product keywords</span></label><input id="query" name="query" required minlength="2" maxlength="160" autocomplete="off" placeholder="Search for products, categories, or problems…"><button class="search-submit" type="submit">Search &amp; publish list</button></div>
+<p class="examples">Examples: <button type="button" data-query="mechanical keyboards under $100">mechanical keyboards under $100</button><span>|</span><button type="button" data-query="coffee grinder">coffee grinder</button><span>|</span><button type="button" data-query="usb-c hub for macbook">usb-c hub for macbook</button></p>
+<details class="requirements"><summary>Shopping requirements</summary><div class="requirements-grid"><label>Category<input name="category" maxlength="60"></label><label>Maximum budget (USD)<input name="budget_max" type="number" min="0.01" max="100000" step="0.01"></label><label>Required features, comma separated<input name="required_features" maxlength="960"></label><label>Preferred features, comma separated<input name="preferred_features" maxlength="960"></label><label>Exclude terms, comma separated<input name="excluded_terms" maxlength="960"></label></div></details><p id="search-status" role="status" aria-live="polite"></p><noscript><p>Enable JavaScript to submit a search.</p></noscript></form>

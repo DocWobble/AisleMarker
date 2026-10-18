@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.core.json","compilerOptions":{"allowImportingTsExtensions":true,"resolveJsonModule":true,"noUncheckedIndexedAccess":false},"include":["src/**/*.ts"]}

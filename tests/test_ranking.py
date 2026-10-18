@@ -30,12 +30,16 @@ def test_preferred_weights_and_no_title_inference():
     assert rank_products([first, second], request, preferred_weight=0)[0].asin == first.asin
 
 
-def test_sponsored_and_unknown_not_admitted():
+def test_sponsored_excluded_unknown_flagged_and_penalized():
     ads = [
         CatalogProduct(asin="B000000001", source="test", is_sponsored=True),
         CatalogProduct(asin="B000000002", source="test"),
+        product("B000000003"),
     ]
-    assert rank_products(ads, ProductSearchRequest(query="dock")) == []
+    ranked = rank_products(ads, ProductSearchRequest(query="dock"))
+    assert [r.asin for r in ranked] == ["B000000003", "B000000002"]
+    assert ranked[1].unverified_requirements == ["Sponsorship status unverified"]
+    assert ranked[1].score < ranked[0].score
 
 
 def test_explicit_contradiction_is_excluded():

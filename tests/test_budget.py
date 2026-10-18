@@ -84,3 +84,13 @@ async def test_timeout_stays_counted(settings, store):
     service = SearchService(settings, store, provider)
     assert (await service.search(ProductSearchRequest(query="dock"))).status == "provider_unavailable"
     assert store.metrics()["provider_requests"][0]["state"] == "possibly_consumed"
+
+
+async def test_disabled_live_requests_do_not_reserve_or_call(settings, store):
+    settings.enable_live_provider_requests = False
+    provider = CountedProvider()
+    service = SearchService(settings, store, provider)
+    result = await service.search(ProductSearchRequest(query="dock"))
+    assert result.status == "provider_unavailable"
+    assert provider.calls == 0
+    assert store.metrics()["provider_requests"] == []

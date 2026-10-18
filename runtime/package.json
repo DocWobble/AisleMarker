@@ -1,0 +1,37 @@
+{
+  "name": "aislemarker-runtime",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare catalog and list runtime core; public transport integration pending",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "1.2.3",
+    "@modelcontextprotocol/client": "2.3.1",
+    "@modelcontextprotocol/server": "2.3.1",
+    "agents": "0.28.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.4.4",
+    "@cloudflare/workers-types": "5.20261006.1",
+    "@types/node": "24.19.2",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vitest": "5.0.5"
+  },
+  "scripts": {
+    "probe:toolchain": "vitest run --config toolchain-probe/vitest.config.ts",
+    "contracts:export": "node scripts/export-contracts.ts",
+    "contracts:check": "node scripts/export-contracts.ts --check",
+    "contracts:typecheck": "tsc -p tsconfig.contracts.json",
+    "test:contracts": "vitest run --config contracts-tests/vitest.config.ts",
+    "test:core": "vitest run --config vitest.core.config.ts",
+    "typecheck:core": "tsc --noEmit -p tsconfig.core.json",
+    "build": "esbuild src/worker/index.ts --bundle --format=esm --platform=browser --target=es2023 --external:cloudflare:* --external:node:* --outfile=../dist/runtime/worker.mjs",
+    "typecheck:worker": "tsc --noEmit -p tsconfig.worker.json",
+    "test:worker": "vitest run --config vitest.worker.config.ts"
+  }
+}

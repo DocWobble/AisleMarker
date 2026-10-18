@@ -9,7 +9,7 @@ from datetime import timedelta
 from sqlalchemy import JSON, Float, Integer, String, create_engine, delete, func, select, update
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
-from aislemarker.schemas import utcnow
+from aislemarker.schemas import normalize, utcnow
 
 
 class Base(DeclarativeBase):
@@ -35,6 +35,20 @@ class ContentCache(Base):
     products: Mapped[list] = mapped_column(JSON)
     outcome: Mapped[str] = mapped_column(String(32), default="success", server_default="success")
     expires: Mapped[float] = mapped_column(Float)
+    snapshot_id: Mapped[str | None] = mapped_column(String(32))
+
+
+class ProviderSnapshot(Base):
+    __tablename__ = "provider_snapshots"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    provider: Mapped[str] = mapped_column(String(32))
+    operation: Mapped[str] = mapped_column(String(32))
+    parameters: Mapped[dict] = mapped_column(JSON)
+    payload: Mapped[dict | list | str] = mapped_column(JSON)
+    http_status: Mapped[int] = mapped_column(Integer)
+    content_type: Mapped[str] = mapped_column(String(200))
+    created_at: Mapped[str] = mapped_column(String(40))
+    expires: Mapped[float] = mapped_column(Float, index=True)
 
 
 class CacheLease(Base):
@@ -123,10 +137,40 @@ class Store:
         with self.transaction(locked=True) as session:
             session.execute(delete(CacheLease).where(CacheLease.key == key, CacheLease.token == token))
 
-    def save_cache(self, key, provider, products, expires, outcome="success"):
+    def save_snapshot(self, provider, operation, parameters, payload, http_status, content_type, expires):
+        sid = secrets.token_hex(16)
+        with self.transaction() as session:
+            session.add(
+                ProviderSnapshot(
+                    id=sid,
+                    provider=provider,
+                    operation=operation,
+                    parameters=parameters,
+                    payload=payload,
+                    http_status=http_status,
+                    content_type=content_type[:200],
+                    created_at=utcnow().isoformat(),
+                    expires=expires,
+                )
+            )
+        return sid
+
+    def snapshot(self, sid):
+        with self.transaction() as session:
+            row = session.get(ProviderSnapshot, sid)
+            return row if row and row.expires > time.time() else None
+
+    def save_cache(self, key, provider, products, expires, outcome="success", snapshot_id=None):
         with self.transaction() as session:
             session.merge(
-                ContentCache(key=key, provider=provider, products=products, expires=expires, outcome=outcome)
+                ContentCache(
+                    key=key,
+                    provider=provider,
+                    products=products,
+                    expires=expires,
+                    outcome=outcome,
+                    snapshot_id=snapshot_id,
+                )
             )
 
     def reserve(self, provider, daily_cap, monthly_cap, operation="search"):
@@ -187,7 +231,7 @@ class Store:
                 )
             )
 
-    def trends(self, minimum):
+    def trends(self, minimum, limit=10):
         with self.transaction() as session:
             return session.execute(
                 select(Event.trend, func.count())
@@ -199,7 +243,7 @@ class Store:
                 .group_by(Event.trend)
                 .having(func.count() >= minimum)
                 .order_by(func.count().desc(), Event.trend)
-                .limit(10)
+                .limit(limit)
             ).all()
 
     def metrics(self):
@@ -223,6 +267,7 @@ class Store:
         with self.transaction(locked=True) as session:
             session.execute(delete(Event).where(Event.created_at < time.time() - days * 86400))
             session.execute(delete(ContentCache).where(ContentCache.expires <= time.time()))
+            session.execute(delete(ProviderSnapshot).where(ProviderSnapshot.expires <= time.time()))
             session.execute(delete(CacheLease).where(CacheLease.expires <= time.time()))
             # Explanations may derive from licensed content and must expire with it.
             for record in session.scalars(
@@ -242,9 +287,17 @@ class Store:
             session.execute(delete(Reservation).where(Reservation.created_at < cutoff))
 
 
-def cache_key(request, provider, policy="v1"):
+def cache_key(request, provider, policy="catalog-v2"):
     return hashlib.sha256(
         json.dumps(
-            {"request": request.canonical(), "provider": provider, "policy": policy}, sort_keys=True
+            {
+                "request": {
+                    "query": normalize(request.query + (" " + request.category if request.category else "")),
+                    "marketplace": request.marketplace,
+                },
+                "provider": provider,
+                "policy": policy,
+            },
+            sort_keys=True,
         ).encode()
     ).hexdigest()

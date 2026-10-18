@@ -37,7 +37,7 @@ async def test_real_sdk_discovery_transport_and_permalink(settings, store):
         assert "amazon.com" not in json.dumps(data)
         assert data["products"][0]["unverified_requirements"] == [
             "Thunderbolt",
-            "Budget ≤ $100: authorized price unavailable",
+            "Budget ≤ $100: price unavailable",
         ]
         async with httpx.AsyncClient() as client:
             page = await client.get(base + "/amzn/" + data["search_id"])
@@ -49,3 +49,7 @@ async def test_real_sdk_discovery_transport_and_permalink(settings, store):
                 assert stream.status_code == 200
         malformed = await invoke(base, {"query": "x", "marketplace": "UK"})
         assert malformed.isError
+        hostile = await invoke(base, {"query": "https://www.amazon.com/dp/B000000001?tag=evil-20"})
+        assert hostile.isError
+        assert "amazon.com" not in json.dumps(hostile.model_dump(mode="json"))
+        assert "evil-20" not in json.dumps(hostile.model_dump(mode="json"))

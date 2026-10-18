@@ -11,7 +11,15 @@ from sqlalchemy import delete
 from test_budget import CountedProvider
 
 from aislemarker.config import Settings
-from aislemarker.persistence import CacheLease, ContentCache, Event, Reservation, SearchRecord, Store
+from aislemarker.persistence import (
+    CacheLease,
+    ContentCache,
+    Event,
+    ProviderSnapshot,
+    Reservation,
+    SearchRecord,
+    Store,
+)
 from aislemarker.schemas import ProductSearchRequest
 from aislemarker.search_service import SearchService
 from alembic import command
@@ -30,13 +38,14 @@ async def test_postgres_quota_cache_and_restart(monkeypatch):
         app_env="test",
         database_url=url,
         catalog_provider="fixture",
+        enable_live_provider_requests=True,  # Offline provider test doubles only.
         serpapi_daily_request_cap=3,
         serpapi_monthly_request_cap=3,
     )
     store = Store(url)
     assert store.engine.url.database.startswith("aislemarker_test"), "Use a disposable test database only"
     with store.transaction(locked=True) as session:
-        for model in [Event, SearchRecord, ContentCache, CacheLease, Reservation]:
+        for model in [Event, SearchRecord, ContentCache, CacheLease, ProviderSnapshot, Reservation]:
             session.execute(delete(model))
     provider = CountedProvider()
     service = SearchService(settings, store, provider)

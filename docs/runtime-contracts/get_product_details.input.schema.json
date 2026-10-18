@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "const": "3.0.0"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{12,80}$"
+    },
+    "client_request_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{12,80}$"
+    },
+    "product_refs": {
+      "minItems": 1,
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{12,80}$"
+      }
+    },
+    "fields": {
+      "default": [
+        "description",
+        "attributes"
+      ],
+      "minItems": 1,
+      "maxItems": 7,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "description",
+          "attributes",
+          "offers",
+          "rating",
+          "reviews",
+          "images",
+          "delivery"
+        ]
+      }
+    },
+    "max_upstream_calls": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    }
+  },
+  "required": [
+    "contract_version",
+    "client_request_id",
+    "product_refs",
+    "max_upstream_calls"
+  ],
+  "additionalProperties": false
+}

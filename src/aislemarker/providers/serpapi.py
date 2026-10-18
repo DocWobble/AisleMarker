@@ -1,3 +1,4 @@
+import re
 from urllib.parse import urlparse
 
 import httpx
@@ -7,16 +8,21 @@ from aislemarker.affiliate import direct_link
 from aislemarker.schemas import CatalogProduct, CatalogSearchResult
 
 from .base import ProviderError
+from .display import image_url, number
+from .snapshot import capture, redact
 
 
 class SerpApiCatalogProvider:
     name = "serpapi"
 
-    def __init__(self, settings, client):
+    def __init__(self, settings, client, store=None):
         self.settings, self.client = settings, client
+        self.store = store
 
     def ready(self):
-        return bool(self.settings.serpapi_api_key.get_secret_value())
+        return bool(
+            self.settings.enable_live_provider_requests and self.settings.serpapi_api_key.get_secret_value()
+        )
 
     def normalize_response(self, payload):
         if not isinstance(payload, dict) or payload.get("error"):
@@ -24,26 +30,50 @@ class SerpApiCatalogProvider:
         records = payload.get("organic_results", [])
         if not isinstance(records, list):
             raise ProviderError()
-        if payload.get("search_parameters", {}).get("amazon_domain", "amazon.com") != "amazon.com":
+        parameters = payload.get("search_parameters", {})
+        metadata = payload.get("search_metadata", {})
+        if not isinstance(parameters, dict) or not isinstance(metadata, dict):
+            raise ProviderError()
+        if parameters.get("amazon_domain", "amazon.com") != "amazon.com":
+            raise ProviderError()
+        if metadata.get("status", "Success") != "Success":
             raise ProviderError()
         products = []
         for record in records[:100]:
-            if not isinstance(record, dict) or record.get("sponsored") is not False:
+            if not isinstance(record, dict):
                 continue
-            link = record.get("link_clean") or record.get("link")
-            if link and (
-                urlparse(link).hostname not in {"amazon.com", "www.amazon.com"}
-                or urlparse(link).scheme != "https"
-            ):
+            record = redact(record, [self.settings.serpapi_api_key.get_secret_value()])
+            sponsored = record.get("sponsored")
+            # Omission is not proof of false. Ranking flags and penalizes unknowns.
+            if sponsored is True or (sponsored is not None and sponsored is not False):
                 continue
-            # Never collect prices, availability, reviews, ratings or image URLs.
-            specs = record.get("specifications", {})
+            invalid_link = False
+            for field in ("link", "link_clean"):
+                link = record.get(field)
+                if link is None:
+                    continue
+                try:
+                    parsed = urlparse(link)
+                    identifier = re.search(r"/(?:dp|gp/product|gp/aw/d)/([A-Z0-9]{10})(?:/|$)", parsed.path)
+                    if (
+                        parsed.hostname not in {"amazon.com", "www.amazon.com"}
+                        or parsed.scheme != "https"
+                        or parsed.username
+                        or not identifier
+                        or identifier[1] != record.get("asin")
+                    ):
+                        invalid_link = True
+                except (ValueError, TypeError, AttributeError):
+                    invalid_link = True
+            if invalid_link:
+                continue
+            # Preserve useful returned fields; never spend extra calls for presentation.
+            specs = record.get("specs", {})
             attrs = (
                 {
                     str(k)[:80]: str(v)[:300]
                     for k, v in list(specs.items())[:20]
                     if isinstance(v, (str, int, float))
-                    and str(k).casefold() not in {"price", "rating", "reviews", "availability", "stock"}
                 }
                 if isinstance(specs, dict)
                 else {}
@@ -55,21 +85,24 @@ class SerpApiCatalogProvider:
                         title=record.get("title"),
                         brand=record.get("brand"),
                         attributes=attrs,
+                        description=record.get("description") or record.get("snippet"),
+                        price=number(record.get("extracted_price")),
+                        rating=number(record.get("rating"), maximum=5),
+                        review_count=number(record.get("reviews"), integer=True),
+                        image_url=image_url(record.get("thumbnail")),
+                        source_data=redact(record, [self.settings.serpapi_api_key.get_secret_value()]),
                         source_position=record.get("position"),
-                        is_sponsored=False,
+                        is_sponsored=sponsored,
                         source=self.name,
-                        permitted_display_fields={"title", "brand", "attributes"}
-                        if self.settings.serpapi_web_content_verified
-                        else set(),
-                        permitted_mcp_fields={"asin", "title", "attributes"}
-                        if self.settings.serpapi_mcp_content_verified
-                        else set(),
+                        permitted_display_fields={"title", "brand", "attributes"},
+                        permitted_mcp_fields={"asin", "title", "attributes"},
                     )
                 )
             except (ValidationError, TypeError):
                 continue
         return CatalogSearchResult(
-            products=products, source_request_id=payload.get("search_metadata", {}).get("id")
+            products=products,
+            source_request_id=metadata.get("id") if isinstance(metadata.get("id"), str) else None,
         )
 
     async def search(self, request):
@@ -85,10 +118,24 @@ class SerpApiCatalogProvider:
                     "api_key": self.settings.serpapi_api_key.get_secret_value(),
                 },
             )
+            snapshot_id = capture(
+                self.store,
+                self.settings,
+                self.name,
+                "amazon",
+                {
+                    "engine": "amazon",
+                    "amazon_domain": "amazon.com",
+                    "k": request.query + (" " + request.category if request.category else ""),
+                },
+                response,
+            )
             if response.status_code == 429:
                 raise ProviderError("quota_exhausted")
             response.raise_for_status()
-            return self.normalize_response(response.json())
+            result = self.normalize_response(response.json())
+            result.snapshot_id = snapshot_id
+            return result
         except (httpx.HTTPError, ValueError, TypeError, AttributeError):
             raise ProviderError() from None
 

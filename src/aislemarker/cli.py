@@ -8,13 +8,16 @@ from pathlib import Path
 from sqlalchemy import delete, select
 
 from aislemarker.config import Settings
-from aislemarker.persistence import CacheLease, ContentCache, Event, SearchRecord, Store
+from aislemarker.persistence import CacheLease, ContentCache, Event, ProviderSnapshot, SearchRecord, Store
 
 
 def main():
     parser = argparse.ArgumentParser(description="Local operator tools; no public administration route")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("metrics")
+    export = sub.add_parser("export-provider-response")
+    export.add_argument("snapshot_id")
+    export.add_argument("destination")
     sub.add_parser("prune")
     sub.add_parser("refresh").add_argument("search_id")
     sub.add_parser("delete-search").add_argument("search_id")
@@ -25,6 +28,31 @@ def main():
     store = Store(settings.database_url)
     if args.command == "metrics":
         print(json.dumps(store.metrics(), indent=2))
+    elif args.command == "export-provider-response":
+        snapshot = store.snapshot(args.snapshot_id)
+        if snapshot is None:
+            parser.error("Provider response unavailable or expired")
+        # Exclusive private output: never overwrite an existing operator file.
+        import os
+
+        fd = os.open(args.destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "w") as output:
+            json.dump(
+                {
+                    "id": snapshot.id,
+                    "provider": snapshot.provider,
+                    "operation": snapshot.operation,
+                    "parameters": snapshot.parameters,
+                    "payload": snapshot.payload,
+                    "http_status": snapshot.http_status,
+                    "content_type": snapshot.content_type,
+                    "created_at": snapshot.created_at,
+                    "expires": snapshot.expires,
+                },
+                output,
+                indent=2,
+            )
+        print("Private provider response exported")
     elif args.command == "prune":
         store.prune(settings.event_retention_days)
     elif args.command == "refresh":
@@ -37,7 +65,7 @@ def main():
             async with httpx.AsyncClient(
                 timeout=settings.provider_timeout_seconds, follow_redirects=False
             ) as client:
-                service = SearchService(settings, store, make_provider(settings, client))
+                service = SearchService(settings, store, make_provider(settings, client, store))
                 return await service.refresh(args.search_id)
 
         print(json.dumps({"refreshed": asyncio.run(refresh())}))
@@ -50,6 +78,11 @@ def main():
                 session.flush()
                 session.execute(delete(Event).where(Event.search_id == args.search_id))
                 if not session.scalar(select(SearchRecord.id).where(SearchRecord.cache_key == key).limit(1)):
+                    cache = session.get(ContentCache, key)
+                    if cache and cache.snapshot_id:
+                        session.execute(
+                            delete(ProviderSnapshot).where(ProviderSnapshot.id == cache.snapshot_id)
+                        )
                     session.execute(delete(ContentCache).where(ContentCache.key == key))
         print("Deletion complete")
     elif args.command == "backup":
@@ -68,6 +101,7 @@ def main():
         backup_store = Store(f"sqlite:///{target}")
         with backup_store.transaction(locked=True) as session:
             session.execute(delete(ContentCache))
+            session.execute(delete(ProviderSnapshot))
             session.execute(delete(CacheLease))
             for record in session.scalars(select(SearchRecord)):
                 record.ranked = [

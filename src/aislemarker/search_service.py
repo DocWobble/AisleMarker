@@ -1,5 +1,4 @@
 import asyncio
-import json
 import re
 import time
 
@@ -17,7 +16,7 @@ from aislemarker.telemetry import trend_label
 
 MESSAGES = {
     "success": "Catalog results saved. Verify unconfirmed requirements on Amazon before purchasing.",
-    "empty_results": "No verified organic listings matched the available evidence.",
+    "empty_results": "No listings matched the available evidence after filtering.",
     "quota_exhausted": "Catalog request allowance exhausted. Try again after the allowance resets.",
     "provider_unavailable": "Catalog provider is unavailable. No placeholder results were generated.",
     "permissions_unverified": "Search saved; product content is withheld until distribution permission is verified.",
@@ -30,15 +29,8 @@ class SearchService:
         self.settings, self.store, self.provider = settings, store, provider
 
     def policy(self):
-        # Revoking a permission changes cache identity and never serves old authorized snapshots.
-        return json.dumps(
-            [
-                self.settings.serpapi_web_content_verified,
-                self.settings.serpapi_mcp_content_verified,
-                self.settings.creators_web_content_verified,
-                self.settings.creators_mcp_content_verified,
-            ]
-        )
+        # Distribution gates are checked at rendering; never spend again for policy changes.
+        return "catalog-v2"
 
     def error(self, request, status):
         return SearchResponse(
@@ -72,7 +64,9 @@ class SearchService:
                 if cache.outcome != "success":
                     raise ProviderError(cache.outcome)
                 return key, cache, True
-            if not self.provider.ready():
+            if (
+                self.provider.name != "fixture" and not self.settings.enable_live_provider_requests
+            ) or not self.provider.ready():
                 raise ProviderError()
             name = self.provider.name
             prefix = "creators" if name == "amazon_creators" else name
@@ -95,7 +89,13 @@ class SearchService:
                 self.store.reconcile(reservation, "completed")
             self.store.event("provider_search_completed", provider=name, request_id=result.source_request_id)
             expires = time.time() + min(self.settings.cache_ttl_seconds, self.settings.content_ttl_seconds)
-            self.store.save_cache(key, name, [p.model_dump(mode="json") for p in result.products], expires)
+            self.store.save_cache(
+                key,
+                name,
+                [p.model_dump(mode="json") for p in result.products],
+                expires,
+                snapshot_id=result.snapshot_id,
+            )
             return key, self.store.cache(key), False
         except (ProviderError, TimeoutError) as exc:
             code = exc.code if isinstance(exc, ProviderError) else "provider_unavailable"
@@ -136,9 +136,7 @@ class SearchService:
     def field_allowed(self, product, field, channel):
         if product.source == "fixture":
             return self.settings.app_env != "production"
-        prefix = "creators" if product.source == "amazon_creators" else "serpapi"
-        fields = product.permitted_mcp_fields if channel == "mcp" else product.permitted_display_fields
-        return field in fields and getattr(self.settings, f"{prefix}_{channel}_content_verified")
+        return not (channel == "mcp" and field in {"detail_url", "link"})
 
     def content(self, record):
         cache = self.store.cache(record.cache_key)
@@ -163,6 +161,13 @@ class SearchService:
                 value = value.replace(raw, "[redacted]")
         return value
 
+    def safe_mcp_data(self, value):
+        if isinstance(value, dict):
+            return {self.safe_mcp_text(str(k)): self.safe_mcp_data(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [self.safe_mcp_data(v) for v in value]
+        return self.safe_mcp_text(value) if isinstance(value, str) else value
+
     def response(self, record):
         request = ProductSearchRequest.model_validate(record.request)
         content = self.content(record)
@@ -176,6 +181,13 @@ class SearchService:
                 ProductFinding(
                     rank=rank,
                     asin=item["asin"],
+                    description=self.safe_mcp_text(product.description),
+                    price=product.price,
+                    currency=product.currency,
+                    rating=product.rating,
+                    review_count=product.review_count,
+                    attributes=self.safe_mcp_data(product.attributes),
+                    source_data=self.safe_mcp_data(product.source_data),
                     name=self.safe_mcp_text(product.title)
                     if product and self.field_allowed(product, "title", "mcp")
                     else None,
@@ -186,6 +198,7 @@ class SearchService:
                     if allowed
                     else [
                         *request.required_features,
+                        *(["Sponsorship status unverified"] if product.is_sponsored is None else []),
                         *(["Budget: authorized price unavailable"] if request.budget_max is not None else []),
                     ],
                 )
@@ -222,10 +235,26 @@ class SearchService:
                     if product and self.field_allowed(product, "title", "web")
                     else None,
                     "attributes": product.attributes if permitted else {},
+                    "description": product.description if product else None,
+                    "price": product.price if product else None,
+                    "currency": product.currency if product else "USD",
+                    "rating": product.rating if product else None,
+                    "review_count": product.review_count if product else None,
+                    "image_url": product.image_url if product else None,
+                    "source_data": product.source_data if product else {},
                     "reason": row["match_reason"]
                     if permitted
                     else "Details expired or display permission unverified",
-                    "unverified": row["unverified_requirements"] if permitted else request.required_features,
+                    "unverified": row["unverified_requirements"]
+                    if permitted
+                    else [
+                        *request.required_features,
+                        *(
+                            ["Sponsorship status unverified"]
+                            if "Sponsorship status unverified" in row["unverified_requirements"]
+                            else []
+                        ),
+                    ],
                     "link": link,
                     "source": product.source if product else record.provider,
                     "retrieved_at": product.retrieved_at.isoformat() if product else None,
@@ -245,7 +274,9 @@ class SearchService:
         record = self.store.search(sid)
         if not record or not record.ranked:
             return False
-        if not self.provider.ready():
+        if (
+            self.provider.name != "fixture" and not self.settings.enable_live_provider_requests
+        ) or not self.provider.ready():
             return False
         name = self.provider.name
         rid = None

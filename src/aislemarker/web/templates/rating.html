@@ -1,0 +1,1 @@
+{% macro rating_bar(value) %}{% set tenths = (value * 10)|round|int %}<span class="rating-meter" role="img" aria-label="{{ '%.1f'|format(value) }} out of 5 stars">{% for n in range(5) %}{% set fill = ([10, [0, tenths - n * 10]|max]|min) %}<span class="rating-cell"><span class="rating-fill fill-{{ fill }}"></span></span>{% endfor %}</span>{% endmacro %}

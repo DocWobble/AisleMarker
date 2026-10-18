@@ -1,0 +1,297 @@
+{
+  "name": "search_amazon_products",
+  "description": "Search Amazon US product listings by keywords, shopping requirements, budget, category, and technical constraints. AisleMarker filters sponsored results and independently ranks matches using available evidence. Creates a persistent shareable AisleMarker catalog page and returns concise permitted findings. No shopper account required.",
+  "inputSchema": {
+    "$defs": {
+      "ProductSearchRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "maxLength": 160,
+            "minLength": 2,
+            "title": "Query",
+            "type": "string"
+          },
+          "marketplace": {
+            "const": "US",
+            "default": "US",
+            "title": "Marketplace",
+            "type": "string"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category"
+          },
+          "budget_max": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 100000,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Budget Max"
+          },
+          "required_features": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Required Features",
+            "type": "array"
+          },
+          "preferred_features": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Preferred Features",
+            "type": "array"
+          },
+          "excluded_terms": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Excluded Terms",
+            "type": "array"
+          },
+          "max_results": {
+            "default": 10,
+            "maximum": 10,
+            "minimum": 1,
+            "title": "Max Results",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "ProductSearchRequest",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "request": {
+        "$ref": "#/$defs/ProductSearchRequest"
+      }
+    },
+    "required": [
+      "request"
+    ],
+    "title": "search_amazon_productsArguments",
+    "type": "object"
+  },
+  "outputSchema": {
+    "$defs": {
+      "ProductFinding": {
+        "properties": {
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "asin": {
+            "title": "Asin",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Name"
+          },
+          "match_reason": {
+            "title": "Match Reason",
+            "type": "string"
+          },
+          "unverified_requirements": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unverified Requirements",
+            "type": "array"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Price"
+          },
+          "currency": {
+            "default": "USD",
+            "title": "Currency",
+            "type": "string"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Rating"
+          },
+          "review_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Review Count"
+          },
+          "attributes": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Attributes",
+            "type": "object"
+          },
+          "source_data": {
+            "additionalProperties": true,
+            "title": "Source Data",
+            "type": "object"
+          }
+        },
+        "required": [
+          "rank",
+          "asin",
+          "match_reason",
+          "unverified_requirements"
+        ],
+        "title": "ProductFinding",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "search_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Search Id"
+      },
+      "title": {
+        "title": "Title",
+        "type": "string"
+      },
+      "results_url": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Results Url"
+      },
+      "status": {
+        "enum": [
+          "success",
+          "empty_results",
+          "invalid_input",
+          "quota_exhausted",
+          "provider_unavailable",
+          "throttled",
+          "permissions_unverified"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "result_count": {
+        "default": 0,
+        "title": "Result Count",
+        "type": "integer"
+      },
+      "searched_at": {
+        "format": "date-time",
+        "title": "Searched At",
+        "type": "string"
+      },
+      "products": {
+        "items": {
+          "$ref": "#/$defs/ProductFinding"
+        },
+        "title": "Products",
+        "type": "array"
+      },
+      "message": {
+        "title": "Message",
+        "type": "string"
+      },
+      "data_mode": {
+        "default": "live",
+        "enum": [
+          "live",
+          "fixture"
+        ],
+        "title": "Data Mode",
+        "type": "string"
+      }
+    },
+    "required": [
+      "title",
+      "status",
+      "message"
+    ],
+    "title": "SearchResponse",
+    "type": "object"
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true
+  }
+}

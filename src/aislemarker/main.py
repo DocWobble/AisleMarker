@@ -87,7 +87,7 @@ class RequestGuard(BaseHTTPMiddleware):
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; "
+            "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://m.media-amazon.com https://*.ssl-images-amazon.com; "
             "connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         )
         if self.settings.app_env == "production":
@@ -103,7 +103,7 @@ def create_app(settings=None, provider=None, client=None):
         follow_redirects=False,
         transport=httpx.AsyncHTTPTransport(retries=0),
     )
-    service = SearchService(settings, store, provider or make_provider(settings, client))
+    service = SearchService(settings, store, provider or make_provider(settings, client, store))
     mcp = create_mcp(service, settings)
     mcp_app = mcp.streamable_http_app()
 

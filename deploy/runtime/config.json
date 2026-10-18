@@ -1,0 +1,21 @@
+{
+  "account_id": "09b4c01af10eee5fbece1093672824c3",
+  "worker_name": "aislemarker-alpha",
+  "database_id": "519e1548-59a5-412c-9ed2-3178e7de3456",
+  "database_name": "aislemarker-runtime",
+  "compatibility_date": "2026-10-16",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "vars": {
+    "AMAZON_ASSOCIATES_TAG": "aislemarker-20",
+    "LIVE_REQUESTS": "true",
+    "DAILY_CAP": "20",
+    "MONTHLY_CAP": "20",
+    "WORKSPACE_CAP": "10",
+    "LIFETIME_CAP": "20"
+  },
+  "cron": "*/15 * * * *",
+  "oauth_kv_id": "cd50b851dabf4366acd053dbf3b44ef7"
+}

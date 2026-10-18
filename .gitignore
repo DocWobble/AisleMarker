@@ -7,3 +7,6 @@ __pycache__/
 *.db-*
 dist/
 operator-reports/
+node_modules/
+.wrangler/
+.dev.vars*

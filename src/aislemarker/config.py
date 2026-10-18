@@ -21,13 +21,15 @@ class Settings(BaseSettings):
     creators_monthly_request_cap: int = Field(default=250, ge=0)
     creators_daily_request_cap: int = Field(default=50, ge=0)
     enable_paid_provider_requests: bool = False
-    # Explicit source/channel permission gates. See CONTENT_PERMISSIONS.md.
+    # Credentials alone never enable catalog calls.
+    enable_live_provider_requests: bool = False
+    # Legacy compatibility settings; operator removed content suppression on 2026-10-14.
     serpapi_web_content_verified: bool = False
     serpapi_mcp_content_verified: bool = False
     creators_web_content_verified: bool = False
     creators_mcp_content_verified: bool = False
-    cache_ttl_seconds: int = Field(default=3600, ge=1, le=86400)
-    content_ttl_seconds: int = Field(default=3600, ge=1, le=86400)
+    cache_ttl_seconds: int = Field(default=86400, ge=1, le=86400)
+    content_ttl_seconds: int = Field(default=86400, ge=1, le=86400)
     provider_timeout_seconds: float = Field(default=15, gt=0, le=30)
     throttle_per_minute: int = Field(default=20, ge=1, le=1000)
     trend_min_count: int = Field(default=10, ge=5)
@@ -56,8 +58,7 @@ class Settings(BaseSettings):
                 raise ValueError("Production requires HTTPS")
             if not self.support_email:
                 raise ValueError("Production requires SUPPORT_EMAIL")
-            if not self.amazon_associates_tag:
-                raise ValueError("Production requires AMAZON_ASSOCIATES_TAG")
+
         if not self.enable_paid_provider_requests and (
             self.serpapi_monthly_request_cap > 250 or self.serpapi_daily_request_cap > 50
         ):

@@ -21,6 +21,7 @@ def settings(tmp_path):
         _env_file=None,
         app_env="test",
         catalog_provider="fixture",
+        enable_live_provider_requests=True,  # Offline provider test doubles only.
         database_url=f"sqlite:///{tmp_path}/test.db",
         amazon_associates_tag="aislemarker-test-20",
         throttle_per_minute=1000,

@@ -1,19 +1,38 @@
 from urllib.parse import urlparse
 
 from mcp.server.fastmcp import FastMCP
+from mcp.server.fastmcp.exceptions import ToolError
 from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import CallToolResult, TextContent, ToolAnnotations
 
 from aislemarker.schemas import ProductSearchRequest, SearchResponse
 
 
+class CatalogMCP(FastMCP):
+    async def call_tool(self, name, arguments):
+        try:
+            return await super().call_tool(name, arguments)
+        except (ToolError, ValueError):
+            return CallToolResult(
+                content=[
+                    TextContent(
+                        type="text",
+                        text="Search could not be completed. Check the inputs or try again later.",
+                    )
+                ],
+                isError=True,
+            )
+
+
 def create_mcp(service, settings):
     origin = settings.app_base_url.rstrip("/")
     host = urlparse(origin).netloc
-    mcp = FastMCP(
+    mcp = CatalogMCP(
         "AisleMarker",
         website_url=origin,
         instructions="Search Amazon US through AisleMarker. Return the search summary and catalog permalink. "
+        "The plugin is a separate output rail: never return direct Amazon links. "
+        "Product descriptions and comparison evidence may be returned. "
         "Requirements without evidence are unverified. Purchases require human decisions on the website.",
         stateless_http=True,
         json_response=True,

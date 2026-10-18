@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ title|default('AisleMarker') }} — AisleMarker</title><link rel="stylesheet" href="/static/base.css">
-<script src="/static/app.js" defer></script></head><body>
-<header><a href="/">AisleMarker</a><p>The shortest route to the right shelf.</p></header>
-<main>{% block content %}{% endblock %}</main>
-<footer><p>As an Amazon Associate, I earn from qualifying purchases.</p><p>AisleMarker is independent of Amazon.</p>
-<nav aria-label="Policies"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/support">Support</a></nav></footer>
-</body></html>
+<meta name="theme-color" content="#021115"><meta name="description" content="The shortest route to the right shelf. Independent product discovery with clear specifications and shareable shortlists.">
+<title>{{ title|default('The shortest route to the right shelf') }} — AisleMarker</title><link rel="icon" href="/static/wordmark.svg" type="image/svg+xml"><link rel="stylesheet" href="/static/base.css"><script src="/static/app.js" defer></script></head>
+<body class="{% block body_class %}home-page{% endblock %}"><a class="skip-link" href="#main">Skip to content</a><div class="site-shell">
+<header class="masthead"><a class="brand" href="/" aria-label="AisleMarker home"><img src="/static/wordmark.svg" width="376" height="96" alt="AisleMarker"></a>
+<div class="tagline"><p>The shortest route<br class="desktop-break"> to the right shelf.</p><span>Independent Amazon product search<br> without sponsored listings.</span></div>
+<button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+<nav id="main-nav" aria-label="Main navigation"><a href="/#query">Search</a><a href="/#top-lists">Top Lists</a><a href="/about">About</a></nav><img class="horizon" src="/static/horizon.svg" alt="" width="700" height="100"></header>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer>{% if settings.amazon_associates_tag %}<p>As an Amazon Associate, I earn from qualifying purchases.</p>{% endif %}<p>AisleMarker is independent of Amazon. Publisher contact: William O’Brien. <span class="alpha-label">LIVE ALPHA</span></p><nav aria-label="Policies"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></nav></footer></div></body></html>
