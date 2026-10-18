@@ -29,5 +29,14 @@
       "attempts": 10
     }
   ],
-  "read_only_verification": true
+  "read_only_verification": true,
+  "public_readback": {
+    "observed_at": "2026-10-18T16:53:21.392078+00:00",
+    "http_status": 200,
+    "body_sha256": "bb5606489667160d6c448de15970ab188912cc371f8aa5f925325c0c47b23e14",
+    "merchant_anchor_count": 2,
+    "ordered_titles_verified": true,
+    "original_list_body_unchanged": true,
+    "merchant_links_clicked": false
+  }
 }
