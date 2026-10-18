@@ -2,7 +2,7 @@
 
 Public submission is the active objective. The portable source package is [submission/aislemarker](../submission/aislemarker/), version 0.2.0. Its manifest carries owner-supplied contact name William O’Brien, the AisleMarker.xyz website and existing policy/support routes, and US listing country. These supplied values are not independently verified publisher or legal-entity identity. The support page is recorded as displaying `hello@aislemarker.xyz`; no phone number is exposed.
 
-A local development archive was built at `dist/aislemarker-development.zip` with `scripts/package_plugin.py --development`; the development mode does not require public review materials. This is not a public submission-ready archive. The ChatGPT demo is still missing, and publisher identity and intended-host OAuth acceptance remain unverified.
+A local development archive was built at `dist/aislemarker-development.zip` with `scripts/package_plugin.py --development`; the development mode does not require public review materials. This is not a public submission-ready archive. A local public-list browser segment is recorded under `dist/review-demo/`, but the required hosted ChatGPT demonstration is still missing; publisher identity and intended-host OAuth acceptance remain unverified.
 
 The intended public v3 MCP interface contains five explicit tools: `open_workspace`, `search_products`, `get_list_state`, `edit_list`, and `publish_list`; the legacy implicit-search-and-publish tool is excluded from public discovery. The Worker source requires OAuth 2.1 consent with the anonymous `aislemarker:workspace` scope. It requests temporary workspace access without shopper identity, shopping profile, Amazon account, payment details or checkout. The host should send the bearer token automatically; `openai/session` is correlation only. The saved [`worker-public-evidence.json`](worker-public-evidence.json) record is timestamped 2026-10-18 and reports unauthenticated MCP `401`, server version `3.0.0`, and exactly those five tools. It also records saved homepage/policy/support/static-asset and health responses. This is saved evidence, not a current live check; acceptance of the OAuth flow by the intended ChatGPT host remains unproven.
 
@@ -12,7 +12,7 @@ The package includes generated listing assets: a 512×512 logo and 64×64 compos
 
 ## Remaining submission gates
 
-- Record and host the actual ChatGPT demonstration; no `review.demo_recording_url` is supplied.
+- Host a demonstration that includes the actual ChatGPT interaction; the local public-list browser segment does not satisfy it, and no `review.demo_recording_url` is supplied.
 - Recheck the public endpoint/discovery when preparing the final archive. The saved deployment record is historical and does not establish live current state.
 - Prove OAuth 2.1 connection and host bearer-token forwarding in the intended ChatGPT host.
 - Run all five positive and three negative reviewer cases against that connection and save the observed results.

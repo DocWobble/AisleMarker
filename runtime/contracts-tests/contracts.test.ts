@@ -149,11 +149,11 @@ describe('outputs, accounting and separation', () => {
     error.error.message = 'private-provider-debug-payload';
     expect(() => modelResult('search_products', error)).toThrow();
   });
-  it('generates every public JSON schema and marks publication as destructive', () => {
+  it('generates every public JSON schema and marks immutable publication as non-destructive', () => {
     const definitions = toolDefinitions();
     expect(definitions).toHaveLength(5);
     expect(definitions.some(t => t.name === 'get_product_details')).toBe(false);
-    expect(definitions.find(t => t.name === 'publish_list')?.annotations.destructiveHint).toBe(true);
+    expect(definitions.find(t => t.name === 'publish_list')?.annotations.destructiveHint).toBe(false);
     for (const [name, schema] of Object.entries(contracts)) {
       const saved = JSON.parse(readFileSync(new URL(`../../docs/runtime-contracts/${name}.input.schema.json`, import.meta.url), 'utf8'));
       expect(saved).toEqual(z.toJSONSchema(schema.input, { io: 'input' }));

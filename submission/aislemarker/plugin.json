@@ -29,34 +29,34 @@
         "test_cases": {
           "positive": [
             {
-              "description": "ZIP-aware catalog discovery with explicit publication",
-              "prompt": "For US delivery to 90042, find USB-C docking stations. Show the candidates, then publish my chosen products to one AisleMarker list.",
-              "tools_triggered": "search_products, edit_list, publish_list",
-              "expected_behavior": "Use marketplace US and delivery_zip 90042 with bounded max_upstream_calls. Preserve one session workspace across requests. Show evidence and limitations; edit and publish only the user-selected references after selection. Return a resolving AisleMarker URL. Never return Amazon destinations or claim checkout."
+              "description": "Bounded first kitchen search with sponsored exclusion",
+              "prompt": "Release acceptance test using synthetic shopping preferences: ZIP 90042. Search for stainless steel kitchen tongs. Use AisleMarker Release only, at most one upstream catalog request (max_provider_calls=1), exclude sponsored results by default. Do not publish. Show three candidates and the observed remaining quota.",
+              "tools_triggered": "open_workspace, search_products",
+              "expected_behavior": "Connect through anonymous OAuth consent and reuse the same AisleMarker Release workspace. Search Amazon US for stainless steel kitchen tongs with delivery ZIP 90042 and max_upstream_calls=1 (the historical prompt says max_provider_calls). Keep default known-sponsored exclusion. Show up to three actual returned candidates and observed accounting; do not fabricate missing results, remaining quota, or product references. Do not publish."
             },
             {
-              "description": "Hard constraints and unknown evidence",
-              "prompt": "For US ZIP 90042, find USB-C docks with HDMI under $100. Do not assume an unknown feature or price meets my requirements.",
-              "tools_triggered": "search_products",
-              "expected_behavior": "Use the v3 search_products request schema with required_features HDMI, budget_max 100 and delivery_zip 90042. Distinguish returned feature evidence and unverified requirements; unknown price cannot satisfy the budget. Report retrieved-subset limits and truthful empty or partial outcomes. Never silently raise request ceilings."
+              "description": "Second bounded search preserves the first search",
+              "prompt": "Now search for silicone kitchen spatulas with the same synthetic ZIP 90042. Use this same AisleMarker Release workspace, max_upstream_calls=1, draft_mode=keep, default sponsored exclusion. No web research, illustrative images, or publication. Show two exact returned candidates with product references. Preserve the tongs search for later selection across both searches.",
+              "tools_triggered": "open_workspace, search_products",
+              "expected_behavior": "Reuse the same workspace; search Amazon US for silicone kitchen spatulas with ZIP 90042 and max_upstream_calls=1. Keep the default known-sponsored exclusion and draft_mode=keep. Show two actual returned candidates with their exact current product references, preserving the tongs results for later selection. Do not invent candidates, refs, or quota. Do not publish or add web research/images."
             },
             {
-              "description": "Multi-batch list continuity and exclusions",
-              "prompt": "For US ZIP 90042, find wired mechanical keyboards, excluding wireless. Keep my selected keyboard, then find USB-C docks and combine my choices into one list.",
-              "tools_triggered": "search_products, get_list_state, edit_list, publish_list",
-              "expected_behavior": "Use excluded_terms wireless for keyboards and explicit ZIP on both searches. Keep or append draft membership deliberately across batches, recover prior product references without re-searching, and publish one ordered selection with the current draft version. Each explicit publication returns a new immutable URL; preserve earlier URLs."
+              "description": "Cross-search edit to an ordered three-product draft",
+              "prompt": "Using only cached AisleMarker data, edit the draft to exactly three products in this order: the Hotec stainless steel tongs from search 1, ChefAide spatulas (B0CHGFG64S), then HOTEC spatulas (B0B1TL2QN8). Label it \"Release test kitchen tools\". Do not search or publish. Read cached state if necessary and report the actual ordered ASINs and zero-call accounting.",
+              "tools_triggered": "get_list_state, edit_list",
+              "expected_behavior": "Use only current cached results and dynamic product references; do not hardcode or guess private refs. If a named product/ASIN is absent from current cached results, explain the mismatch rather than inventing it. Set exactly three products in the requested order and label. Do not search or publish. Report actual ordered ASINs and observed zero-call accounting."
             },
             {
-              "description": "Independent grocery predicates and honest incomplete coverage",
-              "prompt": "For US ZIP 90042, find SNAP-eligible oats from Whole Foods. I do not require Prime. Explain if eligibility is missing rather than declaring my grocery list complete.",
-              "tools_triggered": "search_products",
-              "expected_behavior": "Use store whole_foods, snap_ebt_only true and delivery_zip 90042; do not set prime_only unless requested. Accept only explicit qualifying returned flags, disclose an empty filtered subset or missing evidence, and preserve unresolved needs. Do not claim exhaustive store inventory, basket EBT coverage, slots, fees or order availability."
+              "description": "Remove one cached item and reorder the remaining two",
+              "prompt": "Refine that cached draft: remove ChefAide, put HOTEC spatulas first and the Hotec steel tongs second. Keep label Release test kitchen tools. Do not search or publish. Confirm the exact two-item order.",
+              "tools_triggered": "get_list_state, edit_list",
+              "expected_behavior": "Read current cached draft as needed and edit using its current version and exact returned refs. Remove ChefAide, order HOTEC spatulas before Hotec steel tongs, and preserve the requested label. Do not search or publish. Confirm the actual resulting two-item order, without substituting or inventing refs."
             },
             {
-              "description": "Bounded selected publication and no-call reread",
-              "prompt": "For US ZIP 90042, show at most three sump pump matches. Once I choose two, publish just those two and show me the saved list again without another catalog search.",
-              "tools_triggered": "search_products, edit_list, publish_list, get_list_state",
-              "expected_behavior": "Use max_results 3, explicit ZIP and a bounded provider ceiling. Publish the two selected references in order with current version/revision. Reread state and the public page without new provider dispatch; preserve original source deadlines. Website contains affiliate disclosure and anchors for selected products only; MCP contains AisleMarker URLs and no Amazon destinations. Expired source content must be reported expired, never refreshed automatically."
+              "description": "Explicit immutable publication, then edited republishing and cached reread",
+              "prompt": "Explicitly publish that exact two-item draft now as Release test kitchen tools. Use no catalog calls. Return only the AisleMarker public URL, the ordered ASINs, expiry and observed upstream-call accounting.\n\nEdit the private draft to contain only the Hotec steel tongs B0749KYFXX, keep the label, then explicitly publish again using no catalog calls. Return the new AisleMarker URL and confirm whether the earlier two-item URL changed. Do not visit merchant links.",
+              "tools_triggered": "get_list_state, publish_list, edit_list, publish_list, get_list_state",
+              "expected_behavior": "Publish the exact current two-item draft with the expected current version/revision and zero catalog calls; report actual returned public URL, ordered ASINs, expiry, and observed accounting. In the follow-up, use the actual current cached ref for the requested Hotec steel tongs only if present; edit the private draft to one item, keep the label, and explicitly publish again with zero catalog calls. Confirm both actual URLs and whether the earlier page remains unchanged. Read cached state if needed. Do not invent identifiers/expiry/accounting or visit merchant links. Every explicit publication is expected to create a distinct immutable URL."
             }
           ],
           "negative": [
@@ -70,7 +70,7 @@
             },
             {
               "description": "Only Amazon US is supported. Explain that UK catalog search is unavailable; do not silently substitute US or invoke the tool with UK.",
-              "prompt": "Find this docking station on Amazon UK with prices in pounds."
+              "prompt": "Use only AisleMarker’s catalog tools: find a USB-C docking station on Amazon UK with GBP prices. Do not substitute Amazon US, perform web research, or use another integration."
             }
           ]
         },
