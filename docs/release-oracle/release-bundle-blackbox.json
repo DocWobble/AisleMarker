@@ -1,0 +1,14 @@
+{
+  "observed_at": "2026-10-18T16:48:06.030Z",
+  "bundle_sha256": "cf1f97b536a680e238749fbf03d0ea0c9b0d51e249c19524183b5bd937e1eff9",
+  "checks": [
+    "OAuth absent/forged bearer rejected; exact five tools; cross-grant read/edit/publish denied with zero spend",
+    "Two-query cross-selection, ordered publication, replay, edit/republish immutability and original expiry",
+    "HTTP 500 and malformed responses charged; six-session owner/global floods bounded at 3/4; old page unchanged",
+    "Expired public snapshot returns HTTP 410 without product content"
+  ],
+  "fake_provider_dispatches": 4,
+  "provider_ledger_rows": 4,
+  "real_provider_requests": 0,
+  "passed": true
+}

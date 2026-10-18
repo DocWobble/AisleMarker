@@ -1,0 +1,33 @@
+{
+  "observed_at": "2026-10-18T16:48:16.943Z",
+  "conversation_url": "https://chatgpt.com/c/6ad4edb1-66e8-83e8-a4c1-178c2b6297b6",
+  "bundle_sha256": "cf1f97b536a680e238749fbf03d0ea0c9b0d51e249c19524183b5bd937e1eff9",
+  "url": "https://aislemarker.xyz/amzn/2htIoVvYCmXy",
+  "revision": 1,
+  "label": "Final release kitchen test",
+  "published_at": 1792339772212,
+  "expires_at": 1792424425024,
+  "ordered_asins": [
+    "B0B1TL2QN8",
+    "B0749KYFXX"
+  ],
+  "source_deadlines": [
+    {
+      "asin": "B0B1TL2QN8",
+      "fetched_at": 1792338100473,
+      "expires_at": 1792424500473
+    },
+    {
+      "asin": "B0749KYFXX",
+      "fetched_at": 1792338025024,
+      "expires_at": 1792424425024
+    }
+  ],
+  "ledger": [
+    {
+      "state": "completed",
+      "attempts": 10
+    }
+  ],
+  "read_only_verification": true
+}
