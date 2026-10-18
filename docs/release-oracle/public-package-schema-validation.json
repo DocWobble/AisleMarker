@@ -1,0 +1,71 @@
+{
+  "observed_at": "2026-10-18T16:10:18Z",
+  "validation": {
+    "validator": "jsonschema Draft 2020-12",
+    "plugin": {
+      "instance": "submission/aislemarker/plugin.json",
+      "schema_url": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+      "schema_sha256": "0a4aad95ce337878ad38802ebf0daa3fde76abe3f65400c86bcbb1ec0b3ab883",
+      "schema_bytes": 1805,
+      "schema_id": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "errors": []
+    },
+    "mcp": {
+      "instance": "submission/aislemarker/mcp.json",
+      "schema_url": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+      "schema_sha256": "6539175bfcdf43085855183e86da40ea94b166547a72b47ae9a0a390516d3acb",
+      "schema_bytes": 3408,
+      "schema_id": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "errors": []
+    }
+  },
+  "scope_note": "These pass results cover the declared Agent Plugins base schemas. plugin.json extensions.com.openai internals are not validated by that base schema; this record does not assert OpenAI portal acceptance or extension-schema validity.",
+  "openai_docs_checked": [
+    "https://developers.openai.com/plugins/deploy/submission",
+    "https://developers.openai.com/plugins/build/plugins"
+  ],
+  "official_guidance_comparison": {
+    "observed": [
+      "OpenAI submission docs mark category required; submission/aislemarker/plugin.json extensions.com.openai.interface has no category.",
+      "The same docs say capabilities is optional for Agent Plugins; it is absent here, so that omission is allowed by the cited guidance.",
+      "The plugin-building docs require extension paths to start with ./; manifest logo and composerIcon are assets/logo.png and assets/composer.png, without that prefix.",
+      "OpenAI's submission docs require exactly five positive and three negative review cases; the manifest contains five and three.",
+      "The OpenAI manifest interface documentation marks website, support, privacy, and terms URLs required for MCP review; all four are present. The review demo-recording URL is absent.",
+      "OpenAI's MCP packaging guidance places declarative OAuth auth settings under extensions.com.openai.auth in each mcpServers entry. This package's entry has no such auth object; OAuth discovery/runtime support must be assessed separately."
+    ],
+    "not_asserted": [
+      "OpenAI extension internals are valid against a current extension schema.",
+      "Publisher identity/domain is verified, or the intended ChatGPT host accepts the OAuth connection.",
+      "The package is ready for submission or approved."
+    ]
+  },
+  "historical_policy_url_evidence": {
+    "source": "docs/release-oracle/worker-verifier-sanitized.log",
+    "verified_at": "2026-10-18T15:37:15.436025+00:00",
+    "note": "Historical verifier output, not a live check performed for this report.",
+    "urls": [
+      {
+        "url": "https://aislemarker.xyz/",
+        "status": 200,
+        "sha256": "1630fc8a5c0ac23381d1a180b439fa271e69471b12f723abf965726a804f21ff"
+      },
+      {
+        "url": "https://aislemarker.xyz/support",
+        "status": 200,
+        "sha256": "3849f891e833c680bd1d575bf3aac77dfbbe20d3cd25dfacab012ddc07e28d28"
+      },
+      {
+        "url": "https://aislemarker.xyz/privacy",
+        "status": 200,
+        "sha256": "d5e29204494714e53427e676449d9dda8a11ed115c987b3216270afa108293e6"
+      },
+      {
+        "url": "https://aislemarker.xyz/terms",
+        "status": 200,
+        "sha256": "5cfd73cca949b4f4ea8cb2358f676ce1e44e6ad17c129d593f5fe065921f7414"
+      }
+    ]
+  }
+}

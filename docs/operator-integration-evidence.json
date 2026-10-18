@@ -1,0 +1,958 @@
+{
+  "verified_at": "2026-10-17T20:26:43.092929+00:00",
+  "maximum_provider_calls": 0,
+  "query": {
+    "query": "rolled oats",
+    "delivery_zip": "90042",
+    "sort": "price_asc"
+  },
+  "preflight": {
+    "sources": [
+      "https://serpapi.com/amazon-search-api",
+      "https://serpapi.com/amazon-filters",
+      "https://serpapi.com/amazon-organic-results"
+    ],
+    "fixed_before_live_query": "Documented sponsored /sspa/click wrappers were incorrectly rejected, even with explicit ad inclusion.",
+    "local_filter_boundary": "Store/SNAP/badge inputs require explicit returned booleans within the retrieved subset. No exhaustive store inventory claim.",
+    "format_checks": "Five sorts, US/ZIP, keyword/category composition, single-encoded comma-separated department/Prime refinements; no invented provider flags."
+  },
+  "checks": [
+    {
+      "check": "initial_search_observed",
+      "status": "success",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 1,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "check": "normalized_baseline",
+      "products": 52,
+      "sponsored": 4,
+      "unknown_sponsorship": 48,
+      "ascending_prices": true,
+      "source_ttl_seconds": 86400,
+      "model_destinations_absent": true
+    },
+    {
+      "check": "identical_request_replay",
+      "provider_calls": 0,
+      "unchanged_draft": true
+    },
+    {
+      "check": "changed_body_same_request_id_observed",
+      "status": "error",
+      "error": {
+        "code": "idempotency_mismatch",
+        "message": "This request identifier was already used with different arguments.",
+        "retry": "never"
+      },
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "check": "changed_body_same_request_id",
+      "error": "idempotency_mismatch",
+      "provider_calls": 0
+    },
+    {
+      "check": "foreign_session_selector",
+      "error": "capability_required"
+    },
+    {
+      "check": "raw_provider_argument_rejected",
+      "error": "invalid_input",
+      "provider_calls": 0
+    },
+    {
+      "check": "exclude_sponsored",
+      "expected_count": 48,
+      "actual_count": 48,
+      "provider_calls": 0,
+      "cache_hits": 1,
+      "coverage": [
+        {
+          "criterion": "query",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+        },
+        {
+          "criterion": "delivery",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+        },
+        {
+          "criterion": "sort",
+          "enforcement": "both",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+        },
+        {
+          "criterion": "sponsored",
+          "enforcement": "local",
+          "unknown_count": 48,
+          "excluded_count": 4,
+          "note": "Known ads excluded; unknown status follows the selected policy."
+        }
+      ]
+    },
+    {
+      "check": "unknown_sponsorship",
+      "expected_count": 4,
+      "actual_count": 4,
+      "provider_calls": 0,
+      "cache_hits": 1,
+      "coverage": [
+        {
+          "criterion": "query",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+        },
+        {
+          "criterion": "delivery",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+        },
+        {
+          "criterion": "sort",
+          "enforcement": "both",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+        },
+        {
+          "criterion": "sponsored",
+          "enforcement": "local",
+          "unknown_count": 48,
+          "excluded_count": 48,
+          "note": "Validated known ads included and labeled; unknown status follows the selected policy."
+        }
+      ]
+    },
+    {
+      "check": "fresh",
+      "expected_count": 4,
+      "actual_count": 4,
+      "provider_calls": 0,
+      "cache_hits": 1,
+      "coverage": [
+        {
+          "criterion": "query",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+        },
+        {
+          "criterion": "delivery",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+        },
+        {
+          "criterion": "sort",
+          "enforcement": "both",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+        },
+        {
+          "criterion": "sponsored",
+          "enforcement": "local",
+          "unknown_count": 48,
+          "excluded_count": 0,
+          "note": "Validated known ads included and labeled; unknown status follows the selected policy."
+        },
+        {
+          "criterion": "store",
+          "enforcement": "local",
+          "unknown_count": 48,
+          "excluded_count": 48,
+          "note": "Strict returned store signal, independent of Prime; unknown evidence excluded."
+        }
+      ]
+    },
+    {
+      "check": "whole_foods",
+      "expected_count": 2,
+      "actual_count": 2,
+      "provider_calls": 0,
+      "cache_hits": 1,
+      "coverage": [
+        {
+          "criterion": "query",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+        },
+        {
+          "criterion": "delivery",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+        },
+        {
+          "criterion": "sort",
+          "enforcement": "both",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+        },
+        {
+          "criterion": "sponsored",
+          "enforcement": "local",
+          "unknown_count": 48,
+          "excluded_count": 0,
+          "note": "Validated known ads included and labeled; unknown status follows the selected policy."
+        },
+        {
+          "criterion": "store",
+          "enforcement": "local",
+          "unknown_count": 50,
+          "excluded_count": 50,
+          "note": "Strict returned store signal, independent of Prime; unknown evidence excluded."
+        }
+      ]
+    },
+    {
+      "check": "snap_ebt",
+      "expected_count": 21,
+      "actual_count": 21,
+      "provider_calls": 0,
+      "cache_hits": 1,
+      "coverage": [
+        {
+          "criterion": "query",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+        },
+        {
+          "criterion": "delivery",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+        },
+        {
+          "criterion": "sort",
+          "enforcement": "both",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+        },
+        {
+          "criterion": "sponsored",
+          "enforcement": "local",
+          "unknown_count": 48,
+          "excluded_count": 0,
+          "note": "Validated known ads included and labeled; unknown status follows the selected policy."
+        },
+        {
+          "criterion": "snap_ebt",
+          "enforcement": "local",
+          "unknown_count": 31,
+          "excluded_count": 31,
+          "note": "Explicit product SNAP/EBT flag only; fees and checkout coverage are not inferred."
+        }
+      ]
+    },
+    {
+      "check": "amazon_brand",
+      "expected_count": 0,
+      "actual_count": 0,
+      "provider_calls": 0,
+      "cache_hits": 1,
+      "coverage": [
+        {
+          "criterion": "query",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+        },
+        {
+          "criterion": "delivery",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+        },
+        {
+          "criterion": "sort",
+          "enforcement": "both",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+        },
+        {
+          "criterion": "sponsored",
+          "enforcement": "local",
+          "unknown_count": 48,
+          "excluded_count": 0,
+          "note": "Validated known ads included and labeled; unknown status follows the selected policy."
+        },
+        {
+          "criterion": "product_flags",
+          "enforcement": "local",
+          "unknown_count": 52,
+          "excluded_count": 52,
+          "note": "All requested badge/offer flags require explicit booleans; missing is unknown."
+        }
+      ]
+    },
+    {
+      "check": "top_rated",
+      "expected_count": 2,
+      "actual_count": 2,
+      "provider_calls": 0,
+      "cache_hits": 1,
+      "coverage": [
+        {
+          "criterion": "query",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+        },
+        {
+          "criterion": "delivery",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+        },
+        {
+          "criterion": "sort",
+          "enforcement": "both",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+        },
+        {
+          "criterion": "sponsored",
+          "enforcement": "local",
+          "unknown_count": 48,
+          "excluded_count": 0,
+          "note": "Validated known ads included and labeled; unknown status follows the selected policy."
+        },
+        {
+          "criterion": "product_flags",
+          "enforcement": "local",
+          "unknown_count": 50,
+          "excluded_count": 50,
+          "note": "All requested badge/offer flags require explicit booleans; missing is unknown."
+        }
+      ]
+    },
+    {
+      "check": "featured_offer",
+      "expected_count": 0,
+      "actual_count": 0,
+      "provider_calls": 0,
+      "cache_hits": 1,
+      "coverage": [
+        {
+          "criterion": "query",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+        },
+        {
+          "criterion": "delivery",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+        },
+        {
+          "criterion": "sort",
+          "enforcement": "both",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+        },
+        {
+          "criterion": "sponsored",
+          "enforcement": "local",
+          "unknown_count": 48,
+          "excluded_count": 0,
+          "note": "Validated known ads included and labeled; unknown status follows the selected policy."
+        },
+        {
+          "criterion": "product_flags",
+          "enforcement": "local",
+          "unknown_count": 43,
+          "excluded_count": 52,
+          "note": "All requested badge/offer flags require explicit booleans; missing is unknown."
+        }
+      ]
+    },
+    {
+      "check": "climate",
+      "expected_count": 26,
+      "actual_count": 26,
+      "provider_calls": 0,
+      "cache_hits": 1,
+      "coverage": [
+        {
+          "criterion": "query",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+        },
+        {
+          "criterion": "delivery",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+        },
+        {
+          "criterion": "sort",
+          "enforcement": "both",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+        },
+        {
+          "criterion": "sponsored",
+          "enforcement": "local",
+          "unknown_count": 48,
+          "excluded_count": 0,
+          "note": "Validated known ads included and labeled; unknown status follows the selected policy."
+        },
+        {
+          "criterion": "product_flags",
+          "enforcement": "local",
+          "unknown_count": 26,
+          "excluded_count": 26,
+          "note": "All requested badge/offer flags require explicit booleans; missing is unknown."
+        }
+      ]
+    },
+    {
+      "check": "small_business",
+      "expected_count": 8,
+      "actual_count": 8,
+      "provider_calls": 0,
+      "cache_hits": 1,
+      "coverage": [
+        {
+          "criterion": "query",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+        },
+        {
+          "criterion": "delivery",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+        },
+        {
+          "criterion": "sort",
+          "enforcement": "both",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+        },
+        {
+          "criterion": "sponsored",
+          "enforcement": "local",
+          "unknown_count": 48,
+          "excluded_count": 0,
+          "note": "Validated known ads included and labeled; unknown status follows the selected policy."
+        },
+        {
+          "criterion": "product_flags",
+          "enforcement": "local",
+          "unknown_count": 44,
+          "excluded_count": 44,
+          "note": "All requested badge/offer flags require explicit booleans; missing is unknown."
+        }
+      ]
+    },
+    {
+      "check": "alexa",
+      "expected_count": 0,
+      "actual_count": 0,
+      "provider_calls": 0,
+      "cache_hits": 1,
+      "coverage": [
+        {
+          "criterion": "query",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+        },
+        {
+          "criterion": "delivery",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+        },
+        {
+          "criterion": "sort",
+          "enforcement": "both",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+        },
+        {
+          "criterion": "sponsored",
+          "enforcement": "local",
+          "unknown_count": 48,
+          "excluded_count": 0,
+          "note": "Validated known ads included and labeled; unknown status follows the selected policy."
+        },
+        {
+          "criterion": "product_flags",
+          "enforcement": "local",
+          "unknown_count": 52,
+          "excluded_count": 52,
+          "note": "All requested badge/offer flags require explicit booleans; missing is unknown."
+        }
+      ]
+    },
+    {
+      "check": "inclusive_rating",
+      "expected_count": 46,
+      "actual_count": 46,
+      "provider_calls": 0,
+      "cache_hits": 1,
+      "coverage": [
+        {
+          "criterion": "query",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+        },
+        {
+          "criterion": "delivery",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+        },
+        {
+          "criterion": "sort",
+          "enforcement": "both",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+        },
+        {
+          "criterion": "rating",
+          "enforcement": "local",
+          "unknown_count": 6,
+          "excluded_count": 6,
+          "note": "Explicit inclusive or strict numerical threshold; missing ratings excluded."
+        },
+        {
+          "criterion": "sponsored",
+          "enforcement": "local",
+          "unknown_count": 48,
+          "excluded_count": 0,
+          "note": "Validated known ads included and labeled; unknown status follows the selected policy."
+        }
+      ]
+    },
+    {
+      "check": "exclusive_rating",
+      "expected_count": 46,
+      "actual_count": 46,
+      "provider_calls": 0,
+      "cache_hits": 1,
+      "coverage": [
+        {
+          "criterion": "query",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+        },
+        {
+          "criterion": "delivery",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+        },
+        {
+          "criterion": "sort",
+          "enforcement": "both",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+        },
+        {
+          "criterion": "rating",
+          "enforcement": "local",
+          "unknown_count": 6,
+          "excluded_count": 6,
+          "note": "Explicit inclusive or strict numerical threshold; missing ratings excluded."
+        },
+        {
+          "criterion": "sponsored",
+          "enforcement": "local",
+          "unknown_count": 48,
+          "excluded_count": 0,
+          "note": "Validated known ads included and labeled; unknown status follows the selected policy."
+        }
+      ]
+    },
+    {
+      "check": "reviews",
+      "expected_count": 32,
+      "actual_count": 32,
+      "provider_calls": 0,
+      "cache_hits": 1,
+      "coverage": [
+        {
+          "criterion": "query",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+        },
+        {
+          "criterion": "delivery",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+        },
+        {
+          "criterion": "sort",
+          "enforcement": "both",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+        },
+        {
+          "criterion": "review_count",
+          "enforcement": "local",
+          "unknown_count": 6,
+          "excluded_count": 20,
+          "note": "Minimum returned review count; missing counts excluded."
+        },
+        {
+          "criterion": "sponsored",
+          "enforcement": "local",
+          "unknown_count": 48,
+          "excluded_count": 0,
+          "note": "Validated known ads included and labeled; unknown status follows the selected policy."
+        }
+      ]
+    },
+    {
+      "check": "budget",
+      "expected_count": 43,
+      "actual_count": 43,
+      "provider_calls": 0,
+      "cache_hits": 1,
+      "coverage": [
+        {
+          "criterion": "query",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+        },
+        {
+          "criterion": "delivery",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+        },
+        {
+          "criterion": "sort",
+          "enforcement": "both",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+        },
+        {
+          "criterion": "budget",
+          "enforcement": "local",
+          "unknown_count": 9,
+          "excluded_count": 9,
+          "note": "Numeric USD bounds on the retrieved subset; missing prices excluded."
+        },
+        {
+          "criterion": "sponsored",
+          "enforcement": "local",
+          "unknown_count": 48,
+          "excluded_count": 0,
+          "note": "Validated known ads included and labeled; unknown status follows the selected policy."
+        }
+      ]
+    },
+    {
+      "check": "combined",
+      "expected_count": 21,
+      "actual_count": 21,
+      "provider_calls": 0,
+      "cache_hits": 1,
+      "coverage": [
+        {
+          "criterion": "query",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+        },
+        {
+          "criterion": "delivery",
+          "enforcement": "provider",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+        },
+        {
+          "criterion": "sort",
+          "enforcement": "both",
+          "unknown_count": 0,
+          "excluded_count": 0,
+          "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+        },
+        {
+          "criterion": "budget",
+          "enforcement": "local",
+          "unknown_count": 9,
+          "excluded_count": 9,
+          "note": "Numeric USD bounds on the retrieved subset; missing prices excluded."
+        },
+        {
+          "criterion": "rating",
+          "enforcement": "local",
+          "unknown_count": 6,
+          "excluded_count": 6,
+          "note": "Explicit inclusive or strict numerical threshold; missing ratings excluded."
+        },
+        {
+          "criterion": "sponsored",
+          "enforcement": "local",
+          "unknown_count": 48,
+          "excluded_count": 0,
+          "note": "Validated known ads included and labeled; unknown status follows the selected policy."
+        },
+        {
+          "criterion": "snap_ebt",
+          "enforcement": "local",
+          "unknown_count": 31,
+          "excluded_count": 31,
+          "note": "Explicit product SNAP/EBT flag only; fees and checkout coverage are not inferred."
+        }
+      ]
+    },
+    {
+      "check": "missing_required_feature_disclosed",
+      "products": 52,
+      "provider_calls": 0,
+      "all_requirements_marked_unverified": true
+    },
+    {
+      "check": "stale_edit",
+      "error": "conflict"
+    },
+    {
+      "check": "ordered_selection_publication",
+      "results_url": "https://aislemarker.xyz/amzn/YFLefWTVK6Y4",
+      "selected_asins": [
+        "B0CRF4ZN7R",
+        "B0HL8SFCW5"
+      ],
+      "item_count": 2,
+      "expires_at": "2026-10-18T20:25:14.734Z",
+      "replay_same_publication": true,
+      "page_statuses": [
+        200,
+        200
+      ],
+      "identical_pages": true,
+      "ordered_website_affiliate_links": true
+    },
+    {
+      "check": "next_request_persisted_state",
+      "ordered_selection_retained": true,
+      "active_publication_retained": true,
+      "provider_calls": 0
+    }
+  ],
+  "previous_run_observations": [
+    {
+      "verified_at": "2026-10-17T20:25:11.364263+00:00",
+      "checks": [
+        {
+          "check": "initial_search_observed",
+          "status": "success",
+          "accounting": {
+            "reserved_calls": 1,
+            "dispatched_calls": 1,
+            "confirmed_consumed_calls": 1,
+            "possibly_consumed_calls": 0,
+            "confirmed_free_calls": 0,
+            "cache_hits": 0,
+            "coalesced_calls": 0,
+            "quota_remaining": {
+              "workspace_remaining": 2,
+              "global_remaining": 2,
+              "resets_at": "2026-10-18T00:00:00.000Z"
+            }
+          }
+        }
+      ],
+      "completed": false
+    },
+    {
+      "verified_at": "2026-10-17T20:25:34.106231+00:00",
+      "checks": [
+        {
+          "check": "initial_search_observed",
+          "status": "success",
+          "accounting": {
+            "reserved_calls": 0,
+            "dispatched_calls": 0,
+            "confirmed_consumed_calls": 0,
+            "possibly_consumed_calls": 0,
+            "confirmed_free_calls": 0,
+            "cache_hits": 1,
+            "coalesced_calls": 0,
+            "quota_remaining": {
+              "workspace_remaining": 2,
+              "global_remaining": 2,
+              "resets_at": "2026-10-18T00:00:00.000Z"
+            }
+          }
+        },
+        {
+          "check": "normalized_baseline",
+          "products": 52,
+          "sponsored": 4,
+          "unknown_sponsorship": 48,
+          "ascending_prices": true,
+          "source_ttl_seconds": 86400,
+          "model_destinations_absent": true
+        },
+        {
+          "check": "identical_request_replay",
+          "provider_calls": 0,
+          "unchanged_draft": true
+        }
+      ],
+      "completed": false
+    },
+    {
+      "verified_at": "2026-10-17T20:25:46.916998+00:00",
+      "checks": [
+        {
+          "check": "initial_search_observed",
+          "status": "success",
+          "accounting": {
+            "reserved_calls": 0,
+            "dispatched_calls": 0,
+            "confirmed_consumed_calls": 0,
+            "possibly_consumed_calls": 0,
+            "confirmed_free_calls": 0,
+            "cache_hits": 1,
+            "coalesced_calls": 0,
+            "quota_remaining": {
+              "workspace_remaining": 2,
+              "global_remaining": 2,
+              "resets_at": "2026-10-18T00:00:00.000Z"
+            }
+          }
+        },
+        {
+          "check": "normalized_baseline",
+          "products": 52,
+          "sponsored": 4,
+          "unknown_sponsorship": 48,
+          "ascending_prices": true,
+          "source_ttl_seconds": 86400,
+          "model_destinations_absent": true
+        },
+        {
+          "check": "identical_request_replay",
+          "provider_calls": 0,
+          "unchanged_draft": true
+        },
+        {
+          "check": "changed_body_same_request_id_observed",
+          "status": "error",
+          "error": {
+            "code": "conflict",
+            "message": "The draft or publication changed. Read state before retrying.",
+            "retry": "new_request_after_review"
+          },
+          "accounting": {
+            "reserved_calls": 0,
+            "dispatched_calls": 0,
+            "confirmed_consumed_calls": 0,
+            "possibly_consumed_calls": 0,
+            "confirmed_free_calls": 0,
+            "cache_hits": 0,
+            "coalesced_calls": 0,
+            "quota_remaining": {
+              "workspace_remaining": 2,
+              "global_remaining": 2,
+              "resets_at": "2026-10-18T00:00:00.000Z"
+            }
+          }
+        }
+      ],
+      "completed": false
+    }
+  ],
+  "final_quota": {
+    "workspace_remaining": 2,
+    "global_remaining": 2,
+    "resets_at": "2026-10-18T00:00:00.000Z"
+  },
+  "status": "passed"
+}

@@ -1,0 +1,137 @@
+{
+  "method": "Local rendering of all error codes; not induced production failures",
+  "outputs": [
+    {
+      "code": "invalid_input",
+      "text": "The request does not match the tool contract.",
+      "retry": "never",
+      "isError": true
+    },
+    {
+      "code": "capability_required",
+      "text": "A private workspace capability is required.",
+      "retry": "never",
+      "isError": true
+    },
+    {
+      "code": "capability_invalid",
+      "text": "Workspace access was denied.",
+      "retry": "never",
+      "isError": true
+    },
+    {
+      "code": "capability_expired",
+      "text": "Workspace access has expired.",
+      "retry": "never",
+      "isError": true
+    },
+    {
+      "code": "admission_denied",
+      "text": "Workspace admission was denied.",
+      "retry": "never",
+      "isError": true
+    },
+    {
+      "code": "workspace_not_found",
+      "text": "Workspace access was denied.",
+      "retry": "never",
+      "isError": true
+    },
+    {
+      "code": "workspace_expired",
+      "text": "The workspace has expired.",
+      "retry": "never",
+      "isError": true
+    },
+    {
+      "code": "unknown_reference",
+      "text": "A selected reference is unavailable in this workspace.",
+      "retry": "never",
+      "isError": true
+    },
+    {
+      "code": "source_expired",
+      "text": "Selected source data has expired. Request a new search explicitly.",
+      "retry": "never",
+      "isError": true
+    },
+    {
+      "code": "quota_exhausted",
+      "text": "The provider request allowance is exhausted.",
+      "retry": "new_request_after_review",
+      "isError": true
+    },
+    {
+      "code": "call_limit_reached",
+      "text": "The request reached its provider call ceiling.",
+      "retry": "new_request_after_review",
+      "isError": true
+    },
+    {
+      "code": "throttled",
+      "text": "Requests are temporarily throttled.",
+      "retry": "same_request_id",
+      "isError": true
+    },
+    {
+      "code": "conflict",
+      "text": "The draft or publication changed. Read state before retrying.",
+      "retry": "new_request_after_review",
+      "isError": true
+    },
+    {
+      "code": "idempotency_mismatch",
+      "text": "This request identifier was already used with different arguments.",
+      "retry": "never",
+      "isError": true
+    },
+    {
+      "code": "request_in_progress",
+      "text": "This request is still being processed. Resume with the same request identifier.",
+      "retry": "same_request_id",
+      "isError": true
+    },
+    {
+      "code": "outcome_unknown",
+      "text": "A provider outcome is unknown. Its reservation remains counted; do not retry blindly.",
+      "retry": "new_request_after_review",
+      "isError": true
+    },
+    {
+      "code": "provider_unavailable",
+      "text": "The catalog provider is unavailable.",
+      "retry": "new_request_after_review",
+      "isError": true
+    },
+    {
+      "code": "unsupported_filter",
+      "text": "A requested filter cannot be enforced.",
+      "retry": "never",
+      "isError": true
+    },
+    {
+      "code": "affiliate_not_configured",
+      "text": "Affiliate publication is not configured.",
+      "retry": "never",
+      "isError": true
+    },
+    {
+      "code": "empty_selection",
+      "text": "There are no products selected for publication.",
+      "retry": "never",
+      "isError": true
+    },
+    {
+      "code": "response_too_large",
+      "text": "The result exceeds the response limit. Request a smaller selection.",
+      "retry": "never",
+      "isError": true
+    },
+    {
+      "code": "internal_error",
+      "text": "The operation could not be completed.",
+      "retry": "new_request_after_review",
+      "isError": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+COMMAND: sh ../scripts/runtime-npm.sh exec -- vitest run --config vitest.worker.config.ts worker-tests/integration.test.ts worker-tests/oauth-oracle.test.ts
+EXIT: 0
+
+ RUN  v5.0.5 /home/director/aislemarker/runtime
+
+
+ Test Files  2 passed (2)
+      Tests  33 passed (33)
+   Start at  08:55:38
+   Duration  8.35s (tests 85%, transform 10%, import 4%)
+
+

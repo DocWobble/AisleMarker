@@ -1,0 +1,4 @@
+410a0fb302e75d5b6ca71051b5a4445ff333b7c652a6bf8f7b30f33691770662  runtime/contracts-tests/contracts.test.ts
+cb5b1e7bdace4e2e229549706b93ecdf995be0a04c8ee2bc7931e3a3ca08196c  runtime/src/contracts/tools.ts
+d6d0568e303a599d0bc567d0e28cbc065f41eea840e3d9d847e875df1ec9974e  docs/runtime-contracts/tools.json
+ff8e214f9a8e245856762178f579eb29faeaff53348dbbc91463b0f905c561bb  runtime/scripts/export-command-reference.ts

@@ -1,0 +1,71 @@
+{
+  "observed_at": "2026-10-16T23:51:50.316903+00:00",
+  "scope": "research and local toolchain preparation; no production mutation",
+  "cloudflare": {
+    "mcp_connector": "cloudflare-api",
+    "oauth_authenticated": true,
+    "account_id": "09b4c01af10eee5fbece1093672824c3",
+    "worker": "aislemarker-alpha",
+    "settings_http_status": 200,
+    "secret_listing_http_status": 200,
+    "deployment_listing_http_status": 200,
+    "d1_listing_http_status": 200,
+    "binding_count": 0,
+    "secret_count": 0,
+    "d1_database_count": 0,
+    "active_version": "cc51ee61-7300-4ec3-920c-50fe05ae7a88",
+    "shell_token_http_status": 401,
+    "write_authorization_probed": false
+  },
+  "node": {
+    "system_version": "20.19.4",
+    "selected_version": "24.19.0",
+    "selected_executable": "/home/director/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "global_node_changed": false
+  },
+  "packages": {
+    "dependencies": {
+      "@modelcontextprotocol/client": "2.3.1",
+      "@modelcontextprotocol/server": "2.3.1",
+      "agents": "0.28.1",
+      "zod": "4.6.7"
+    },
+    "devDependencies": {
+      "@cloudflare/vitest-plugin": "1.4.4",
+      "esbuild": "0.28.2",
+      "typescript": "7.0.2",
+      "vitest": "5.0.5"
+    },
+    "transitive_wrangler_version": "4.151.1",
+    "npm_audit_reported_vulnerabilities": 0
+  },
+  "skills": {
+    "installed": [
+      "cloudflare",
+      "wrangler",
+      "workers-best-practices"
+    ],
+    "source": "https://github.com/cloudflare/skills",
+    "main_commit_observed": "86505e44f87d801aa1864a3c4109e9a8ae5c409f",
+    "existing_selected": [
+      "repo-contracts-and-boundaries",
+      "validation-harness-design"
+    ]
+  },
+  "local_probe": {
+    "command": "sh scripts/runtime-npm.sh run probe:toolchain",
+    "passed": 3,
+    "failed": 0,
+    "checks": [
+      "legacy Streamable HTTP initialize",
+      "MCP tools/list",
+      "MCP tools/call with real local D1 SQL"
+    ],
+    "report": "runtime-toolchain-probe-results.json",
+    "outbound_service": "local replacement returns HTTP 599; no external fetch allowed"
+  },
+  "provider_catalog_requests": 0,
+  "production_resources_created": 0,
+  "production_resources_modified": 0,
+  "plugin_uploaded": false
+}

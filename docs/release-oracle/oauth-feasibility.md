@@ -1,0 +1,15 @@
+# OAuth feasibility for public MCP
+
+## Observed facts
+
+The current runtime has no OAuth implementation or `@cloudflare/workers-oauth-provider` dependency. The installed Cloudflare MCP connector is an operator-side API tool, not an OAuth component for this Worker. Per the release scope, forged `openai/session` metadata cannot authorize workspace access; a private capability is required on each tool call.
+
+OpenAI’s current plugin authentication guide requires OAuth 2.1 for authenticated MCP tools. ChatGPT performs authorization-code + PKCE S256, sends the resulting bearer token on later MCP requests, and expects the resource to verify issuer, audience/resource, expiration, and scopes. It cannot send custom API keys or customer-provided mTLS credentials. [OpenAI authentication guide](https://developers.openai.com/plugins/build/auth)
+
+Cloudflare maintains [`@cloudflare/workers-oauth-provider`](https://github.com/cloudflare/workers-oauth-provider), a Worker OAuth 2.1/MCP provider. Its single-Worker `OAuthProvider` takes `apiRoute`, `apiHandler`, `defaultHandler`, `authorizeEndpoint`, `tokenEndpoint`, `scopesSupported`, `requiredScopes`, `resourceMetadata`, and `clientIdMetadataDocumentEnabled`. Bind KV as `OAUTH_KV`; CIMD additionally requires `global_fetch_strictly_public`. The library parses authorization requests with `env.OAUTH_PROVIDER.parseAuthRequest()`, handles PKCE and resource-bound token issuance/validation, and passes verified `ctx.auth` plus encrypted authorization `ctx.props` to the protected handler. `requiredScopes` is advertised; app code must enforce `ctx.auth.scope`. [Cloudflare README](https://github.com/cloudflare/workers-oauth-provider), [authorization/consent API](https://github.com/cloudflare/workers-oauth-provider/blob/main/docs/authorization-server.md), [KV storage](https://github.com/cloudflare/workers-oauth-provider/blob/main/storage-schema.md)
+
+## Minimum feasible design (recommendation)
+
+Use the combined `OAuthProvider` in the existing Worker, publish its protected-resource metadata, enable CIMD, and require one narrow scope such as `aislemarker:workspace`. In `/authorize`, call `parseAuthRequest`, display the client, requested scope, and redirect host, obtain explicit Allow/Deny, then call `completeAuthorization`. No external identity provider or personal information is necessary if the product accepts anonymous, user-approved access: generate an opaque random subject and workspace ID at approval; store only the opaque subject in visible grant `userId`/metadata and put `workspaceId` in encrypted `props`. Resolve workspace exclusively from validated `ctx.props`, never request metadata. This creates an anonymous capability, not a verified human identity; stable cross-reconnect ownership would require a persistent opaque browser subject or an identity provider.
+
+OAuth is therefore the minimum standards-compatible route for this public authenticated tool surface. A static header key is not a ChatGPT public-plugin alternative according to the current OpenAI guide. This is a feasibility recommendation, not implementation or a passed release gate.

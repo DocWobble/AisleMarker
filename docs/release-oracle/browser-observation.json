@@ -1,0 +1,28 @@
+{
+  "fixture_bundle_sha256": "cf1f97b536a680e238749fbf03d0ea0c9b0d51e249c19524183b5bd937e1eff9",
+  "fixture_url": "http://127.0.0.1:8789/amzn/FIXTURE_PUBLIC_0001",
+  "method": "Actual in-app browser reload and read-only DOM inspection",
+  "executed_marker": null,
+  "event_handler_attributes": [],
+  "image_urls": [
+    "http://127.0.0.1:8789/static/wordmark.svg",
+    "http://127.0.0.1:8789/static/horizon.svg"
+  ],
+  "hostile_markup_visible_as_literal_text": true,
+  "merchant_links": [
+    {
+      "href": "https://www.amazon.com/dp/B000000001?tag=testfixture-20",
+      "rel": "sponsored"
+    }
+  ],
+  "scripts": [
+    {
+      "inline": "",
+      "src": "/static/app.js"
+    }
+  ],
+  "merchant_links_clicked": false,
+  "scope": "Synthetic malicious saved snapshot, not deployed to production",
+  "source_commit": "1eeb7e7",
+  "observation_repeated_after_final_bundle_reload": true
+}

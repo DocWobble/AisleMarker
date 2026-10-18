@@ -1,0 +1,35 @@
+
+> aislemarker-runtime@0.0.0 test:core
+> vitest run --config vitest.core.config.ts
+
+
+ RUN  v5.0.5 /home/director/aislemarker/runtime
+
+ ❯ test/core.test.ts (38 tests | 1 failed) 4980ms
+   ❯ Anonymous runtime core — local test fixtures only (38)
+     × serves a stored public list through a new service instance without credentials or login 121ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/core.test.ts > Anonymous runtime core — local test fixtures only > serves a stored public list through a new service instance without credentials or login
+AssertionError: expected 'expired' to be 'active' // Object.is equality
+
+Expected: "active"
+Received: "expired"
+
+ ❯ test/core.test.ts:415:25
+    413|     const restarted = new CatalogCore(new CoreStore(db));
+    414|     const page = await restarted.publicList(p.url.split('/').at(-1)!);
+    415|     expect(page.status).toBe('active');
+       |                         ^
+    416|     expect(page.items[0]).toMatchObject({ asin: 'B000000001', amazonUr…
+    417|     expect(h.calls).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 37 passed (38)
+   Start at  03:46:36
+   Duration  6.09s (tests 92%, transform 6%, import 2%)
+

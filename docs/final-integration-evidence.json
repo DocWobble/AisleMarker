@@ -1,0 +1,71 @@
+{
+  "verified_at": "2026-10-17T05:29:38.733955+00:00",
+  "client": "schema-validated public MCP probe; not actual ChatGPT",
+  "provider_calls_requested": 0,
+  "cache_hits": 1,
+  "selected_count": 3,
+  "publication": {
+    "list_id": "891e8b8ed00d4a7f9090d67d3b04d00d",
+    "revision": 1,
+    "results_url": "https://aislemarker.xyz/amzn/XJokGeQhRs0C",
+    "label": "Integration test \u2014 sump pumps \u00b7 US 90042",
+    "item_count": 3,
+    "published_at": "2026-10-17T05:29:37.914Z",
+    "source_expires_at": "2026-10-17T06:05:18.018Z",
+    "expires_at": "2026-10-17T06:05:18.018Z",
+    "replaced_existing": false,
+    "affiliate_status": "configured",
+    "preview": [
+      {
+        "product_ref": "0b1324f0229b4100b434995470599f7c",
+        "title": "AgiiMan 3500GPH Pool Cover Pump, 1HP Submersible Sump Pump, Yellow",
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/7149ZFP2ctL._AC_UL320_.jpg",
+          "alt": "AgiiMan 3500GPH Pool Cover Pump, 1HP Submersible Sump Pump, Yellow",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        }
+      },
+      {
+        "product_ref": "6a357c0efd8a4113a112593f8def1bfc",
+        "title": "1.5HP Submersible Water Pump 5000 GPH with 25ft Hose Kit & 25ft Power Cord Thermoplastic Utility Pump Water Removal with Filter Net Sump Pump for Swimming Pool Garden Pond Hot Tubs Basement",
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/71IaNmbaELL._AC_UL320_.jpg",
+          "alt": "1.5HP Submersible Water Pump 5000 GPH with 25ft Hose Kit & 25ft Power Cord Thermoplastic Utility Pump Water Removal with Filter Net Sump Pump for Swimming Pool Garden Pond Hot Tubs Basement",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        }
+      },
+      {
+        "product_ref": "c626e195964e44cea5245713643732f0",
+        "title": "Superior Pump 92031 Cast Iron Submersible Sump Pump with Vertical Float Switch, plus 1-1/2-Inch Rubber Boot Check Valve, 1/3 HP, Kit",
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/81-vBq+V4zL._AC_UL320_.jpg",
+          "alt": "Superior Pump 92031 Cast Iron Submersible Sump Pump with Vertical Float Switch, plus 1-1/2-Inch Rubber Boot Check Valve, 1/3 HP, Kit",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        }
+      }
+    ],
+    "preview_truncated": false
+  },
+  "reload_statuses": [
+    200,
+    200
+  ],
+  "identical_reload": true,
+  "website_affiliate_anchor_count": 3,
+  "website_associate_tag": "aislemarker-20",
+  "disclosure_present": true,
+  "amazon_links_in_mcp": false,
+  "amazon_visits": 0,
+  "remaining": {
+    "workspace_remaining": 5,
+    "global_remaining": 5,
+    "resets_at": "2026-10-18T00:00:00.000Z"
+  },
+  "source_expiry_preserved": true,
+  "independent_d1_postcondition": {
+    "completed_provider_attempts": 5,
+    "persisted_publication_items": 3,
+    "slug": "XJokGeQhRs0C",
+    "read_only": true
+  }
+}

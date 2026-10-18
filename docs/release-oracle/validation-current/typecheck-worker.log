@@ -1,0 +1,4 @@
+
+> aislemarker-runtime@0.0.0 typecheck:worker
+> tsc --noEmit -p tsconfig.worker.json
+

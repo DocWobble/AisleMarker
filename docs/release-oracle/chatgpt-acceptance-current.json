@@ -1,0 +1,83 @@
+{
+  "observed_at": "2026-10-18T15:44:09.582Z",
+  "connection": "plugin_asdk_app_6ad4a8ff7a2881919bd64afac76c4d00",
+  "conversation": "https://chatgpt.com/c/6ad4e839-a0e4-83e8-9863-87839d00a4e8",
+  "provider_attempts_before": [
+    {
+      "state": "completed",
+      "attempts": 8
+    }
+  ],
+  "provider_attempts_after_two_searches": [
+    {
+      "state": "completed",
+      "attempts": 10
+    }
+  ],
+  "source_deadlines": [
+    {
+      "created_at": 1792338100473,
+      "expires_at": 1792424500473,
+      "parameters": {
+        "engine": "amazon",
+        "amazon_domain": "amazon.com",
+        "language": "en_US",
+        "shipping_location": "US",
+        "k": "silicone kitchen spatulas",
+        "page": 1,
+        "delivery_zip": "90042"
+      },
+      "ttl_ms": 86400000
+    },
+    {
+      "created_at": 1792338025024,
+      "expires_at": 1792424425024,
+      "parameters": {
+        "engine": "amazon",
+        "amazon_domain": "amazon.com",
+        "language": "en_US",
+        "shipping_location": "US",
+        "k": "stainless steel kitchen tongs",
+        "page": 1,
+        "delivery_zip": "90042"
+      },
+      "ttl_ms": 86400000
+    }
+  ],
+  "private_state_counts_after_searches": [
+    {
+      "version": 4,
+      "batch_count": 2,
+      "draft_count": 20,
+      "has_publication": 0
+    }
+  ],
+  "authorized_cumulative_ceiling": 20,
+  "paid_attempt_delta": 2,
+  "publication_verification": {
+    "original_url": "https://aislemarker.xyz/amzn/9WLprAbCA-IZ",
+    "original_asins": [
+      "B0B1TL2QN8",
+      "B0749KYFXX"
+    ],
+    "new_url": "https://aislemarker.xyz/amzn/YFOXT4WevC_A",
+    "new_asins": [
+      "B0749KYFXX"
+    ],
+    "old_body_hash_identical_after_edit_and_republish": true,
+    "expires_at_ms": 1792424414468,
+    "source_deadline_unchanged_between_publications": true,
+    "next_turn_cached_state_recovery_observed": true,
+    "provider_attempts_after_edits_publications_and_reread": 10
+  },
+  "manual_merchant_click": {
+    "status": "owner_confirmed",
+    "statement": "Both links work, both prices and listings are correct; the list reads “specs not available” for both",
+    "independent_agent_click": false
+  },
+  "specifications": {
+    "status": "missing_in_returned_catalog_data",
+    "fabricated": false,
+    "paid_detail_calls": 0
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "observed_at": "2026-10-18T16:07:15Z",
+  "plugin": {
+    "display_name": "AisleMarker Release",
+    "scope": "USER",
+    "discoverability": "PRIVATE",
+    "version": "1.0.1",
+    "current_release_id": "pluginrel_6ad4ee7876a88191bcece60fa3c8e212",
+    "backend_plugin_id": "[redacted]"
+  },
+  "readback": {
+    "listed_file_count": 15,
+    "read_file_count": 15,
+    "missing_paths": [],
+    "size_limited_paths": []
+  },
+  "preservation": {
+    "manifest_version_before": "1.0.0",
+    "manifest_version_after": "1.0.1",
+    "manifest_nonversion_fields_unchanged": true,
+    "interface_fields_unchanged": [
+      "capabilities",
+      "category",
+      "defaultPrompt",
+      "developerName",
+      "displayName",
+      "longDescription",
+      "shortDescription"
+    ],
+    "app_reference_unchanged": "./.app.json",
+    "app_configuration_semantically_unchanged": true,
+    "app_configuration_byte_size_before_inventory": 127,
+    "app_configuration_byte_size_after_readback": 128,
+    "app_configuration_serialization_note": "The app binding JSON parses to the same object; observed byte size increased by one. No app identifier is included in this sanitized report."
+  },
+  "skill_files": {
+    "count": 13,
+    "all_sha256_match_repository": true,
+    "files": [
+      {
+        "path": "skills/aislemarker-shopping/SKILL.md",
+        "sha256": "e78abcf9880ba3744a36a68dd4848edb7c47ed1f206063ee947a1e025003cdb5"
+      },
+      {
+        "path": "skills/aislemarker-shopping/references/commands.md",
+        "sha256": "966e307ca07167567e66fbb214f92103f225248639d1ce1efa5df7d4baacda13"
+      },
+      {
+        "path": "skills/aislemarker-shopping/references/commands/edit_list.md",
+        "sha256": "2f1c4417cb463459f9bfeb6bb2626d0c1991c7565a1047a5302ff9b9914c9507"
+      },
+      {
+        "path": "skills/aislemarker-shopping/references/commands/edit_list.output.schema.json",
+        "sha256": "d7b295a58a7c22866b1ce54a5c4aacce176f53da2f882700e17bfff053a651bd"
+      },
+      {
+        "path": "skills/aislemarker-shopping/references/commands/get_list_state.md",
+        "sha256": "7e00fc536e2e6aea4c658cb775b68a707daeec8c474314fa900c55375b40b7f6"
+      },
+      {
+        "path": "skills/aislemarker-shopping/references/commands/get_list_state.output.schema.json",
+        "sha256": "cb17e277ed90896ac5745d2159a98ec755c827232eff91f624fe50efdfa6730d"
+      },
+      {
+        "path": "skills/aislemarker-shopping/references/commands/open_workspace.md",
+        "sha256": "2b4beea5268e40db82c9dc3c6161af37e92b31377d7994b2df6b0509ac4b7ead"
+      },
+      {
+        "path": "skills/aislemarker-shopping/references/commands/open_workspace.output.schema.json",
+        "sha256": "c7d20147ad6c756a43e9a5ae2dce6441bdc8489afa375b6c002c90c3e00ffe6a"
+      },
+      {
+        "path": "skills/aislemarker-shopping/references/commands/publish_list.md",
+        "sha256": "d3d75664e25065e740acf362bfd50605f011e0026fb5ae448b394d3bcd170b1b"
+      },
+      {
+        "path": "skills/aislemarker-shopping/references/commands/publish_list.output.schema.json",
+        "sha256": "5b933cc9707759e2bb375fd7acd3368dbd3e63f3dcef638ec9a64ef37afa0671"
+      },
+      {
+        "path": "skills/aislemarker-shopping/references/commands/search_products.md",
+        "sha256": "a766b50865db5c794f946ac09422be430623e2652f71bbe71b48a8604789f04b"
+      },
+      {
+        "path": "skills/aislemarker-shopping/references/commands/search_products.output.schema.json",
+        "sha256": "bc314f0fcf69429938758d85aee8bac7501111c81c10391f66c665efbeeb76e8"
+      },
+      {
+        "path": "skills/aislemarker-shopping/references/options.md",
+        "sha256": "d662426de5f8bc1139579f9bc324952cb7bafae79fc5406251b104120aa82b79"
+      }
+    ]
+  },
+  "prepared_archive": {
+    "path": "/tmp/aislemarker-private-update-plugin_asdk_app_6ad4a8ff7a2881919bd64afac76c4d00-1.0.1.zip",
+    "sha256": "815973f9db61b713ef0d4c6e9aeed87a454b7e89784bd4e90579201a52f8d1de",
+    "uploaded_archive_matches_skill_files": true
+  },
+  "limitations": [
+    "Readback verifies saved plugin source, not runtime behavior in ChatGPT.",
+    "No public portal upload, submission, or portal scan result is claimed."
+  ]
+}

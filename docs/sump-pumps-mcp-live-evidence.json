@@ -1,0 +1,2453 @@
+{
+  "checked_at": "2026-10-17T05:06:11.909887+00:00",
+  "transport": "public Streamable HTTP MCP",
+  "client": "schema-validated plugin-shaped probe; not actual ChatGPT client",
+  "server": {
+    "name": "AisleMarker",
+    "version": "2.0.0"
+  },
+  "tool": "search_products",
+  "arguments": {
+    "contract_version": "2.0.0",
+    "client_request_id": "18f54d426ea9407cbce9492adb96f1da",
+    "expected_draft_version": 0,
+    "queries": [
+      {
+        "query_id": "2712b52167a040058414aecaeb912e29",
+        "query": "sump pumps",
+        "marketplace": "US",
+        "sort": "rating_desc",
+        "prime_only": true,
+        "delivery_zip": "90042",
+        "exclude_sponsored": true,
+        "pages": 1,
+        "max_results": 30
+      }
+    ],
+    "max_upstream_calls": 0,
+    "draft_mode": "replace"
+  },
+  "schema_validated": true,
+  "result": {
+    "contract_version": "2.0.0",
+    "request_id": "18f54d426ea9407cbce9492adb96f1da",
+    "data_mode": "live",
+    "accounting": {
+      "reserved_calls": 0,
+      "dispatched_calls": 0,
+      "confirmed_consumed_calls": 0,
+      "possibly_consumed_calls": 0,
+      "confirmed_free_calls": 0,
+      "cache_hits": 1,
+      "coalesced_calls": 0,
+      "quota_remaining": {
+        "workspace_remaining": 5,
+        "global_remaining": 5,
+        "resets_at": "2026-10-18T00:00:00.000Z"
+      }
+    },
+    "status": "success",
+    "workspace": {
+      "workspace_id": "39acd41f8d844a74b61623e824160c5a",
+      "created_at": "2026-10-17T05:06:11.306Z",
+      "expires_at": "2026-10-18T05:06:11.306Z",
+      "draft_version": 2,
+      "draft_product_refs": [
+        "e5f9e11ce25140ffa3a2fd411a960f09",
+        "6fa63b5a6fe9400786b26decea727df8",
+        "ae3838fabe8a45239805df2e1888dfd6",
+        "fbb74ee175e04f7c81d67d9a59c16fd9",
+        "6c49d829ba6642ca8877d685eab8b221",
+        "b89afb43896d4059bf9df606b255cc02",
+        "6bb82c208a09437f8ebaa28eec408fcc",
+        "3ea20edcb20f4bd8814e0e6966aec539",
+        "0cae990c88524083989254d874f02104",
+        "3eb53781346b4a258dafa75101cf4eaa",
+        "83694d732b0c47569f29f5c740c7ad2d",
+        "f360db35bee84ca1a041e17b3939c3fe",
+        "7d696c22be48427a96637fdb11263f1a",
+        "bfe734b531b04279b410c8595d97df86",
+        "a89af30e6bdb4b3992e4a05c42e12177",
+        "459c1332f92f4bc9974f2c5a8e342e9d",
+        "96a2521e1078448181193de7dc7e480b",
+        "3afff2056df040918a260fd78d5782c3",
+        "f21493a386cb44718499898c26824b5c",
+        "e4a79303401f4b83ba5eb84c1928ef58",
+        "bcca4afcf38e4be3af63945e4b29622a",
+        "e471ae548dae4d2f87a899537e2cf2e3",
+        "9078e0af280b4247a4f078c2ea02b70f",
+        "abc39834976c4311b44838e8a42d28e7",
+        "1c28d73fd20d4d14927b36106cbd50e7",
+        "ace3fd026d8a4b7fa1e2b7bd942d4b66",
+        "38b28d5665c844bcb1ffb22c9bd4027f",
+        "10c7f8e12fc14eacb533e5b5f8c20404",
+        "dc9f6eadb7f84d248e02db1017a5c1a1",
+        "f8daab800e404c239683a4a5c353396e"
+      ],
+      "label": "sump pumps",
+      "latest_search_batch_id": "aa0ff3256e934c17b8519522402f2049",
+      "active_list_id": null,
+      "replacement_warning": null
+    },
+    "search_batch_id": "aa0ff3256e934c17b8519522402f2049",
+    "results": [
+      {
+        "query_id": "2712b52167a040058414aecaeb912e29",
+        "status": "success",
+        "product_refs": [
+          "e5f9e11ce25140ffa3a2fd411a960f09",
+          "6fa63b5a6fe9400786b26decea727df8",
+          "ae3838fabe8a45239805df2e1888dfd6",
+          "fbb74ee175e04f7c81d67d9a59c16fd9",
+          "6c49d829ba6642ca8877d685eab8b221",
+          "b89afb43896d4059bf9df606b255cc02",
+          "6bb82c208a09437f8ebaa28eec408fcc",
+          "3ea20edcb20f4bd8814e0e6966aec539",
+          "0cae990c88524083989254d874f02104",
+          "3eb53781346b4a258dafa75101cf4eaa",
+          "83694d732b0c47569f29f5c740c7ad2d",
+          "f360db35bee84ca1a041e17b3939c3fe",
+          "7d696c22be48427a96637fdb11263f1a",
+          "bfe734b531b04279b410c8595d97df86",
+          "a89af30e6bdb4b3992e4a05c42e12177",
+          "459c1332f92f4bc9974f2c5a8e342e9d",
+          "96a2521e1078448181193de7dc7e480b",
+          "3afff2056df040918a260fd78d5782c3",
+          "f21493a386cb44718499898c26824b5c",
+          "e4a79303401f4b83ba5eb84c1928ef58",
+          "bcca4afcf38e4be3af63945e4b29622a",
+          "e471ae548dae4d2f87a899537e2cf2e3",
+          "9078e0af280b4247a4f078c2ea02b70f",
+          "abc39834976c4311b44838e8a42d28e7",
+          "1c28d73fd20d4d14927b36106cbd50e7",
+          "ace3fd026d8a4b7fa1e2b7bd942d4b66",
+          "38b28d5665c844bcb1ffb22c9bd4027f",
+          "10c7f8e12fc14eacb533e5b5f8c20404",
+          "dc9f6eadb7f84d248e02db1017a5c1a1",
+          "f8daab800e404c239683a4a5c353396e"
+        ],
+        "pages_requested": 1,
+        "pages_completed": 1,
+        "coverage": [
+          {
+            "criterion": "query",
+            "enforcement": "provider",
+            "unknown_count": 0,
+            "excluded_count": 0,
+            "note": "Explicit requested pages only; results cover the retrieved subset."
+          },
+          {
+            "criterion": "prime",
+            "enforcement": "both",
+            "unknown_count": 0,
+            "excluded_count": 0,
+            "note": "Applied only within the explicitly retrieved subset; excluded counts are not independently available."
+          },
+          {
+            "criterion": "delivery",
+            "enforcement": "provider",
+            "unknown_count": 0,
+            "excluded_count": 0,
+            "note": "Applied only within the explicitly retrieved subset; excluded counts are not independently available."
+          },
+          {
+            "criterion": "sort",
+            "enforcement": "both",
+            "unknown_count": 0,
+            "excluded_count": 0,
+            "note": "Applied only within the explicitly retrieved subset; excluded counts are not independently available."
+          },
+          {
+            "criterion": "sponsored",
+            "enforcement": "local",
+            "unknown_count": 30,
+            "excluded_count": 0,
+            "note": "Known ads removed; unknown sponsorship follows the explicit policy."
+          }
+        ]
+      }
+    ],
+    "products": [
+      {
+        "product_ref": "e5f9e11ce25140ffa3a2fd411a960f09",
+        "asin": "B0HJ4MW1NY",
+        "marketplace": "US",
+        "title": "AgiiMan 3500GPH Pool Cover Pump, 1HP Submersible Sump Pump, Yellow",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 45.99,
+        "currency": "USD",
+        "rating": 5,
+        "review_count": 24,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/7149ZFP2ctL._AC_UL320_.jpg",
+          "alt": "AgiiMan 3500GPH Pool Cover Pump, 1HP Submersible Sump Pump, Yellow",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "6fa63b5a6fe9400786b26decea727df8",
+        "asin": "B0H3F43193",
+        "marketplace": "US",
+        "title": "1.5HP Submersible Water Pump 5000 GPH with 25ft Hose Kit & 25ft Power Cord Thermoplastic Utility Pump Water Removal with Filter Net Sump Pump for Swimming Pool Garden Pond Hot Tubs Basement",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 79.99,
+        "currency": "USD",
+        "rating": 5,
+        "review_count": 15,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/71IaNmbaELL._AC_UL320_.jpg",
+          "alt": "1.5HP Submersible Water Pump 5000 GPH with 25ft Hose Kit & 25ft Power Cord Thermoplastic Utility Pump Water Removal with Filter Net Sump Pump for Swimming Pool Garden Pond Hot Tubs Basement",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "ae3838fabe8a45239805df2e1888dfd6",
+        "asin": "B0FKD5W3H8",
+        "marketplace": "US",
+        "title": "Superior Pump 92031 Cast Iron Submersible Sump Pump with Vertical Float Switch, plus 1-1/2-Inch Rubber Boot Check Valve, 1/3 HP, Kit",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 169.99,
+        "currency": "USD",
+        "rating": 5,
+        "review_count": 12,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/81-vBq+V4zL._AC_UL320_.jpg",
+          "alt": "Superior Pump 92031 Cast Iron Submersible Sump Pump with Vertical Float Switch, plus 1-1/2-Inch Rubber Boot Check Valve, 1/3 HP, Kit",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "fbb74ee175e04f7c81d67d9a59c16fd9",
+        "asin": "B0H39DN6QV",
+        "marketplace": "US",
+        "title": "Green Expert 1.5HP Submersible Sump Pump, 6000 GPH, Tethered Float Switch",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 109.99,
+        "currency": "USD",
+        "rating": 4.9,
+        "review_count": 27,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/71gQVbWgHtL._AC_UL320_.jpg",
+          "alt": "Green Expert 1.5HP Submersible Sump Pump, 6000 GPH, Tethered Float Switch",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "6c49d829ba6642ca8877d685eab8b221",
+        "asin": "B0HKH3JD5B",
+        "marketplace": "US",
+        "title": "1.6HP Submersible Water Draining Sump Pump, 7500GPH High Flow",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 69.99,
+        "currency": "USD",
+        "rating": 4.9,
+        "review_count": 22,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/61CuJmsYRVL._AC_UL320_.jpg",
+          "alt": "1.6HP Submersible Water Draining Sump Pump, 7500GPH High Flow",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "b89afb43896d4059bf9df606b255cc02",
+        "asin": "B0FKCXCHKJ",
+        "marketplace": "US",
+        "title": "Superior Pump 92057 1/2 HP Thermoplastic Submersible Sump Pump with Vertical Float Switch, plus 1-1/2-Inch Rubber Boot Check Valve",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 159.99,
+        "currency": "USD",
+        "rating": 4.9,
+        "review_count": 22,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/71VV3LH15LL._AC_UL320_.jpg",
+          "alt": "Superior Pump 92057 1/2 HP Thermoplastic Submersible Sump Pump with Vertical Float Switch, plus 1-1/2-Inch Rubber Boot Check Valve",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "6bb82c208a09437f8ebaa28eec408fcc",
+        "asin": "B00C6XTKM8",
+        "marketplace": "US",
+        "title": "Zoeller - Mighty Mate M53 Sump Pump - 3/10 HP - Cast Iron -115V",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 224.25,
+        "currency": "USD",
+        "rating": 4.8,
+        "review_count": 123,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/71Dmc7ioBNL._AC_UL320_.jpg",
+          "alt": "Zoeller - Mighty Mate M53 Sump Pump - 3/10 HP - Cast Iron -115V",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "3ea20edcb20f4bd8814e0e6966aec539",
+        "asin": "B0FRQSZNDD",
+        "marketplace": "US",
+        "title": "FOTING 1/2 HP Rain Barrel Pump, 1111GPH 34FT Sump Pump Submersible with Float Switch, Water Pump for Pool Draining",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 69.99,
+        "currency": "USD",
+        "rating": 4.8,
+        "review_count": 22,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Mon, Oct 19,Or Non-members get FREE delivery Fri, Oct 23",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/51hznbILSfL._AC_UL320_.jpg",
+          "alt": "FOTING 1/2 HP Rain Barrel Pump, 1111GPH 34FT Sump Pump Submersible with Float Switch, Water Pump for Pool Draining",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "0cae990c88524083989254d874f02104",
+        "asin": "B001X5Y0KM",
+        "marketplace": "US",
+        "title": "Zoeller BN98 Effluent Pump - \u00bd HP - Nonautomatic -115V",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 372.75,
+        "currency": "USD",
+        "rating": 4.8,
+        "review_count": 19,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Thu, Oct 22",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/71C8CQ5LkTL._AC_UL320_.jpg",
+          "alt": "Zoeller BN98 Effluent Pump - \u00bd HP - Nonautomatic -115V",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "3eb53781346b4a258dafa75101cf4eaa",
+        "asin": "B0002YVQA2",
+        "marketplace": "US",
+        "title": "WAYNE CDU790 1/3 HP Submersible Water Pump, Heavy Duty Basement Sump Pump",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 137.08,
+        "currency": "USD",
+        "rating": 4.7,
+        "review_count": 2300,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/61pJjqfsRrL._AC_UL320_.jpg",
+          "alt": "WAYNE CDU790 1/3 HP Submersible Water Pump, Heavy Duty Basement Sump Pump",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "83694d732b0c47569f29f5c740c7ad2d",
+        "asin": "B0GFVCTHK2",
+        "marketplace": "US",
+        "title": "LEO 1/3HP Sump Pump Submersible 2510GPH Clean/Dirty Water Pump",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 109.99,
+        "currency": "USD",
+        "rating": 4.7,
+        "review_count": 40,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/71Fs+u8Fi-L._AC_UL320_.jpg",
+          "alt": "LEO 1/3HP Sump Pump Submersible 2510GPH Clean/Dirty Water Pump",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "f360db35bee84ca1a041e17b3939c3fe",
+        "asin": "B009NX9WHW",
+        "marketplace": "US",
+        "title": "Liberty Pumps CSP-257 1/3 HP Cast Iron Crawl Space Sump Pump Kit, NA",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 405,
+        "currency": "USD",
+        "rating": 4.7,
+        "review_count": 36,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Mon, Oct 19,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/61YuxH4oDGL._AC_UL320_.jpg",
+          "alt": "Liberty Pumps CSP-257 1/3 HP Cast Iron Crawl Space Sump Pump Kit, NA",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "7d696c22be48427a96637fdb11263f1a",
+        "asin": "B013F3732G",
+        "marketplace": "US",
+        "title": "Jackel Pre-Plumbed Laundry/Sink Tray System with 1/4 HP Sump Pump",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 259.99,
+        "currency": "USD",
+        "rating": 4.7,
+        "review_count": 36,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Thu, Oct 22",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/61zoY978L3L._AC_UL320_.jpg",
+          "alt": "Jackel Pre-Plumbed Laundry/Sink Tray System with 1/4 HP Sump Pump",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "bfe734b531b04279b410c8595d97df86",
+        "asin": "B0062FTMV0",
+        "marketplace": "US",
+        "title": "WAYNE CDU1000 1 HP Submersible Sump Pump \u2013 Cast Iron & Stainless Steel, Integrated Vertical Float Switch, 6,100 GPH, 5-Year Warranty, Assembled in USA",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 254.99,
+        "currency": "USD",
+        "rating": 4.6,
+        "review_count": 1100,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/71zo3bP+E4L._AC_UL320_.jpg",
+          "alt": "WAYNE CDU1000 1 HP Submersible Sump Pump \u2013 Cast Iron & Stainless Steel, Integrated Vertical Float Switch, 6,100 GPH, 5-Year Warranty, Assembled in USA",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "a89af30e6bdb4b3992e4a05c42e12177",
+        "asin": "B00NDG51Q6",
+        "marketplace": "US",
+        "title": "Superior Pump 92005 25' Tethered Float Switch for Sump and Sewage Pump , Black",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 47.99,
+        "currency": "USD",
+        "rating": 4.6,
+        "review_count": 874,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/81f8DcU+N7L._AC_UL320_.jpg",
+          "alt": "Superior Pump 92005 25' Tethered Float Switch for Sump and Sewage Pump , Black",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "459c1332f92f4bc9974f2c5a8e342e9d",
+        "asin": "B001PTT5JM",
+        "marketplace": "US",
+        "title": "Liberty Pumps 257 pump, gray, 1-1/2\"",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 208.69,
+        "currency": "USD",
+        "rating": 4.6,
+        "review_count": 687,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/61mNZjhjsHL._AC_UL320_.jpg",
+          "alt": "Liberty Pumps 257 pump, gray, 1-1/2\"",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "96a2521e1078448181193de7dc7e480b",
+        "asin": "B001DEOFG2",
+        "marketplace": "US",
+        "title": "Liberty Pumps 237 1/3 HP Submersible Sump Pump",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 188.95,
+        "currency": "USD",
+        "rating": 4.6,
+        "review_count": 349,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Mon, Oct 19,Or Non-members get FREE delivery Fri, Oct 23",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/616RlaNVTfL._AC_UL320_.jpg",
+          "alt": "Liberty Pumps 237 1/3 HP Submersible Sump Pump",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "3afff2056df040918a260fd78d5782c3",
+        "asin": "B0BRCX97HR",
+        "marketplace": "US",
+        "title": "Lanchez Sump Pump, 1/2 HP 2450GPH Submersible Water Pump, Utility Pump Thermoplastic Portable Electric Transfer Pump for Hot Tub Swimming Pool Basement Garden Pond Tubs Draining with 10FT Cord",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 55.99,
+        "currency": "USD",
+        "rating": 4.6,
+        "review_count": 342,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/711UlS6CRXL._AC_UL320_.jpg",
+          "alt": "Lanchez Sump Pump, 1/2 HP 2450GPH Submersible Water Pump, Utility Pump Thermoplastic Portable Electric Transfer Pump for Hot Tub Swimming Pool Basement Garden Pond Tubs Draining with 10FT Cord",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "f21493a386cb44718499898c26824b5c",
+        "asin": "B0752TKTNF",
+        "marketplace": "US",
+        "title": "PumpSpy Dual Pump Install Kit - Double Sump Pump Connection, Basement Water Pump Backup Y-Connector - Sump Pump Submersible Backup Connector To Single Discharge Line - Dual Pump System To 1-1/2\" Line",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 49,
+        "currency": "USD",
+        "rating": 4.6,
+        "review_count": 301,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Mon, Oct 19,Or Non-members get FREE delivery Thu, Oct 22",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/61dvYjPlPKL._AC_UL320_.jpg",
+          "alt": "PumpSpy Dual Pump Install Kit - Double Sump Pump Connection, Basement Water Pump Backup Y-Connector - Sump Pump Submersible Backup Connector To Single Discharge Line - Dual Pump System To 1-1/2\" Line",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "e4a79303401f4b83ba5eb84c1928ef58",
+        "asin": "B0CRH344VN",
+        "marketplace": "US",
+        "title": "Rainbro 1/2 HP Thermoplastic Submersible Sump Pump With Vertical Float Switch, Utility Pump, Model# PSU051V",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 89.99,
+        "currency": "USD",
+        "rating": 4.6,
+        "review_count": 256,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/51HMItMgpIL._AC_UL320_.jpg",
+          "alt": "Rainbro 1/2 HP Thermoplastic Submersible Sump Pump With Vertical Float Switch, Utility Pump, Model# PSU051V",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "bcca4afcf38e4be3af63945e4b29622a",
+        "asin": "B005X54JUO",
+        "marketplace": "US",
+        "title": "Red Lion RL-SC50T, 115V, 1/2 HP, Automatic Sump/Light Effluent Pump",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 194.37,
+        "currency": "USD",
+        "rating": 4.6,
+        "review_count": 253,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Thu, Oct 22",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/71fVi25-EnL._AC_UL320_.jpg",
+          "alt": "Red Lion RL-SC50T, 115V, 1/2 HP, Automatic Sump/Light Effluent Pump",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "e471ae548dae4d2f87a899537e2cf2e3",
+        "asin": "B00C6XTNNY",
+        "marketplace": "US",
+        "title": "Zoeller M98 Flow-Mate Sump Pump - 1/2 HP - Cast Iron - LED Power Plug",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 349.5,
+        "currency": "USD",
+        "rating": 4.6,
+        "review_count": 170,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Thu, Oct 22",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/71D9X3uLpXL._AC_UL320_.jpg",
+          "alt": "Zoeller M98 Flow-Mate Sump Pump - 1/2 HP - Cast Iron - LED Power Plug",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "9078e0af280b4247a4f078c2ea02b70f",
+        "asin": "B0F21Z8KCL",
+        "marketplace": "US",
+        "title": "Cordless Stick Water Transfer Pump Compatible with Dewalt 20V MAX Battery(NO Battery)720GPH,32FT Head, Portable Utility Sump Pump Kit with 3/4\" Outlet for Pool/Garden/Pond/RV/Boat Draining",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 69.99,
+        "currency": "USD",
+        "rating": 4.6,
+        "review_count": 88,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Mon, Oct 19,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/61+KcUNxsVL._AC_UL320_.jpg",
+          "alt": "Cordless Stick Water Transfer Pump Compatible with Dewalt 20V MAX Battery(NO Battery)720GPH,32FT Head, Portable Utility Sump Pump Kit with 3/4\" Outlet for Pool/Garden/Pond/RV/Boat Draining",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "abc39834976c4311b44838e8a42d28e7",
+        "asin": "B0FD38DDWJ",
+        "marketplace": "US",
+        "title": "Tankless Water Heater Flushing Kit Includes 1/3HP Stainless Steel Sump Pump with Two Adapters & 3 Gallons Pail with Bucket Lid Opener & Two 1/2\u201d Dia X 6\u2019 Hoses with Washers",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 89.99,
+        "currency": "USD",
+        "rating": 4.6,
+        "review_count": 54,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/71Uea8goAeL._AC_UL320_.jpg",
+          "alt": "Tankless Water Heater Flushing Kit Includes 1/3HP Stainless Steel Sump Pump with Two Adapters & 3 Gallons Pail with Bucket Lid Opener & Two 1/2\u201d Dia X 6\u2019 Hoses with Washers",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "1c28d73fd20d4d14927b36106cbd50e7",
+        "asin": "B0013H94MO",
+        "marketplace": "US",
+        "title": "SumpJet\u00ae Water Powered Backup Emergency Sump Pump",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 240.99,
+        "currency": "USD",
+        "rating": 4.5,
+        "review_count": 1300,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/41qkggnQ4JL._AC_UL320_.jpg",
+          "alt": "SumpJet\u00ae Water Powered Backup Emergency Sump Pump",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "ace3fd026d8a4b7fa1e2b7bd942d4b66",
+        "asin": "B07H4S6X9N",
+        "marketplace": "US",
+        "title": "Wayne Preassembled Primary & Battery Backup Sump Pump Combo System",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 549.99,
+        "currency": "USD",
+        "rating": 4.5,
+        "review_count": 1100,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/81Vv0QgG2bL._AC_UL320_.jpg",
+          "alt": "Wayne Preassembled Primary & Battery Backup Sump Pump Combo System",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "38b28d5665c844bcb1ffb22c9bd4027f",
+        "asin": "B000RHXGCU",
+        "marketplace": "US",
+        "title": "Zoeller M57 Mighty-Mate Submersible Sump Pump - 3/10 HP Cast Iron -115V",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 251.25,
+        "currency": "USD",
+        "rating": 4.5,
+        "review_count": 890,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Thu, Oct 22",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/71baU5xwY3L._AC_UL320_.jpg",
+          "alt": "Zoeller M57 Mighty-Mate Submersible Sump Pump - 3/10 HP Cast Iron -115V",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "10c7f8e12fc14eacb533e5b5f8c20404",
+        "asin": "B00303LJ9K",
+        "marketplace": "US",
+        "title": "Superior Pump 92572 1/2 HP Thermoplastic Submersible Sump Pump with Vertical Float Switch",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 129.99,
+        "currency": "USD",
+        "rating": 4.5,
+        "review_count": 674,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/61wb2dmy2QL._AC_UL320_.jpg",
+          "alt": "Superior Pump 92572 1/2 HP Thermoplastic Submersible Sump Pump with Vertical Float Switch",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "dc9f6eadb7f84d248e02db1017a5c1a1",
+        "asin": "B00296QCJ6",
+        "marketplace": "US",
+        "title": "Simer 2925B Sump/Laundry Sink Pump",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 256.26,
+        "currency": "USD",
+        "rating": 4.5,
+        "review_count": 681,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Wed, Oct 21",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/71OjMbtsJJL._AC_UL320_.jpg",
+          "alt": "Simer 2925B Sump/Laundry Sink Pump",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      },
+      {
+        "product_ref": "f8daab800e404c239683a4a5c353396e",
+        "asin": "B0B61BTZ6R",
+        "marketplace": "US",
+        "title": "Acquaer 1/2HP Submersible Sump Pump 4060GPH Clean/Dirty Water Pump",
+        "brand": null,
+        "description": null,
+        "attributes": [],
+        "price": 95.99,
+        "currency": "USD",
+        "rating": 4.5,
+        "review_count": 236,
+        "reviews": [],
+        "prime": true,
+        "delivery": "Join Prime to get FREE delivery Sun, Oct 18,Or Non-members get FREE delivery Thu, Oct 22",
+        "sponsored": null,
+        "thumbnail": {
+          "url": "https://m.media-amazon.com/images/I/71IS1l-QwoL._AC_UL320_.jpg",
+          "alt": "Acquaer 1/2HP Submersible Sump Pump 4060GPH Clean/Dirty Water Pump",
+          "expires_at": "2026-10-17T06:05:18.018Z"
+        },
+        "source": "serpapi",
+        "retrieved_at": "2026-10-17T05:05:18.018Z",
+        "expires_at": "2026-10-17T06:05:18.018Z",
+        "freshness": [
+          {
+            "field": "identity",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "description",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "attributes",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "offers",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "rating",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "reviews",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "images",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          },
+          {
+            "field": "delivery",
+            "retrieved_at": "2026-10-17T05:05:18.018Z",
+            "expires_at": "2026-10-17T06:05:18.018Z"
+          }
+        ],
+        "detail_fields": [],
+        "match_reasons": [
+          "Returned by the catalog provider."
+        ],
+        "unverified_requirements": [
+          "Sponsorship status unverified",
+          "Prime eligibility inferred from explicit product delivery offer; membership required"
+        ]
+      }
+    ],
+    "expires_at": "2026-10-17T06:05:18.018Z"
+  },
+  "is_error": false,
+  "state_check": {
+    "status": "success",
+    "same_workspace": true,
+    "product_count": 30,
+    "accounting": {
+      "reserved_calls": 0,
+      "dispatched_calls": 0,
+      "confirmed_consumed_calls": 0,
+      "possibly_consumed_calls": 0,
+      "confirmed_free_calls": 0,
+      "cache_hits": 0,
+      "coalesced_calls": 0,
+      "quota_remaining": {
+        "workspace_remaining": 5,
+        "global_remaining": 5,
+        "resets_at": "2026-10-18T00:00:00.000Z"
+      }
+    }
+  },
+  "verified_assertions": {
+    "products": 30,
+    "rating_descending": true,
+    "all_have_explicit_prime_delivery_offer": true,
+    "deduplicated": true,
+    "cache_replay_no_provider_calls": true,
+    "total_testing_attempts_including_two_historical": 5,
+    "authorized_total_limit": 10
+  }
+}

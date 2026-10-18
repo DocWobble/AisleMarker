@@ -1,0 +1,21 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "search_id": {
+      "pattern": "^[A-Za-z0-9_-]{12}$",
+      "title": "Search Id",
+      "type": "string"
+    },
+    "asin": {
+      "pattern": "^[A-Z0-9]{10}$",
+      "title": "Asin",
+      "type": "string"
+    }
+  },
+  "required": [
+    "search_id",
+    "asin"
+  ],
+  "title": "ClickEvent",
+  "type": "object"
+}

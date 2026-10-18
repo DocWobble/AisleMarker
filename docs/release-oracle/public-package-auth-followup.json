@@ -1,0 +1,46 @@
+{
+  "observed_at": "2026-10-18T16:14:12Z",
+  "package_changes": {
+    "plugin_manifest": {
+      "category": "Other",
+      "category_source": "Owner-directed fallback to the category already observed in the private submission UI; Shopping was not found in current official docs as a supported category title.",
+      "logo": "./assets/logo.png",
+      "composerIcon": "./assets/composer.png",
+      "referenced_files_exist": true
+    },
+    "mcp_server_auth": {
+      "type": "oauth",
+      "client": { "mode": "dcr" },
+      "baseScopes": ["aislemarker:workspace"],
+      "registration_url_override": "omitted; official packaging docs say omit when discovery supplies it",
+      "static_secret": false,
+      "actual_mcp_json_schema_annotation": "removed because declared generic MCP schema rejects OpenAI's documented per-server extension"
+    }
+  },
+  "validation": {
+    "plugin_base_schema": {
+      "schema_url": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+      "schema_sha256": "0a4aad95ce337878ad38802ebf0daa3fde76abe3f65400c86bcbb1ec0b3ab883",
+      "errors": 0
+    },
+    "generic_mcp_projection_only": {
+      "schema_url": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+      "schema_sha256": "6539175bfcdf43085855183e86da40ea94b166547a72b47ae9a0a390516d3acb",
+      "projection_operations": [
+        "Added the schema's canonical $schema value to a temporary in-memory projection.",
+        "Removed only mcpServers.aislemarker.extensions for validation against the generic base schema."
+      ],
+      "projection_errors": 0,
+      "actual_extended_mcp_validated_against_generic_schema": false
+    },
+    "oauth_shape_and_scope": {
+      "official_docs": "https://developers.openai.com/plugins/build/plugins",
+      "shape_matches_documented_dcr_example_and_auth_field_reference": true,
+      "scope_matches_runtime_src_worker_oauth_ts_WORKSPACE_SCOPE": true,
+      "runtime_test_evidence": "runtime/worker-tests/oauth-oracle.test.ts covers PKCE S256, DCR registration and advertised workspace scope; this is local test evidence, not current intended-host acceptance."
+    },
+    "tests": "uv run --offline --frozen pytest -q tests/test_package_plugin.py: 16 passed",
+    "public_preflight": "Intentionally still blocked because review.demo_recording_url is absent."
+  },
+  "acceptance_boundary": "OpenAI's current packaging docs prescribe per-server extensions.com.openai.auth, but the fetched Agent Plugins 1.0.0 mcp.schema.json rejects that extension via additionalProperties:false. The extended file was not passed off as generic-schema-valid. Final portal import/scan must confirm acceptance; this record does not claim it."
+}

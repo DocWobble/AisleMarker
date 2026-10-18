@@ -1,0 +1,40 @@
+{
+  "verified_at": "2026-10-17T20:16:04.570000+00:00",
+  "source_retrieved_at": "2026-10-17T20:14:32.133Z",
+  "source_expires_at": "2026-10-18T20:14:32.133Z",
+  "ttl_seconds": 86400,
+  "products_checked": 3,
+  "all_field_deadlines_checked": true,
+  "cache_reuse_accounting": {
+    "reserved_calls": 0,
+    "dispatched_calls": 0,
+    "confirmed_consumed_calls": 0,
+    "possibly_consumed_calls": 0,
+    "confirmed_free_calls": 0,
+    "cache_hits": 1,
+    "coalesced_calls": 0,
+    "quota_remaining": {
+      "workspace_remaining": 3,
+      "global_remaining": 3,
+      "resets_at": "2026-10-18T00:00:00.000Z"
+    }
+  },
+  "publication": {
+    "results_url": "https://aislemarker.xyz/amzn/a2esUsVizKY4",
+    "published_at": "2026-10-17T20:15:53.025Z",
+    "expires_at": "2026-10-18T20:14:32.133Z",
+    "item_count": 3,
+    "affiliate_status": "configured"
+  },
+  "two_public_reads": {
+    "statuses": [
+      200,
+      200
+    ],
+    "identical": true,
+    "website_affiliate_anchors": 3
+  },
+  "provider_requests_for_fresh_probe": 1,
+  "provider_requests_for_cache_publication_and_page_reads": 0,
+  "production_migration": "Dry-run found zero retained active rows; no production migration applied."
+}

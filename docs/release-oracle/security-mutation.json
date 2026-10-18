@@ -1,0 +1,8 @@
+{
+  "mutation": "Remove validated OAuth grant subject from session namespace",
+  "expected": "cross-grant security oracle exits nonzero",
+  "actual_exit_code": 1,
+  "detected": true,
+  "original_source_sha256": "13535688ffad3ff9ed67acae3f768cc229e8bc9c592b64677e11523689d2dc9f",
+  "log": "security-mutation.log"
+}

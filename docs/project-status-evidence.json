@@ -1,0 +1,123 @@
+{
+  "checked_at": "2026-10-16T23:29:56.547473+00:00",
+  "origin": "https://aislemarker.xyz",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/about",
+      "status": 200
+    },
+    {
+      "path": "/privacy",
+      "status": 200
+    },
+    {
+      "path": "/terms",
+      "status": 200
+    },
+    {
+      "path": "/support",
+      "status": 200
+    },
+    {
+      "path": "/static/base.css",
+      "status": 200,
+      "matches_local_asset": true
+    },
+    {
+      "path": "/static/app.js",
+      "status": 200,
+      "matches_local_asset": true
+    },
+    {
+      "path": "/static/wordmark.svg",
+      "status": 200,
+      "matches_local_asset": true
+    },
+    {
+      "path": "/static/horizon.svg",
+      "status": 200,
+      "matches_local_asset": true
+    },
+    {
+      "path": "/static/icons.svg",
+      "status": 200,
+      "matches_local_asset": true
+    },
+    {
+      "path": "/static/fonts/ShareTechMono-Regular.ttf",
+      "status": 200,
+      "matches_local_asset": true
+    },
+    {
+      "path": "/healthz",
+      "status": 503,
+      "body": {
+        "status": "degraded",
+        "frontend": "ready",
+        "catalog_configured": false,
+        "backend_connected": false
+      }
+    },
+    {
+      "path": "/amzn/AbCdEfGhIj12",
+      "status": 404
+    },
+    {
+      "path": "/api/search",
+      "method": "POST",
+      "status": 503,
+      "body": {
+        "status": "provider_unavailable",
+        "message": "The live alpha catalog is not connected yet. Please check back soon."
+      }
+    },
+    {
+      "path": "/api/events",
+      "method": "POST",
+      "status": 503,
+      "body": {
+        "status": "provider_unavailable",
+        "message": "The live alpha catalog is not connected yet. Please check back soon."
+      }
+    },
+    {
+      "path": "/mcp",
+      "method": "POST",
+      "status": 503,
+      "body": {
+        "status": "provider_unavailable",
+        "message": "The live alpha catalog is not connected yet. Please check back soon."
+      }
+    }
+  ],
+  "git": {
+    "head": "efa16b4fa1012ed91dbc93e6f2f7d678bbbc6bf0",
+    "tracked_modified": 34,
+    "untracked_files": 27,
+    "remotes_configured": false
+  },
+  "local_configuration_flags": {
+    "app_env": "development",
+    "catalog_provider": "serpapi",
+    "live_provider_requests_enabled": false,
+    "serpapi_key_present": false,
+    "creators_credentials_present": false,
+    "associates_tag_present": false,
+    "support_contact_configured": false,
+    "database_kind": "sqlite"
+  },
+  "cloudflare": {
+    "worker": "aislemarker-alpha",
+    "deployment_id": "f1bd98ee-2bec-4fc5-a8be-08178c4d72ac",
+    "worker_version_id": "cc51ee61-7300-4ec3-920c-50fe05ae7a88",
+    "traffic_percentage": 100,
+    "binding_names": [],
+    "custom_domain_enabled": true,
+    "hello_email_rule_enabled": true,
+    "email_delivery_tested": false
+  }
+}

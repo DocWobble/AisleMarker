@@ -1,0 +1,192 @@
+{
+  "$defs": {
+    "ProductFinding": {
+      "properties": {
+        "rank": {
+          "title": "Rank",
+          "type": "integer"
+        },
+        "asin": {
+          "title": "Asin",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "match_reason": {
+          "title": "Match Reason",
+          "type": "string"
+        },
+        "unverified_requirements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unverified Requirements",
+          "type": "array"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "price": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Price"
+        },
+        "currency": {
+          "default": "USD",
+          "title": "Currency",
+          "type": "string"
+        },
+        "rating": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rating"
+        },
+        "review_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Count"
+        },
+        "attributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Attributes",
+          "type": "object"
+        },
+        "source_data": {
+          "additionalProperties": true,
+          "title": "Source Data",
+          "type": "object"
+        }
+      },
+      "required": [
+        "rank",
+        "asin",
+        "match_reason",
+        "unverified_requirements"
+      ],
+      "title": "ProductFinding",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "search_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Search Id"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "results_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Results Url"
+    },
+    "status": {
+      "enum": [
+        "success",
+        "empty_results",
+        "invalid_input",
+        "quota_exhausted",
+        "provider_unavailable",
+        "throttled",
+        "permissions_unverified"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "result_count": {
+      "default": 0,
+      "title": "Result Count",
+      "type": "integer"
+    },
+    "searched_at": {
+      "format": "date-time",
+      "title": "Searched At",
+      "type": "string"
+    },
+    "products": {
+      "items": {
+        "$ref": "#/$defs/ProductFinding"
+      },
+      "title": "Products",
+      "type": "array"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "data_mode": {
+      "default": "live",
+      "enum": [
+        "live",
+        "fixture"
+      ],
+      "title": "Data Mode",
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "status",
+    "message"
+  ],
+  "title": "SearchResponse",
+  "type": "object"
+}

@@ -1,0 +1,13 @@
+
+> aislemarker-runtime@0.0.0 test:worker
+> vitest run --config vitest.worker.config.ts
+
+
+ RUN  v5.0.5 /home/director/aislemarker/runtime
+
+
+ Test Files  2 passed (2)
+      Tests  66 passed (66)
+   Start at  03:46:43
+   Duration  10.50s (tests 94%, transform 4%, import 2%)
+

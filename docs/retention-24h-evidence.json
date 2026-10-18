@@ -1,0 +1,12 @@
+{
+  "mode": "dry-run",
+  "captured_at_ms": 1792268042842,
+  "active_rows": {
+    "cache": 0,
+    "workspaces": 0,
+    "snapshots": 0,
+    "revisions": 0
+  },
+  "rollback_statements": 0,
+  "rollback_file": "operator-reports/retention-24h-rollback.sql"
+}

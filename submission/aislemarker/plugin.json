@@ -10,9 +10,10 @@
     "com.openai": {
       "interface": {
         "displayName": "AisleMarker",
-        "logo": "assets/logo.png",
-        "composerIcon": "assets/composer.png",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/composer.png",
         "developerName": "William O’Brien",
+        "category": "Other",
         "shortDescription": "Independent Amazon search",
         "websiteURL": "https://aislemarker.xyz",
         "supportURL": "https://aislemarker.xyz/support",

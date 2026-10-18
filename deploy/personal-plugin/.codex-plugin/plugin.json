@@ -1,0 +1,18 @@
+{
+  "apps": "./.app.json",
+  "author": {
+    "name": "App developer"
+  },
+  "description": "Private development connection to the AisleMarker catalog and selected-list publication service.",
+  "interface": {
+    "capabilities": [],
+    "category": "Other",
+    "defaultPrompt": null,
+    "developerName": "App developer",
+    "displayName": "AisleMarker Runtime",
+    "longDescription": "Private development connection to the AisleMarker catalog and selected-list publication service.",
+    "shortDescription": "Private development connection to the AisleMarker catalog and selected-list publication service."
+  },
+  "name": "dev-6ad3b4ef3b4481919f78fa1ff04e5aef",
+  "version": "1.0.1"
+}

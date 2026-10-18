@@ -1,0 +1,4 @@
+postwave-contracts-tests|0|67 passed / 67
+postwave-contracts-check|0|generated contract schemas match source
+postwave-worker-schema-oauth|0|33 passed / 33 across integration and oauth oracle suites
+postwave-command-reference-check|0|Node 24 export-command-reference.ts --check

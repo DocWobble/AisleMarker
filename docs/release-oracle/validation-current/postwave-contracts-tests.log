@@ -1,0 +1,16 @@
+COMMAND: sh ../scripts/runtime-npm.sh run test:contracts
+EXIT: 0
+
+> aislemarker-runtime@0.0.0 test:contracts
+> vitest run --config contracts-tests/vitest.config.ts
+
+
+ RUN  v5.0.5 /home/director/aislemarker/runtime
+
+
+ Test Files  1 passed (1)
+      Tests  67 passed (67)
+   Start at  08:55:38
+   Duration  238ms (import 48%, tests 44%, transform 7%, worker 1%)
+
+

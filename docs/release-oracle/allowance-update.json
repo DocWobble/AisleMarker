@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "status": 200,
+  "verified": true,
+  "caps": [
+    {
+      "name": "DAILY_CAP",
+      "text": "20",
+      "type": "plain_text"
+    },
+    {
+      "name": "MONTHLY_CAP",
+      "text": "20",
+      "type": "plain_text"
+    }
+  ],
+  "binding_names": [
+    "AMAZON_ASSOCIATES_TAG",
+    "DAILY_CAP",
+    "DB",
+    "LIVE_REQUESTS",
+    "MONTHLY_CAP",
+    "SERPAPI_API_KEY",
+    "SESSION_SECRET"
+  ]
+}

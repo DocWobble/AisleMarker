@@ -1,0 +1,80 @@
+{
+  "date": "2026-10-18",
+  "scope": "synthetic D1 restore drill only; no Worker binding or provider calls",
+  "test_database": {
+    "name": "aislemarker-restore-drill-20261018-1792339920567",
+    "id": "a6e9d248-8da1-4eff-a38b-9d947942bcc9",
+    "production_id_match": false
+  },
+  "fixtures": {
+    "table": "restore_canary",
+    "initial_rows": 1,
+    "rows_before_restore": [
+      "A",
+      "B"
+    ],
+    "rows_after_restore_to_A": [
+      "A"
+    ],
+    "rows_after_restore_forward": [
+      "A",
+      "B"
+    ]
+  },
+  "operations": [
+    {
+      "operation": "create isolated database",
+      "status": 200,
+      "success": true
+    },
+    {
+      "operation": "seed synthetic row A",
+      "status": 200,
+      "success": true
+    },
+    {
+      "operation": "bookmark A",
+      "status": 200,
+      "success": true
+    },
+    {
+      "operation": "insert synthetic row B",
+      "status": 200,
+      "success": true
+    },
+    {
+      "operation": "restore to A",
+      "status": 200,
+      "success": true
+    },
+    {
+      "operation": "restore forward using previous bookmark",
+      "status": 200,
+      "success": true
+    },
+    {
+      "operation": "delete test database",
+      "success": false,
+      "delete_request_sent": false,
+      "reason": "Pre-delete exact-ID/name metadata guard returned Cloudflare 7404; account list had no matching test database."
+    }
+  ],
+  "final_read_only_account_list": {
+    "matching_test_database_count": 0,
+    "production_database_id_returned": true,
+    "production_num_tables_reported": 0,
+    "discrepancy": "A prior direct production metadata read reported 11 tables. Production was not queried or mutated further to investigate."
+  },
+  "production_mutations": 0,
+  "provider_requests": 0,
+  "coordinator_production_followup": {
+    "direct_metadata_app_table_count": 11,
+    "sqlite_master_total_tables": 12,
+    "completed_provider_attempts": 10,
+    "public_list_count": 8,
+    "production_read_queries_succeeded": true,
+    "production_writes": 0,
+    "test_database_metadata_retry": "7404 not found; no DELETE sent",
+    "interpretation": "The account-list zero-table figure is contradicted by successful direct metadata and SELECT queries; no production data-loss conclusion is supported."
+  }
+}

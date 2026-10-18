@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "migration": "0003_workspace_budget.sql",
+  "applied": true,
+  "before": [
+    {
+      "state": "completed",
+      "n": 8
+    }
+  ],
+  "after": [
+    {
+      "state": "completed",
+      "n": 8
+    }
+  ]
+}

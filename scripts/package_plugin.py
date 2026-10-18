@@ -163,11 +163,16 @@ def main():
         gaps.append("verified developer/author identity")
     if len(interface["shortDescription"]) > 30:
         gaps.append("subtitle must be <=30 characters")
+    if not args.development and not interface.get("category"):
+        gaps.append("listing category title")
     if not args.development and "countries" not in openai.get("publication", {}):
         gaps.append("explicit country targeting decision")
     for field in ["logo", "composerIcon"]:
         asset = interface.get(field)
         if args.development and not asset:
+            continue
+        if not args.development and (not isinstance(asset, str) or not asset.startswith("./")):
+            gaps.append(field + " path must start with ./")
             continue
         if not asset or not (root / asset).is_file() or not (root / asset).resolve().is_relative_to(root):
             gaps.append(field + " actual contained image file")

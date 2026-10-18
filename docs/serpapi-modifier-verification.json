@@ -1,0 +1,40 @@
+{
+  "verified_at": "2026-10-17T05:04:33.967920+00:00",
+  "example_user_region": {
+    "country": "US",
+    "zip": "90042"
+  },
+  "semantic_input": {
+    "query": "sump pumps",
+    "marketplace": "US",
+    "prime_only": true,
+    "delivery_zip": "90042",
+    "sort": "rating_desc",
+    "pages": 1
+  },
+  "expected_serpapi_parameters": {
+    "engine": "amazon",
+    "amazon_domain": "amazon.com",
+    "language": "en_US",
+    "shipping_location": "US",
+    "delivery_zip": "90042",
+    "k": "sump pumps",
+    "s": "review-rank",
+    "rh": "p_85:2470955011",
+    "page": 1
+  },
+  "tests": {
+    "core_passed": 38,
+    "worker_passed": 19,
+    "contracts_passed": 66,
+    "python_passed": 81,
+    "python_skipped": 1,
+    "typecheck": "passed",
+    "ruff": "passed",
+    "live_instruction_discovery": "passed"
+  },
+  "live_corrected_prime_call": "SerpApi echoed all modifiers; 48 raw results; 30 normalized Prime-offer products on zero-call replay",
+  "eligibility_policy": "boolean or narrow explicit product-level Prime delivery offer; preserve inference warning; explicit false wins",
+  "testing_total": 5,
+  "authorized_total": 10
+}

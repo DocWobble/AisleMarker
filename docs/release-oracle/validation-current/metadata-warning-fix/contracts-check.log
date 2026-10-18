@@ -1,0 +1,3 @@
+COMMAND: sh ../scripts/runtime-npm.sh run contracts:check
+EXIT: 0
+Generated contract schemas match source.

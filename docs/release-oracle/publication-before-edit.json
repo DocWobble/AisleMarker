@@ -1,0 +1,18 @@
+{
+  "url": "https://aislemarker.xyz/amzn/9WLprAbCA-IZ",
+  "status": 200,
+  "body_sha256": "64c2f6261fe20ef81b12ecc286789a6bd75f0669268dc7cedb760049fc47d477",
+  "bytes": 14812,
+  "headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://m.media-amazon.com https://*.ssl-images-amazon.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "cache-control": "no-store"
+  },
+  "ordered_asins": [
+    "B0B1TL2QN8",
+    "B0749KYFXX"
+  ],
+  "affiliate_tag_present": true,
+  "disclosure_present": true,
+  "manual_merchant_click": "unproven"
+}

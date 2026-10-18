@@ -1,0 +1,4 @@
+COMMAND: sh ../scripts/runtime-npm.sh run test:contracts
+EXIT: 0
+Test Files 1 passed (1)
+Tests 67 passed (67)

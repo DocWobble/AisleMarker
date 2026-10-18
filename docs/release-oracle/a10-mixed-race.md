@@ -1,0 +1,9 @@
+# A10 mixed-race evidence
+
+`runtime/worker-tests/mixed-saturation-oracle.test.ts` runs local Worker tests with two TEST FIXTURE products and a deterministic fake provider. One test races a state read, public-page read, draft edit, and publication using the same workspace version; the edit and publication also contend on publication revision 1. A second establishes eight independent workspaces and races 48 operations at once: two reads and four writes per workspace (two edits and two publications) using that workspace's same version.
+
+Each workspace must have exactly one successful write, with its other three writers returning `CONFLICT`. Each raced state read must equal the complete pre-race or post-race tuple (`draftVersion`, product ASINs, label, and active list). Old public pages must remain equal to their saved results; publication winners produce a fresh revision-1 URL containing the expected complete snapshot. The tests check list/revision counts, absence of orphan revisions, and unchanged provider dispatch and request-ledger counts after the eight setup searches.
+
+`runtime/worker-tests/admission-saturation-oracle.test.ts` directly drives `Access.throttle` with the frozen test clock: 400 simultaneous attempts across ten identities admit exactly the global cap of 300 and persist no more than 60 per client; a separate 100-attempt flood for one identity admits exactly 60. Both cases assert only `throttled` rejections and no workspace or provider-request effects.
+
+Validation observed: `npm run test:worker -- --run worker-tests/mixed-saturation-oracle.test.ts` passed (1 file, 2 tests), and `npm run test:worker -- --run worker-tests/admission-saturation-oracle.test.ts` passed (1 file, 2 tests); `git diff --check` passed. Admission capacity is now tested at and above both caps. Sustained load and provider-request capacity under mixed read/write concurrency are not benchmarked by these bounded fixtures.

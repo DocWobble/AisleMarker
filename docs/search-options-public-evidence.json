@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "all_new_operator_arguments_accepted": true,
+  "result_code": "call_limit_reached",
+  "reserved_calls": 0,
+  "dispatched_calls": 0,
+  "quota_remaining": {
+    "workspace_remaining": 5,
+    "global_remaining": 5,
+    "resets_at": "2026-10-18T00:00:00.000Z"
+  },
+  "production_attempts_before": 5,
+  "production_attempts_after": 5,
+  "daily_cap": 10,
+  "monthly_cap": 10
+}

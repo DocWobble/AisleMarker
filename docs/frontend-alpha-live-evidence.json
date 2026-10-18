@@ -1,0 +1,86 @@
+{
+  "checked_at": "2026-10-16T23:28:22.245084+00:00",
+  "origin": "https://aislemarker.xyz",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/support",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/static/base.css",
+      "status": 200,
+      "content_type": "text/css",
+      "matches_local_asset": true
+    },
+    {
+      "path": "/static/app.js",
+      "status": 200,
+      "content_type": "text/javascript",
+      "matches_local_asset": true
+    },
+    {
+      "path": "/static/wordmark.svg",
+      "status": 200,
+      "content_type": "image/svg+xml",
+      "matches_local_asset": true
+    },
+    {
+      "path": "/static/fonts/ShareTechMono-Regular.ttf",
+      "status": 200,
+      "content_type": "font/ttf",
+      "matches_local_asset": true
+    },
+    {
+      "path": "/api/search",
+      "status": 503,
+      "body": {
+        "status": "provider_unavailable",
+        "message": "The live alpha catalog is not connected yet. Please check back soon."
+      }
+    },
+    {
+      "path": "/api/events",
+      "status": 503,
+      "body": {
+        "status": "provider_unavailable",
+        "message": "The live alpha catalog is not connected yet. Please check back soon."
+      }
+    },
+    {
+      "path": "/healthz",
+      "status": 503,
+      "body": {
+        "status": "degraded",
+        "frontend": "ready",
+        "catalog_configured": false,
+        "backend_connected": false
+      }
+    },
+    {
+      "path": "/amzn/AbCdEfGhIj12",
+      "status": 404
+    }
+  ],
+  "deployment_id": "cc51ee6173004ec3920c50fe05ae7a88"
+}

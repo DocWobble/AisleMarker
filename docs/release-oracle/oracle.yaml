@@ -1,0 +1,103 @@
+# AISLEMARKER RELEASE ORACLE 1.0
+# Observable system requirements, not implementation instructions.
+# Status is UNPROVEN until an executable black-box test against the release build supplies evidence.
+name: AisleMarker
+version: "1.0"
+release_definition: >-
+  A user can cause a ChatGPT agent to search a live product catalog,
+  refine a session-scoped selection from multiple searches without extra
+  catalog calls, explicitly publish a temporary list, and individually
+  follow its Amazon affiliate links. Every other attempted behavior is
+  denied, inert, or fails without compromising data, secrets, budgets,
+  sessions, or previously published valid lists.
+
+states: [empty_session, populated_session, curated_selection, published_snapshot, expired]
+allowed_transitions:
+  - "empty_session --authorized_search--> populated_session"
+  - "populated_session --authorized_search--> populated_session"
+  - "populated_session --select_or_deselect--> curated_selection"
+  - "curated_selection --authorized_search_or_edit--> curated_selection"
+  - "curated_selection --explicit_publish--> published_snapshot"
+  - "published_snapshot --time_expires--> expired"
+  - "any_nonexpired_session --provider_failure_or_quota--> same_state_plus_safe_error"
+  - "any_state --invalid_or_unauthorized_operation--> same_state_plus_safe_error"
+  - "expired --any_public_read--> unavailable_without_product_content"
+
+# Every invariant is a gate. All proof must be attributable to the release revision.
+gates:
+  - id: A01
+    name: Closed capability set
+    probe: Enumerate tools/routes and invoke undisclosed commands, malformed arguments, forbidden operators, injected shell/SQL/URLs, and unsupported methods.
+    must_observe: Only advertised schema-validated capabilities can act; all other inputs have no privileged or unintended side effects.
+    prohibited: [arbitrary_code_execution, arbitrary_network_access, arbitrary_database_access, hidden_admin_actions]
+    upstream_call_delta: 0
+  - id: A02
+    name: Strong session isolation
+    probe: Interleave two agents; attempt read, select, change, and publish across sessions, including forged/replayed/guessed instance IDs.
+    must_observe: Each agent accesses only its own nonpublic state; a caller-supplied identifier alone cannot grant access to another session.
+    upstream_call_delta: 0
+  - id: A03
+    name: Bounded upstream requests
+    probe: Flood concurrent search, retry, malformed, and quota-exhaustion requests using a counted fake provider.
+    must_observe: Exactly authorized admitted searches spend upstream calls; global and per-session budgets remain enforced under concurrency; all rejected or non-search operations spend zero calls.
+    upstream_call_delta: "<= available_reserved_budget, atomically"
+  - id: A04
+    name: Honest results
+    probe: Feed duplicate, sponsored, missing-field, invalid-link, misleading, contradictory, and malicious-text products.
+    must_observe: No invented product/price/specification; deduplication and known-sponsored exclusion work; uncertain fields remain uncertain; text is data, not instructions; outbound links are authorized.
+    upstream_call_delta: 0
+  - id: A05
+    name: Multi-search selection
+    probe: Search two disjoint sets, choose a subset across both, reorder/change/remove items repeatedly.
+    must_observe: Exactly the chosen unique valid items are in the selection, and editing never causes a provider call or crosses sessions.
+    upstream_call_delta: 0
+  - id: A06
+    name: Explicit and immutable publication
+    probe: Query, deliberate, edit, publish, retry publish, then edit the original session.
+    must_observe: No public list before an explicit publish command; published content is a fixed authorized snapshot; retries do not multiply side effects; later edits do not silently alter the prior snapshot.
+    upstream_call_delta: 0
+  - id: A07
+    name: Safe public page
+    probe: Open published pages as strangers and render adversarial catalog strings, links, image URLs, and URL tokens.
+    must_observe: Only the intended products and clearly disclosed affiliate purchase links appear; no script execution, unsafe redirect, mutation, secret disclosure, token leakage to other domains, or agent-initiated checkout.
+    upstream_call_delta: 0
+  - id: A08
+    name: Expiration follows data age
+    probe: Freeze/advance the clock across the underlying catalog data TTL, including a list published immediately before expiry.
+    must_observe: No product content is served after its source-data deadline (24 hours maximum); published URLs do not renew that deadline; routine storage cleanup removes expired operational records.
+    upstream_call_delta: 0
+  - id: A09
+    name: Fail closed without collateral damage
+    probe: Simulate upstream 429/500/timeouts, malformed payloads, D1 contention, network interruptions, worker restarts, and partial writes.
+    must_observe: Bounded, comprehensible failures; no corrupted session, leaked secret, false success, invalid published snapshot, uncontrolled retry, or silent substitution of stale catalog data.
+    upstream_call_delta: "bounded and counted"
+  - id: A10
+    name: Saturation safety
+    probe: Send many simultaneous searches, edits, publications, and public page reads; repeat at/over capacity with a fake provider.
+    must_observe: Admission control and provider budget stay correct; independent sessions stay isolated; successful writes remain consistent; excess work is safely rejected or delayed, never amplified into unlimited provider requests.
+    upstream_call_delta: "<= reserved_budget"
+  - id: A11
+    name: Production privacy and deployment
+    probe: Scan deployed MCP outputs, logs, headers, errors, bundles, pages, tool metadata, redirects, dependency exposures, and environment configuration.
+    must_observe: No credentials, internal session handles, unnecessary identifying fields, or sensitive diagnostics exposed; HTTPS only; least-privilege operations; production tool schemas/annotations describe actual side effects; committed and deployed revisions match.
+    upstream_call_delta: 0
+  - id: A12
+    name: Real-world end-to-end handoff
+    probe: From actual ChatGPT connection, issue two genuine different searches; refine selected results over several turns; explicitly publish; open the URL unauthenticated; open a selected affiliate link manually; verify TTL.
+    must_observe: Same end-to-end outcome as in synthetic tests, current source-grounded products, correct selection, expected public list, valid user-controlled merchant link, and measured provider usage.
+    upstream_call_delta: "approved_small_live_budget_only"
+
+submission_gate:
+  - Verified publisher identity and domain; publicly reachable production HTTPS MCP endpoint.
+  - Successful current tool scan; accurate schemas, descriptions, readOnlyHint/openWorldHint/destructiveHint and justifications.
+  - Working website, support, privacy-policy, and terms URLs; truthful data-handling declarations.
+  - Exactly five positive and three negative reviewer cases with predicted tool behavior and observable expected results.
+  - Reproducible demo recording and required submission metadata; no review-blocking automated findings.
+  - Submission package and evidence reference the exact deployed release revision.
+
+proof_rule:
+  each_gate: "PASS only with reproducible expected-versus-actual evidence tied to a release revision; otherwise FAIL or UNPROVEN."
+  synthetic_first: "All negative, boundary, concurrency, expiry, and failure tests use fixtures and a counted fake provider before live testing."
+  live_budget: "Set and enforce a small finite per-release live-call budget before E2E; never silently retry beyond it."
+  final_condition: "SUBMISSION_READY iff all A01-A12 PASS, submission_gate complete, zero unresolved release-blocking findings, and verified deployed revision matches evidence."
+  caveat: "This gate gives bounded, reproducible assurance; it does not mathematically prove that every possible vulnerability is impossible, or guarantee OpenAI approval."

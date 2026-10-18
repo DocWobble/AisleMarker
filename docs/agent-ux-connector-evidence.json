@@ -1,0 +1,211 @@
+{
+  "tested_at": "2026-10-17",
+  "observations": [
+    {
+      "case": "ux_initial",
+      "surface": "private development connector",
+      "text": [
+        "A private workspace capability is required."
+      ],
+      "isError": true,
+      "status": "error",
+      "error": {
+        "code": "capability_required",
+        "message": "A private workspace capability is required.",
+        "retry": "never"
+      },
+      "connector_error_code": "INVALID_ARGUMENT",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "case": "ux_open",
+      "surface": "private development connector",
+      "text": [
+        "AisleMarker open_workspace: success."
+      ],
+      "isError": false,
+      "status": "success",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "access_delivery": "session_metadata"
+    },
+    {
+      "case": "ux_state_after_open",
+      "surface": "private development connector",
+      "text": [
+        "AisleMarker get_list_state: success."
+      ],
+      "isError": false,
+      "status": "success",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "product_count": 0
+    },
+    {
+      "case": "ux_baseline",
+      "surface": "private development connector",
+      "text": [
+        "Parameters failed connector schema validation: queries[0].query [pattern]: String does not match pattern '\\S'"
+      ],
+      "isError": true,
+      "error": {},
+      "connector_error_code": "INVALID_ARGUMENT"
+    },
+    {
+      "case": "ux_single_word",
+      "surface": "private development connector",
+      "text": [
+        "Parameters failed connector schema validation: queries[0].query [pattern]: String does not match pattern '\\S'"
+      ],
+      "isError": true,
+      "error": {},
+      "connector_error_code": "INVALID_ARGUMENT"
+    },
+    {
+      "case": "ux_empty_publish_private",
+      "surface": "private development connector",
+      "text": [
+        "There are no products selected for publication."
+      ],
+      "isError": true,
+      "status": "error",
+      "error": {
+        "code": "empty_selection",
+        "message": "There are no products selected for publication.",
+        "retry": "never"
+      },
+      "connector_error_code": "INVALID_ARGUMENT",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "case": "ux_direct",
+      "surface": "direct MCP connector",
+      "text": [
+        "AisleMarker search_products: success."
+      ],
+      "isError": false,
+      "status": "success",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 1,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "product_count": 3
+    },
+    {
+      "case": "ux_direct_state",
+      "surface": "direct MCP connector",
+      "text": [
+        "A private workspace capability is required."
+      ],
+      "isError": true,
+      "status": "error",
+      "error": {
+        "code": "capability_required",
+        "message": "A private workspace capability is required.",
+        "retry": "never"
+      },
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "case": "ux_direct_foreign_selector",
+      "surface": "direct MCP connector",
+      "text": [
+        "A private workspace capability is required."
+      ],
+      "isError": true,
+      "status": "error",
+      "error": {
+        "code": "capability_required",
+        "message": "A private workspace capability is required.",
+        "retry": "never"
+      },
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      }
+    }
+  ]
+}

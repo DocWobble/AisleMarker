@@ -1,0 +1,52 @@
+{
+  "observed_at": "2026-10-17T00:19:41.978719+00:00",
+  "scope": "local runtime core implementation; no deployed handlers",
+  "core_tests": {
+    "command": "sh scripts/runtime-npm.sh run test:core",
+    "passed": 31,
+    "failed": 0,
+    "runtime": "local workerd with D1 bindings and applied SQL migrations",
+    "provider": "labeled test fixtures; outbound service returns 599",
+    "report": "runtime-core-test-results.json"
+  },
+  "typecheck": {
+    "command": "sh scripts/runtime-npm.sh run typecheck:core",
+    "status": "passed",
+    "scope": "src/core and core tests; plugin contract has independent checks"
+  },
+  "python_regression": {
+    "command": "uv run pytest",
+    "passed": 65,
+    "skipped": 1,
+    "skip": "PostgreSQL integration: no disposable database configured",
+    "warning": "Existing Starlette/httpx TestClient deprecation"
+  },
+  "ruff": {
+    "command": "uv run ruff check",
+    "status": "passed"
+  },
+  "no_shopper_login": true,
+  "public_list_read_requires_only_slug": true,
+  "catalog_calls_live": 0,
+  "production_resources_created": 0,
+  "production_resources_modified": 0,
+  "plugin_contract_files_modified_by_core_work": false,
+  "source_sha256": {
+    "runtime/src/core/serpapi.ts": "fd56a6645ea9e8c8fc84e2f9c476202e4b2b739870be97ac9df5e9683ab81019",
+    "runtime/src/core/service.ts": "ccbabe665e6e77c5db64d9c4aff5fb3860e440d3bd0168a3beb809771384da61",
+    "runtime/src/core/model.ts": "9d1d0d9d923d6b62d8a19741d4ffb930c4fd07101265c11f1a098ca97c104ff5",
+    "runtime/src/core/store.ts": "9974acc2df7b118a192c8bfb47909a7c5a2929c04f2fe68da31568dd7ae97639",
+    "runtime/migrations/0001_runtime_core.sql": "86902995d35fe59aad7d19a8956f07c23f5b9b3de40398fd632dfe97760af857",
+    "runtime/vitest.core.config.ts": "f6221dba2d01417d3e9bee9bcc7f98d91c25ec79ab0bca5896de1d0351996b60",
+    "runtime/test/core.test.ts": "532683381a7fd9d2dc455b97492fb2bc132865ba0471130049f1471e27048658"
+  },
+  "remaining": [
+    "Wire MCP and website adapters to shared core",
+    "Apply final plugin field/metadata/error mapping",
+    "Approved site-template rendering",
+    "Remote D1 and secrets provisioning",
+    "Scheduled cleanup and source retention/backup handling",
+    "Public live probes under two-attempt ceiling",
+    "Operator real ChatGPT plugin test"
+  ]
+}

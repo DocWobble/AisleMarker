@@ -1,0 +1,24 @@
+{
+  "old_snapshot_identical": true,
+  "pages": [
+    {
+      "slug": "9WLprAbCA-IZ",
+      "status": 200,
+      "body_sha256": "64c2f6261fe20ef81b12ecc286789a6bd75f0669268dc7cedb760049fc47d477",
+      "ordered_asins": [
+        "B0B1TL2QN8",
+        "B0749KYFXX"
+      ]
+    },
+    {
+      "slug": "YFOXT4WevC_A",
+      "status": 200,
+      "body_sha256": "9794f9cd1610762719bd4f2dafaca3f3f5cdf2ccae699d7c71cc54b65e47a01a",
+      "ordered_asins": [
+        "B0749KYFXX"
+      ]
+    }
+  ],
+  "identical_after_final_deployment": true,
+  "final_bundle_sha256": "cf1f97b536a680e238749fbf03d0ea0c9b0d51e249c19524183b5bd937e1eff9"
+}

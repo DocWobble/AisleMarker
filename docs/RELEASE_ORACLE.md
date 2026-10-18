@@ -43,14 +43,14 @@ labeled, and unknown sponsorship remains a separate explicit policy.
 
 | Task | State | Evidence |
 | --- | --- | --- |
-| Inventory and baseline | Completed; final candidate checks in progress | release-oracle/test-inventory.md; release-oracle/validation-current.md |
+| Inventory and baseline | Completed, including metadata postwave | release-oracle/test-inventory.md; release-oracle/validation-current.md |
 | Public package source | Updated, development archive built | SUBMISSION.md; release-oracle/submission-inventory.md; release-oracle/listing-assets.md |
 | Immutable publication | Implemented and tested | runtime/worker-tests/publication-oracle.test.ts |
 | Authorization | Anonymous OAuth deployed; actual ChatGPT connection succeeded | runtime/src/worker/oauth.ts; runtime/worker-tests/oauth-oracle.test.ts; worker-public-evidence.json |
 | Catalog acceptance | Two distinct actual ChatGPT searches completed | D1 ledger observed 8 before, 10 after; two original 24-hour source deadlines |
-| Selection acceptance | Three-product cross-search selection, removal and reorder observed in ChatGPT | Acceptance conversation 6ad4e839-a0e4-83e8-9863-87839d00a4e8; publication checks in progress |
+| Selection acceptance | Three-product cross-search selection, removal and reorder observed in ChatGPT | release-oracle/chatgpt-acceptance-current.json; publication-after-edit.json |
 | Saturation | Counted fake-provider and admission races implemented | release-oracle/a10-mixed-race.md |
-| A01–A12 final verdict | Pending final revision/evidence reconciliation | No submission-ready or vulnerability-absence claim |
+| A01–A12 final verdict | See release-oracle/VERDICT.md | No submission-ready or vulnerability-absence claim |
 
 OAuth is used because caller-supplied session metadata is correlation, not proof
 of workspace ownership, and the intended host forwards OAuth bearer credentials.
@@ -65,9 +65,9 @@ tests missed: `no-referrer` prevented the expected same-origin form Origin, and
 consent page now uses `same-origin` referrers and allows the validated callback
 origin in its form policy; actual ChatGPT connection succeeded afterward.
 
-## Release completion
+## Required release completion condition
 
-All twelve gates pass, submission material is complete, no unresolved release
+All twelve gates must pass, submission material is complete, no unresolved release
 blockers remain, and deployed revision matches evidence. Monitor sanitized
 authorization errors, budget consumption, cleanup and failures; verify retrieval
 disable/rollback without damaging still-valid snapshots. Submission, approval and

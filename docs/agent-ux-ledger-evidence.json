@@ -1,0 +1,23 @@
+{
+  "read_only": true,
+  "query": "SELECT state,COUNT(*) AS count FROM runtime_provider_requests GROUP BY state",
+  "results": [
+    [
+      {
+        "state": "completed",
+        "count": 8
+      }
+    ]
+  ],
+  "rows_written": [
+    0
+  ],
+  "observed_before_harness": [
+    {
+      "state": "completed",
+      "count": 8
+    }
+  ],
+  "backend_harness_dispatches": 0,
+  "remaining_allowance_reported": 2
+}

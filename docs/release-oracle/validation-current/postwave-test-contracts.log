@@ -1,0 +1,38 @@
+
+> aislemarker-runtime@0.0.0 test:contracts
+> vitest run --config contracts-tests/vitest.config.ts
+
+
+ RUN  v5.0.5 /home/director/aislemarker/runtime
+
+ ❯ contracts-tests/contracts.test.ts (67 tests | 1 failed) 70ms
+   ❯ outputs, accounting and separation (41)
+     × generates every public JSON schema and marks publication as destructive 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  contracts-tests/contracts.test.ts > outputs, accounting and separation > generates every public JSON schema and marks publication as destructive
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ contracts-tests/contracts.test.ts:156:91
+    154|     expect(definitions).toHaveLength(5);
+    155|     expect(definitions.some(t => t.name === 'get_product_details')).to…
+    156|     expect(definitions.find(t => t.name === 'publish_list')?.annotatio…
+       |                                                                                           ^
+    157|     for (const [name, schema] of Object.entries(contracts)) {
+    158|       const saved = JSON.parse(readFileSync(new URL(`../../docs/runtim…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 66 passed (67)
+   Start at  08:54:58
+   Duration  243ms (import 46%, tests 40%, transform 13%, worker 1%)
+

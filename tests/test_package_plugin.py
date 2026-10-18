@@ -129,3 +129,14 @@ def test_development_package_does_not_require_public_review_material(tmp_path, m
     (source / '.dev.vars').write_text('TEST_FIXTURE_PRIVATE_KEY=never-package')
     with pytest.raises(SystemExit, match='secret file forbidden'):
         module.main()
+
+
+def test_public_preflight_accepts_category_and_root_relative_icons_but_still_requires_demo_url(monkeypatch, tmp_path):
+    source = Path(__file__).parents[1] / 'submission/aislemarker'
+    monkeypatch.setattr(module, 'verify_public_url', lambda *_: True)
+    monkeypatch.setattr('sys.argv', [
+        'package_plugin', '--source', str(source), '--output', str(tmp_path / 'public.zip'),
+    ])
+    with pytest.raises(SystemExit) as exc:
+        module.main()
+    assert str(exc.value) == 'Archive not ready: review.demo_recording_url must be a public HTTPS URL'

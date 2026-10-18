@@ -1,0 +1,9 @@
+# Public package OAuth metadata follow-up
+
+On 2026-10-18, the manifest gained the owner-directed `Other` category fallback and root-relative `./assets/` icon paths. `mcp.json` now declares the OpenAI-documented per-server anonymous OAuth setup: DCR client, `aislemarker:workspace` base scope, and no static credential. A registration override is omitted because the current OpenAI packaging docs say to omit it when discovery supplies it. The OAuth object matches the runtime's declared workspace scope; local OAuth tests exercise DCR and PKCE S256 but do not prove intended-host acceptance.
+
+The plugin manifest validates against its declared base schema. The generic Agent Plugins MCP schema has a strict server object and rejects OpenAI's documented `extensions.com.openai.auth` extension. The actual extended `mcp.json` is therefore **not** claimed to pass that generic schema. Only a temporary projection—with the canonical schema annotation restored and the OpenAI extension removed—was validated (zero errors). The package intentionally omits `$schema` from `mcp.json` rather than falsely labeling an incompatible extended file as generic-schema conformant.
+
+The [official OpenAI packaging guide](https://developers.openai.com/plugins/build/plugins) documents per-server OAuth fields, including `type: "oauth"`, `client.mode: "dcr"`, and `baseScopes`; it also documents where to configure authentication in `mcp.json`. The [generic Agent Plugins MCP schema](https://agent-plugins.org/schemas/1.0.0/mcp.schema.json) does not accept those extension fields. Reserve this incompatibility for final portal import/scan; no portal acceptance is claimed. The public archive preflight remains blocked because no reviewer-accessible `review.demo_recording_url` is present.
+
+Exact hashes, validation scope, and test result are recorded in [public-package-auth-followup.json](public-package-auth-followup.json). The package-preflight tests passed (16 tests).

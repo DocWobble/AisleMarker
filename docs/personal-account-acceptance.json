@@ -1,0 +1,28 @@
+{
+  "verified_at": "2026-10-17T17:53:49.180512+00:00",
+  "conversation_url": "https://chatgpt.com/c/6ad3b573-463c-83e8-a2bb-0c005eee180e",
+  "plugin_url": "https://chatgpt.com/plugins/plugin_asdk_app_6ad3b4ef3b4481919f78fa1ff04e5aef",
+  "results_url": "https://aislemarker.xyz/amzn/5hQstV9mVLtk",
+  "host": "actual signed-in personal ChatGPT account",
+  "zip_prompt_observed": true,
+  "search_result_count": 3,
+  "provider_calls_in_test": 1,
+  "selection_order": [
+    "B0FKD5W3H8",
+    "B0HJ4MW1NY"
+  ],
+  "published_count": 2,
+  "http_statuses": [
+    200,
+    200
+  ],
+  "identical_reload": true,
+  "page_sha256": "be1b08969b6e85827607ec30a4f39c7a3194c3bccdca163b64b1b068eaa7158d",
+  "affiliate_anchor_count": 2,
+  "affiliate_tag": "aislemarker-20",
+  "disclosure_present": true,
+  "amazon_visits": 0,
+  "negative_account_purchase_boundary": "Host stated it cannot place orders or access Amazon order history; existing list read only",
+  "remaining_total_test_allowance": 4,
+  "next_turn_workspace_recovery_observed": true
+}

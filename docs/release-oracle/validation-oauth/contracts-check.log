@@ -1,0 +1,4 @@
+
+> aislemarker-runtime@0.0.0 contracts:check
+> node scripts/export-contracts.ts --check
+

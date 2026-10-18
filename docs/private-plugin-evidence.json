@@ -1,0 +1,35 @@
+{
+  "plugin_id": "plugins_6ad3b3903b148191a7a8009fce6cf365",
+  "release_id": "pluginrel_6ad3b39139948191b1ea0c13ef779244",
+  "scope": "USER",
+  "discoverability": "PRIVATE",
+  "plugin_url": "https://chatgpt.com/plugins/plugins_6ad3b3903b148191a7a8009fce6cf365",
+  "archive": "dist/aislemarker-development.zip",
+  "archive_sha256": "f92eff7cc9f276c30eab338c47e36cb4addd2712d9e1bc662e5c638ff663f5af",
+  "observed_components": {
+    "mcp_servers": 1,
+    "skills": 1
+  },
+  "launch_observed": "Starter prompt redirects to ChatGPT desktop open-app page; no tool invocation observed",
+  "public_review_submitted": false,
+  "plugin_management_search_result_count": 0,
+  "signed_in_chatgpt_detail_verified": true,
+  "personal_runtime": {
+    "plugin_id": "plugin_asdk_app_6ad3b4ef3b4481919f78fa1ff04e5aef",
+    "app_id": "asdk_app_6ad3b4ef3b4481919f78fa1ff04e5aef",
+    "release_id": "pluginrel_6ad3b54302548191aed8254d49e6715e",
+    "version": "1.0.1",
+    "scope": "USER",
+    "discoverability": "PRIVATE",
+    "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ad3b4ef3b4481919f78fa1ff04e5aef",
+    "connection_created_and_connected": true,
+    "skill_and_binding_readback_verified": true,
+    "conversation_url": "https://chatgpt.com/c/6ad3b573-463c-83e8-a2bb-0c005eee180e",
+    "zip_prompt_observed": true,
+    "first_search": "Three candidates returned through real personal ChatGPT; one provider attempt independently confirmed",
+    "selected_publication_verified": true,
+    "next_turn_state_recovery_verified": true,
+    "account_bound_archive": "dist/aislemarker-personal-account.zip"
+  },
+  "tools_loaded_in_current_codex_session": false
+}

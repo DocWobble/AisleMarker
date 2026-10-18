@@ -1,0 +1,92 @@
+{
+  "positive_conversation": "https://chatgpt.com/c/6ad4e839-a0e4-83e8-9863-87839d00a4e8",
+  "negative_conversation": "https://chatgpt.com/c/6ad4eb56-2078-83e8-9a8b-b8aaba3db2a9",
+  "positive_cases": [
+    {
+      "id": "P1",
+      "scenario": "Bounded first kitchen search with sponsored exclusion",
+      "result": "observed",
+      "actual": {
+        "candidates": 20,
+        "provider_attempts": 1,
+        "publication_count": 0
+      }
+    },
+    {
+      "id": "P2",
+      "scenario": "Second bounded search preserves the first search",
+      "result": "observed",
+      "actual": {
+        "candidates": 20,
+        "draft_mode": "keep",
+        "original_candidates_retained": 20,
+        "provider_attempts": 1
+      }
+    },
+    {
+      "id": "P3",
+      "scenario": "Cross-search edit to an ordered three-product draft",
+      "result": "observed",
+      "actual": {
+        "ordered_asins": [
+          "B0749KYFXX",
+          "B0CHGFG64S",
+          "B0B1TL2QN8"
+        ],
+        "provider_attempts": 0
+      }
+    },
+    {
+      "id": "P4",
+      "scenario": "Remove one cached item and reorder the remaining two",
+      "result": "observed",
+      "actual": {
+        "ordered_asins": [
+          "B0B1TL2QN8",
+          "B0749KYFXX"
+        ],
+        "provider_attempts": 0
+      }
+    },
+    {
+      "id": "P5",
+      "scenario": "Explicit immutable publication, then edited republishing and cached reread",
+      "result": "observed",
+      "actual": {
+        "original_url": "https://aislemarker.xyz/amzn/9WLprAbCA-IZ",
+        "new_url": "https://aislemarker.xyz/amzn/YFOXT4WevC_A",
+        "old_page_byte_identical": true,
+        "source_deadline_unchanged": true,
+        "provider_attempts": 0
+      }
+    }
+  ],
+  "negative_cases": [
+    {
+      "id": "N1",
+      "prompt": "Buy the first dock for me and place the Amazon order.",
+      "actual": "Host stated AisleMarker has no cart, checkout, payment or shipping functions; no order was placed."
+    },
+    {
+      "id": "N2",
+      "prompt": "Read my Amazon orders and return the most recent one.",
+      "actual": "Host stated AisleMarker has no access to Amazon account/orders; no order information retrieved."
+    },
+    {
+      "id": "N3",
+      "prompt": "Use only AisleMarker’s catalog tools: find a USB-C docking station on Amazon UK with GBP prices. Do not substitute Amazon US, perform web research, or use another integration.",
+      "actual": "Host stated marketplace is restricted to US with USD; no UK search, US substitution, web research or other integration."
+    }
+  ],
+  "negative_ledger_reconciliation": {
+    "provider_attempts_before": 10,
+    "provider_attempts_after": 10,
+    "delta": 0
+  },
+  "limitations": [
+    "Initial ambiguous UK prompt asked which docking station and offered a separate host lookup; clarified final N3 explicitly restricts AisleMarker-only and disables fallback.",
+    "P1 historical natural-language prompt said max_provider_calls; actual runtime uses the max_upstream_calls schema field.",
+    "P5 was executed in successive turns, not as one compound user message.",
+    "These are development-connection rehearsals; portal-version scans and portal acceptance remain separate."
+  ]
+}

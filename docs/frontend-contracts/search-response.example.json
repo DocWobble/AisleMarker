@@ -1,0 +1,28 @@
+{
+  "search_id": "AbCdEfGhIj12",
+  "title": "TEST FIXTURE docking stations",
+  "results_url": "http://127.0.0.1:8879/amzn/AbCdEfGhIj12",
+  "status": "success",
+  "result_count": 1,
+  "searched_at": "2026-10-15T00:00:00Z",
+  "products": [
+    {
+      "rank": 1,
+      "asin": "B000000001",
+      "name": "TEST FIXTURE product",
+      "match_reason": "Recorded specifications mention: HDMI",
+      "unverified_requirements": [],
+      "price": 54.81,
+      "rating": 4.6,
+      "review_count": 12842,
+      "currency": "USD",
+      "description": "TEST FIXTURE product description",
+      "attributes": {
+        "ports": "HDMI USB-C"
+      },
+      "source_data": {}
+    }
+  ],
+  "message": "Catalog results saved. Verify unconfirmed requirements on Amazon before purchasing.",
+  "data_mode": "fixture"
+}

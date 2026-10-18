@@ -1,0 +1,65 @@
+{
+  "verified_at": "2026-10-17T20:27:17.316Z",
+  "read_only": true,
+  "results": [
+    [
+      {
+        "state": "completed",
+        "count": 8
+      }
+    ],
+    [
+      {
+        "query": "rolled oats",
+        "sort": "price-asc-rank",
+        "requested_zip": "90042",
+        "echoed_zip": "90042",
+        "echoed_country": "US",
+        "echoed_sort": "price-asc-rank",
+        "raw_count": 52,
+        "retention_ms": 86400000
+      }
+    ],
+    [
+      {
+        "slug": "YFLefWTVK6Y4",
+        "revision": 1,
+        "expires_at": 1792355114734,
+        "host_session_bound": 1,
+        "ordered_asins": "[\"B0CRF4ZN7R\",\"B0HL8SFCW5\"]"
+      }
+    ],
+    [
+      {
+        "operation": "publish",
+        "state": "done",
+        "count": 1
+      },
+      {
+        "operation": "search",
+        "state": "done",
+        "count": 18
+      },
+      {
+        "operation": "wire:edit_list",
+        "state": "done",
+        "count": 1
+      },
+      {
+        "operation": "wire:edit_list",
+        "state": "failed",
+        "count": 1
+      },
+      {
+        "operation": "wire:publish_list",
+        "state": "done",
+        "count": 1
+      },
+      {
+        "operation": "wire:search_products",
+        "state": "done",
+        "count": 18
+      }
+    ]
+  ]
+}

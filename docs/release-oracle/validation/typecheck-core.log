@@ -1,0 +1,4 @@
+
+> aislemarker-runtime@0.0.0 typecheck:core
+> tsc --noEmit -p tsconfig.core.json
+

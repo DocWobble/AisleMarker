@@ -1,0 +1,16 @@
+{
+  "query": "USB-C docking stations",
+  "marketplace": "US",
+  "category": null,
+  "budget_max": 100,
+  "required_features": [
+    "HDMI"
+  ],
+  "preferred_features": [
+    "Ethernet"
+  ],
+  "excluded_terms": [
+    "refurbished"
+  ],
+  "max_results": 10
+}

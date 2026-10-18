@@ -1,0 +1,81 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "query": {
+      "maxLength": 160,
+      "minLength": 2,
+      "title": "Query",
+      "type": "string"
+    },
+    "marketplace": {
+      "const": "US",
+      "default": "US",
+      "title": "Marketplace",
+      "type": "string"
+    },
+    "category": {
+      "anyOf": [
+        {
+          "maxLength": 60,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Category"
+    },
+    "budget_max": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "maximum": 100000,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Budget Max"
+    },
+    "required_features": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Required Features",
+      "type": "array"
+    },
+    "preferred_features": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Preferred Features",
+      "type": "array"
+    },
+    "excluded_terms": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Excluded Terms",
+      "type": "array"
+    },
+    "max_results": {
+      "default": 10,
+      "maximum": 10,
+      "minimum": 1,
+      "title": "Max Results",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "query"
+  ],
+  "title": "ProductSearchRequest",
+  "type": "object"
+}

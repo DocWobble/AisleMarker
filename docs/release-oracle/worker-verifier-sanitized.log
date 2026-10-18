@@ -1,0 +1,109 @@
+{
+  "verified_at": "2026-10-18T15:37:15.436025+00:00",
+  "provider_calls_requested": 0,
+  "routes": [
+    {
+      "path": "/amzn/nonexistent-list",
+      "status": 404
+    }
+  ],
+  "assets": [
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "1630fc8a5c0ac23381d1a180b439fa271e69471b12f723abf965726a804f21ff"
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "sha256": "a01487c36a023182e3dbd4a03e62e17e0ba91d0245bd18cd9e9c85f24879d8f9"
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "sha256": "d5e29204494714e53427e676449d9dda8a11ed115c987b3216270afa108293e6"
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "sha256": "5cfd73cca949b4f4ea8cb2358f676ce1e44e6ad17c129d593f5fe065921f7414"
+    },
+    {
+      "path": "/support",
+      "status": 200,
+      "sha256": "3849f891e833c680bd1d575bf3aac77dfbbe20d3cd25dfacab012ddc07e28d28"
+    },
+    {
+      "path": "/static/base.css",
+      "status": 200,
+      "sha256": "3042e58e988688e39a537fa25715eb41257dd70897d55cfa7d2368182762c5f6"
+    },
+    {
+      "path": "/static/app.js",
+      "status": 200,
+      "sha256": "1ef3a1c854c2714e93d5a44f5086ca4846fd6bf13da9785760c606267edc7068"
+    },
+    {
+      "path": "/static/horizon.svg",
+      "status": 200,
+      "sha256": "4b94668e3281da80c784b6f7c6c464421b6bab8e55084b4c98abc8ce6f7ecf5b"
+    },
+    {
+      "path": "/static/wordmark.svg",
+      "status": 200,
+      "sha256": "c9364a5234fb6154321aae8fe74ec3cd5eb01a157e3819c483ba69b611dcaf20"
+    },
+    {
+      "path": "/static/icons.svg",
+      "status": 200,
+      "sha256": "7bcadf45eeed6be17229e0b2bad0f487f3168625f73b8f87000e0a61b558a8b3"
+    },
+    {
+      "path": "/static/fonts/ShareTechMono-Regular.ttf",
+      "status": 200,
+      "sha256": "9ceab1f87414829af259c0f537573ae03ef7dd3147c0b27a36a1a0beb6732677"
+    },
+    {
+      "path": "/static/fonts/OFL.txt",
+      "status": 200,
+      "sha256": "9d96f445b6e9c701428811d0177f894874f8d6f07ecc30d568c506542368f3ff"
+    }
+  ],
+  "security_headers": "homepage and all compiled assets include required security headers",
+  "health": {
+    "status": "ok",
+    "runtime": "worker-d1",
+    "catalog_configured": true,
+    "live_requests_enabled": true,
+    "affiliate_configured": true
+  },
+  "guards": {
+    "invalid_search_without_publication_consent": 422,
+    "foreign_origin": 403,
+    "oversized_body": 413
+  },
+  "unauthenticated_mcp": 401,
+  "mcp_server": {
+    "name": "AisleMarker",
+    "version": "3.0.0"
+  },
+  "host_research_guidance": "Google/web search; cited manufacturer/external facts remain separate",
+  "tools": [
+    "open_workspace",
+    "search_products",
+    "get_list_state",
+    "edit_list",
+    "publish_list"
+  ],
+  "paid_detail_dispatch": "unavailable; direct call rejected",
+  "session_association": "same grant and session metadata reuse the same persisted workspace",
+  "access_isolation": {
+    "grant_subject_namespaces_session": true,
+    "cross_grant_workspace_selector_denied": true
+  },
+  "remaining": {
+    "workspace_remaining": 10,
+    "global_remaining": 12,
+    "resets_at": "2026-10-19T00:00:00.000Z"
+  }
+}

@@ -1,0 +1,31 @@
+
+> aislemarker-runtime@0.0.0 test:worker
+> vitest run --config vitest.worker.config.ts
+
+
+ RUN  v5.0.5 /home/director/aislemarker/runtime
+
+ ❯ worker-tests/admission-saturation-oracle.test.ts (2 tests | 1 failed) 9791ms
+   × atomically admits exactly 300 of 400 concurrent requests across ten client identities 7586ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  worker-tests/admission-saturation-oracle.test.ts > atomically admits exactly 300 of 400 concurrent requests across ten client identities
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ worker-tests/admission-saturation-oracle.test.ts:26:1
+     24| const identityCount = (identity: string) => access.keyed(identity).the…
+     25|
+     26| it('atomically admits exactly 300 of 400 concurrent requests across te…
+       | ^
+     27|   const attempts = await Promise.allSettled(Array.from({ length: 400 }…
+     28|   expect(attempts.filter(result => result.status === 'fulfilled')).toH…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 95 passed (96)
+   Start at  08:42:31
+   Duration  13.50s (tests 77%, transform 19%, import 3%)
+

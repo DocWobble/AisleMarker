@@ -1,0 +1,839 @@
+{
+  "verified_at": "2026-10-17T20:33:22.857376+00:00",
+  "surface": "HTTPS MCP harness with explicit transport session metadata",
+  "maximum_provider_calls": 0,
+  "observations": [
+    {
+      "case": "state_before_search",
+      "tool": "get_list_state",
+      "text": [
+        {
+          "type": "text",
+          "text": "A private workspace capability is required."
+        }
+      ],
+      "isError": true,
+      "status": "error",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "error": {
+        "code": "capability_required",
+        "message": "A private workspace capability is required.",
+        "retry": "never"
+      }
+    },
+    {
+      "case": "cached_search",
+      "tool": "search_products",
+      "text": [
+        {
+          "type": "text",
+          "text": "AisleMarker search_products: success."
+        }
+      ],
+      "isError": false,
+      "status": "success",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 1,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "results": [
+        {
+          "query_id": "a69074d9816d42b9817cf251d1831c51",
+          "status": "success",
+          "product_refs": [
+            "a0d3fef199434f859282091dd1edabe6",
+            "c2626182712f4cf2a85a5fe68f3b8b56",
+            "6252d45e433e411692824e552004166a"
+          ],
+          "pages_requested": 1,
+          "pages_completed": 1,
+          "coverage": [
+            {
+              "criterion": "query",
+              "enforcement": "provider",
+              "unknown_count": 0,
+              "excluded_count": 0,
+              "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+            },
+            {
+              "criterion": "delivery",
+              "enforcement": "provider",
+              "unknown_count": 0,
+              "excluded_count": 0,
+              "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+            },
+            {
+              "criterion": "sort",
+              "enforcement": "both",
+              "unknown_count": 0,
+              "excluded_count": 0,
+              "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+            },
+            {
+              "criterion": "sponsored",
+              "enforcement": "local",
+              "unknown_count": 48,
+              "excluded_count": 4,
+              "note": "Known ads excluded; unknown status follows the selected policy."
+            }
+          ]
+        }
+      ],
+      "workspace_summary": {
+        "draft_version": 2,
+        "active_list_id": null,
+        "expires_at": "2026-10-18T20:33:23.322Z"
+      },
+      "draft_count": 3,
+      "product_count": 3,
+      "sample_products": [
+        {
+          "title": "Whole Grain Quick Oats \u2013 100% Rolled Oats, Fast Cooking Oatmeal for a Heart-Healthy Breakfast, 18 oz Canister",
+          "description": null,
+          "attributes": [],
+          "reviews": [],
+          "detail_fields": [],
+          "match_reasons": [
+            "Returned by the catalog provider."
+          ],
+          "unverified_requirements": [
+            "Sponsorship status unverified"
+          ],
+          "freshness": [
+            {
+              "field": "identity",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "description",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "attributes",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "offers",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "rating",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "reviews",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "images",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "delivery",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "identical_retry",
+      "tool": "search_products",
+      "text": [
+        {
+          "type": "text",
+          "text": "AisleMarker search_products: success."
+        }
+      ],
+      "isError": false,
+      "status": "success",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "results": [
+        {
+          "query_id": "a69074d9816d42b9817cf251d1831c51",
+          "status": "success",
+          "product_refs": [
+            "a0d3fef199434f859282091dd1edabe6",
+            "c2626182712f4cf2a85a5fe68f3b8b56",
+            "6252d45e433e411692824e552004166a"
+          ],
+          "pages_requested": 1,
+          "pages_completed": 1,
+          "coverage": [
+            {
+              "criterion": "query",
+              "enforcement": "provider",
+              "unknown_count": 0,
+              "excluded_count": 0,
+              "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+            },
+            {
+              "criterion": "delivery",
+              "enforcement": "provider",
+              "unknown_count": 0,
+              "excluded_count": 0,
+              "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+            },
+            {
+              "criterion": "sort",
+              "enforcement": "both",
+              "unknown_count": 0,
+              "excluded_count": 0,
+              "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+            },
+            {
+              "criterion": "sponsored",
+              "enforcement": "local",
+              "unknown_count": 48,
+              "excluded_count": 4,
+              "note": "Known ads excluded; unknown status follows the selected policy."
+            }
+          ]
+        }
+      ],
+      "workspace_summary": {
+        "draft_version": 2,
+        "active_list_id": null,
+        "expires_at": "2026-10-18T20:33:23.322Z"
+      },
+      "draft_count": 3,
+      "product_count": 3,
+      "sample_products": [
+        {
+          "title": "Whole Grain Quick Oats \u2013 100% Rolled Oats, Fast Cooking Oatmeal for a Heart-Healthy Breakfast, 18 oz Canister",
+          "description": null,
+          "attributes": [],
+          "reviews": [],
+          "detail_fields": [],
+          "match_reasons": [
+            "Returned by the catalog provider."
+          ],
+          "unverified_requirements": [
+            "Sponsorship status unverified"
+          ],
+          "freshness": [
+            {
+              "field": "identity",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "description",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "attributes",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "offers",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "rating",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "reviews",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "images",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "delivery",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "same_identifier_changed_body",
+      "tool": "search_products",
+      "text": [
+        {
+          "type": "text",
+          "text": "This request identifier was already used with different arguments."
+        }
+      ],
+      "isError": true,
+      "status": "error",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "error": {
+        "code": "idempotency_mismatch",
+        "message": "This request identifier was already used with different arguments.",
+        "retry": "never"
+      }
+    },
+    {
+      "case": "state_page_one",
+      "tool": "get_list_state",
+      "text": [
+        {
+          "type": "text",
+          "text": "AisleMarker get_list_state: success."
+        }
+      ],
+      "isError": false,
+      "status": "success",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "workspace_summary": {
+        "draft_version": 2,
+        "active_list_id": null,
+        "expires_at": "2026-10-18T20:33:23.322Z"
+      },
+      "draft_count": 3,
+      "product_count": 2,
+      "sample_products": [
+        {
+          "title": "Whole Foods Market, Organic Quick Cook Rolled Oats, 16 Ounce",
+          "description": null,
+          "attributes": [],
+          "reviews": [],
+          "detail_fields": [],
+          "match_reasons": [
+            "Returned by the catalog provider."
+          ],
+          "unverified_requirements": [
+            "Sponsorship status unverified",
+            "Prime eligibility inferred from explicit product delivery offer; membership required"
+          ],
+          "freshness": [
+            {
+              "field": "identity",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "description",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "attributes",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "offers",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "rating",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "reviews",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "images",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "delivery",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            }
+          ]
+        }
+      ],
+      "has_next_cursor": true
+    },
+    {
+      "case": "state_page_two",
+      "tool": "get_list_state",
+      "text": [
+        {
+          "type": "text",
+          "text": "AisleMarker get_list_state: success."
+        }
+      ],
+      "isError": false,
+      "status": "success",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "workspace_summary": {
+        "draft_version": 2,
+        "active_list_id": null,
+        "expires_at": "2026-10-18T20:33:23.322Z"
+      },
+      "draft_count": 3,
+      "product_count": 1,
+      "sample_products": [
+        {
+          "title": "Quaker Oats, 100% Whole Grain Old Fashioned Rolled Oats, 18 Oz",
+          "description": null,
+          "attributes": [],
+          "reviews": [],
+          "detail_fields": [],
+          "match_reasons": [
+            "Returned by the catalog provider."
+          ],
+          "unverified_requirements": [
+            "Sponsorship status unverified"
+          ],
+          "freshness": [
+            {
+              "field": "identity",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "description",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "attributes",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "offers",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "rating",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "reviews",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "images",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            },
+            {
+              "field": "delivery",
+              "retrieved_at": "2026-10-17T20:25:14.734Z",
+              "expires_at": "2026-10-18T20:25:14.734Z"
+            }
+          ]
+        }
+      ],
+      "has_next_cursor": false
+    },
+    {
+      "case": "unknown_sponsors_excluded",
+      "tool": "search_products",
+      "text": [
+        {
+          "type": "text",
+          "text": "AisleMarker search_products: success."
+        }
+      ],
+      "isError": false,
+      "status": "success",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 1,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "results": [
+        {
+          "query_id": "1543431b72d14f9db6116b8f25119a70",
+          "status": "success",
+          "product_refs": [],
+          "pages_requested": 1,
+          "pages_completed": 1,
+          "coverage": [
+            {
+              "criterion": "query",
+              "enforcement": "provider",
+              "unknown_count": 0,
+              "excluded_count": 0,
+              "note": "Only explicitly requested provider pages; no exhaustive coverage claim."
+            },
+            {
+              "criterion": "delivery",
+              "enforcement": "provider",
+              "unknown_count": 0,
+              "excluded_count": 0,
+              "note": "User-supplied ZIP and US country sent to provider; no basket or delivery-slot guarantee."
+            },
+            {
+              "criterion": "sort",
+              "enforcement": "both",
+              "unknown_count": 0,
+              "excluded_count": 0,
+              "note": "Provider order plus numeric ordering across the retrieved subset; missing values last."
+            },
+            {
+              "criterion": "sponsored",
+              "enforcement": "local",
+              "unknown_count": 48,
+              "excluded_count": 52,
+              "note": "Known ads excluded; unknown status follows the selected policy."
+            }
+          ]
+        }
+      ],
+      "workspace_summary": {
+        "draft_version": 4,
+        "active_list_id": null,
+        "expires_at": "2026-10-18T20:33:23.322Z"
+      },
+      "draft_count": 3,
+      "product_count": 0,
+      "sample_products": []
+    },
+    {
+      "case": "whole_foods_filter",
+      "tool": "search_products",
+      "text": [
+        {
+          "type": "text",
+          "text": "The draft or publication changed. Read state before retrying."
+        }
+      ],
+      "isError": true,
+      "status": "error",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "error": {
+        "code": "conflict",
+        "message": "The draft or publication changed. Read state before retrying.",
+        "retry": "new_request_after_review"
+      }
+    },
+    {
+      "case": "fresh_filter",
+      "tool": "search_products",
+      "text": [
+        {
+          "type": "text",
+          "text": "The draft or publication changed. Read state before retrying."
+        }
+      ],
+      "isError": true,
+      "status": "error",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "error": {
+        "code": "conflict",
+        "message": "The draft or publication changed. Read state before retrying.",
+        "retry": "new_request_after_review"
+      }
+    },
+    {
+      "case": "unverified_required_feature",
+      "tool": "search_products",
+      "text": [
+        {
+          "type": "text",
+          "text": "The draft or publication changed. Read state before retrying."
+        }
+      ],
+      "isError": true,
+      "status": "error",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "error": {
+        "code": "conflict",
+        "message": "The draft or publication changed. Read state before retrying.",
+        "retry": "new_request_after_review"
+      }
+    },
+    {
+      "case": "uncached_zero_ceiling",
+      "tool": "search_products",
+      "text": [
+        {
+          "type": "text",
+          "text": "The draft or publication changed. Read state before retrying."
+        }
+      ],
+      "isError": true,
+      "status": "error",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "error": {
+        "code": "conflict",
+        "message": "The draft or publication changed. Read state before retrying.",
+        "retry": "new_request_after_review"
+      }
+    },
+    {
+      "case": "partial_batch",
+      "tool": "search_products",
+      "text": [
+        {
+          "type": "text",
+          "text": "The draft or publication changed. Read state before retrying."
+        }
+      ],
+      "isError": true,
+      "status": "error",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "error": {
+        "code": "conflict",
+        "message": "The draft or publication changed. Read state before retrying.",
+        "retry": "new_request_after_review"
+      }
+    },
+    {
+      "case": "invalid_raw_provider_argument",
+      "tool": "search_products",
+      "text": [
+        {
+          "type": "text",
+          "text": "The request does not match the tool contract."
+        }
+      ],
+      "isError": true,
+      "status": "error",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "error": {
+        "code": "invalid_input",
+        "message": "The request does not match the tool contract.",
+        "retry": "never"
+      }
+    },
+    {
+      "case": "stale_edit",
+      "tool": "edit_list",
+      "text": [
+        {
+          "type": "text",
+          "text": "The draft or publication changed. Read state before retrying."
+        }
+      ],
+      "isError": true,
+      "status": "error",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "error": {
+        "code": "conflict",
+        "message": "The draft or publication changed. Read state before retrying.",
+        "retry": "new_request_after_review"
+      }
+    },
+    {
+      "case": "edit_selection",
+      "tool": "edit_list",
+      "text": [
+        {
+          "type": "text",
+          "text": "The draft or publication changed. Read state before retrying."
+        }
+      ],
+      "isError": true,
+      "status": "error",
+      "accounting": {
+        "reserved_calls": 0,
+        "dispatched_calls": 0,
+        "confirmed_consumed_calls": 0,
+        "possibly_consumed_calls": 0,
+        "confirmed_free_calls": 0,
+        "cache_hits": 0,
+        "coalesced_calls": 0,
+        "quota_remaining": {
+          "workspace_remaining": 2,
+          "global_remaining": 2,
+          "resets_at": "2026-10-18T00:00:00.000Z"
+        }
+      },
+      "error": {
+        "code": "conflict",
+        "message": "The draft or publication changed. Read state before retrying.",
+        "retry": "new_request_after_review"
+      }
+    }
+  ]
+}

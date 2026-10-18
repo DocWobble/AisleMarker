@@ -1,0 +1,7 @@
+COMMAND: sh ../scripts/runtime-npm.sh run contracts:check
+EXIT: 0
+
+> aislemarker-runtime@0.0.0 contracts:check
+> node scripts/export-contracts.ts --check
+
+

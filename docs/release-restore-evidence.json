@@ -1,0 +1,9 @@
+{
+  "archive": "dist/runtime/releases/9c2cfcec9d6f02194d368d7b8ba7dc45b9b81a35e61aeab1d75f86c5df7f4735.zip",
+  "inputs_verified": 99,
+  "restored_rebuild_sha256": "6c42507fa6804cbcdc73a119903c8d4f86482da994667807f2de069babb4cdb7",
+  "deployed_bundle_sha256": "6c42507fa6804cbcdc73a119903c8d4f86482da994667807f2de069babb4cdb7",
+  "byte_identical": true,
+  "dependencies": "existing installed dependencies copied into restored tree; no fresh npm install",
+  "secrets_included": false
+}

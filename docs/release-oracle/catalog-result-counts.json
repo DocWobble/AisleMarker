@@ -1,0 +1,53 @@
+{
+  "observed_at": "2026-10-18T15:46:05.146Z",
+  "provider_calls_for_verification": 0,
+  "raw_provider_results": [
+    {
+      "query": "stainless steel kitchen tongs",
+      "raw_organic_results": 60,
+      "raw_sponsored_products": null
+    },
+    {
+      "query": "silicone kitchen spatulas",
+      "raw_organic_results": 60,
+      "raw_sponsored_products": null
+    }
+  ],
+  "workspace_counts": [
+    {
+      "stored_unique_products": 40,
+      "search_batches": 2,
+      "selected_draft_products": 1
+    }
+  ],
+  "batch_counts": [
+    {
+      "batch_label": "stainless steel kitchen tongs",
+      "stored_batch_products": 20
+    },
+    {
+      "batch_label": "silicone kitchen spatulas",
+      "stored_batch_products": 20
+    }
+  ],
+  "final_build_cache_replay": {
+    "conversation": "https://chatgpt.com/c/6ad4edb1-66e8-83e8-a4c1-178c2b6297b6",
+    "tongs_candidates": 48,
+    "spatula_candidates": 46,
+    "known_sponsored_excluded_each": 12,
+    "total_unique_candidates": 94,
+    "cache_hits": 2,
+    "upstream_calls": 0,
+    "state_page_counts": [
+      30,
+      30,
+      30,
+      4
+    ],
+    "independent_d1_candidates": 94,
+    "draft_count_before_explicit_selection": 0,
+    "publication_count_before_explicit_selection": 0,
+    "provider_ledger_total": 10,
+    "source_commit": "1eeb7e7"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "checked_at": "2026-10-17T04:59:43.605268+00:00",
+  "transport": "public Streamable HTTP MCP",
+  "client": "schema-validated plugin-shaped probe; not actual ChatGPT client",
+  "server": {
+    "name": "AisleMarker",
+    "version": "2.0.0"
+  },
+  "tool": "search_products",
+  "arguments": {
+    "contract_version": "2.0.0",
+    "client_request_id": "1afd7a18c16b4d3f9f953b34b5a5a4dc",
+    "expected_draft_version": 0,
+    "queries": [
+      {
+        "query_id": "1f066b7e947b4dd89aab5c6528457319",
+        "query": "sump pumps",
+        "marketplace": "US",
+        "sort": "rating_desc",
+        "prime_only": true,
+        "exclude_sponsored": true,
+        "pages": 1,
+        "max_results": 30
+      }
+    ],
+    "max_upstream_calls": 1,
+    "draft_mode": "replace"
+  },
+  "schema_validated": true,
+  "result": {
+    "contract_version": "2.0.0",
+    "request_id": "1afd7a18c16b4d3f9f953b34b5a5a4dc",
+    "data_mode": "live",
+    "accounting": {
+      "reserved_calls": 1,
+      "dispatched_calls": 1,
+      "confirmed_consumed_calls": 1,
+      "possibly_consumed_calls": 0,
+      "confirmed_free_calls": 0,
+      "cache_hits": 0,
+      "coalesced_calls": 0,
+      "quota_remaining": {
+        "workspace_remaining": 1,
+        "global_remaining": 1,
+        "resets_at": "2026-10-18T00:00:00.000Z"
+      }
+    },
+    "status": "success",
+    "workspace": {
+      "workspace_id": "194282c799e44c0a9210a47a4e7ece56",
+      "created_at": "2026-10-17T04:59:37.265Z",
+      "expires_at": "2026-10-18T04:59:37.265Z",
+      "draft_version": 2,
+      "draft_product_refs": [],
+      "label": "sump pumps",
+      "latest_search_batch_id": "01a6b6f9a0da43548093dd462eb89088",
+      "active_list_id": null,
+      "replacement_warning": null
+    },
+    "search_batch_id": "01a6b6f9a0da43548093dd462eb89088",
+    "results": [
+      {
+        "query_id": "1f066b7e947b4dd89aab5c6528457319",
+        "status": "success",
+        "product_refs": [],
+        "pages_requested": 1,
+        "pages_completed": 1,
+        "coverage": [
+          {
+            "criterion": "query",
+            "enforcement": "provider",
+            "unknown_count": 0,
+            "excluded_count": 0,
+            "note": "Explicit requested pages only; results cover the retrieved subset."
+          },
+          {
+            "criterion": "prime",
+            "enforcement": "local",
+            "unknown_count": 0,
+            "excluded_count": 0,
+            "note": "Applied only within the explicitly retrieved subset; excluded counts are not independently available."
+          },
+          {
+            "criterion": "sort",
+            "enforcement": "provider",
+            "unknown_count": 0,
+            "excluded_count": 0,
+            "note": "Applied only within the explicitly retrieved subset; excluded counts are not independently available."
+          },
+          {
+            "criterion": "sponsored",
+            "enforcement": "local",
+            "unknown_count": 0,
+            "excluded_count": 0,
+            "note": "Known ads removed; unknown sponsorship follows the explicit policy."
+          }
+        ]
+      }
+    ],
+    "products": [],
+    "expires_at": "2026-10-17T05:00:12.661Z"
+  },
+  "is_error": false,
+  "state_check": {
+    "status": "success",
+    "same_workspace": true,
+    "product_count": 0,
+    "accounting": {
+      "reserved_calls": 0,
+      "dispatched_calls": 0,
+      "confirmed_consumed_calls": 0,
+      "possibly_consumed_calls": 0,
+      "confirmed_free_calls": 0,
+      "cache_hits": 0,
+      "coalesced_calls": 0,
+      "quota_remaining": {
+        "workspace_remaining": 1,
+        "global_remaining": 1,
+        "resets_at": "2026-10-18T00:00:00.000Z"
+      }
+    }
+  }
+}
