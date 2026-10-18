@@ -1,6 +1,6 @@
 # `search_products`
 
-METERED: reserve every potentially consumed provider call, including ambiguous failures. Respect max_upstream_calls; no automatic pagination, detail fanout or retries. Run one to five explicit Amazon US searches sequentially. Use default country US; ask for delivery ZIP if not supplied and pass marketplace US and delivery_zip on every query. Specify Prime, sorting, rating and budget constraints. Exclude known ads by default; unknown sponsorship is flagged. Return deduplicated products with no Amazon links. Changing the draft does not change the published URL. For extra product information use host Google/web search, preferably manufacturer sources, and cite it separately.
+Provider attempts, including ambiguous failures, are counted against the server budget. max_upstream_calls bounds new attempts; pagination, per-product detail lookups and retries are not automatic. Retrieves one to five explicit Amazon US searches sequentially using the required delivery ZIP. Returns deduplicated catalog facts without Amazon destination links. max_results defaults to 20 per query, with a combined maximum of 100. Known sponsored listings are excluded by default and unknown sponsorship is flagged. Prime, price, rating and feature predicates use returned evidence. draft_mode controls replacement, append or preservation of the private draft. Existing public snapshots are unchanged. No publication is created by this tool.
 
 Annotations:
 

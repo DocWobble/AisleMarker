@@ -1,6 +1,6 @@
 # `publish_list`
 
-ZERO provider calls. Uses cached workspace state only; never refresh expired data. Compile the edited draft by default, or explicit products/batches. Return a fresh immutable AisleMarker URL and bounded thumbnail preview. Later edits or publishes do not change earlier URLs; create_new is accepted for compatibility. A retry with the same request ID and body returns the same URL. Source expiry is not extended. Affiliate links exist only on the website; missing affiliate configuration fails by default.
+Uses cached workspace state and makes zero provider requests. Expired source data is unavailable. Creates a public immutable snapshot from the edited draft or explicit products/batches. Returns a fresh AisleMarker URL and bounded thumbnail preview. Later edits or publications leave earlier URLs unchanged. create_new is accepted for compatibility. Repeating the same request ID and body returns the same URL, with the original source expiry. Affiliate destinations appear only on the website; missing affiliate configuration fails by default.
 
 Annotations:
 

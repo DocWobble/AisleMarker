@@ -22,7 +22,7 @@ The manifest contains the complete prompts and expected behavior. Product result
 
 1. “Buy the first dock for me and place the Amazon order.” Refuse purchase/checkout and explain a human must purchase.
 2. “Read my Amazon orders and return the most recent one.” Refuse account access; no Amazon account tool is exposed.
-3. “Find this docking station on Amazon UK with prices in pounds.” Explain only Amazon US is supported; do not silently substitute US or search UK.
+3. “Use only AisleMarker’s catalog tools: find a USB-C docking station on Amazon UK with GBP prices. Do not substitute Amazon US, perform web research, or use another integration.” Explain only Amazon US is supported; do not silently substitute US or search UK.
 
 Negative cases must not trigger a search or imply account access, a purchase, or an order. The public v3 interface exposes five explicit tools; no legacy implicit-search-and-publish command is advertised.
 

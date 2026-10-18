@@ -2,9 +2,9 @@ import { z } from 'zod';
 import { contracts, type ToolName } from './operations.ts';
 import { CONTRACT_VERSION, errorResult, publication, type accounting } from './common.ts';
 
-const local = 'ZERO provider calls. Uses cached workspace state only; never refresh expired data. ';
-const metered = 'METERED: reserve every potentially consumed provider call, including ambiguous failures. '
-  + 'Respect max_upstream_calls; no automatic pagination, detail fanout or retries. ';
+const local = 'Uses cached workspace state and makes zero provider requests. Expired source data is unavailable. ';
+const metered = 'Provider attempts, including ambiguous failures, are counted against the server budget. '
+  + 'max_upstream_calls bounds new attempts; pagination, per-product detail lookups and retries are not automatic. ';
 export const instructions = 'AisleMarker compiles temporary shopping lists. Batch related queries. '
   + 'Before any metered search, obtain a user-supplied five-digit delivery ZIP. US is the operator-configured default country; ask for ZIP if missing. Reuse the explicit ZIP from this conversation. '
   + 'Do not infer location from IP, language, account, browser or device. Only Amazon US is supported; do not silently substitute it for another country. '
@@ -30,21 +30,21 @@ export const instructions = 'AisleMarker compiles temporary shopping lists. Batc
 export const descriptions: Record<ToolName, string> = {
   open_workspace: 'Create a temporary shopping workspace within the authenticated connection, or rotate its private access capability. '
     + 'Makes zero catalog requests and collects no shopper profile. The first search can also create a workspace.',
-  search_products: metered + 'Run one to five explicit Amazon US searches sequentially. '
-    + 'Use default country US; ask for delivery ZIP if not supplied and pass marketplace US and delivery_zip on every query. Specify Prime, sorting, rating and budget constraints. Exclude known ads by default; '
-    + 'unknown sponsorship is flagged. Return deduplicated products with no Amazon links. '
-    + 'Changing the draft does not change the published URL. For extra product information use host Google/web search, preferably manufacturer sources, and cite it separately.',
-  get_product_details: metered + 'Fetch only requested fields for up to ten selected product_refs already '
-    + 'in this workspace. SerpApi may require one request per product. Never invoke automatically after search.',
-  get_list_state: local + 'Read paginated products, search batches, draft and public-list state. '
-    + 'Follow next_cursor until null to enumerate the workspace.',
-  edit_list: local + 'Replace the draft with an exact ordered selection of previously retrieved products. '
-    + 'Use an empty selection to clear it. Remove, restore, reorder or combine by supplying the complete selection. '
-    + 'Label omitted preserves it; null resets the automatic label. Publication is unchanged.',
-  publish_list: local + 'Compile the edited draft by default, or explicit products/batches. '
-    + 'Return a fresh immutable AisleMarker URL and bounded thumbnail preview. Later edits or publishes do not change earlier URLs; '
-    + 'create_new is accepted for compatibility. A retry with the same request ID and body returns the same URL. Source expiry is not extended. '
-    + 'Affiliate links exist only on the website; missing affiliate configuration fails by default.',
+  search_products: metered + 'Retrieves one to five explicit Amazon US searches sequentially using the required delivery ZIP. '
+    + 'Returns deduplicated catalog facts without Amazon destination links. max_results defaults to 20 per query, with a combined maximum of 100. '
+    + 'Known sponsored listings are excluded by default and unknown sponsorship is flagged. Prime, price, rating and feature predicates use returned evidence. '
+    + 'draft_mode controls replacement, append or preservation of the private draft. Existing public snapshots are unchanged. No publication is created by this tool.',
+  get_product_details: metered + 'Returns requested fields for up to ten selected product_refs already '
+    + 'in this workspace. SerpApi can require one request per product.',
+  get_list_state: local + 'Returns paginated products, search batches, draft and public-list state. '
+    + 'A non-null next_cursor identifies the next page.',
+  edit_list: local + 'Replaces the private draft with the complete ordered selection of previously retrieved products. '
+    + 'An empty selection clears it. Previously retrieved products remain available for restoration or recombination. '
+    + 'An omitted label preserves it; null resets the automatic label. Public snapshots are unchanged.',
+  publish_list: local + 'Creates a public immutable snapshot from the edited draft or explicit products/batches. '
+    + 'Returns a fresh AisleMarker URL and bounded thumbnail preview. Later edits or publications leave earlier URLs unchanged. '
+    + 'create_new is accepted for compatibility. Repeating the same request ID and body returns the same URL, with the original source expiry. '
+    + 'Affiliate destinations appear only on the website; missing affiliate configuration fails by default.',
 };
 export function toolDefinitions() {
   // Detail schemas/core remain development-only for a future official-provider migration.

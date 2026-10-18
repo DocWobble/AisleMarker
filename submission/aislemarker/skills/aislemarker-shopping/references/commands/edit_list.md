@@ -1,6 +1,6 @@
 # `edit_list`
 
-ZERO provider calls. Uses cached workspace state only; never refresh expired data. Replace the draft with an exact ordered selection of previously retrieved products. Use an empty selection to clear it. Remove, restore, reorder or combine by supplying the complete selection. Label omitted preserves it; null resets the automatic label. Publication is unchanged.
+Uses cached workspace state and makes zero provider requests. Expired source data is unavailable. Replaces the private draft with the complete ordered selection of previously retrieved products. An empty selection clears it. Previously retrieved products remain available for restoration or recombination. An omitted label preserves it; null resets the automatic label. Public snapshots are unchanged.
 
 Annotations:
 

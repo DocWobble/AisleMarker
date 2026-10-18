@@ -1,6 +1,6 @@
 # `get_list_state`
 
-ZERO provider calls. Uses cached workspace state only; never refresh expired data. Read paginated products, search batches, draft and public-list state. Follow next_cursor until null to enumerate the workspace.
+Uses cached workspace state and makes zero provider requests. Expired source data is unavailable. Returns paginated products, search batches, draft and public-list state. A non-null next_cursor identifies the next page.
 
 Annotations:
 
