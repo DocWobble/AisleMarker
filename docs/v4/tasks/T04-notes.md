@@ -1,0 +1,13 @@
+# T04 implementation notes — queued, not an accepted checkpoint
+
+Do not execute until T02 and T03 accepted. These notes preserve coordinator integration reasoning across interruption; the accepted DESIGN remains authority.
+
+- Prefer generalizing `Workspace<P=Product>`, `WorkspaceRow<P=Product>`, `Retrieval<P=Product>` and `CoreStore<P=Product>` with a minimal `expiresAt` product constraint so existing v3 code/tests retain their default types and sweep behavior. Shared D1 CRUD/idempotency/publication/budget logic stays one implementation.
+- Neutral private records can contain `{ref, expiresAt, public product data, private source observations/destinations}`; broker projection validates the public product schema and never spreads private records onto MCP output. Provider normalization must not invent an ASIN for a non-Amazon item.
+- `worker/access.ts` only needs clock, store.db and createWorkspace().id from CatalogCore. A structural interface for those members can let the neutral service reuse exactly the existing ownership/PKCE/capability mechanism without duplicating or weakening authorization.
+- Separate v4 admission namespace but retain the same validated grant-derived quota owner. Implement the accepted one-time authenticated legacy import without changing the original v3 state. Do not infer ownership from a supplied workspace ID.
+- Generalize `CoreStore.reserve` predicates from provider='serpapi' to aggregate actual ledger rows while retaining provider as an input dimension. Keep all old rows/reservations; no migration reset or per-provider fresh budget. Both v3 and v4 paths must conserve the same global ledger.
+- Broker transport owns one reservation per dispatch, bounded response/timeout/no-redirect, descriptor-approved HTTPS request policy and independent fake-transport observation. Cache/lease keys include adapter/version/query/source policy; no hidden detail calls or automatic retry.
+- Registry adapters prepare one page request and parse one response into neutral observations. Canonical identity is computed by shared accepted helper; adapter provides explicit evidence. A new registered provider can require no public client or shared engine change.
+- New renderer uses saved v4 snapshot facts and destinations. It never needs a currently enabled provider to read an old snapshot. Preserve old /amzn/ renderer and original source-bound expiration unchanged. New /list/ slug >=128 random bits.
+- Add failing shared-store budget/legacy-compatibility tests before modifications. Run v3 regression suite after each coherent shared-store/access substep; Sol verifies exact integrated candidates. Do not merge a partially wired v4 route just because unit schemas pass.
