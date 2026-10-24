@@ -23,7 +23,7 @@ Production remains v3; no v4 deployment or live provider calls have been perform
 
 | Task | State | Accepted candidate | Evidence / next action |
 | --- | --- | --- | --- |
-| T00 baseline | In progress | — | Luna `v4_baseline`; candidate `95864ed`; [task card](tasks/T00.md), [partial report](evidence/baseline.md); resume failed drift check with documented Node 24 helper |
+| T00 baseline | In progress | — | Luna `v4_baseline`; candidate `95864ed`; [task card](tasks/T00.md), [partial report](evidence/baseline.md); resume remaining command-reference/build/package checks using explicit documented Node 24 executable |
 | T01 design and acceptance | Pending T00 | — | Coordinator decisions; draft only until T00 accepted |
 | T02 executable v4 contract | Pending T01 | — | Provisional until T09 freeze |
 | T03 provider SDK boundary | Pending T02 | — | Adapter/dispatch contract |
@@ -49,3 +49,5 @@ Production remains v3; no v4 deployment or live provider calls have been perform
 ## Acceptance record format
 
 Every task links a verifier report containing author and independent verifier/model, exact candidate/prerequisite commits, commands/counts/exits, source/build/config/fixture hashes, expected versus actual state/HTTP/dispatch observations, scope diff, verdict and blockers. Accepted source and acceptance-record commit may differ; the latter must name the former. Coordinator commits/pushes Luna partial reports promptly; Luna does not write the shared ledger or commit other writers files. WIP substeps never increment the tally.
+
+- T00 progress: Node24 drift check, core/Worker typechecks and 39 core / 97 Worker tests passed. npm exec misresolved the direct command-reference script and selected a cached/downloaded Node26 package; no product source or lockfile changes reported. Remaining direct script/build checks use the explicit existing Node24 binary, never npm exec package resolution. T01 decision/case documents drafted provisionally; not consumed yet.
