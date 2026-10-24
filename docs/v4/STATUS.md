@@ -56,3 +56,13 @@ Every task links a verifier report containing author and independent verifier/mo
 - T01 accepted: Sol reviewed spec compliance then design quality at `57f8d1a`; coordinator adopts exact error/retry, evidence identity, earliest expiry and reversible cutover decisions after accepted T00. Tally 2/16. Next T02a: add failing neutral product contract tests, then implementation.
 
 - Scheduling refinement: T03a pure identity helper depends only on accepted T01 identity rules and has disjoint files/tests, so it may run beside T02a. Full T03 SDK integration still waits for accepted T02 and verified T03a. No consumer may use unverified helper output.
+
+## Bounded subcheckpoint recovery
+
+| Substep | State | Candidate / evidence | First unfinished action |
+| --- | --- | --- | --- |
+| T02a neutral product schema | In progress | RED `eaad78a`; [author progress](evidence/T02a-author.md) | Finish generic retailer-URL safety cases, then independent Sol review of submitted source |
+| T02b operation schema specification | Reviewed, implementation waiting T02a | `7439216` plus current [spec review](evidence/T02b-spec-review.md) | After T02a acceptance, dispatch exact [T02b card](tasks/T02b.md) |
+| T03a independent identity helper | Submitted | `3922dcb`; [author evidence](evidence/T03a-author.md) | Sol spec/quality/tests; no consumer may use it before acceptance |
+
+These substeps do not increment the 16-checkpoint tally until their parent T02/T03 criteria are fully accepted. Full typecheck can temporarily observe another writer's intentional RED test; do not repair the other writer's files or mistake their WIP for a regression in an accepted dependency.
