@@ -23,7 +23,7 @@ Production remains v3; no v4 deployment or live provider calls have been perform
 
 | Task | State | Accepted candidate | Evidence / next action |
 | --- | --- | --- | --- |
-| T00 baseline | Ready | — | [task card](tasks/T00.md); run fresh offline baseline |
+| T00 baseline | In progress | — | Luna `v4_baseline`; candidate `95864ed`; [task card](tasks/T00.md), [partial report](evidence/baseline.md); resume failed drift check with documented Node 24 helper |
 | T01 design and acceptance | Pending T00 | — | Coordinator decisions; draft only until T00 accepted |
 | T02 executable v4 contract | Pending T01 | — | Provisional until T09 freeze |
 | T03 provider SDK boundary | Pending T02 | — | Adapter/dispatch contract |
@@ -43,3 +43,9 @@ Production remains v3; no v4 deployment or live provider calls have been perform
 ## Execution journal
 
 - Bootstrap: created isolated worktree from `86111bb`; recorded restart protocol and T00 bounded task. No implementation checkpoint accepted yet.
+
+- T00 partial: 67 contract tests and typecheck passed; default Node 20 failed TS-script drift check. Existing `scripts/runtime-npm.sh` documents Node 24. Resume via helper; do not repeat successful commands unless verifier requires it. Local dependency symlink excluded through Git info/exclude.
+
+## Acceptance record format
+
+Every task links a verifier report containing author and independent verifier/model, exact candidate/prerequisite commits, commands/counts/exits, source/build/config/fixture hashes, expected versus actual state/HTTP/dispatch observations, scope diff, verdict and blockers. Accepted source and acceptance-record commit may differ; the latter must name the former. Coordinator commits/pushes Luna partial reports promptly; Luna does not write the shared ledger or commit other writers files. WIP substeps never increment the tally.
