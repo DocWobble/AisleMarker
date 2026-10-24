@@ -26,7 +26,7 @@ Production remains v3; no v4 deployment or live provider calls have been perform
 | T00 baseline | Accepted | `25201ae` | [baseline](evidence/baseline.md), [independent Sol verification](evidence/T00-verification.md); 67 contract / 39 core / 97 Worker / 17 package tests; raw bundle mismatch proven comment-path-only |
 | T01 design and acceptance | Accepted | `57f8d1a` | [design](DESIGN.md), [cases](ACCEPTANCE.md); Sol spec/quality review accepted; coordinator adopted decisions after T00 acceptance |
 | T02 executable v4 contract | In progress | — | [task card](tasks/T02.md); T02a RED tests next; provisional until T09 freeze |
-| T03 provider SDK boundary | Pending T02 | — | Adapter/dispatch contract |
+| T03 provider SDK boundary | T03a in progress; integration pending T02 | — | [independent identity helper card](tasks/T03a.md); accepted T01 identity rules only, no schema dependency |
 | T04 shared engine migration | Pending T03 | — | Persistence, budgets, identity |
 | T05 SerpApi adapter | Pending T04 | — | Luna bounded functions |
 | T06 MCP integration | Pending T04/T05 | — | Real isolated MCP flow |
@@ -54,3 +54,5 @@ Every task links a verifier report containing author and independent verifier/mo
 
 - T00 accepted by independent Sol at candidate `25201ae`: contracts drift/core/Worker rerun passed; primary build equals tracked bundle and worktree differs only in 104 dependency source-comment paths. No executable drift. See verifier report.
 - T01 accepted: Sol reviewed spec compliance then design quality at `57f8d1a`; coordinator adopts exact error/retry, evidence identity, earliest expiry and reversible cutover decisions after accepted T00. Tally 2/16. Next T02a: add failing neutral product contract tests, then implementation.
+
+- Scheduling refinement: T03a pure identity helper depends only on accepted T01 identity rules and has disjoint files/tests, so it may run beside T02a. Full T03 SDK integration still waits for accepted T02 and verified T03a. No consumer may use unverified helper output.
