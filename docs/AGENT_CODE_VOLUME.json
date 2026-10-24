@@ -1,0 +1,1359 @@
+{
+  "revision": "7a6001a1acaae0254676fdee9d3b633e130d4313",
+  "counter": "Pygments 2.17.2",
+  "method": "Physical line counts; lexical code-bearing lines have at least one non-whitespace token outside Comment or String.Doc. Inline code+comment counts once as code. Python docstrings excluded. Embedded languages use filename-selected lexer. Not logical statements.",
+  "categories": {
+    "Executable configuration": {
+      "files": 5,
+      "physical_lines": 46,
+      "blank_lines": 1,
+      "code_lines": 45,
+      "comment_only_lines": 0,
+      "bytes": 2847
+    },
+    "Python database migrations": {
+      "files": 5,
+      "physical_lines": 155,
+      "blank_lines": 30,
+      "code_lines": 121,
+      "comment_only_lines": 4,
+      "bytes": 4897
+    },
+    "Historical frontend deployment code": {
+      "files": 2,
+      "physical_lines": 59,
+      "blank_lines": 0,
+      "code_lines": 58,
+      "comment_only_lines": 1,
+      "bytes": 4613
+    },
+    "Build, export, packaging and operator tooling": {
+      "files": 13,
+      "physical_lines": 918,
+      "blank_lines": 117,
+      "code_lines": 770,
+      "comment_only_lines": 31,
+      "bytes": 50098
+    },
+    "Tests, fixtures and test harnesses": {
+      "files": 31,
+      "physical_lines": 3539,
+      "blank_lines": 321,
+      "code_lines": 3192,
+      "comment_only_lines": 26,
+      "bytes": 210715
+    },
+    "Production D1 migrations": {
+      "files": 4,
+      "physical_lines": 85,
+      "blank_lines": 0,
+      "code_lines": 85,
+      "comment_only_lines": 0,
+      "bytes": 3212
+    },
+    "Verification and release QA tooling": {
+      "files": 8,
+      "physical_lines": 1103,
+      "blank_lines": 85,
+      "code_lines": 995,
+      "comment_only_lines": 23,
+      "bytes": 62927
+    },
+    "Production Worker and executable contracts": {
+      "files": 18,
+      "physical_lines": 1851,
+      "blank_lines": 37,
+      "code_lines": 1766,
+      "comment_only_lines": 48,
+      "bytes": 140079
+    },
+    "Retained Python backend": {
+      "files": 19,
+      "physical_lines": 2087,
+      "blank_lines": 202,
+      "code_lines": 1848,
+      "comment_only_lines": 37,
+      "bytes": 85891
+    },
+    "Shared website templates and browser assets": {
+      "files": 8,
+      "physical_lines": 133,
+      "blank_lines": 1,
+      "code_lines": 131,
+      "comment_only_lines": 1,
+      "bytes": 32108
+    }
+  },
+  "languages": {
+    "Dockerfile": {
+      "files": 1,
+      "physical_lines": 17,
+      "blank_lines": 0,
+      "code_lines": 17,
+      "comment_only_lines": 0,
+      "bytes": 711
+    },
+    "Python": {
+      "files": 54,
+      "physical_lines": 5048,
+      "blank_lines": 577,
+      "code_lines": 4376,
+      "comment_only_lines": 95,
+      "bytes": 223028
+    },
+    "JavaScript": {
+      "files": 3,
+      "physical_lines": 131,
+      "blank_lines": 0,
+      "code_lines": 130,
+      "comment_only_lines": 1,
+      "bytes": 9170
+    },
+    "SQL": {
+      "files": 5,
+      "physical_lines": 98,
+      "blank_lines": 0,
+      "code_lines": 98,
+      "comment_only_lines": 0,
+      "bytes": 4862
+    },
+    "TypeScript": {
+      "files": 41,
+      "physical_lines": 4602,
+      "blank_lines": 216,
+      "code_lines": 4315,
+      "comment_only_lines": 71,
+      "bytes": 331246
+    },
+    "Shell": {
+      "files": 2,
+      "physical_lines": 19,
+      "blank_lines": 0,
+      "code_lines": 16,
+      "comment_only_lines": 3,
+      "bytes": 819
+    },
+    "CSS": {
+      "files": 1,
+      "physical_lines": 33,
+      "blank_lines": 1,
+      "code_lines": 32,
+      "comment_only_lines": 0,
+      "bytes": 17132
+    },
+    "HTML/Jinja": {
+      "files": 6,
+      "physical_lines": 28,
+      "blank_lines": 0,
+      "code_lines": 27,
+      "comment_only_lines": 1,
+      "bytes": 10419
+    }
+  },
+  "files": [
+    {
+      "path": "Dockerfile",
+      "category": "Executable configuration",
+      "language": "Dockerfile",
+      "physical_lines": 17,
+      "blank_lines": 0,
+      "code_lines": 17,
+      "comment_only_lines": 0,
+      "bytes": 711
+    },
+    {
+      "path": "alembic/env.py",
+      "category": "Python database migrations",
+      "language": "Python",
+      "physical_lines": 12,
+      "blank_lines": 2,
+      "code_lines": 10,
+      "comment_only_lines": 0,
+      "bytes": 423
+    },
+    {
+      "path": "alembic/versions/0001_initial.py",
+      "category": "Python database migrations",
+      "language": "Python",
+      "physical_lines": 72,
+      "blank_lines": 7,
+      "code_lines": 64,
+      "comment_only_lines": 1,
+      "bytes": 2554
+    },
+    {
+      "path": "alembic/versions/0002_event_request_id.py",
+      "category": "Python database migrations",
+      "language": "Python",
+      "physical_lines": 18,
+      "blank_lines": 7,
+      "code_lines": 10,
+      "comment_only_lines": 1,
+      "bytes": 340
+    },
+    {
+      "path": "alembic/versions/0003_cached_failures.py",
+      "category": "Python database migrations",
+      "language": "Python",
+      "physical_lines": 20,
+      "blank_lines": 7,
+      "code_lines": 12,
+      "comment_only_lines": 1,
+      "bytes": 409
+    },
+    {
+      "path": "alembic/versions/0004_provider_snapshots.py",
+      "category": "Python database migrations",
+      "language": "Python",
+      "physical_lines": 33,
+      "blank_lines": 7,
+      "code_lines": 25,
+      "comment_only_lines": 1,
+      "bytes": 1171
+    },
+    {
+      "path": "deploy/frontend-alpha/verify.mjs",
+      "category": "Historical frontend deployment code",
+      "language": "JavaScript",
+      "physical_lines": 16,
+      "blank_lines": 0,
+      "code_lines": 16,
+      "comment_only_lines": 0,
+      "bytes": 1630
+    },
+    {
+      "path": "deploy/frontend-alpha/worker.js",
+      "category": "Historical frontend deployment code",
+      "language": "JavaScript",
+      "physical_lines": 43,
+      "blank_lines": 0,
+      "code_lines": 42,
+      "comment_only_lines": 1,
+      "bytes": 2983
+    },
+    {
+      "path": "docs/migrations/retention-24h.sql",
+      "category": "Build, export, packaging and operator tooling",
+      "language": "SQL",
+      "physical_lines": 13,
+      "blank_lines": 0,
+      "code_lines": 13,
+      "comment_only_lines": 0,
+      "bytes": 1650
+    },
+    {
+      "path": "runtime/contracts-tests/contracts.test.ts",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "TypeScript",
+      "physical_lines": 208,
+      "blank_lines": 5,
+      "code_lines": 202,
+      "comment_only_lines": 1,
+      "bytes": 14788
+    },
+    {
+      "path": "runtime/contracts-tests/vitest.config.ts",
+      "category": "Executable configuration",
+      "language": "TypeScript",
+      "physical_lines": 2,
+      "blank_lines": 0,
+      "code_lines": 2,
+      "comment_only_lines": 0,
+      "bytes": 153
+    },
+    {
+      "path": "runtime/migrations/0001_runtime_core.sql",
+      "category": "Production D1 migrations",
+      "language": "SQL",
+      "physical_lines": 65,
+      "blank_lines": 0,
+      "code_lines": 65,
+      "comment_only_lines": 0,
+      "bytes": 2218
+    },
+    {
+      "path": "runtime/migrations/0002_worker_adapter.sql",
+      "category": "Production D1 migrations",
+      "language": "SQL",
+      "physical_lines": 10,
+      "blank_lines": 0,
+      "code_lines": 10,
+      "comment_only_lines": 0,
+      "bytes": 452
+    },
+    {
+      "path": "runtime/migrations/0003_workspace_budget.sql",
+      "category": "Production D1 migrations",
+      "language": "SQL",
+      "physical_lines": 3,
+      "blank_lines": 0,
+      "code_lines": 3,
+      "comment_only_lines": 0,
+      "bytes": 261
+    },
+    {
+      "path": "runtime/migrations/0004_site_metrics.sql",
+      "category": "Production D1 migrations",
+      "language": "SQL",
+      "physical_lines": 7,
+      "blank_lines": 0,
+      "code_lines": 7,
+      "comment_only_lines": 0,
+      "bytes": 281
+    },
+    {
+      "path": "runtime/scripts/export-command-reference.ts",
+      "category": "Build, export, packaging and operator tooling",
+      "language": "TypeScript",
+      "physical_lines": 176,
+      "blank_lines": 34,
+      "code_lines": 142,
+      "comment_only_lines": 0,
+      "bytes": 11349
+    },
+    {
+      "path": "runtime/scripts/export-contracts.ts",
+      "category": "Build, export, packaging and operator tooling",
+      "language": "TypeScript",
+      "physical_lines": 29,
+      "blank_lines": 1,
+      "code_lines": 28,
+      "comment_only_lines": 0,
+      "bytes": 1730
+    },
+    {
+      "path": "runtime/scripts/oracle-browser.ts",
+      "category": "Verification and release QA tooling",
+      "language": "TypeScript",
+      "physical_lines": 89,
+      "blank_lines": 8,
+      "code_lines": 81,
+      "comment_only_lines": 0,
+      "bytes": 4614
+    },
+    {
+      "path": "runtime/scripts/release-bundle-oracle.ts",
+      "category": "Verification and release QA tooling",
+      "language": "TypeScript",
+      "physical_lines": 210,
+      "blank_lines": 1,
+      "code_lines": 203,
+      "comment_only_lines": 6,
+      "bytes": 17181
+    },
+    {
+      "path": "runtime/src/catalog-options.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 21,
+      "blank_lines": 1,
+      "code_lines": 19,
+      "comment_only_lines": 1,
+      "bytes": 1608
+    },
+    {
+      "path": "runtime/src/contracts/common.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 131,
+      "blank_lines": 2,
+      "code_lines": 126,
+      "comment_only_lines": 3,
+      "bytes": 8368
+    },
+    {
+      "path": "runtime/src/contracts/examples.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 68,
+      "blank_lines": 1,
+      "code_lines": 66,
+      "comment_only_lines": 1,
+      "bytes": 5632
+    },
+    {
+      "path": "runtime/src/contracts/exchange.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 58,
+      "blank_lines": 1,
+      "code_lines": 56,
+      "comment_only_lines": 1,
+      "bytes": 3174
+    },
+    {
+      "path": "runtime/src/contracts/index.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 4,
+      "blank_lines": 0,
+      "code_lines": 4,
+      "comment_only_lines": 0,
+      "bytes": 121
+    },
+    {
+      "path": "runtime/src/contracts/operations.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 112,
+      "blank_lines": 2,
+      "code_lines": 109,
+      "comment_only_lines": 1,
+      "bytes": 7331
+    },
+    {
+      "path": "runtime/src/contracts/tools.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 127,
+      "blank_lines": 3,
+      "code_lines": 119,
+      "comment_only_lines": 5,
+      "bytes": 11442
+    },
+    {
+      "path": "runtime/src/core/affiliate.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 12,
+      "blank_lines": 1,
+      "code_lines": 9,
+      "comment_only_lines": 2,
+      "bytes": 566
+    },
+    {
+      "path": "runtime/src/core/model.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 161,
+      "blank_lines": 6,
+      "code_lines": 154,
+      "comment_only_lines": 1,
+      "bytes": 7033
+    },
+    {
+      "path": "runtime/src/core/serpapi.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 206,
+      "blank_lines": 5,
+      "code_lines": 194,
+      "comment_only_lines": 7,
+      "bytes": 16308
+    },
+    {
+      "path": "runtime/src/core/service.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 257,
+      "blank_lines": 8,
+      "code_lines": 243,
+      "comment_only_lines": 6,
+      "bytes": 18439
+    },
+    {
+      "path": "runtime/src/core/store.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 141,
+      "blank_lines": 3,
+      "code_lines": 133,
+      "comment_only_lines": 5,
+      "bytes": 10027
+    },
+    {
+      "path": "runtime/src/worker/access.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 71,
+      "blank_lines": 1,
+      "code_lines": 66,
+      "comment_only_lines": 4,
+      "bytes": 5725
+    },
+    {
+      "path": "runtime/src/worker/index.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 160,
+      "blank_lines": 1,
+      "code_lines": 156,
+      "comment_only_lines": 3,
+      "bytes": 12788
+    },
+    {
+      "path": "runtime/src/worker/oauth.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 52,
+      "blank_lines": 1,
+      "code_lines": 48,
+      "comment_only_lines": 3,
+      "bytes": 4657
+    },
+    {
+      "path": "runtime/src/worker/projection.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 61,
+      "blank_lines": 0,
+      "code_lines": 61,
+      "comment_only_lines": 0,
+      "bytes": 5830
+    },
+    {
+      "path": "runtime/src/worker/render.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 34,
+      "blank_lines": 0,
+      "code_lines": 33,
+      "comment_only_lines": 1,
+      "bytes": 4665
+    },
+    {
+      "path": "runtime/src/worker/tools.ts",
+      "category": "Production Worker and executable contracts",
+      "language": "TypeScript",
+      "physical_lines": 175,
+      "blank_lines": 1,
+      "code_lines": 170,
+      "comment_only_lines": 4,
+      "bytes": 16365
+    },
+    {
+      "path": "runtime/test/core.test.ts",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "TypeScript",
+      "physical_lines": 532,
+      "blank_lines": 41,
+      "code_lines": 488,
+      "comment_only_lines": 3,
+      "bytes": 34004
+    },
+    {
+      "path": "runtime/test/local-worker.ts",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "TypeScript",
+      "physical_lines": 2,
+      "blank_lines": 0,
+      "code_lines": 1,
+      "comment_only_lines": 1,
+      "bytes": 146
+    },
+    {
+      "path": "runtime/toolchain-probe/smoke.test.ts",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "TypeScript",
+      "physical_lines": 25,
+      "blank_lines": 0,
+      "code_lines": 25,
+      "comment_only_lines": 0,
+      "bytes": 1751
+    },
+    {
+      "path": "runtime/toolchain-probe/vitest.config.ts",
+      "category": "Executable configuration",
+      "language": "TypeScript",
+      "physical_lines": 3,
+      "blank_lines": 0,
+      "code_lines": 3,
+      "comment_only_lines": 0,
+      "bytes": 499
+    },
+    {
+      "path": "runtime/toolchain-probe/worker.ts",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "TypeScript",
+      "physical_lines": 16,
+      "blank_lines": 0,
+      "code_lines": 15,
+      "comment_only_lines": 1,
+      "bytes": 1118
+    },
+    {
+      "path": "runtime/vitest.core.config.ts",
+      "category": "Executable configuration",
+      "language": "TypeScript",
+      "physical_lines": 16,
+      "blank_lines": 1,
+      "code_lines": 15,
+      "comment_only_lines": 0,
+      "bytes": 678
+    },
+    {
+      "path": "runtime/vitest.worker.config.ts",
+      "category": "Executable configuration",
+      "language": "TypeScript",
+      "physical_lines": 8,
+      "blank_lines": 0,
+      "code_lines": 8,
+      "comment_only_lines": 0,
+      "bytes": 806
+    },
+    {
+      "path": "runtime/worker-tests/admission-saturation-oracle.test.ts",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "TypeScript",
+      "physical_lines": 50,
+      "blank_lines": 5,
+      "code_lines": 45,
+      "comment_only_lines": 0,
+      "bytes": 3611
+    },
+    {
+      "path": "runtime/worker-tests/budget-failure-oracle.test.ts",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "TypeScript",
+      "physical_lines": 166,
+      "blank_lines": 12,
+      "code_lines": 153,
+      "comment_only_lines": 1,
+      "bytes": 9739
+    },
+    {
+      "path": "runtime/worker-tests/integration.test.ts",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "TypeScript",
+      "physical_lines": 384,
+      "blank_lines": 15,
+      "code_lines": 368,
+      "comment_only_lines": 1,
+      "bytes": 32327
+    },
+    {
+      "path": "runtime/worker-tests/mixed-saturation-oracle.test.ts",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "TypeScript",
+      "physical_lines": 199,
+      "blank_lines": 13,
+      "code_lines": 184,
+      "comment_only_lines": 2,
+      "bytes": 10450
+    },
+    {
+      "path": "runtime/worker-tests/oauth-fixture.ts",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "TypeScript",
+      "physical_lines": 98,
+      "blank_lines": 11,
+      "code_lines": 87,
+      "comment_only_lines": 0,
+      "bytes": 5709
+    },
+    {
+      "path": "runtime/worker-tests/oauth-oracle.test.ts",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "TypeScript",
+      "physical_lines": 108,
+      "blank_lines": 10,
+      "code_lines": 98,
+      "comment_only_lines": 0,
+      "bytes": 6056
+    },
+    {
+      "path": "runtime/worker-tests/options.test.ts",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "TypeScript",
+      "physical_lines": 131,
+      "blank_lines": 2,
+      "code_lines": 126,
+      "comment_only_lines": 3,
+      "bytes": 14039
+    },
+    {
+      "path": "runtime/worker-tests/publication-oracle.test.ts",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "TypeScript",
+      "physical_lines": 59,
+      "blank_lines": 2,
+      "code_lines": 57,
+      "comment_only_lines": 0,
+      "bytes": 4776
+    },
+    {
+      "path": "runtime/worker-tests/security-oracle.test.ts",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "TypeScript",
+      "physical_lines": 68,
+      "blank_lines": 1,
+      "code_lines": 67,
+      "comment_only_lines": 0,
+      "bytes": 5931
+    },
+    {
+      "path": "runtime/worker-tests/sponsorship-oracle.test.ts",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "TypeScript",
+      "physical_lines": 172,
+      "blank_lines": 17,
+      "code_lines": 151,
+      "comment_only_lines": 4,
+      "bytes": 9712
+    },
+    {
+      "path": "scripts/build_frontend_alpha.py",
+      "category": "Build, export, packaging and operator tooling",
+      "language": "Python",
+      "physical_lines": 58,
+      "blank_lines": 9,
+      "code_lines": 45,
+      "comment_only_lines": 4,
+      "bytes": 2020
+    },
+    {
+      "path": "scripts/build_worker_assets.py",
+      "category": "Build, export, packaging and operator tooling",
+      "language": "Python",
+      "physical_lines": 49,
+      "blank_lines": 7,
+      "code_lines": 40,
+      "comment_only_lines": 2,
+      "bytes": 2091
+    },
+    {
+      "path": "scripts/cloudflare_runtime.py",
+      "category": "Build, export, packaging and operator tooling",
+      "language": "Python",
+      "physical_lines": 131,
+      "blank_lines": 12,
+      "code_lines": 109,
+      "comment_only_lines": 10,
+      "bytes": 8837
+    },
+    {
+      "path": "scripts/export_legacy_plugin_contract.py",
+      "category": "Build, export, packaging and operator tooling",
+      "language": "Python",
+      "physical_lines": 29,
+      "blank_lines": 7,
+      "code_lines": 21,
+      "comment_only_lines": 1,
+      "bytes": 1076
+    },
+    {
+      "path": "scripts/export_listing_icons.py",
+      "category": "Build, export, packaging and operator tooling",
+      "language": "Python",
+      "physical_lines": 74,
+      "blank_lines": 14,
+      "code_lines": 56,
+      "comment_only_lines": 4,
+      "bytes": 3118
+    },
+    {
+      "path": "scripts/package_plugin.py",
+      "category": "Build, export, packaging and operator tooling",
+      "language": "Python",
+      "physical_lines": 215,
+      "blank_lines": 19,
+      "code_lines": 193,
+      "comment_only_lines": 3,
+      "bytes": 9989
+    },
+    {
+      "path": "scripts/release_checkpoint.py",
+      "category": "Build, export, packaging and operator tooling",
+      "language": "Python",
+      "physical_lines": 41,
+      "blank_lines": 2,
+      "code_lines": 36,
+      "comment_only_lines": 3,
+      "bytes": 2460
+    },
+    {
+      "path": "scripts/retention_24h.py",
+      "category": "Build, export, packaging and operator tooling",
+      "language": "Python",
+      "physical_lines": 84,
+      "blank_lines": 12,
+      "code_lines": 71,
+      "comment_only_lines": 1,
+      "bytes": 4959
+    },
+    {
+      "path": "scripts/runtime-npm.sh",
+      "category": "Build, export, packaging and operator tooling",
+      "language": "Shell",
+      "physical_lines": 15,
+      "blank_lines": 0,
+      "code_lines": 13,
+      "comment_only_lines": 2,
+      "bytes": 661
+    },
+    {
+      "path": "scripts/start.sh",
+      "category": "Build, export, packaging and operator tooling",
+      "language": "Shell",
+      "physical_lines": 4,
+      "blank_lines": 0,
+      "code_lines": 3,
+      "comment_only_lines": 1,
+      "bytes": 158
+    },
+    {
+      "path": "scripts/verify_agent_ux.py",
+      "category": "Verification and release QA tooling",
+      "language": "Python",
+      "physical_lines": 126,
+      "blank_lines": 9,
+      "code_lines": 112,
+      "comment_only_lines": 5,
+      "bytes": 7472
+    },
+    {
+      "path": "scripts/verify_container_restart.py",
+      "category": "Verification and release QA tooling",
+      "language": "Python",
+      "physical_lines": 63,
+      "blank_lines": 8,
+      "code_lines": 54,
+      "comment_only_lines": 1,
+      "bytes": 2225
+    },
+    {
+      "path": "scripts/verify_github_sync.py",
+      "category": "Verification and release QA tooling",
+      "language": "Python",
+      "physical_lines": 57,
+      "blank_lines": 9,
+      "code_lines": 46,
+      "comment_only_lines": 2,
+      "bytes": 2791
+    },
+    {
+      "path": "scripts/verify_operator_integration.py",
+      "category": "Verification and release QA tooling",
+      "language": "Python",
+      "physical_lines": 168,
+      "blank_lines": 14,
+      "code_lines": 150,
+      "comment_only_lines": 4,
+      "bytes": 12432
+    },
+    {
+      "path": "scripts/verify_public.py",
+      "category": "Verification and release QA tooling",
+      "language": "Python",
+      "physical_lines": 55,
+      "blank_lines": 6,
+      "code_lines": 48,
+      "comment_only_lines": 1,
+      "bytes": 2270
+    },
+    {
+      "path": "scripts/verify_worker.py",
+      "category": "Verification and release QA tooling",
+      "language": "Python",
+      "physical_lines": 335,
+      "blank_lines": 30,
+      "code_lines": 301,
+      "comment_only_lines": 4,
+      "bytes": 13942
+    },
+    {
+      "path": "src/aislemarker/__init__.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 0,
+      "blank_lines": 0,
+      "code_lines": 0,
+      "comment_only_lines": 0,
+      "bytes": 0
+    },
+    {
+      "path": "src/aislemarker/affiliate.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 34,
+      "blank_lines": 4,
+      "code_lines": 30,
+      "comment_only_lines": 0,
+      "bytes": 1168
+    },
+    {
+      "path": "src/aislemarker/cli.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 154,
+      "blank_lines": 10,
+      "code_lines": 141,
+      "comment_only_lines": 3,
+      "bytes": 6857
+    },
+    {
+      "path": "src/aislemarker/config.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 66,
+      "blank_lines": 5,
+      "code_lines": 59,
+      "comment_only_lines": 2,
+      "bytes": 3198
+    },
+    {
+      "path": "src/aislemarker/main.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 145,
+      "blank_lines": 18,
+      "code_lines": 122,
+      "comment_only_lines": 5,
+      "bytes": 5922
+    },
+    {
+      "path": "src/aislemarker/mcp_server.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 78,
+      "blank_lines": 8,
+      "code_lines": 69,
+      "comment_only_lines": 1,
+      "bytes": 3297
+    },
+    {
+      "path": "src/aislemarker/persistence.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 303,
+      "blank_lines": 39,
+      "code_lines": 260,
+      "comment_only_lines": 4,
+      "bytes": 12297
+    },
+    {
+      "path": "src/aislemarker/providers/__init__.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 11,
+      "blank_lines": 1,
+      "code_lines": 10,
+      "comment_only_lines": 0,
+      "bytes": 493
+    },
+    {
+      "path": "src/aislemarker/providers/amazon_creators.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 163,
+      "blank_lines": 15,
+      "code_lines": 142,
+      "comment_only_lines": 6,
+      "bytes": 6987
+    },
+    {
+      "path": "src/aislemarker/providers/base.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 20,
+      "blank_lines": 7,
+      "code_lines": 12,
+      "comment_only_lines": 1,
+      "bytes": 676
+    },
+    {
+      "path": "src/aislemarker/providers/display.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 31,
+      "blank_lines": 5,
+      "code_lines": 25,
+      "comment_only_lines": 1,
+      "bytes": 888
+    },
+    {
+      "path": "src/aislemarker/providers/fixture.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 44,
+      "blank_lines": 6,
+      "code_lines": 38,
+      "comment_only_lines": 0,
+      "bytes": 1608
+    },
+    {
+      "path": "src/aislemarker/providers/serpapi.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 147,
+      "blank_lines": 11,
+      "code_lines": 133,
+      "comment_only_lines": 3,
+      "bytes": 6093
+    },
+    {
+      "path": "src/aislemarker/providers/snapshot.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 60,
+      "blank_lines": 5,
+      "code_lines": 54,
+      "comment_only_lines": 1,
+      "bytes": 1750
+    },
+    {
+      "path": "src/aislemarker/ranking.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 65,
+      "blank_lines": 7,
+      "code_lines": 56,
+      "comment_only_lines": 2,
+      "bytes": 3001
+    },
+    {
+      "path": "src/aislemarker/schemas.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 127,
+      "blank_lines": 20,
+      "code_lines": 107,
+      "comment_only_lines": 0,
+      "bytes": 4407
+    },
+    {
+      "path": "src/aislemarker/search_service.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 334,
+      "blank_lines": 15,
+      "code_lines": 314,
+      "comment_only_lines": 5,
+      "bytes": 14827
+    },
+    {
+      "path": "src/aislemarker/telemetry.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 119,
+      "blank_lines": 7,
+      "code_lines": 109,
+      "comment_only_lines": 3,
+      "bytes": 3316
+    },
+    {
+      "path": "src/aislemarker/web/routes.py",
+      "category": "Retained Python backend",
+      "language": "Python",
+      "physical_lines": 186,
+      "blank_lines": 19,
+      "code_lines": 167,
+      "comment_only_lines": 0,
+      "bytes": 9106
+    },
+    {
+      "path": "src/aislemarker/web/static/app.js",
+      "category": "Shared website templates and browser assets",
+      "language": "JavaScript",
+      "physical_lines": 72,
+      "blank_lines": 0,
+      "code_lines": 72,
+      "comment_only_lines": 0,
+      "bytes": 4557
+    },
+    {
+      "path": "src/aislemarker/web/static/base.css",
+      "category": "Shared website templates and browser assets",
+      "language": "CSS",
+      "physical_lines": 33,
+      "blank_lines": 1,
+      "code_lines": 32,
+      "comment_only_lines": 0,
+      "bytes": 17132
+    },
+    {
+      "path": "src/aislemarker/web/templates/base.html",
+      "category": "Shared website templates and browser assets",
+      "language": "HTML/Jinja",
+      "physical_lines": 11,
+      "blank_lines": 0,
+      "code_lines": 10,
+      "comment_only_lines": 1,
+      "bytes": 1900
+    },
+    {
+      "path": "src/aislemarker/web/templates/home.html",
+      "category": "Shared website templates and browser assets",
+      "language": "HTML/Jinja",
+      "physical_lines": 4,
+      "blank_lines": 0,
+      "code_lines": 4,
+      "comment_only_lines": 0,
+      "bytes": 1763
+    },
+    {
+      "path": "src/aislemarker/web/templates/policy.html",
+      "category": "Shared website templates and browser assets",
+      "language": "HTML/Jinja",
+      "physical_lines": 1,
+      "blank_lines": 0,
+      "code_lines": 1,
+      "comment_only_lines": 0,
+      "bytes": 419
+    },
+    {
+      "path": "src/aislemarker/web/templates/rating.html",
+      "category": "Shared website templates and browser assets",
+      "language": "HTML/Jinja",
+      "physical_lines": 1,
+      "blank_lines": 0,
+      "code_lines": 1,
+      "comment_only_lines": 0,
+      "bytes": 354
+    },
+    {
+      "path": "src/aislemarker/web/templates/results.html",
+      "category": "Shared website templates and browser assets",
+      "language": "HTML/Jinja",
+      "physical_lines": 8,
+      "blank_lines": 0,
+      "code_lines": 8,
+      "comment_only_lines": 0,
+      "bytes": 4538
+    },
+    {
+      "path": "src/aislemarker/web/templates/search.html",
+      "category": "Shared website templates and browser assets",
+      "language": "HTML/Jinja",
+      "physical_lines": 3,
+      "blank_lines": 0,
+      "code_lines": 3,
+      "comment_only_lines": 0,
+      "bytes": 1445
+    },
+    {
+      "path": "tests/conftest.py",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "Python",
+      "physical_lines": 73,
+      "blank_lines": 11,
+      "code_lines": 62,
+      "comment_only_lines": 0,
+      "bytes": 2126
+    },
+    {
+      "path": "tests/test_affiliate.py",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "Python",
+      "physical_lines": 62,
+      "blank_lines": 11,
+      "code_lines": 50,
+      "comment_only_lines": 1,
+      "bytes": 2679
+    },
+    {
+      "path": "tests/test_budget.py",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "Python",
+      "physical_lines": 96,
+      "blank_lines": 21,
+      "code_lines": 75,
+      "comment_only_lines": 0,
+      "bytes": 3942
+    },
+    {
+      "path": "tests/test_end_to_end.py",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "Python",
+      "physical_lines": 161,
+      "blank_lines": 18,
+      "code_lines": 141,
+      "comment_only_lines": 2,
+      "bytes": 7864
+    },
+    {
+      "path": "tests/test_frontend.py",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "Python",
+      "physical_lines": 112,
+      "blank_lines": 15,
+      "code_lines": 97,
+      "comment_only_lines": 0,
+      "bytes": 4325
+    },
+    {
+      "path": "tests/test_mcp.py",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "Python",
+      "physical_lines": 55,
+      "blank_lines": 5,
+      "code_lines": 50,
+      "comment_only_lines": 0,
+      "bytes": 2492
+    },
+    {
+      "path": "tests/test_operations.py",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "Python",
+      "physical_lines": 33,
+      "blank_lines": 5,
+      "code_lines": 28,
+      "comment_only_lines": 0,
+      "bytes": 1354
+    },
+    {
+      "path": "tests/test_package_plugin.py",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "Python",
+      "physical_lines": 142,
+      "blank_lines": 23,
+      "code_lines": 118,
+      "comment_only_lines": 1,
+      "bytes": 6789
+    },
+    {
+      "path": "tests/test_persistence.py",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "Python",
+      "physical_lines": 46,
+      "blank_lines": 6,
+      "code_lines": 40,
+      "comment_only_lines": 0,
+      "bytes": 2046
+    },
+    {
+      "path": "tests/test_plugin_contract.py",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "Python",
+      "physical_lines": 14,
+      "blank_lines": 4,
+      "code_lines": 9,
+      "comment_only_lines": 1,
+      "bytes": 559
+    },
+    {
+      "path": "tests/test_postgres.py",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "Python",
+      "physical_lines": 72,
+      "blank_lines": 7,
+      "code_lines": 64,
+      "comment_only_lines": 1,
+      "bytes": 2514
+    },
+    {
+      "path": "tests/test_providers.py",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "Python",
+      "physical_lines": 185,
+      "blank_lines": 29,
+      "code_lines": 156,
+      "comment_only_lines": 0,
+      "bytes": 7108
+    },
+    {
+      "path": "tests/test_ranking.py",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "Python",
+      "physical_lines": 52,
+      "blank_lines": 10,
+      "code_lines": 42,
+      "comment_only_lines": 0,
+      "bytes": 2409
+    },
+    {
+      "path": "tests/test_retention_migration.py",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "Python",
+      "physical_lines": 44,
+      "blank_lines": 3,
+      "code_lines": 40,
+      "comment_only_lines": 1,
+      "bytes": 3129
+    },
+    {
+      "path": "tests/test_security.py",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "Python",
+      "physical_lines": 58,
+      "blank_lines": 9,
+      "code_lines": 49,
+      "comment_only_lines": 0,
+      "bytes": 2147
+    },
+    {
+      "path": "tests/test_snapshots.py",
+      "category": "Tests, fixtures and test harnesses",
+      "language": "Python",
+      "physical_lines": 116,
+      "blank_lines": 10,
+      "code_lines": 104,
+      "comment_only_lines": 2,
+      "bytes": 5075
+    }
+  ],
+  "checkpoint_comparison": {
+    "archive": "dist/runtime/releases/25b4e40bc233c047156d58e55a070ed9dc745bc211c39f680a6798d6da3183f1.zip",
+    "inputs_sha256": "25b4e40bc233c047156d58e55a070ed9dc745bc211c39f680a6798d6da3183f1",
+    "recorded_archive_evidence_utc": "2026-10-17T20:16:21.748Z",
+    "scope": "Exact source allowlist used by the earlier checkpoint: src/, runtime/src/, runtime/migrations/, scripts/*.py, scripts/*.sh and root runtime/*.ts. Excludes all runtime test suites and runtime/scripts, Python tests, Alembic, toolchain probes and historical deployment shell. Includes final newly added files only in captured roots.",
+    "caveat": "This interval includes Oct 17 20:28 integration repairs as well as Oct 18 release hardening; it cannot be attributed exclusively to the final concurrent sprint. Physical diff counts are endpoint differences, not cumulative write activity.",
+    "baseline_files": 60,
+    "final_files": 67,
+    "baseline_code_lines": 4328,
+    "final_code_lines": 5151,
+    "baseline_bytes": 285445,
+    "final_bytes": 339275,
+    "added_physical_lines": 1100,
+    "deleted_physical_lines": 163,
+    "new_files": [
+      "runtime/migrations/0003_workspace_budget.sql",
+      "runtime/migrations/0004_site_metrics.sql",
+      "runtime/src/worker/oauth.ts",
+      "scripts/export_listing_icons.py",
+      "scripts/verify_agent_ux.py",
+      "scripts/verify_github_sync.py",
+      "scripts/verify_operator_integration.py"
+    ],
+    "changed_files": [
+      "runtime/src/contracts/common.ts",
+      "runtime/src/contracts/examples.ts",
+      "runtime/src/contracts/operations.ts",
+      "runtime/src/contracts/tools.ts",
+      "runtime/src/core/model.ts",
+      "runtime/src/core/serpapi.ts",
+      "runtime/src/core/service.ts",
+      "runtime/src/core/store.ts",
+      "runtime/src/worker/access.ts",
+      "runtime/src/worker/index.ts",
+      "runtime/src/worker/projection.ts",
+      "runtime/src/worker/tools.ts",
+      "runtime/vitest.worker.config.ts",
+      "scripts/cloudflare_runtime.py",
+      "scripts/package_plugin.py",
+      "scripts/release_checkpoint.py",
+      "scripts/verify_worker.py",
+      "src/aislemarker/web/routes.py",
+      "src/aislemarker/web/static/app.js",
+      "src/aislemarker/web/templates/base.html",
+      "src/aislemarker/web/templates/search.html"
+    ]
+  },
+  "denominators": {
+    "summed_product_agent_seconds": 24487.864,
+    "union_product_active_seconds": 18951.565,
+    "source": "AGENT_BUILD_HISTORY.csv; all historical product instances except Copper Baton; excludes report creation"
+  },
+  "derived_metrics": {
+    "all_source_code_lines": 9011,
+    "all_source_bytes": 597387,
+    "all_application_code_lines_including_retained_architectures": 4009,
+    "deployed_path_source_code_lines": 1982,
+    "test_harness_code_lines": 3192,
+    "test_plus_verification_code_lines": 4187,
+    "test_to_application_ratio": 0.7962085308056872,
+    "test_plus_verification_to_application_ratio": 1.0444000997755052,
+    "test_plus_verification_share": 0.4646543113971812,
+    "source_code_lines_per_agent_hour": 1324.7215028636224,
+    "source_code_lines_per_active_wall_hour": 1711.7108798138834,
+    "source_KiB_per_agent_hour": 85.76446977470145,
+    "application_code_lines_per_agent_hour": 589.3694933947688
+  },
+  "exclusions": [
+    "Generated bundles, sourcemaps, dist outputs and ZIP/archive contents",
+    "Generated JSON schemas/references and report/evidence files",
+    "Dependencies, lockfiles, binary fonts/icons/images/video, SVG artwork",
+    "JSON/TOML/INI/YAML configuration and fixture data; executable .ts configs and Dockerfile are explicitly counted",
+    "Audit report, plaintext export and this measurement evidence; all measurements use pre-audit revision 7a6001a"
+  ]
+}

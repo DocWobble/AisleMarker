@@ -223,6 +223,75 @@ The coordination architecture matched this scope: Sol retained oracle interpreta
 
 Assessment: this sprint is positive evidence for coordinator-led decomposition of a large QA/release task. Its consumption should be assessed against the verified security, behavioral, deployment and packaging deliverables. The available records do not supply a serial Sol-only baseline, so the owner's expectation that it would have taken substantially longer without delegation is plausible but cannot be quantified here. Repeated validation caused by changing inputs is an identifiable process cost; it does not by itself establish that the overall concurrent strategy was inefficient.
 
+Actual code volume and code per recorded time
+
+Measured from the pre-audit product revision 7a6001a1acaae0254676fdee9d3b633e130d4313 (Oct 18 telemetry/deployment checkpoint). The report and its later revisions are excluded. The inventory contains 113 source files, 9,011 code-bearing lines, 9,976 physical lines and 597,387 UTF-8 source bytes (583.4 KiB).
+
+A code-bearing line contains a non-whitespace lexical token outside comments or Python docstrings. Inline code plus a comment counts once as code. Counts use filename-selected Pygments 2.17.2 lexers; these are physical source lines, not logical statements. Raw file bytes include comments and whitespace. HTML/Jinja, CSS and browser JavaScript contain densely packed long lines, so byte volume is included to avoid treating formatting as productivity.
+
+Source inventory by responsibility
+
+| Source category | Files | Code-bearing lines | Physical lines | Source KiB |
+| --- | ---: | ---: | ---: | ---: |
+| Executable configuration | 5 | 45 | 46 | 2.8 |
+| Python database migrations | 5 | 121 | 155 | 4.8 |
+| Historical frontend deployment code | 2 | 58 | 59 | 4.5 |
+| Build, export, packaging and operator tooling | 13 | 770 | 918 | 48.9 |
+| Tests, fixtures and test harnesses | 31 | 3,192 | 3,539 | 205.8 |
+| Production D1 migrations | 4 | 85 | 85 | 3.1 |
+| Verification and release QA tooling | 8 | 995 | 1,103 | 61.5 |
+| Production Worker and executable contracts | 18 | 1,766 | 1,851 | 136.8 |
+| Retained Python backend | 19 | 1,848 | 2,087 | 83.9 |
+| Shared website templates and browser assets | 8 | 131 | 133 | 31.4 |
+
+Application source across retained architectures: 4,009 code-bearing lines. The deployed Worker/contracts + shared frontend + D1 migration path accounts for 1,982 of those lines. The remainder is retained Python backend/migrations and historical frontend-deployment source, not additional deployed services. The 1,982-line subset is a source-volume boundary, not the deployed bundle size or a complete dependency closure.
+
+Tests/harnesses: 3,192 lines. Tests plus verification/QA tooling: 4,187 lines, or 46.5% of all counted source. Tests/harnesses are 0.80 lines per application line; including verification tooling gives 1.04 lines per application line. These ratios describe engineering investment, not test coverage or correctness. Standalone fixture JSON is excluded; embedded fixture strings within executable source remain part of that source. These line counts do not establish the number of test cases.
+
+Source inventory by language
+
+| Language | Files | Code-bearing lines | Source KiB |
+| --- | ---: | ---: | ---: |
+| Python | 54 | 4,376 | 217.8 |
+| TypeScript | 41 | 4,315 | 323.5 |
+| JavaScript | 3 | 130 | 9.0 |
+| SQL | 5 | 98 | 4.7 |
+| CSS | 1 | 32 | 16.7 |
+| HTML/Jinja | 6 | 27 | 10.2 |
+| Dockerfile | 1 | 17 | 0.7 |
+| Shell | 2 | 16 | 0.8 |
+
+Ratios against recorded build time
+
+Use the complete product-building denominator (including backend/frontend/domain work): 6.802184 summed agent-hours, or 5.264324 active wall-hours after merging overlaps. Shared-policy work, report preparation and inter-turn gaps are excluded. These ratios divide retained source by the whole engineering task budget, including research, QA and deployment.
+
+| Metric | Per summed agent-hour | Per active wall-hour |
+| --- | ---: | ---: |
+| Retained source, including tests/tooling/configuration | 1,325 code lines (22.1/minute) | 1,712 code lines (28.5/minute) |
+| Application source across retained architectures | 589 code lines | 762 code lines |
+| Tests, harnesses and verification tooling | 616 code lines | 795 code lines |
+| Retained source bytes, including comments/whitespace | 85.8 KiB | 110.8 KiB |
+
+These are retained-output/time ratios, not observed typing speed, cumulative generated code, accepted changes per hour or model inference throughput. The numerator includes retained implementations of both the original and current architecture. Generated bundles, repeated archive copies and dependency code are excluded. No LOC-per-quota or monetary efficiency claim is possible from the available usage data. No per-agent line ranking is assigned: shared-file work, bulk commits and later integration do not support reliable individual ownership from final lines.
+
+Measured late-build source growth
+
+An independently hash-verified deployment checkpoint recorded 2026-10-17 20:16:21.748 UTC, archive 25b4e40bc233c047156d58e55a070ed9dc745bc211c39f680a6798d6da3183f1.zip, permits a bounded before/after comparison. Applying its original source allowlist to the final product yields:
+
+| Comparable source subset | Oct 17 checkpoint | Final Oct 18 product | Change |
+| --- | ---: | ---: | ---: |
+| Source files | 60 | 67 | +7 |
+| Code-bearing lines | 4,328 | 5,151 | +823 (+19.0%) |
+| Source bytes | 285,445 | 339,275 | +53,830 (+18.9%) |
+
+The endpoint text diff has 1,100 physical lines added and 163 removed; seven new files and 21 changed existing files are enumerated in the measurement JSON. This is endpoint change, not all intermediate rewrites. The original checkpoint omitted runtime test suites and runtime/scripts; they are excluded from both sides rather than miscounted as new QA code. This interval also includes Oct 17 20:28 integration repairs and the final telemetry step, so it is not exclusively the concurrent QA sprint. A comprehensive sprint-only code/time rate cannot be established from that incomplete earlier checkpoint.
+
+Exclusions and reproducible evidence
+
+Excluded: compiled/generated bundles and sourcemaps; archive contents and repeated builds; generated JSON schemas/command references; documentation/evidence/logs; dependencies/lockfiles; binary assets and SVG artwork; JSON/TOML/INI/YAML configuration and fixture data. Executable TypeScript configs and Dockerfile are counted separately in executable configuration. Each source file is counted once by path; retained legacy code is labeled rather than silently removed.
+
+The per-file inventory (AGENT_CODE_VOLUME.csv) records category, language, physical/blank/code/comment-only lines and bytes for every counted file. The measurement JSON (AGENT_CODE_VOLUME.json) records the immutable revision, lexer rules/version, totals, denominator values, ratios and checkpoint comparison. Source token counts, complete snapshots and byte counts are independent of the report text.
+
 Timestamped turn ledger
 
 Every recorded task interval is listed here; use the exact turn ID in its instance’s source JSONL for commands, tool results and full responses. “Error” means a task ended with a recorded error, not that all preceding changes were absent. An interrupted interval ends at the last recorded activity before the next task. The companion CSV preserves millisecond timestamps and unrounded seconds.

@@ -1,0 +1,114 @@
+path,category,language,physical_lines,blank_lines,code_lines,comment_only_lines,bytes
+Dockerfile,Executable configuration,Dockerfile,17,0,17,0,711
+alembic/env.py,Python database migrations,Python,12,2,10,0,423
+alembic/versions/0001_initial.py,Python database migrations,Python,72,7,64,1,2554
+alembic/versions/0002_event_request_id.py,Python database migrations,Python,18,7,10,1,340
+alembic/versions/0003_cached_failures.py,Python database migrations,Python,20,7,12,1,409
+alembic/versions/0004_provider_snapshots.py,Python database migrations,Python,33,7,25,1,1171
+deploy/frontend-alpha/verify.mjs,Historical frontend deployment code,JavaScript,16,0,16,0,1630
+deploy/frontend-alpha/worker.js,Historical frontend deployment code,JavaScript,43,0,42,1,2983
+docs/migrations/retention-24h.sql,"Build, export, packaging and operator tooling",SQL,13,0,13,0,1650
+runtime/contracts-tests/contracts.test.ts,"Tests, fixtures and test harnesses",TypeScript,208,5,202,1,14788
+runtime/contracts-tests/vitest.config.ts,Executable configuration,TypeScript,2,0,2,0,153
+runtime/migrations/0001_runtime_core.sql,Production D1 migrations,SQL,65,0,65,0,2218
+runtime/migrations/0002_worker_adapter.sql,Production D1 migrations,SQL,10,0,10,0,452
+runtime/migrations/0003_workspace_budget.sql,Production D1 migrations,SQL,3,0,3,0,261
+runtime/migrations/0004_site_metrics.sql,Production D1 migrations,SQL,7,0,7,0,281
+runtime/scripts/export-command-reference.ts,"Build, export, packaging and operator tooling",TypeScript,176,34,142,0,11349
+runtime/scripts/export-contracts.ts,"Build, export, packaging and operator tooling",TypeScript,29,1,28,0,1730
+runtime/scripts/oracle-browser.ts,Verification and release QA tooling,TypeScript,89,8,81,0,4614
+runtime/scripts/release-bundle-oracle.ts,Verification and release QA tooling,TypeScript,210,1,203,6,17181
+runtime/src/catalog-options.ts,Production Worker and executable contracts,TypeScript,21,1,19,1,1608
+runtime/src/contracts/common.ts,Production Worker and executable contracts,TypeScript,131,2,126,3,8368
+runtime/src/contracts/examples.ts,Production Worker and executable contracts,TypeScript,68,1,66,1,5632
+runtime/src/contracts/exchange.ts,Production Worker and executable contracts,TypeScript,58,1,56,1,3174
+runtime/src/contracts/index.ts,Production Worker and executable contracts,TypeScript,4,0,4,0,121
+runtime/src/contracts/operations.ts,Production Worker and executable contracts,TypeScript,112,2,109,1,7331
+runtime/src/contracts/tools.ts,Production Worker and executable contracts,TypeScript,127,3,119,5,11442
+runtime/src/core/affiliate.ts,Production Worker and executable contracts,TypeScript,12,1,9,2,566
+runtime/src/core/model.ts,Production Worker and executable contracts,TypeScript,161,6,154,1,7033
+runtime/src/core/serpapi.ts,Production Worker and executable contracts,TypeScript,206,5,194,7,16308
+runtime/src/core/service.ts,Production Worker and executable contracts,TypeScript,257,8,243,6,18439
+runtime/src/core/store.ts,Production Worker and executable contracts,TypeScript,141,3,133,5,10027
+runtime/src/worker/access.ts,Production Worker and executable contracts,TypeScript,71,1,66,4,5725
+runtime/src/worker/index.ts,Production Worker and executable contracts,TypeScript,160,1,156,3,12788
+runtime/src/worker/oauth.ts,Production Worker and executable contracts,TypeScript,52,1,48,3,4657
+runtime/src/worker/projection.ts,Production Worker and executable contracts,TypeScript,61,0,61,0,5830
+runtime/src/worker/render.ts,Production Worker and executable contracts,TypeScript,34,0,33,1,4665
+runtime/src/worker/tools.ts,Production Worker and executable contracts,TypeScript,175,1,170,4,16365
+runtime/test/core.test.ts,"Tests, fixtures and test harnesses",TypeScript,532,41,488,3,34004
+runtime/test/local-worker.ts,"Tests, fixtures and test harnesses",TypeScript,2,0,1,1,146
+runtime/toolchain-probe/smoke.test.ts,"Tests, fixtures and test harnesses",TypeScript,25,0,25,0,1751
+runtime/toolchain-probe/vitest.config.ts,Executable configuration,TypeScript,3,0,3,0,499
+runtime/toolchain-probe/worker.ts,"Tests, fixtures and test harnesses",TypeScript,16,0,15,1,1118
+runtime/vitest.core.config.ts,Executable configuration,TypeScript,16,1,15,0,678
+runtime/vitest.worker.config.ts,Executable configuration,TypeScript,8,0,8,0,806
+runtime/worker-tests/admission-saturation-oracle.test.ts,"Tests, fixtures and test harnesses",TypeScript,50,5,45,0,3611
+runtime/worker-tests/budget-failure-oracle.test.ts,"Tests, fixtures and test harnesses",TypeScript,166,12,153,1,9739
+runtime/worker-tests/integration.test.ts,"Tests, fixtures and test harnesses",TypeScript,384,15,368,1,32327
+runtime/worker-tests/mixed-saturation-oracle.test.ts,"Tests, fixtures and test harnesses",TypeScript,199,13,184,2,10450
+runtime/worker-tests/oauth-fixture.ts,"Tests, fixtures and test harnesses",TypeScript,98,11,87,0,5709
+runtime/worker-tests/oauth-oracle.test.ts,"Tests, fixtures and test harnesses",TypeScript,108,10,98,0,6056
+runtime/worker-tests/options.test.ts,"Tests, fixtures and test harnesses",TypeScript,131,2,126,3,14039
+runtime/worker-tests/publication-oracle.test.ts,"Tests, fixtures and test harnesses",TypeScript,59,2,57,0,4776
+runtime/worker-tests/security-oracle.test.ts,"Tests, fixtures and test harnesses",TypeScript,68,1,67,0,5931
+runtime/worker-tests/sponsorship-oracle.test.ts,"Tests, fixtures and test harnesses",TypeScript,172,17,151,4,9712
+scripts/build_frontend_alpha.py,"Build, export, packaging and operator tooling",Python,58,9,45,4,2020
+scripts/build_worker_assets.py,"Build, export, packaging and operator tooling",Python,49,7,40,2,2091
+scripts/cloudflare_runtime.py,"Build, export, packaging and operator tooling",Python,131,12,109,10,8837
+scripts/export_legacy_plugin_contract.py,"Build, export, packaging and operator tooling",Python,29,7,21,1,1076
+scripts/export_listing_icons.py,"Build, export, packaging and operator tooling",Python,74,14,56,4,3118
+scripts/package_plugin.py,"Build, export, packaging and operator tooling",Python,215,19,193,3,9989
+scripts/release_checkpoint.py,"Build, export, packaging and operator tooling",Python,41,2,36,3,2460
+scripts/retention_24h.py,"Build, export, packaging and operator tooling",Python,84,12,71,1,4959
+scripts/runtime-npm.sh,"Build, export, packaging and operator tooling",Shell,15,0,13,2,661
+scripts/start.sh,"Build, export, packaging and operator tooling",Shell,4,0,3,1,158
+scripts/verify_agent_ux.py,Verification and release QA tooling,Python,126,9,112,5,7472
+scripts/verify_container_restart.py,Verification and release QA tooling,Python,63,8,54,1,2225
+scripts/verify_github_sync.py,Verification and release QA tooling,Python,57,9,46,2,2791
+scripts/verify_operator_integration.py,Verification and release QA tooling,Python,168,14,150,4,12432
+scripts/verify_public.py,Verification and release QA tooling,Python,55,6,48,1,2270
+scripts/verify_worker.py,Verification and release QA tooling,Python,335,30,301,4,13942
+src/aislemarker/__init__.py,Retained Python backend,Python,0,0,0,0,0
+src/aislemarker/affiliate.py,Retained Python backend,Python,34,4,30,0,1168
+src/aislemarker/cli.py,Retained Python backend,Python,154,10,141,3,6857
+src/aislemarker/config.py,Retained Python backend,Python,66,5,59,2,3198
+src/aislemarker/main.py,Retained Python backend,Python,145,18,122,5,5922
+src/aislemarker/mcp_server.py,Retained Python backend,Python,78,8,69,1,3297
+src/aislemarker/persistence.py,Retained Python backend,Python,303,39,260,4,12297
+src/aislemarker/providers/__init__.py,Retained Python backend,Python,11,1,10,0,493
+src/aislemarker/providers/amazon_creators.py,Retained Python backend,Python,163,15,142,6,6987
+src/aislemarker/providers/base.py,Retained Python backend,Python,20,7,12,1,676
+src/aislemarker/providers/display.py,Retained Python backend,Python,31,5,25,1,888
+src/aislemarker/providers/fixture.py,Retained Python backend,Python,44,6,38,0,1608
+src/aislemarker/providers/serpapi.py,Retained Python backend,Python,147,11,133,3,6093
+src/aislemarker/providers/snapshot.py,Retained Python backend,Python,60,5,54,1,1750
+src/aislemarker/ranking.py,Retained Python backend,Python,65,7,56,2,3001
+src/aislemarker/schemas.py,Retained Python backend,Python,127,20,107,0,4407
+src/aislemarker/search_service.py,Retained Python backend,Python,334,15,314,5,14827
+src/aislemarker/telemetry.py,Retained Python backend,Python,119,7,109,3,3316
+src/aislemarker/web/routes.py,Retained Python backend,Python,186,19,167,0,9106
+src/aislemarker/web/static/app.js,Shared website templates and browser assets,JavaScript,72,0,72,0,4557
+src/aislemarker/web/static/base.css,Shared website templates and browser assets,CSS,33,1,32,0,17132
+src/aislemarker/web/templates/base.html,Shared website templates and browser assets,HTML/Jinja,11,0,10,1,1900
+src/aislemarker/web/templates/home.html,Shared website templates and browser assets,HTML/Jinja,4,0,4,0,1763
+src/aislemarker/web/templates/policy.html,Shared website templates and browser assets,HTML/Jinja,1,0,1,0,419
+src/aislemarker/web/templates/rating.html,Shared website templates and browser assets,HTML/Jinja,1,0,1,0,354
+src/aislemarker/web/templates/results.html,Shared website templates and browser assets,HTML/Jinja,8,0,8,0,4538
+src/aislemarker/web/templates/search.html,Shared website templates and browser assets,HTML/Jinja,3,0,3,0,1445
+tests/conftest.py,"Tests, fixtures and test harnesses",Python,73,11,62,0,2126
+tests/test_affiliate.py,"Tests, fixtures and test harnesses",Python,62,11,50,1,2679
+tests/test_budget.py,"Tests, fixtures and test harnesses",Python,96,21,75,0,3942
+tests/test_end_to_end.py,"Tests, fixtures and test harnesses",Python,161,18,141,2,7864
+tests/test_frontend.py,"Tests, fixtures and test harnesses",Python,112,15,97,0,4325
+tests/test_mcp.py,"Tests, fixtures and test harnesses",Python,55,5,50,0,2492
+tests/test_operations.py,"Tests, fixtures and test harnesses",Python,33,5,28,0,1354
+tests/test_package_plugin.py,"Tests, fixtures and test harnesses",Python,142,23,118,1,6789
+tests/test_persistence.py,"Tests, fixtures and test harnesses",Python,46,6,40,0,2046
+tests/test_plugin_contract.py,"Tests, fixtures and test harnesses",Python,14,4,9,1,559
+tests/test_postgres.py,"Tests, fixtures and test harnesses",Python,72,7,64,1,2514
+tests/test_providers.py,"Tests, fixtures and test harnesses",Python,185,29,156,0,7108
+tests/test_ranking.py,"Tests, fixtures and test harnesses",Python,52,10,42,0,2409
+tests/test_retention_migration.py,"Tests, fixtures and test harnesses",Python,44,3,40,1,3129
+tests/test_security.py,"Tests, fixtures and test harnesses",Python,58,9,49,0,2147
+tests/test_snapshots.py,"Tests, fixtures and test harnesses",Python,116,10,104,2,5075
