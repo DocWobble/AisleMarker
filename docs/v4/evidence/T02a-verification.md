@@ -1,6 +1,14 @@
 # T02a independent neutral-common contract verification
 
-Verdict: **REJECT** submitted candidate `e3f2e06ca09ec4a71433930e5c8fce262e913740` pending exported-schema parity for safety refinements. Do not start T02b from this candidate.
+Initial verdict: **REJECT** submitted candidate `e3f2e06ca09ec4a71433930e5c8fce262e913740` for exported-schema parity. Current independent verdict: **ACCEPT** repaired candidate `5c686a6922fd0ee1e53e1d1a93bbe76bb30b5990` for T02a. T02b remains a separate implementation gate.
+
+## Independent re-review of `5c686a6`
+
+The repair retains runtime validation and makes the URL exclusion an exported standard regex with explicit case classes. Direct pinned Node 24 probes found both runtime parsing and every exported text pattern reject `homedepot.com/p/123456`, `shop.example.org?item=123`, mixed-case `HTtP://shop.example.org/item/42` and mixed-case `WwW.HoMeDePoT.CoM/p/123456`; both accept ordinary `TEST neutral product`. Identity now exports three `oneOf` basis branches; GTIN basis requires a string GTIN, and manufacturer/model/variant basis requires its exact facts. The earlier runtime-only branch omission is closed.
+
+Interval, source, freshness, product, publication, thumbnail, workspace, accounting and local-accounting exports now carry stable `x-aislemarker-runtime-rules` IDs with descriptions; direct export inspection confirmed their presence. They explicitly describe relational checks that JSON Schema cannot enforce, while Zod remains the server authority. The focused suite tests representative invalid fixtures against those Zod rules. This is transparent about the remaining JSON Schema limits and closes the silent-omission finding.
+
+Independent `sh scripts/runtime-npm.sh run test:contracts -- v4-common` exited 0 with 21/21 tests in one file. Full `sh scripts/runtime-npm.sh run contracts:typecheck` exited 0 with no diagnostics; the concurrent URL-helper source happened to be present, but this result does not accept it. `git diff --check 5c686a6^ 5c686a6` exited 0. Candidate changes only the v4 common source, focused tests and author evidence; no v3 source changed. SHA-256: common source `a37cde21fe7609717dc28f71471821558da1c3a3d461757de700d40659d9c544`; focused tests `1da5e42f77bea8b829d9427df9446fea1880138544cd3d51f0227f59ae5f568b`. No new blocker was observed in this bounded re-review.
 
 - Author: Luna (see `T02a-author.md`). Independent verifier: `sol_verifier` (`gpt-6-sol`). Accepted prerequisites: T00 `25201ae`, T01 design `57f8d1a`, acceptance `1036e20`.
 - Candidate changes only `runtime/src/contracts/v4/common.ts`, `runtime/contracts-tests/v4-common.test.ts` and the T02a author report. No v3 source, dependency, generated file or runtime route changed. `git diff --check e3f2e06^ e3f2e06` exited 0. Source SHA-256 `f75e392a26e57fdd0f8bd5431918342c0dc4fdf6181dab349eeb894b07856d45`; focused test SHA-256 `4b954828a883e3a5ad060d0d1b600cdaf8da15da363179f560f728f73e454419`.

@@ -61,8 +61,8 @@ Every task links a verifier report containing author and independent verifier/mo
 
 | Substep | State | Candidate / evidence | First unfinished action |
 | --- | --- | --- | --- |
-| T02a neutral product schema | Rejected; bounded repair in progress | `e3f2e06`; [author evidence](evidence/T02a-author.md), [Sol finding](evidence/T02a-verification.md) | Export regex/identity conditions and declare runtime-only relational rules; T02b waits acceptance |
-| T02b operation schema specification | Reviewed, implementation waiting T02a | `7439216` plus current [spec review](evidence/T02b-spec-review.md) | After T02a acceptance, dispatch exact [T02b card](tasks/T02b.md) |
+| T02a neutral product schema | Accepted | `5c686a6`; [author evidence](evidence/T02a-author.md), [Sol verification](evidence/T02a-verification.md) | T02b may consume this exact schema |
+| T02b operation schemas | In progress | Accepted T02a `5c686a6`; [card](tasks/T02b.md), [spec review](evidence/T02b-spec-review.md) | Luna RED operation tests next; preserve partial-page and zero-source semantics |
 | T03a independent identity helper | Accepted | `11b808d`; [author evidence](evidence/T03a-author.md), [Sol verification](evidence/T03a-verification.md) | Full T03 SDK integration still waits for T02 |
 
 These substeps do not increment the 16-checkpoint tally until their parent T02/T03 criteria are fully accepted. Full typecheck can temporarily observe another writer's intentional RED test; do not repair the other writer's files or mistake their WIP for a regression in an accepted dependency.
@@ -70,3 +70,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - T03a accepted by Sol at `11b808d` after a recorded rejection/repair: valid GTIN/exact evidence/scoped fallback and generic URL rejection verified, 10 focused tests/typecheck pass. T02a submitted `e3f2e06`, 16 author tests/typecheck pass; independent review in progress. Parent tally remains 2/16.
 
 - T02a rejection recorded: runtime schema passed16 tests, but JSON Schema export omitted URL/identity/relational refinements. Repair exports expressible constraints and declares named executable server semantic rules for cross-date/correlation checks. No contract consumer started.
+
+- T02a accepted by Sol at `5c686a6`: exported URL/identity rules and declared executable relational rules verified;21 focused tests and full contract typecheck pass. T02b now unlocked. T03u submitted for review; source and47 author tests/typecheck pass but no consumer may use it until accepted. Parent tally2/16.
