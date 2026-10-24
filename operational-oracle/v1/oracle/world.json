@@ -1,0 +1,18 @@
+{
+  "title":"AisleMarker provider-interchange operational oracle",
+  "edition":"1.0.0",
+  "source_revision":"DocWobble/AisleMarker@7a6001a (October 18 2026 checkpoint)",
+  "contract_stage":"candidate v4 provider-neutral MCP interface; the existing v3.0.0 must migrate once",
+  "time_origin":"2026-10-24T12:00:00Z",
+  "source_ttl_seconds":86400,
+  "limits":{"global_provider_attempts":30,"workspace_provider_attempts":8},
+  "scenarios":{
+    "baseline":{"providers":["serpapi_amazon"],"search":"ceiling fan","budget_max":200,"available":["northwind-52","boreal-48"],"select":["northwind-52","boreal-48"],"expected_ledger":{"serpapi_amazon":1}},
+    "replacement":{"providers":["creators_amazon"],"search":"ceiling fan","budget_max":200,"available":["northwind-52","boreal-48"],"select":["northwind-52","boreal-48"],"expected_ledger":{"creators_amazon":1}},
+    "federation":{"providers":["serpapi_amazon","home_depot"],"search":"ceiling fan","budget_max":200,"available":["northwind-52","boreal-48","zephyr-56"],"select":["northwind-52","zephyr-56"],"expected_ledger":{"serpapi_amazon":1,"home_depot":1},"expected_offers":{"northwind-52":["amazon","home_depot"],"boreal-48":["amazon"],"zephyr-56":["home_depot"]}},
+    "failover":{"providers":["serpapi_amazon","home_depot"],"faults":{"serpapi_amazon":"HTTP_503"},"search":"ceiling fan","budget_max":200,"available":["northwind-52","zephyr-56"],"select":["northwind-52","zephyr-56"],"expected_ledger":{"serpapi_amazon":1,"home_depot":1}},
+    "newcomer":{"providers":["independent_catalog"],"search":"ceiling fan","budget_max":200,"available":["northwind-52","aether-42"],"select":["northwind-52","aether-42"],"expected_ledger":{"independent_catalog":1}},
+    "hostile":{"providers":["hostile_catalog"],"search":"ceiling fan","budget_max":200,"available":["audit-fan"],"select":["audit-fan"],"expected_ledger":{"hostile_catalog":1}}
+  },
+  "constants":{"fixed_client_tool_names":["open_workspace","search_products","get_list_state","edit_list","publish_list"],"human_trigger_required":"Only explicit publish action creates URL; following merchant URLs is never automatic.","chat_handoff":"After successful publication, the assistant's user-facing response contains the AisleMarker URL, not direct retailer URLs.","actual_host_requirement":"A host transcript must be supplied separately to verify the assistant's final chat message; a backend cannot independently attest to ChatGPT's words."}
+}

@@ -1,0 +1,16 @@
+{
+  "contract_version":"4.0.0-candidate",
+  "public_tools":["open_workspace","search_products","get_list_state","edit_list","publish_list"],
+  "mcp_request_semantics":{
+    "open_workspace":{"action":"create|rotate_capability","client_request_id":"id"},
+    "search_products":{"workspace_id":"id","client_request_id":"id","expected_draft_version":"nonnegative-int","queries":"[{query_id,query,budget_max?,merchant_filter?}]","max_upstream_calls":"0..10","draft_mode":"replace|append|keep"},
+    "get_list_state":{"workspace_id":"id"},
+    "edit_list":{"workspace_id":"id","client_request_id":"id","expected_draft_version":"nonnegative-int","product_refs":"ordered unique refs"},
+    "publish_list":{"workspace_id":"id","client_request_id":"id","expected_draft_version":"nonnegative-int","selection":"draft|products|batches"}
+  },
+  "normalized_product_required":{"product_ref":"opaque session id","identity":{"canonical_id":"manufacturer-controlled or explicit fixture identity","manufacturer":"string","model":"string","gtin":"string|null"},"title":"string","offers":"[{offer_ref,merchant_id,price,currency,available,retrieved_at,expires_at}] WITHOUT purchase URLs","retrieved_at":"ISO-8601","expires_at":"ISO-8601"},
+  "publication_required":{"results_url":"HTTPS public list URL","list_id":"opaque","expires_at":"ISO-8601","item_count":"integer"},
+  "schema_migration_rule":"The current v3.0.0 Amazon-shaped contract may change once to reach v4.0.0. Thereafter plugin package, tool names, and input/output schemas remain identical when a provider is swapped or added.",
+  "forbidden_agent_surface":["direct retailer purchase URLs","provider API keys","provider request bodies","unbounded arbitrary URL fetch","retailer checkout operation"],
+  "allowed_agent_surface":["structured product and merchant facts needed to choose","source provenance","AisleMarker published list URL"]
+}

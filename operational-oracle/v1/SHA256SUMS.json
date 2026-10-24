@@ -1,0 +1,14 @@
+{
+  "files": {
+    "README.md": "dc31e97c6be4b016a5fa8e77486df0a402c9a813fa49fdf647ea5d99ee964bbe",
+    "bridges/BRIDGE_PROTOCOL.md": "4516f8962eb3c7452f1ca4edbaacbe500700b50fe52ffbee7ee0e0f9151d072a",
+    "bridges/reference_bridge.py": "70d86ee1b5b21430d7c8c627e210ebe90d2ee4cc57046c1023c9b17ae53bef74",
+    "fixtures/catalog.json": "2bc19a18e9cbd2e2faae3490f2623e2095172ba5012330732eed45e2b8f32a0f",
+    "oracle/contract-v4-candidate.json": "3c33fb583044785c11793485b791443d9f9dbf0a803e61bc2efe251814c96d12",
+    "oracle/runner.py": "df3b7f676c112b50bbfb7a74305421ad69e486c3ec4fc016ba5589387022cb89",
+    "oracle/seal.py": "8773b7755c60a9aa61cfc6adc8b25c3a974a8e01eb1735c58d39f0d609d60671",
+    "oracle/verify_host_transcript.py": "44a93610665147b89fb902e922fcf1ecfc366515fd23d98254c2aa6353a789a0",
+    "oracle/world.json": "326a49e45756f689739199d7cb7bbb458576a6b883b72e76fc5349d93e00e828"
+  },
+  "format": "AisleMarker-Oracular-Seal-1.0"
+}
