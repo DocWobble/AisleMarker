@@ -200,6 +200,29 @@ Source: [rollout-2026-10-18T10-04-32-01a14ff8-dc01-7193-a7aa-68925def07eb.jsonl]
 
 **Final-product boundary.** The evidence supports a deployed shopping runtime, actual private/development-host search/curation/publication, bounded security and failure checks, reproducible release bytes, private source/build mirroring and anonymous telemetry. It does not establish public plugin approval, complete public submission, commission settlement or revenue received. The release verdict explicitly retained external submission gates.
 
+## Scope and assessment of the final concurrent QA sprint
+
+The Oct 18 sprint was a release-hardening program spanning the entire transaction, with production changes and new verification machinery. The owner reports that it exhausted the five-hour usage quota three times during the generation, and identifies the coordinating instance as Sol with smaller Luna agents. This is owner-supplied usage/model context; quota resets and consumption were not measured by the timestamp analysis. Recorded task time, calendar time, token processing and subscription quota are distinct quantities.
+
+The [actual oracle](release-oracle/oracle.yaml), [execution record](RELEASE_ORACLE.md), [delegation plan](RELEASE_ORACLE_DELEGATION.md) and [final verdict](release-oracle/VERDICT.md) establish the breadth:
+
+| Workstream | Required and recorded scope |
+| --- | --- |
+| Capability and ownership boundaries (A01–A02) | Invalid/undisclosed commands and injection cases; forged/replayed identifiers; cross-workspace read/edit/publish attacks. Implemented anonymous OAuth, PKCE, browser-bound consent and grant-namespaced workspace ownership. Actual browser acceptance also exposed and drove fixes to consent referrer and form-action policies. |
+| Spending and concurrency (A03, A10) | Counted fake provider, atomic global/per-owner limits, retry accounting, lifetime-budget rollover, competing writers and mixed private/public reads. Recorded six-session provider waves, eight-workspace/48-operation races and 400-request admission probes. |
+| Catalog and rendering safety (A04, A07) | Duplicates, conflicting sponsorship, missing/contradictory fields, hostile markup, images and links; safe affiliate destinations and disclosures. Fixed order-dependent sponsorship precedence and observed malicious content through a real browser. |
+| Selection and publication (A05–A06) | Cross-search selection/removal/reorder, explicit publication, idempotent retry, compare-and-swap conflicts and immutable snapshots. Changed publication behavior so a distinct publication gets a new URL and earlier public content remains fixed. |
+| Time and failure safety (A08–A09) | Controlled clocks and original source deadlines; 429/500, malformed JSON, disconnects, timeout, partial-write/ledger failure and persistent process restart. Verified no false success, uncontrolled retries or collateral mutation of valid published pages in the tested cases. |
+| Release identity and privacy (A11) | Reproduce deployed bytes from committed inputs; scan outputs/headers/metadata/dependencies; verify public guards, scopes, assets and private mirror. Separate source-level tests from HTTP tests of the exact compiled Worker with real local D1/KV. |
+| Actual consumer acceptance (A12) | Genuine different searches in ChatGPT, multi-turn curation/publication/recovery, independent public-page and D1 readback, original TTLs and measured real-provider ledger. |
+| Submission and operational evidence | Generated exact per-tool references/schemas, corrected metadata, icons, reviewer cases, development archive/private skill update, recording materials, schema-extension investigation, backup inventory and isolated restore drill. Outstanding portal/demo/identity requirements stayed explicit. |
+
+The [validation record](release-oracle/validation-current.md) records a full wave of 39 core, 96 Worker, 67 contract and 97 passing Python tests (one Python skip), plus three TypeScript checks, generated-reference/schema drift checks and Ruff. A subsequent metadata correction received focused reruns. Those suite counts complement the browser, compiled-bundle and live-host proofs; they are not a count of newly authored tests.
+
+The coordination architecture matched this scope: Sol retained oracle interpretation, threat modelling, shared harness design, security-sensitive changes, release identity and acceptance; three Luna children handled bounded inventories, execution, regressions, references and packaging. Assignments specified owned files, fixed expectations, forbidden operations, validator commands and escalation conditions. The record shows substantive accepted outputs from all three children, rather than merely concurrent activity.
+
+Assessment: this sprint is positive evidence for coordinator-led decomposition of a large QA/release task. Its consumption should be assessed against the verified security, behavioral, deployment and packaging deliverables. The available records do not supply a serial Sol-only baseline, so the owner's expectation that it would have taken substantially longer without delegation is plausible but cannot be quantified here. Repeated validation caused by changing inputs is an identifiable process cost; it does not by itself establish that the overall concurrent strategy was inefficient.
+
 ## Timestamped turn ledger
 
 Every recorded task interval is listed here; use the exact turn ID in its instance’s source JSONL for commands, tool results and full responses. “Error” means a task ended with a recorded error, not that all preceding changes were absent. An interrupted interval ends at the last recorded activity before the next task. The companion CSV preserves millisecond timestamps and unrounded seconds.
