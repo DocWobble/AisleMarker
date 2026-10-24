@@ -8,6 +8,7 @@ describe('provider identity helpers', () => {
     expect(normalizeGtin('4006381333931')).toBe('04006381333931');
     expect(normalizeGtin('00036000291452')).toBe('00036000291452');
     expect(normalizeGtin('036000291453')).toBeNull();
+    expect(normalizeGtin(' 036000291452')).toBeNull();
     expect(normalizeGtin('1234567')).toBeNull();
     expect(normalizeGtin('123456789012345')).toBeNull();
     expect(normalizeGtin(36000291452)).toBeNull();
@@ -22,9 +23,14 @@ describe('provider identity helpers', () => {
     const second = await canonicalIdentity({
       providerId: 'provider_two', merchantId: 'shop_two', nativeId: 'listing-2', gtin: '00036000291452',
     });
+    const differentGtinSameModel = await canonicalIdentity({
+      providerId: 'provider_two', merchantId: 'shop_two', nativeId: 'listing-3',
+      gtin: '96385074', manufacturer: 'Acme', model: 'Same model', variant: 'Blue', authority: 'Acme catalog',
+    });
     expect(first).toEqual({ canonical_id: 'gtin:00036000291452', manufacturer: null, model: null,
       variant: null, gtin: '00036000291452', basis: 'gtin' });
     expect(second).toEqual(first);
+    expect(differentGtinSameModel.canonical_id).not.toBe(first.canonical_id);
   });
 
   it('uses exact manufacturer evidence, preserving case and variant distinctions', async () => {

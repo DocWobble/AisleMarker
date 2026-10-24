@@ -1,12 +1,16 @@
 # T02b schema specification review
 
-Initial verdict: **REJECT** for the all-source failure gap below. Re-review of `c3fbb66`: **REJECT pending one remaining field decision**. This is a read-only review of queued `docs/v4/tasks/T02b.md` against accepted `docs/v4/DESIGN.md` and `docs/v4/ACCEPTANCE.md`; it is not a review or acceptance of in-flight T02a code.
+Current specification verdict at `7439216`: **ACCEPT** for dispatch after T02a acceptance. Initial verdict was REJECT for the all-source failure gap; the `c3fbb66` re-review found one expiry-field ambiguity, also resolved at `7439216`. This is a read-only review of queued `docs/v4/tasks/T02b.md` against accepted `docs/v4/DESIGN.md` and `docs/v4/ACCEPTANCE.md`; it is not a review or acceptance of in-flight T02a code or eventual T02b code.
+
+## Re-review of `7439216`
+
+T02b now defines `expires_at:timestamp|null`, null exactly when the returned `products` array is empty (including zero-match success and structured all-query error), otherwise the earliest returned product deadline. This provides a truthful value for the zero-source case without inventing a source deadline. It preserves the original deadline meaning when products exist. The card retains structured ordered query/source failures, generic request-level errors, null batch ID/no mutation on all-query failure and the five neutral operations. The previous specification blockers are closed. Implementation tests should assert both directions of the expiry rule and reject a timestamp on zero products or null with nonempty products. `git diff --check 7439216^ 7439216` exited 0.
 
 ## Re-review of `c3fbb66`
 
 The original finding is resolved: `DESIGN.md` now distinguishes post-admission ordered query outcomes from request-level errors, and T02b permits a structured all-query batch error with `search_batch_id:null`. Query errors can carry an empty `sources` array only when no real provider was configured/admitted/eligible, with a bounded reason. Tests now require all-source, zero-source and mixed-query cases. `git diff --check c3fbb66^ c3fbb66` exited 0.
 
-One schema decision remains: T02b line 14 still requires `expires_at:timestamp` on the structured batch-error output, including the zero-source case where no source observation, product or search batch exists. The accepted design now explicitly forbids creating a batch ID or fictional source in that case; it does not define an expiry timestamp for an uncreated search result. A made-up source deadline would misstate freshness. Make `expires_at` null on structured all-query errors (or explicitly define a separate, truthful meaning such as workspace expiry and name it accordingly), with an exact test. Keep the original timestamp requirement for success/partial batches with saved source data.
+At `c3fbb66`, T02b line 14 still required `expires_at:timestamp` on a structured batch error without a product or source. This could not express a truthful source deadline. The `7439216` rule above resolves that ambiguity.
 
 ## Original finding (resolved in `c3fbb66`): complete source failure could not retain query outcomes
 
