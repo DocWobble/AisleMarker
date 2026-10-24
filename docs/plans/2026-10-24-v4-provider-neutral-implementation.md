@@ -1,6 +1,6 @@
 # AisleMarker v4 implementation and delegation checklist
 
-Status: implementation plan; application migration has not begun.
+Status: execution started. Running tally and restart authority: [v4 checkpoint ledger](../v4/STATUS.md). Application migration is pending its prerequisite gates.
 Coordinator: this thread. Default delegated model: `gpt-6-luna`. Independent verification lead: `gpt-6-sol`.
 Baseline inspected: `6764dc608b4c1aa1acf1a028434a25424052a93e` on `main`.
 

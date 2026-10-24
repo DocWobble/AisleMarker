@@ -1,0 +1,45 @@
+# v4 execution checkpoint ledger
+
+Implementation branch: `feat/provider-neutral-v4` on `origin`.
+Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
+Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
+Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
+
+Tally: **0 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
+Production remains v3; no v4 deployment or live provider calls have been performed by this execution.
+
+## Restart procedure — read before changing code
+
+1. Read `/home/director/AUDIT_LOG.md` and the canonical `/home/director/AGENTS.md`.
+2. Inspect `git status`, `git worktree list`, remotes and running agents/processes. Fetch `origin`; read this file from the latest `origin/feat/provider-neutral-v4` before trusting a copy on `main`.
+3. Reuse the implementation worktree/branch. Do not create a replacement checkout, reset, clean or overwrite unfinished files. Inspect dirty diffs and task cards; an interrupted write is not an accepted checkpoint.
+4. Read the task table, acceptance evidence and exact accepted commit. Do not repeat accepted work merely because the conversation restarted. Rerun only if a relevant dependency changed, evidence is missing/contradictory, or a recorded check was interrupted.
+5. For an in-progress task, inspect its card, output files and any running process first. Resume from the first unverified substep. Completed command results remain evidence; absence of a completion record means inspect artifacts rather than assume success.
+6. Re-establish Luna implementers and an independent Sol verification lead. Agent IDs are ephemeral; durable task cards and commits are authority. Never accept an author's own implementation.
+7. Each bounded substep gets a local commit and remote push before a dependent task starts. Commit coherent partial work explicitly as WIP if interrupted; it does not increment acceptance. Never mark a task accepted before independent verification. Remote lag/dirty work is reported, not described as backed up.
+8. Update this ledger and the plan checkbox only after acceptance; preserve prior evidence and record any invalidation. An abrupt quota kill may leave an uncommitted last substep: recover its files instead of replaying the whole task.
+
+## Task tally
+
+| Task | State | Accepted candidate | Evidence / next action |
+| --- | --- | --- | --- |
+| T00 baseline | Ready | — | [task card](tasks/T00.md); run fresh offline baseline |
+| T01 design and acceptance | Pending T00 | — | Coordinator decisions; draft only until T00 accepted |
+| T02 executable v4 contract | Pending T01 | — | Provisional until T09 freeze |
+| T03 provider SDK boundary | Pending T02 | — | Adapter/dispatch contract |
+| T04 shared engine migration | Pending T03 | — | Persistence, budgets, identity |
+| T05 SerpApi adapter | Pending T04 | — | Luna bounded functions |
+| T06 MCP integration | Pending T04/T05 | — | Real isolated MCP flow |
+| T07 multi-merchant publication | Pending T06 | — | Legacy routes and expiry preserved |
+| T08 compiled Worker acceptance | Pending T07 | — | Independent ledger, adverse controls |
+| T09 client freeze | Pending T08 | — | Coordinator freeze decision |
+| T10 provider swap/addition | Pending T09 | — | Same frozen client |
+| T11 withheld provider | Pending T10 | — | Independent SDK challenge |
+| T12 adverse matrix | Pending T11 | — | A01–A11 across providers |
+| T13 deployment | Pending T12 | — | Exact tested build and rollback |
+| T14 genuine host handoff | Pending T13 | — | Finite live budget required |
+| T15 release sign-off | Pending T14 | — | All visits/gates evidenced |
+
+## Execution journal
+
+- Bootstrap: created isolated worktree from `86111bb`; recorded restart protocol and T00 bounded task. No implementation checkpoint accepted yet.
