@@ -61,8 +61,10 @@ Every task links a verifier report containing author and independent verifier/mo
 
 | Substep | State | Candidate / evidence | First unfinished action |
 | --- | --- | --- | --- |
-| T02a neutral product schema | In progress | RED `eaad78a`; [author progress](evidence/T02a-author.md) | Finish generic retailer-URL safety cases, then independent Sol review of submitted source |
+| T02a neutral product schema | Submitted | `e3f2e06`; [author evidence](evidence/T02a-author.md) | Sol spec/quality/fresh tests; T02b cannot start before acceptance |
 | T02b operation schema specification | Reviewed, implementation waiting T02a | `7439216` plus current [spec review](evidence/T02b-spec-review.md) | After T02a acceptance, dispatch exact [T02b card](tasks/T02b.md) |
-| T03a independent identity helper | Submitted | `3922dcb`; [author evidence](evidence/T03a-author.md) | Sol spec/quality/tests; no consumer may use it before acceptance |
+| T03a independent identity helper | Accepted | `11b808d`; [author evidence](evidence/T03a-author.md), [Sol verification](evidence/T03a-verification.md) | Full T03 SDK integration still waits for T02 |
 
 These substeps do not increment the 16-checkpoint tally until their parent T02/T03 criteria are fully accepted. Full typecheck can temporarily observe another writer's intentional RED test; do not repair the other writer's files or mistake their WIP for a regression in an accepted dependency.
+
+- T03a accepted by Sol at `11b808d` after a recorded rejection/repair: valid GTIN/exact evidence/scoped fallback and generic URL rejection verified, 10 focused tests/typecheck pass. T02a submitted `e3f2e06`, 16 author tests/typecheck pass; independent review in progress. Parent tally remains 2/16.
