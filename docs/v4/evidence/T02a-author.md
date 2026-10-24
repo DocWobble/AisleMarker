@@ -1,6 +1,6 @@
 # T02a author evidence
 
-Status: T02a implementation submitted for independent Sol review; focused tests and contracts typecheck pass.
+Status: schema-parity repair submitted for independent Sol review; focused tests and scoped typecheck pass.
 
 ## RED
 
@@ -62,3 +62,35 @@ Next: replace v4 text with the specified neutral validator, rerun focused tests,
 - The preceding failed check is retained above as an observed cross-task type error; no T03a files were edited for this task.
 
 Submitted for independent Sol review; no self-acceptance or commit/push was performed.
+
+
+## Exported-schema repair RED
+
+- Read Sol rejection for candidate `e3f2e06ca09ec4a71433930e5c8fce262e913740`: runtime parsing passed, but JSON Schema dropped custom refinement rules for text URL exclusion and identity basis; interval, deadline, uniqueness, workspace, publication, thumbnail and accounting relationships also lacked machine-readable explanation.
+- Added export-level RED checks that apply every JSON Schema pattern on the product title field to bare retailer URL, mixed-case HTTP, and mixed-case WWW examples. Added assertions for identity discriminated branches and for named runtime-rule metadata paired with Zod rejection of invalid values.
+- Command: `sh scripts/runtime-npm.sh run test:contracts -- v4-common`.
+- Result: exit 1; 5 tests failed and 16 passed: the three text URL pattern cases, missing identity branches, and absent interval metadata.
+
+Next: encode representable URL and identity constraints in exported JSON Schema; add runtime-only rule metadata to relational schemas; rerun tests and typecheck.
+
+
+## Exported-schema parity RED
+
+- Added export-focused regression tests before the repair. `sh scripts/runtime-npm.sh run test:contracts -- v4-common` exited 1: 5 failed and 16 passed. The three per-case text pattern checks (bare `homedepot.com` path, mixed-case `HTtP://`, mixed-case `WwW.`) failed, identity JSON Schema lacked `oneOf` basis branches, and interval runtime-rule metadata was absent.
+- Pinned Node 24 probe of installed Zod `.meta()` confirmed `x-aislemarker-runtime-rules` and `description` are emitted by `z.toJSONSchema`.
+
+## Exported-schema parity GREEN
+
+- Replaced text URL `.refine` with an explicit negative-lookahead regex using explicit mixed-case letter classes and no case-insensitive flag. The exported title patterns now reject all three regression strings.
+- Replaced runtime-only identity basis refinement with strict discriminated union branches for GTIN, manufacturer/model/variant, and provider-scoped identity; JSON Schema exports corresponding `oneOf` branches.
+- Added stable `x-aislemarker-runtime-rules` IDs and descriptions to interval, source, freshness, product, publication, workspace, accounting/local accounting, text, thumbnail, and signal-array schemas. Descriptions state the exact relational/runtime rule; tests verify the metadata survives JSON Schema export and that Zod rejects corresponding invalid fixtures. No claim is made that JSON Schema enforces date arithmetic, unique-by-key arrays, field-presence dependencies, or source containment.
+- Focused command: `sh scripts/runtime-npm.sh run test:contracts -- v4-common`. Result: exit 0; 1 file and 21 tests passed.
+- Typecheck command: `sh scripts/runtime-npm.sh run contracts:typecheck`. Result: exit 1 because out-of-scope `contracts-tests/provider-urls.test.ts(2,45)` imports missing `../src/providers/urls.ts`. No URL-provider files were edited.
+
+## Scoped typecheck and submission
+
+- The full `contracts:typecheck` remains blocked only by the concurrent out-of-scope `provider-urls.test.ts` missing-module diagnostic recorded above.
+- Ran the coordinator-provided scoped check with pinned Node 24: `/home/director/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node node_modules/typescript/bin/tsc --noEmit --target ES2023 --module NodeNext --moduleResolution NodeNext --strict --skipLibCheck --allowImportingTsExtensions --types node src/contracts/v4/common.ts contracts-tests/v4-common.test.ts` from `runtime/`.
+- Result: exit 0 with no diagnostics.
+
+Submitted for independent Sol review. No self-acceptance, commit, or push was performed.

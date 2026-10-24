@@ -43,19 +43,44 @@ const publicationValue = {
   preview_truncated: false,
 };
 
+function jsonPatterns(value: unknown): string[] {
+  if (Array.isArray(value)) return value.flatMap(jsonPatterns);
+  if (typeof value !== 'object' || value === null) return [];
+  const object = value as Record<string, unknown>;
+  return [
+    ...(typeof object.pattern === 'string' ? [object.pattern] : []),
+    ...Object.values(object).flatMap(jsonPatterns),
+  ];
+}
+
+function jsonProperty(schema: unknown, name: string): unknown {
+  if (typeof schema !== 'object' || schema === null) return undefined;
+  const properties = (schema as Record<string, unknown>).properties;
+  if (typeof properties !== 'object' || properties === null) return undefined;
+  return (properties as Record<string, unknown>)[name];
+}
+
+function runtimeRules(schema: unknown): string[] {
+  if (typeof schema !== 'object' || schema === null) return [];
+  const rules = (schema as Record<string, unknown>)['x-aislemarker-runtime-rules'];
+  return Array.isArray(rules) ? rules.filter((rule): rule is string => typeof rule === 'string') : [];
+}
+
 describe('provider-neutral v4 common contract', () => {
   it('exports v4 version and reuses only the neutral legacy primitives', () => {
     expect(CONTRACT_VERSION).toBe('4.0.0');
     expect(version.safeParse('4.0.0').success).toBe(true);
     expect(version.safeParse('3.0.0').success).toBe(false);
     for (const name of [
-      'id', 'timestamp', 'count', 'accounting', 'localAccounting', 'errorCode', 'retry',
+      'id', 'timestamp', 'count', 'errorCode', 'retry',
       'requestMeta', 'privateResultMeta',
     ] as const) {
-      const current = { id, timestamp, count, accounting, localAccounting,
+      const current = { id, timestamp, count,
         errorCode, retry, requestMeta, privateResultMeta }[name];
       expect(current).toBe(legacy[name]);
     }
+    expect(accounting.safeParse({}).success).toBe(false);
+    expect(localAccounting.safeParse({}).success).toBe(false);
     expect(text(3).safeParse('OK').success).toBe(true);
     expect(text(3).safeParse('four').success).toBe(false);
     expect(z.strictObject(baseInput).safeParse({ contract_version: '3.0.0' }).success).toBe(false);
@@ -261,5 +286,53 @@ describe('provider-neutral v4 common contract', () => {
       thumbnail, offer, freshness, product, workspace, publication, errorResult,
       z.strictObject(baseInput), z.strictObject(mutationInput), z.strictObject(resultBase), productResult];
     for (const schema of schemas) expect(z.toJSONSchema(schema)).toBeTruthy();
+  });
+
+  it.each(['homedepot.com/p/123456', 'HTtP://shop.example.org/item/42', 'WwW.HoMeDePoT.CoM/p/123456'])
+  ('exports URL exclusion as regex patterns rejecting title text %s', unsafe => {
+    const titleSchema = jsonProperty(z.toJSONSchema(product), 'title');
+    const patterns = jsonPatterns(titleSchema).map(pattern => new RegExp(pattern));
+    expect(patterns.length).toBeGreaterThan(0);
+    expect(patterns.every(pattern => pattern.test(unsafe))).toBe(false);
+  });
+
+  it('exports identity basis conditions as discriminated JSON Schema branches', () => {
+    const schema = z.toJSONSchema(identity) as Record<string, unknown>;
+    const branches = schema.oneOf as Array<Record<string, unknown>> | undefined;
+    expect(branches).toBeDefined();
+    const branchFor = (basis: string) => branches?.find(branch => {
+      const properties = branch.properties as Record<string, Record<string, unknown>> | undefined;
+      return properties?.basis?.const === basis;
+    });
+    const gtinBranch = branchFor('gtin');
+    const mpnBranch = branchFor('manufacturer_model_variant');
+    expect((gtinBranch?.properties as Record<string, Record<string, unknown>> | undefined)?.gtin?.type).toBe('string');
+    expect(mpnBranch?.required).toEqual(expect.arrayContaining(['manufacturer', 'model', 'variant']));
+  });
+
+  it('exports runtime-only relational rules in metadata and enforces them with Zod', () => {
+    const expectRule = (schema: z.ZodType, rule: string, invalid: unknown) => {
+      expect(runtimeRules(z.toJSONSchema(schema))).toContain(rule);
+      expect(schema.safeParse(invalid).success).toBe(false);
+    };
+    expectRule(interval, 'v4.interval.positive-at-most-24h', { retrieved_at: expires, expires_at: retrieved });
+    expectRule(source, 'v4.source.positive-at-most-24h', { source_id: 'provider_eu', retrieved_at: expires, expires_at: retrieved });
+    expectRule(freshness, 'v4.freshness.positive-at-most-24h', { field: 'identity', source_id: 'provider_eu', retrieved_at: expires, expires_at: retrieved });
+    expectRule(product, 'v4.product.observation-containment', { ...productValue, offers: [{ ...offerValue, source: { ...sourceValue, expires_at: '2026-01-01T12:00:00Z' } }] });
+    expectRule(publication, 'v4.publication.source-and-24h-deadline', { ...publicationValue, expires_at: '2026-01-03T00:00:00Z' });
+    expectRule(workspace, 'v4.workspace.positive-at-most-24h', { workspace_id: productRef, created_at: retrieved, expires_at: '2026-01-03T00:00:00Z', draft_version: 0, draft_product_refs: [], label: null, latest_search_batch_id: null, active_list_id: null, replacement_warning: 'Each explicit publication creates a new immutable URL.' });
+    const ledger = { reserved_calls: 1, dispatched_calls: 1, confirmed_consumed_calls: 0, possibly_consumed_calls: 0,
+      confirmed_free_calls: 0, cache_hits: 0, coalesced_calls: 0,
+      quota_remaining: { workspace_remaining: 1, global_remaining: 1, resets_at: expires } };
+    expectRule(accounting, 'v4.accounting.dispatched-equals-outcomes', ledger);
+    const productSignals = jsonProperty(z.toJSONSchema(product), 'signals');
+    expect(runtimeRules(productSignals)).toContain('v4.signals.unique-keys-per-array');
+    expect(product.safeParse({ ...productValue, signals: [{ key: 'x.flag', value: true }, { key: 'x.flag', value: false }] }).success).toBe(false);
+    const thumbnailSchema = z.toJSONSchema(thumbnail);
+    expect(runtimeRules(thumbnailSchema)).toContain('v4.thumbnail.valid-https-without-credentials-port-fragment');
+    expect(thumbnail.safeParse({ ...thumbnailValue, url: 'https://user:pass@images.example.test/a.png' }).success).toBe(false);
+    const textSchema = z.toJSONSchema(text(500));
+    expect(runtimeRules(textSchema)).toContain('v4.text.nonblank-no-control-no-url');
+    expect(text(500).safeParse('homedepot.com/p/123456').success).toBe(false);
   });
 });

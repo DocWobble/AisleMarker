@@ -1,20 +1,43 @@
 import { z } from 'zod';
 import {
-  accounting, count, errorCode, fault as legacyFault, id, localAccounting, privateResultMeta,
+  accounting as legacyAccounting, count, errorCode, fault as legacyFault, id,
+  localAccounting as legacyLocalAccounting, privateResultMeta,
   requestMeta, retry, timestamp, workspace as legacyWorkspace,
 } from '../common.ts';
 
-export { accounting, count, errorCode, id, localAccounting, privateResultMeta, requestMeta, retry, timestamp };
+export { count, errorCode, id, privateResultMeta, requestMeta, retry, timestamp };
 
 export const CONTRACT_VERSION = '4.0.0' as const;
 export const version = z.literal(CONTRACT_VERSION);
-const urlLike = /(?:https?:\/\/|www\.|(?:^|[^a-z0-9])(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(?::\d+)?(?:[/?#][^\s]*)?(?![a-z0-9-]))/iu;
+const urlLike = /^(?!.*(?:[Hh][Tt][Tt][Pp][Ss]?:\/\/|[Ww][Ww][Ww]\.|(?:^|[^A-Za-z0-9])(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+(?:[A-Za-z]{2,}|[Xx][Nn]--[A-Za-z0-9-]{2,})(?::\d+)?(?:[/?#][^\s]*)?(?![A-Za-z0-9-]))).*$/u;
 export const text = (max = 1000) => z.string().min(1).max(max)
   .regex(/\S/u)
   .regex(/^[^\u0000-\u001f\u007f-\u009f]*$/u)
-  .refine(value => !urlLike.test(value), 'Text must not contain URL or bare-domain data');
+  .regex(urlLike, 'Text must not contain URL or bare-domain data')
+  .meta({
+    'x-aislemarker-runtime-rules': ['v4.text.nonblank-no-control-no-url'],
+    description: 'Safe scalar text: nonblank, bounded, control-free, and excludes HTTP(S), WWW, and bare-domain URL text.',
+  });
 export const fault = legacyFault.safeExtend({ message: text(500) });
-export const workspace = legacyWorkspace.safeExtend({ label: text(120).nullable() });
+export const workspace = legacyWorkspace.safeExtend({ label: text(120).nullable() }).meta({
+  'x-aislemarker-runtime-rules': ['v4.workspace.positive-at-most-24h'],
+  description: 'Runtime Zod requires workspace expiry after creation and no later than 24 hours after creation.',
+});
+
+const accountingRules = {
+  'x-aislemarker-runtime-rules': [
+    'v4.accounting.reserved-at-least-dispatched', 'v4.accounting.dispatched-equals-outcomes',
+  ],
+  description: 'Runtime Zod requires reserved_calls >= dispatched_calls and dispatched_calls to equal confirmed_consumed_calls + possibly_consumed_calls + confirmed_free_calls.',
+};
+export const accounting = legacyAccounting.meta(accountingRules);
+export const localAccounting = legacyLocalAccounting.meta({
+  'x-aislemarker-runtime-rules': [
+    'v4.accounting.reserved-at-least-dispatched', 'v4.accounting.dispatched-equals-outcomes',
+    'v4.accounting.local-zero-calls',
+  ],
+  description: 'Runtime Zod enforces accounting outcome equality and all local-operation call counters being zero.',
+});
 
 export const key = z.string().regex(/^[a-z][a-z0-9_.:-]{0,79}$/);
 export const currency = z.string().regex(/^[A-Z]{3}$/);
@@ -28,18 +51,26 @@ function intervalIsValid(value: { retrieved_at: string; expires_at: string }) {
 }
 const intervalFields = { retrieved_at: timestamp, expires_at: timestamp };
 export const interval = z.strictObject(intervalFields).refine(intervalIsValid,
-  'Interval must have a positive lifetime no longer than 24 hours');
-export const identity = z.strictObject({
+  'Interval must have a positive lifetime no longer than 24 hours').meta({
+    'x-aislemarker-runtime-rules': ['v4.interval.positive-at-most-24h'],
+    description: 'Runtime Zod requires expires_at > retrieved_at and expires_at <= retrieved_at + 86400000 milliseconds.',
+  });
+const identityBase = {
   canonical_id: text(256), manufacturer: text(200).nullable(), model: text(200).nullable(),
-  variant: text(200).nullable(), gtin: z.string().regex(/^\d{14}$/).nullable(),
-  basis: z.enum(['gtin', 'manufacturer_model_variant', 'provider_scoped']),
-}).refine(value => value.basis === 'provider_scoped' ||
-  (value.basis === 'gtin' ? value.gtin !== null :
-    value.manufacturer !== null && value.model !== null && value.variant !== null),
-'Identity basis requires its defining fields');
+  variant: text(200).nullable(),
+};
+export const identity = z.discriminatedUnion('basis', [
+  z.strictObject({ ...identityBase, gtin: z.string().regex(/^\d{14}$/), basis: z.literal('gtin') }),
+  z.strictObject({ ...identityBase, gtin: z.string().regex(/^\d{14}$/).nullable(), basis: z.literal('manufacturer_model_variant'),
+    manufacturer: text(200), model: text(200), variant: text(200) }),
+  z.strictObject({ ...identityBase, gtin: z.string().regex(/^\d{14}$/).nullable(), basis: z.literal('provider_scoped') }),
+]);
 export const signal = z.strictObject({ key, value: scalar.nullable() });
 export const source = z.strictObject({ source_id: key, ...intervalFields }).refine(intervalIsValid,
-  'Source interval must have a positive lifetime no longer than 24 hours');
+  'Source interval must have a positive lifetime no longer than 24 hours').meta({
+    'x-aislemarker-runtime-rules': ['v4.source.positive-at-most-24h'],
+    description: 'Runtime Zod requires source expires_at > retrieved_at and no later than retrieved_at + 86400000 milliseconds.',
+  });
 function urlIsSafe(value: string) {
   try {
     const url = new URL(value);
@@ -54,9 +85,15 @@ const thumbnailUrl = z.string().max(2048)
   .refine(urlIsSafe, 'Thumbnail must be a valid HTTPS URL without credentials, port, or fragment');
 export const thumbnail = z.strictObject({
   url: thumbnailUrl, alt: text(500), expires_at: timestamp,
+}).meta({
+  'x-aislemarker-runtime-rules': ['v4.thumbnail.valid-https-without-credentials-port-fragment'],
+  description: 'Runtime Zod parses the URL and requires HTTPS, a nonempty hostname, no credentials, no explicit port, and no fragment.',
 });
 const uniqueSignals = z.array(signal).max(30).refine(values =>
-  new Set(values.map(value => value.key)).size === values.length, 'Signal keys must be unique');
+  new Set(values.map(value => value.key)).size === values.length, 'Signal keys must be unique').meta({
+    'x-aislemarker-runtime-rules': ['v4.signals.unique-keys-per-array'],
+    description: 'Runtime Zod requires unique signal.key values within each signals array.',
+  });
 export const offer = z.strictObject({
   offer_ref: id, merchant_id: key, native_id: text(160), price: z.number().finite().nonnegative().nullable(),
   currency, available: z.boolean().nullable(), sponsored: z.boolean().nullable(),
@@ -65,7 +102,10 @@ export const offer = z.strictObject({
 export const freshness = z.strictObject({
   field: z.enum(['identity', 'title', 'description', 'attributes', 'rating', 'reviews', 'images', 'signals']),
   source_id: key, ...intervalFields,
-}).refine(intervalIsValid, 'Freshness interval must have a positive lifetime no longer than 24 hours');
+}).refine(intervalIsValid, 'Freshness interval must have a positive lifetime no longer than 24 hours').meta({
+  'x-aislemarker-runtime-rules': ['v4.freshness.positive-at-most-24h'],
+  description: 'Runtime Zod requires freshness expires_at > retrieved_at and no later than retrieved_at + 86400000 milliseconds.',
+});
 export const product = z.strictObject({
   product_ref: id, identity, title: text(500).nullable(), description: text(12000).nullable(),
   attributes: z.array(z.strictObject({ name: text(120), value: text(2000) })).max(100),
@@ -98,7 +138,13 @@ export const product = z.strictObject({
     offerRefsUnique && merchantListingsUnique &&
     observations.every(item => retrieved <= Date.parse(item.retrieved_at) && expiry <= Date.parse(item.expires_at)) &&
     (value.thumbnail === null || expiry <= Date.parse(value.thumbnail.expires_at));
-}, 'Product fields require fresh observations and the product deadline cannot outlive included source data');
+}, 'Product fields require fresh observations and the product deadline cannot outlive included source data').meta({
+  'x-aislemarker-runtime-rules': [
+    'v4.product.positive-at-most-24h', 'v4.product.observation-containment',
+    'v4.product.required-field-freshness', 'v4.product.unique-offers-and-listings',
+  ],
+  description: 'Runtime Zod requires a positive product lifetime <= 24 hours; product retrieved_at <= each offer-source and freshness retrieved_at; product expires_at <= every offer-source, freshness, and thumbnail expiry; identity freshness and freshness for each populated displayed fact; unique offer_ref and merchant_id/native_id pairs.',
+});
 
 export const publication = z.strictObject({
   list_id: id, revision: z.number().int().min(1),
@@ -113,7 +159,12 @@ export const publication = z.strictObject({
 'Preview count and truncation must reflect the full list')
   .refine(value => Date.parse(value.expires_at) > Date.parse(value.published_at) &&
     Date.parse(value.expires_at) <= Math.min(Date.parse(value.source_expires_at), Date.parse(value.published_at) + 86400000),
-  'Publication cannot extend source deadlines');
+  'Publication cannot extend source deadlines').meta({
+    'x-aislemarker-runtime-rules': [
+      'v4.publication.preview-count-consistency', 'v4.publication.source-and-24h-deadline',
+    ],
+    description: 'Runtime Zod requires preview length <= item_count, preview_truncated exactly when preview is shorter than item_count, expires_at > published_at, and expires_at <= min(source_expires_at, published_at + 86400000 milliseconds).',
+  });
 
 export const baseInput = { contract_version: version, workspace_id: id.optional() };
 export const mutationInput = { ...baseInput, client_request_id: id };
