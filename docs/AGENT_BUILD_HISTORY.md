@@ -292,6 +292,67 @@ Excluded: compiled/generated bundles and sourcemaps; archive contents and repeat
 
 The [per-file inventory](AGENT_CODE_VOLUME.csv) records category, language, physical/blank/code/comment-only lines and bytes for every counted file. The [measurement JSON](AGENT_CODE_VOLUME.json) records the immutable revision, lexer rules/version, totals, denominator values, ratios and checkpoint comparison. Source token counts, complete snapshots and byte counts are independent of the report text.
 
+## Additional efficiency metrics for agentic coding
+
+These metrics describe this recorded build and its final QA sprint. They do not rank agents on unlike assignments or estimate a hypothetical human/serial implementation. The product scope excludes shared-policy work and all reporting turns; the final sprint is Oracle Compass plus Pascal, Bernoulli and Archimedes, including its planning, release and mirror work.
+
+### Concurrency and delegation
+
+| Metric and calculation | Complete product build | Final QA/release sprint |
+| --- | ---: | ---: |
+| Summed agent task intervals | 6h 48m 08s | 2h 51m 30s |
+| Union of active intervals, overlaps counted once | 5h 15m 52s | 1h 32m 50s |
+| Observed overlap factor: summed time / union time | 1.29× | 1.85× |
+| Overlapped agent time: summed time − union time | 1h 32m 16s | 1h 18m 40s |
+| Overlapped share: 1 − union / summed time | 22.6% | 45.9% |
+| Active wall time with at least two task intervals | 20.5% | 55.1% |
+| Maximum simultaneous active intervals | 4 | 4 |
+
+For the final sprint, **46.0% of summed agent time was in the three Luna children**, and they handled **53 of 61 task intervals (86.9%)**. They produced **364,891 of 509,349 output tokens (71.6%)** and consumed **68.6% of the sprint’s uncached-input-plus-output proxy**. The coordinator produced the remaining 28.4% of output while retaining acceptance and cross-cutting implementation. Output volume measures model activity, not accepted deliverables or quality.
+
+Child intervals overlap a coordinator interval for **99.6% of their combined active wall time**. The coordinator is therefore not an additional serial phase to add after child completion. Conversely, its intervals include waiting on children: **1.85× is interval compression, not a proven 1.85× speedup or CPU utilization**. The records do not supply a serial baseline. Nor is 45.9% a measured cost saving.
+
+The final sprint accounts for **42.0% of all recorded product agent time**. That is consistent with a large assurance/release program, not a minor finishing step.
+
+### Token and context efficiency
+
+Full JSONL usage telemetry permits an additional resource accounting layer. There were **2,344 model responses with increasing usage counters** across the product sessions. **92 unchanged cumulative snapshots were excluded**. Every increase reconciled exactly with its per-response usage; there were no decreasing counters or unexplained increments. Each session is counted once; child totals are not added to the parent counter as a second copy.
+
+| Usage metric | Complete product build | Final QA/release sprint |
+| --- | ---: | ---: |
+| Input tokens, including repeatedly processed cached context | 372,770,456 | 182,788,969 |
+| Cached input tokens | 364,009,088 | 180,001,792 |
+| Weighted input-cache share: cached / input | 97.65% | 98.48% |
+| Uncached input tokens: input − cached | 8,761,368 | 2,787,177 |
+| Output tokens, including reasoning | 1,123,649 | 509,349 |
+| Reasoning tokens, already included in output | 419,658 | 234,570 |
+| Uncached input + output, unweighted resource proxy | 9,885,017 | 3,296,526 |
+| Context reuse factor: input / uncached input | 42.55× | 65.58× |
+
+The large input total is repeated processing of conversation/context prefixes, not hundreds of millions of unique words or newly authored content. A high cache share establishes reuse in the recorded requests; it does not establish an equivalent percentage reduction in bill, latency or subscription usage.
+
+Within the final sprint, the Luna children averaged **108,499 input tokens per response**, versus **204,555 for Sol: 47.0% smaller request contexts**. This is a concrete context-size benefit associated with the bounded assignments, although different roles and model context limits prevent a controlled causal comparison. The coordinator’s input-cache share was **99.05%**, versus **97.88%** for the children. Model identity is verified in turn contexts: the sprint coordinator used `gpt-6.1-sol`; its three children used `gpt-6-luna`. An earlier Release Compass session also used `gpt-5.6-luna` for some turns, so the whole build is not accurately described as Sol-only outside the final sprint.
+
+Linking resource use to retained code gives **8.02 retained code-bearing lines per 1,000 output tokens**, or **912 lines per million uncached-input-plus-output tokens**. The numerator is the 9,011-line retained source inventory, including tests/tooling; outputs also include reasoning, explanations, tool arguments, rewritten code and other work. These are audit-normalized output/resource ratios, not code-token conversion rates, generated-code acceptance rates or cross-model quality benchmarks.
+
+### Completion boundaries and resource interruptions
+
+Of **126 historical product task intervals**, **116 ended normally (92.1%)**, **7 ended with `usage_limit_exceeded` (5.6%)**, and **3 were superseded without a completion event (2.4%)**. All seven recorded task-error codes are quota interruptions. These are termination statistics, not a 92.1% feature-success rate or a 5.6% coding-defect rate. Useful implementation can precede a quota interruption.
+
+The final sprint has three quota-ended intervals across the coordinator and children; two share the same exhaustion period. Such records count affected intervals, not unique account-level quota exhaustions. The owner’s account of consuming the five-hour allowance three times remains separately attributed. Account-wide percentage snapshots and different model buckets cannot be added as if they were task-local costs or hours of compute.
+
+There is insufficient evidence for first-pass feature acceptance, bugs per agent-hour, owner intervention time, token prices, dollar ROI, subscription-quota efficiency, or savings against a serial/human baseline. Counts of tool calls, messages or test executions would not by themselves establish those quantities.
+
+### Verification economy and bounded change amplification
+
+The retained source already shows **46.5% invested in tests/harnesses/verification**, or **1.04 verification lines per application line**. External-request records add a different efficiency measure: the compiled-release test exercised **eight check groups with seven fake provider dispatches and zero real provider requests**. The earlier backend UX harness exercised **20 scenarios without changing the provider ledger**. The final cached host workflow surfaced **94 candidates and published an ordered list with zero additional provider calls**. These are observed examples of verification and reuse without paid retrieval, not an estimated number of credits saved or a production-wide cache hit rate.
+
+At final release readback the provider ledger had **10 completed attempts against the authorized cumulative ceiling of 20 (50% used)**. A ceiling is a safety allowance, not a target or evidence that the other 50% was saved against an equivalent workload.
+
+For the earlier hash-verified source subset, the endpoint diff contains **1,100 added and 163 removed physical lines**. Thus **endpoint edit amplification = (1,100 + 163) / (1,100 − 163) = 1.35×** gross changed lines per net added line; removed lines are **12.9% of changed lines**. This excludes omitted test trees and intermediate edits and spans more than the final sprint. It characterizes retained endpoint change, not wasted effort, total rewrites or defect repair. A true rework/acceptance rate cannot be recovered from these endpoints.
+
+Evidence: [machine-readable metrics and derivations](AGENT_EFFICIENCY_METRICS.json), [per-instance resource ledger](AGENT_EFFICIENCY_METRICS.csv), [task interval ledger](AGENT_BUILD_HISTORY.csv), [per-file code inventory](AGENT_CODE_VOLUME.csv), [compiled release probes](release-oracle/release-bundle-blackbox.json), and [release verdict](release-oracle/VERDICT.md). The metrics JSON includes source-log hashes and model-level token accounting for independent checking.
+
 ## Timestamped turn ledger
 
 Every recorded task interval is listed here; use the exact turn ID in its instance’s source JSONL for commands, tool results and full responses. “Error” means a task ended with a recorded error, not that all preceding changes were absent. An interrupted interval ends at the last recorded activity before the next task. The companion CSV preserves millisecond timestamps and unrounded seconds.
@@ -514,6 +575,6 @@ Exact time spent typing or modifying code cannot be recovered. The reproducible 
 | Complete product build, including backend/frontend/domain | **06:48:08** (24487.864 seconds) | **05:15:52** (18951.565 seconds) |
 | Product build plus shared-policy work | **07:01:31** (25291.202 seconds) | **05:29:15** (19754.903 seconds) |
 
-Calendar span for the complete product build: **2026-10-13 23:03:36.512 → 2026-10-18 17:07:50.175 UTC**, or **4 days, 18:04:13.663**. This includes nights and gaps and is not coding time. Human owner effort, token cost, paid compute cost and unrecorded work are not measured.
+Calendar span for the complete product build: **2026-10-13 23:03:36.512 → 2026-10-18 17:07:50.175 UTC**, or **4 days, 18:04:13.663**. This includes nights and gaps and is not coding time. Human owner effort, monetary compute cost and unrecorded work are not measured. Recorded token processing and cache reuse are measured in the efficiency section above; no token pricing or subscription-cost conversion is inferred.
 
 **Total for producing the product: 6 hours, 48 minutes, 8 seconds of summed recorded agent task time; 5 hours, 15 minutes, 52 seconds with concurrent work counted once.** The strict directory-only total is 5 hours, 12 minutes, 9 seconds. These are task-time measurements, not an exact code-editing stopwatch.

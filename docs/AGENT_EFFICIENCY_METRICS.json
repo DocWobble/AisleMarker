@@ -1,0 +1,811 @@
+{
+  "scope": "Historical product build, excluding Copper Baton and all report-generation turns. Final sprint includes Oracle Compass planning/execution/mirror turns and its three child instances.",
+  "timing": {
+    "product": {
+      "task_intervals": 126,
+      "agent_seconds": 24487.864,
+      "active_union_seconds": 18951.565000000002,
+      "overlapped_agent_seconds": 5536.298999999999,
+      "overlap_factor": 1.292128855849108,
+      "overlapped_agent_fraction": 0.22608337746403684,
+      "active_wall_fraction_with_multiple_intervals": 0.20505256426052412,
+      "peak_active_intervals": 4,
+      "active_wall_seconds_by_concurrency": {
+        "1": 15065.498000000001,
+        "2": 2505.4480000000003,
+        "3": 1111.006,
+        "4": 269.613
+      },
+      "end_conditions": {
+        "completed": 116,
+        "error completion": 7,
+        "interrupted: last recorded activity before next task": 3
+      }
+    },
+    "final_sprint": {
+      "task_intervals": 61,
+      "agent_seconds": 10289.621,
+      "active_union_seconds": 5569.544,
+      "overlapped_agent_seconds": 4720.076999999999,
+      "overlap_factor": 1.8474799732258151,
+      "overlapped_agent_fraction": 0.45872214341033546,
+      "active_wall_fraction_with_multiple_intervals": 0.551184262122716,
+      "peak_active_intervals": 4,
+      "active_wall_seconds_by_concurrency": {
+        "1": 2499.6989999999996,
+        "2": 1689.2260000000003,
+        "3": 1111.006,
+        "4": 269.613
+      },
+      "end_conditions": {
+        "completed": 57,
+        "interrupted: last recorded activity before next task": 1,
+        "error completion": 3
+      }
+    },
+    "children": {
+      "task_intervals": 53,
+      "agent_seconds": 4732.112,
+      "active_union_seconds": 3081.8800000000006,
+      "overlapped_agent_seconds": 1650.2319999999995,
+      "overlap_factor": 1.53546276947837,
+      "overlapped_agent_fraction": 0.3487305456844638,
+      "active_wall_fraction_with_multiple_intervals": 0.4479794800576271,
+      "peak_active_intervals": 3,
+      "active_wall_seconds_by_concurrency": {
+        "1": 1701.2610000000004,
+        "2": 1111.006,
+        "3": 269.613
+      },
+      "end_conditions": {
+        "completed": 52,
+        "error completion": 1
+      }
+    },
+    "coordinator": {
+      "task_intervals": 8,
+      "agent_seconds": 5557.509,
+      "active_union_seconds": 5557.508999999999,
+      "overlapped_agent_seconds": 9.094947017729282e-13,
+      "overlap_factor": 1.0000000000000002,
+      "overlapped_agent_fraction": 1.1102230246251565e-16,
+      "active_wall_fraction_with_multiple_intervals": 0.0,
+      "peak_active_intervals": 1,
+      "active_wall_seconds_by_concurrency": {
+        "1": 5557.508999999999
+      },
+      "end_conditions": {
+        "completed": 5,
+        "interrupted: last recorded activity before next task": 1,
+        "error completion": 2
+      }
+    }
+  },
+  "tokens": {
+    "product": {
+      "input_tokens": 372770456,
+      "cached_input_tokens": 364009088,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1123649,
+      "reasoning_output_tokens": 419658,
+      "total_tokens": 373894105,
+      "uncached_input_tokens": 8761368,
+      "model_responses_with_usage": 2344,
+      "duplicate_usage_snapshots_excluded": 92,
+      "input_cache_fraction": 0.9764966137767098,
+      "context_reuse_factor": 42.54706068732646,
+      "uncached_input_plus_output_tokens": 9885017,
+      "reasoning_share_of_output": 0.37347783872009854,
+      "mean_input_tokens_per_response": 159031.76450511944,
+      "mean_output_tokens_per_response": 479.37244027303757
+    },
+    "final_sprint": {
+      "input_tokens": 182788969,
+      "cached_input_tokens": 180001792,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 509349,
+      "reasoning_output_tokens": 234570,
+      "total_tokens": 183298318,
+      "uncached_input_tokens": 2787177,
+      "model_responses_with_usage": 1281,
+      "duplicate_usage_snapshots_excluded": 77,
+      "input_cache_fraction": 0.9847519409117078,
+      "context_reuse_factor": 65.58211731798878,
+      "uncached_input_plus_output_tokens": 3296526,
+      "reasoning_share_of_output": 0.4605290282301526,
+      "mean_input_tokens_per_response": 142692.40359094457,
+      "mean_output_tokens_per_response": 397.6182669789227
+    },
+    "children": {
+      "input_tokens": 89511829,
+      "cached_input_tokens": 87613824,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 364891,
+      "reasoning_output_tokens": 174368,
+      "total_tokens": 89876720,
+      "uncached_input_tokens": 1898005,
+      "model_responses_with_usage": 825,
+      "duplicate_usage_snapshots_excluded": 18,
+      "input_cache_fraction": 0.9787960426995632,
+      "context_reuse_factor": 47.161008005774484,
+      "uncached_input_plus_output_tokens": 2262896,
+      "reasoning_share_of_output": 0.47786325231370463,
+      "mean_input_tokens_per_response": 108499.18666666666,
+      "mean_output_tokens_per_response": 442.29212121212123
+    },
+    "coordinator": {
+      "input_tokens": 93277140,
+      "cached_input_tokens": 92387968,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 144458,
+      "reasoning_output_tokens": 60202,
+      "total_tokens": 93421598,
+      "uncached_input_tokens": 889172,
+      "model_responses_with_usage": 456,
+      "duplicate_usage_snapshots_excluded": 59,
+      "input_cache_fraction": 0.9904674178475026,
+      "context_reuse_factor": 104.90337077640771,
+      "uncached_input_plus_output_tokens": 1033630,
+      "reasoning_share_of_output": 0.4167439671046256,
+      "mean_input_tokens_per_response": 204555.13157894736,
+      "mean_output_tokens_per_response": 316.7938596491228
+    }
+  },
+  "product_usage_by_model": {
+    "gpt-6.1-sol": {
+      "input_tokens": 275121143,
+      "cached_input_tokens": 268558080,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 736880,
+      "reasoning_output_tokens": 235792,
+      "total_tokens": 275858023
+    },
+    "gpt-5.6-luna": {
+      "input_tokens": 8137484,
+      "cached_input_tokens": 7837184,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 21878,
+      "reasoning_output_tokens": 9498,
+      "total_tokens": 8159362
+    },
+    "gpt-6-luna": {
+      "input_tokens": 89511829,
+      "cached_input_tokens": 87613824,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 364891,
+      "reasoning_output_tokens": 174368,
+      "total_tokens": 89876720
+    }
+  },
+  "instances": [
+    {
+      "instance": "Aisle Compass",
+      "session_id": "01a13781-cd88-75f0-89b4-4cc04e38d79c",
+      "source_jsonl": "/home/director/.codex/sessions/2026/10/13/rollout-2026-10-13T16-03-36-01a13781-cd88-75f0-89b4-4cc04e38d79c.jsonl",
+      "source_sha256": "613c156299f35f225577c0d5c917b83ed017ac42a1663312310ea2b7a7b22bfa",
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "task_intervals": 14,
+      "agent_seconds": 4003.806,
+      "usage_events": 208,
+      "duplicate_usage_snapshots_excluded": 5,
+      "model_responses_with_usage": 203,
+      "input_tokens": 40985674,
+      "cached_input_tokens": 39757696,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 147869,
+      "reasoning_output_tokens": 45748,
+      "total_tokens": 41133543,
+      "uncached_input_tokens": 1227978,
+      "input_cache_fraction": 0.9700388482082788,
+      "by_model": {
+        "gpt-6.1-sol": {
+          "input_tokens": 40985674,
+          "cached_input_tokens": 39757696,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 147869,
+          "reasoning_output_tokens": 45748,
+          "total_tokens": 41133543
+        }
+      },
+      "top_level_tool_calls": {
+        "exec": 173,
+        "request_user_input_async": 5,
+        "js": 4,
+        "sleep": 1
+      },
+      "task_errors": [
+        {
+          "timestamp": "2026-10-15T02:24:29.992Z",
+          "code": "usage_limit_exceeded"
+        }
+      ]
+    },
+    {
+      "instance": "Domain / email setup",
+      "session_id": "01a13790-9d9a-7700-86c1-df04af39dba1",
+      "source_jsonl": "/home/director/.codex/sessions/2026/10/13/rollout-2026-10-13T16-19-46-01a13790-9d9a-7700-86c1-df04af39dba1.jsonl",
+      "source_sha256": "ee69dd42701adc5441d815e4555a280f647560d8367a94fc22748196f4dab3d7",
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "task_intervals": 8,
+      "agent_seconds": 535.698,
+      "usage_events": 72,
+      "duplicate_usage_snapshots_excluded": 0,
+      "model_responses_with_usage": 72,
+      "input_tokens": 10816952,
+      "cached_input_tokens": 10228096,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 12564,
+      "reasoning_output_tokens": 2191,
+      "total_tokens": 10829516,
+      "uncached_input_tokens": 588856,
+      "input_cache_fraction": 0.9455617441955922,
+      "by_model": {
+        "gpt-6.1-sol": {
+          "input_tokens": 10816952,
+          "cached_input_tokens": 10228096,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 12564,
+          "reasoning_output_tokens": 2191,
+          "total_tokens": 10829516
+        }
+      },
+      "top_level_tool_calls": {
+        "exec": 58,
+        "js": 3,
+        "request_user_input_async": 2,
+        "sleep": 1
+      },
+      "task_errors": []
+    },
+    {
+      "instance": "Copper Baton",
+      "session_id": "01a13d02-d252-7441-82aa-b2be300c56f9",
+      "source_jsonl": "/home/director/.codex/sessions/2026/10/14/rollout-2026-10-14T17-42-37-01a13d02-d252-7441-82aa-b2be300c56f9.jsonl",
+      "source_sha256": "c67423ba4387b0e52085be71cbe72ec1087f2dacddb79f4890cea0c1aa1fd6d4",
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "task_intervals": 12,
+      "agent_seconds": 803.338,
+      "usage_events": 68,
+      "duplicate_usage_snapshots_excluded": 1,
+      "model_responses_with_usage": 67,
+      "input_tokens": 10163295,
+      "cached_input_tokens": 9502592,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 39416,
+      "reasoning_output_tokens": 14227,
+      "total_tokens": 10202711,
+      "uncached_input_tokens": 660703,
+      "input_cache_fraction": 0.934991260216298,
+      "by_model": {
+        "gpt-6.1-sol": {
+          "input_tokens": 10163295,
+          "cached_input_tokens": 9502592,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 39416,
+          "reasoning_output_tokens": 14227,
+          "total_tokens": 10202711
+        }
+      },
+      "top_level_tool_calls": {
+        "exec": 56
+      },
+      "task_errors": [
+        {
+          "timestamp": "2026-10-17T06:06:27.826Z",
+          "code": "usage_limit_exceeded"
+        }
+      ]
+    },
+    {
+      "instance": "Shelf Compass",
+      "session_id": "01a13d2a-418c-7291-962c-7472eef4f084",
+      "source_jsonl": "/home/director/.codex/sessions/2026/10/14/rollout-2026-10-14T18-25-41-01a13d2a-418c-7291-962c-7472eef4f084.jsonl",
+      "source_sha256": "c7a65a83866eac39ddaad190de27c40d015647c82c8bd30bab1a946e6de57629",
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "task_intervals": 6,
+      "agent_seconds": 1219.821,
+      "usage_events": 90,
+      "duplicate_usage_snapshots_excluded": 1,
+      "model_responses_with_usage": 89,
+      "input_tokens": 14951950,
+      "cached_input_tokens": 14450816,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 52200,
+      "reasoning_output_tokens": 11608,
+      "total_tokens": 15004150,
+      "uncached_input_tokens": 501134,
+      "input_cache_fraction": 0.9664837027946188,
+      "by_model": {
+        "gpt-6.1-sol": {
+          "input_tokens": 14951950,
+          "cached_input_tokens": 14450816,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 52200,
+          "reasoning_output_tokens": 11608,
+          "total_tokens": 15004150
+        }
+      },
+      "top_level_tool_calls": {
+        "exec": 64,
+        "request_user_input_async": 1,
+        "js": 16
+      },
+      "task_errors": [
+        {
+          "timestamp": "2026-10-15T02:24:21.292Z",
+          "code": "usage_limit_exceeded"
+        }
+      ]
+    },
+    {
+      "instance": "Catalog Connection",
+      "session_id": "01a1470f-3b65-7a30-a4ee-fcf4cd15787d",
+      "source_jsonl": "/home/director/.codex/sessions/2026/10/16/rollout-2026-10-16T16-32-23-01a1470f-3b65-7a30-a4ee-fcf4cd15787d.jsonl",
+      "source_sha256": "f85a9bd54ac2bd98d1b2b3555ddd389f6fad65a5f1eb51de3d490f32192fc053",
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "task_intervals": 16,
+      "agent_seconds": 2375.278,
+      "usage_events": 202,
+      "duplicate_usage_snapshots_excluded": 2,
+      "model_responses_with_usage": 200,
+      "input_tokens": 37119642,
+      "cached_input_tokens": 36164480,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 126784,
+      "reasoning_output_tokens": 39924,
+      "total_tokens": 37246426,
+      "uncached_input_tokens": 955162,
+      "input_cache_fraction": 0.974268016916758,
+      "by_model": {
+        "gpt-6.1-sol": {
+          "input_tokens": 37119642,
+          "cached_input_tokens": 36164480,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 126784,
+          "reasoning_output_tokens": 39924,
+          "total_tokens": 37246426
+        }
+      },
+      "top_level_tool_calls": {
+        "exec": 180,
+        "request_user_input_async": 2,
+        "sleep": 1
+      },
+      "task_errors": []
+    },
+    {
+      "instance": "List Lantern",
+      "session_id": "01a14722-967e-76d2-8198-1434bfde1188",
+      "source_jsonl": "/home/director/.codex/sessions/2026/10/16/rollout-2026-10-16T16-53-31-01a14722-967e-76d2-8198-1434bfde1188.jsonl",
+      "source_sha256": "109ffcbca6cd5eb08a16565332aef7a6954f6a0a083afc270b43fb148a46b040",
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "task_intervals": 3,
+      "agent_seconds": 609.368,
+      "usage_events": 39,
+      "duplicate_usage_snapshots_excluded": 1,
+      "model_responses_with_usage": 38,
+      "input_tokens": 5179154,
+      "cached_input_tokens": 5000704,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 41075,
+      "reasoning_output_tokens": 7630,
+      "total_tokens": 5220229,
+      "uncached_input_tokens": 178450,
+      "input_cache_fraction": 0.9655445657727112,
+      "by_model": {
+        "gpt-6.1-sol": {
+          "input_tokens": 5179154,
+          "cached_input_tokens": 5000704,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 41075,
+          "reasoning_output_tokens": 7630,
+          "total_tokens": 5220229
+        }
+      },
+      "top_level_tool_calls": {
+        "exec": 35
+      },
+      "task_errors": []
+    },
+    {
+      "instance": "Link Lantern",
+      "session_id": "01a1480e-c2fe-7901-93d1-c4b581dcc40c",
+      "source_jsonl": "/home/director/.codex/sessions/2026/10/16/rollout-2026-10-16T21-11-29-01a1480e-c2fe-7901-93d1-c4b581dcc40c.jsonl",
+      "source_sha256": "1b386a54ec0718751b7dedbe4c321437ed00be4bca54c2bdc768a1ca5d436262",
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "task_intervals": 4,
+      "agent_seconds": 376.027,
+      "usage_events": 43,
+      "duplicate_usage_snapshots_excluded": 0,
+      "model_responses_with_usage": 43,
+      "input_tokens": 5198617,
+      "cached_input_tokens": 5015808,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 21275,
+      "reasoning_output_tokens": 6672,
+      "total_tokens": 5219892,
+      "uncached_input_tokens": 182809,
+      "input_cache_fraction": 0.9648350705581888,
+      "by_model": {
+        "gpt-6.1-sol": {
+          "input_tokens": 5198617,
+          "cached_input_tokens": 5015808,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 21275,
+          "reasoning_output_tokens": 6672,
+          "total_tokens": 5219892
+        }
+      },
+      "top_level_tool_calls": {
+        "exec": 38,
+        "request_user_input_async": 1
+      },
+      "task_errors": []
+    },
+    {
+      "instance": "Worker Compass",
+      "session_id": "01a14823-5974-7e52-b774-5631d9ef814b",
+      "source_jsonl": "/home/director/.codex/sessions/2026/10/16/rollout-2026-10-16T21-33-58-01a14823-5974-7e52-b774-5631d9ef814b.jsonl",
+      "source_sha256": "5843286131c7b091a30c8edb322b15f6fccca41c19f57e02eb1e32b194e9146a",
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "task_intervals": 4,
+      "agent_seconds": 2519.17,
+      "usage_events": 132,
+      "duplicate_usage_snapshots_excluded": 2,
+      "model_responses_with_usage": 130,
+      "input_tokens": 25461457,
+      "cached_input_tokens": 24454528,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 95698,
+      "reasoning_output_tokens": 27878,
+      "total_tokens": 25557155,
+      "uncached_input_tokens": 1006929,
+      "input_cache_fraction": 0.9604528130499366,
+      "by_model": {
+        "gpt-6.1-sol": {
+          "input_tokens": 25461457,
+          "cached_input_tokens": 24454528,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 95698,
+          "reasoning_output_tokens": 27878,
+          "total_tokens": 25557155
+        }
+      },
+      "top_level_tool_calls": {
+        "exec": 126,
+        "request_user_input_async": 1
+      },
+      "task_errors": [
+        {
+          "timestamp": "2026-10-17T20:34:21.341Z",
+          "code": "usage_limit_exceeded"
+        }
+      ]
+    },
+    {
+      "instance": "Release Compass",
+      "session_id": "01a14855-4e7f-7b42-8930-7cec08ccb331",
+      "source_jsonl": "/home/director/.codex/sessions/2026/10/16/rollout-2026-10-16T22-28-32-01a14855-4e7f-7b42-8930-7cec08ccb331.jsonl",
+      "source_sha256": "aca6b2863ae237fab8e26d78ba74022e74b2173fc9359bac575896606c2df62b",
+      "models": [
+        "gpt-5.6-luna",
+        "gpt-6.1-sol"
+      ],
+      "task_intervals": 9,
+      "agent_seconds": 2361.881,
+      "usage_events": 267,
+      "duplicate_usage_snapshots_excluded": 4,
+      "model_responses_with_usage": 263,
+      "input_tokens": 48511245,
+      "cached_input_tokens": 47264256,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 111288,
+      "reasoning_output_tokens": 43153,
+      "total_tokens": 48622533,
+      "uncached_input_tokens": 1246989,
+      "input_cache_fraction": 0.9742948464835318,
+      "by_model": {
+        "gpt-6.1-sol": {
+          "input_tokens": 40373761,
+          "cached_input_tokens": 39427072,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 89410,
+          "reasoning_output_tokens": 33655,
+          "total_tokens": 40463171
+        },
+        "gpt-5.6-luna": {
+          "input_tokens": 8137484,
+          "cached_input_tokens": 7837184,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 21878,
+          "reasoning_output_tokens": 9498,
+          "total_tokens": 8159362
+        }
+      },
+      "top_level_tool_calls": {
+        "exec": 202,
+        "js": 47,
+        "request_user_input_async": 1
+      },
+      "task_errors": [
+        {
+          "timestamp": "2026-10-17T06:09:41.706Z",
+          "code": "usage_limit_exceeded"
+        }
+      ]
+    },
+    {
+      "instance": "Oracle Compass",
+      "session_id": "01a14e8e-bdf1-7062-88a4-376017b117fb",
+      "source_jsonl": "/home/director/.codex/sessions/2026/10/18/rollout-2026-10-18T03-29-00-01a14e8e-bdf1-7062-88a4-376017b117fb.jsonl",
+      "source_sha256": "e8d59454b07d465131e1c64e4cf97d47da451b5a2cd6feba880f39970d2fe869",
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "task_intervals": 8,
+      "agent_seconds": 5557.509,
+      "usage_events": 515,
+      "duplicate_usage_snapshots_excluded": 59,
+      "model_responses_with_usage": 456,
+      "input_tokens": 93277140,
+      "cached_input_tokens": 92387968,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 144458,
+      "reasoning_output_tokens": 60202,
+      "total_tokens": 93421598,
+      "uncached_input_tokens": 889172,
+      "input_cache_fraction": 0.9904674178475026,
+      "by_model": {
+        "gpt-6.1-sol": {
+          "input_tokens": 93277140,
+          "cached_input_tokens": 92387968,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 144458,
+          "reasoning_output_tokens": 60202,
+          "total_tokens": 93421598
+        }
+      },
+      "top_level_tool_calls": {
+        "exec": 231,
+        "request_user_input": 1,
+        "spawn_agent": 3,
+        "followup_task": 53,
+        "request_user_input_async": 3,
+        "send_message": 14,
+        "js": 116,
+        "list_agents": 2
+      },
+      "task_errors": [
+        {
+          "timestamp": "2026-10-18T11:15:44.569Z",
+          "code": "usage_limit_exceeded"
+        },
+        {
+          "timestamp": "2026-10-18T16:16:34.785Z",
+          "code": "usage_limit_exceeded"
+        }
+      ]
+    },
+    {
+      "instance": "Pascal \u2014 oracle inventory",
+      "session_id": "01a14e9e-3f27-71b2-abb1-e8cce093dbd5",
+      "source_jsonl": "/home/director/.codex/sessions/2026/10/18/rollout-2026-10-18T03-45-56-01a14e9e-3f27-71b2-abb1-e8cce093dbd5.jsonl",
+      "source_sha256": "7880463ca3eec55a6ce7baa2afd192590f4a6215c50ca10679851710fdd8f3fd",
+      "models": [
+        "gpt-6-luna"
+      ],
+      "task_intervals": 21,
+      "agent_seconds": 1322.924,
+      "usage_events": 336,
+      "duplicate_usage_snapshots_excluded": 4,
+      "model_responses_with_usage": 332,
+      "input_tokens": 36751335,
+      "cached_input_tokens": 35954432,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 110778,
+      "reasoning_output_tokens": 49575,
+      "total_tokens": 36862113,
+      "uncached_input_tokens": 796903,
+      "input_cache_fraction": 0.9783163523175417,
+      "by_model": {
+        "gpt-6-luna": {
+          "input_tokens": 36751335,
+          "cached_input_tokens": 35954432,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 110778,
+          "reasoning_output_tokens": 49575,
+          "total_tokens": 36862113
+        }
+      },
+      "top_level_tool_calls": {
+        "exec": 280,
+        "send_message": 26,
+        "wait_agent": 1,
+        "js": 4
+      },
+      "task_errors": []
+    },
+    {
+      "instance": "Bernoulli \u2014 offline baseline",
+      "session_id": "01a14e9e-5939-7331-a490-f6dc3b4c2010",
+      "source_jsonl": "/home/director/.codex/sessions/2026/10/18/rollout-2026-10-18T03-46-02-01a14e9e-5939-7331-a490-f6dc3b4c2010.jsonl",
+      "source_sha256": "3fcb909ab6406693d05d7796b118fae668400ff578ab3d886374b31ddfb4347a",
+      "models": [
+        "gpt-6-luna"
+      ],
+      "task_intervals": 14,
+      "agent_seconds": 1934.824,
+      "usage_events": 224,
+      "duplicate_usage_snapshots_excluded": 8,
+      "model_responses_with_usage": 216,
+      "input_tokens": 22742667,
+      "cached_input_tokens": 22260224,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 95707,
+      "reasoning_output_tokens": 48030,
+      "total_tokens": 22838374,
+      "uncached_input_tokens": 482443,
+      "input_cache_fraction": 0.9787868766666636,
+      "by_model": {
+        "gpt-6-luna": {
+          "input_tokens": 22742667,
+          "cached_input_tokens": 22260224,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 95707,
+          "reasoning_output_tokens": 48030,
+          "total_tokens": 22838374
+        }
+      },
+      "top_level_tool_calls": {
+        "exec": 178,
+        "send_message": 22,
+        "list_agents": 2,
+        "wait_agent": 2
+      },
+      "task_errors": [
+        {
+          "timestamp": "2026-10-18T16:16:46.820Z",
+          "code": "usage_limit_exceeded"
+        }
+      ]
+    },
+    {
+      "instance": "Archimedes \u2014 submission inventory",
+      "session_id": "01a14e9e-6fb3-7d01-88ef-474748310e80",
+      "source_jsonl": "/home/director/.codex/sessions/2026/10/18/rollout-2026-10-18T03-46-08-01a14e9e-6fb3-7d01-88ef-474748310e80.jsonl",
+      "source_sha256": "fb21e7083301fdd569bf47903334d1b11a1cec3906aa9a91b7b9481552e04100",
+      "models": [
+        "gpt-6-luna"
+      ],
+      "task_intervals": 18,
+      "agent_seconds": 1474.364,
+      "usage_events": 283,
+      "duplicate_usage_snapshots_excluded": 6,
+      "model_responses_with_usage": 277,
+      "input_tokens": 30017827,
+      "cached_input_tokens": 29399168,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 158406,
+      "reasoning_output_tokens": 76763,
+      "total_tokens": 30176233,
+      "uncached_input_tokens": 618659,
+      "input_cache_fraction": 0.9793902803157604,
+      "by_model": {
+        "gpt-6-luna": {
+          "input_tokens": 30017827,
+          "cached_input_tokens": 29399168,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 158406,
+          "reasoning_output_tokens": 76763,
+          "total_tokens": 30176233
+        }
+      },
+      "top_level_tool_calls": {
+        "exec": 237,
+        "send_message": 20,
+        "sleep": 2
+      },
+      "task_errors": []
+    },
+    {
+      "instance": "Click Compass",
+      "session_id": "01a14ff8-dc01-7193-a7aa-68925def07eb",
+      "source_jsonl": "/home/director/.codex/sessions/2026/10/18/rollout-2026-10-18T10-04-32-01a14ff8-dc01-7193-a7aa-68925def07eb.jsonl",
+      "source_sha256": "1a59c8d91cb57c8dffd77cdc4c3f0035ca82427346d2c7d9925c430d0a53fa48",
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "task_intervals": 1,
+      "agent_seconds": 197.194,
+      "usage_events": 25,
+      "duplicate_usage_snapshots_excluded": 0,
+      "model_responses_with_usage": 25,
+      "input_tokens": 1756796,
+      "cached_input_tokens": 1670912,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 5547,
+      "reasoning_output_tokens": 284,
+      "total_tokens": 1762343,
+      "uncached_input_tokens": 85884,
+      "input_cache_fraction": 0.9511132766695735,
+      "by_model": {
+        "gpt-6.1-sol": {
+          "input_tokens": 1756796,
+          "cached_input_tokens": 1670912,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5547,
+          "reasoning_output_tokens": 284,
+          "total_tokens": 1762343
+        }
+      },
+      "top_level_tool_calls": {
+        "exec": 24
+      },
+      "task_errors": []
+    }
+  ],
+  "delegation": {
+    "child_agent_time_fraction": 0.4598917686083871,
+    "child_output_token_fraction": 0.7163869959497319,
+    "child_uncached_input_plus_output_fraction": 0.6864487038779612,
+    "coordinator_seconds_per_child_agent_second": 1.1744246543615198,
+    "parent_and_child_overlap_wall_seconds": 3069.845,
+    "children_active_without_parent_interval_seconds": 12.035,
+    "child_union_overlapping_parent_fraction": 0.9960949160901785
+  },
+  "methodology": {
+    "intervals": "Use AGENT_BUILD_HISTORY.csv unchanged; historical product excludes Copper Baton, report generation and gaps. Final sprint includes all Oracle Compass and its three child intervals, including planning and mirror work.",
+    "concurrency": "Sweep start/end timestamp deltas. Summed durations divided by union duration is observed overlap factor, not measured serial speedup. Parent intervals include child-wait time and tool waits, so these are not compute utilization measurements.",
+    "tokens": "For each source JSONL process token_count.info.total_token_usage in chronological order. Exclude unchanged cumulative snapshots. Check every increasing delta equals last_token_usage in all six usage fields. No decreases/resets or mismatching increments were observed. Sum each session once, retaining per-model deltas according to the latest turn_context.model.",
+    "token_scope": "Usage telemetry measures repeated model-input processing, including cached context, not unique document tokens. Output includes reasoning and non-code text/tool arguments; reasoning_output_tokens is a subset of output_tokens and is never added twice.",
+    "cache": "cached_input_tokens/input_tokens, weighted across all responses. Uncached input is input_tokens minus cached_input_tokens. Input/fresh-input context reuse factor is not a price, latency or quota-discount factor.",
+    "cost_limit": "Uncached input plus output is an unweighted resource proxy, not a billable-equivalent token total. Models, reasoning settings, cached tokens, subscription rules and time windows have different resource/price implications; no dollar/quota cost is inferred.",
+    "turn_termination": "Task-complete boundaries are not acceptance results. All seven product task-error codes are usage_limit_exceeded. Three superseded intervals are separately labeled. No first-pass feature-success or defect rate is inferred.",
+    "historical_provider_scope": "Use stored release-oracle ledger and black-box artifacts, not live provider requests; reported zero-call examples do not determine a production-wide cache hit rate."
+  },
+  "additional_derived_metrics": {
+    "normal_task_boundary_fraction": 0.9206349206349206,
+    "quota_terminated_task_fraction": 0.05555555555555555,
+    "superseded_task_fraction": 0.023809523809523808,
+    "final_sprint_share_of_product_agent_seconds": 0.42019267176589997,
+    "child_mean_input_context_reduction_vs_coordinator": 0.4695846257721882,
+    "retained_source_code_lines_per_1000_output_tokens": 8.01940819597579,
+    "retained_source_code_lines_per_million_uncached_input_plus_output_tokens": 911.5816391615715,
+    "final_sprint_child_task_interval_fraction": 0.8688524590163934,
+    "product_code_endpoint_edit_amplification": 1.3479188900747066,
+    "product_code_endpoint_deleted_share_of_changed_lines": 0.1290577988915281
+  },
+  "provider_evidence": {
+    "production_completed_attempts": 10,
+    "authorized_cumulative_ceiling": 20,
+    "ceiling_used_fraction": 0.5,
+    "compiled_bundle_fake_dispatches": 7,
+    "compiled_bundle_real_dispatches": 0,
+    "compiled_bundle_check_groups": 8,
+    "zero_provider_backend_scenarios": 20,
+    "final_cached_candidates": 94,
+    "final_cached_run_additional_provider_requests": 0,
+    "sources": [
+      "docs/release-oracle/VERDICT.md",
+      "docs/release-oracle/release-bundle-blackbox.json",
+      "docs/AGENT_UX_REVIEW.md",
+      "docs/agent-ux-ledger-evidence.json"
+    ]
+  }
+}
