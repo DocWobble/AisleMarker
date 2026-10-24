@@ -1,6 +1,6 @@
 # v4 acceptance cases and evidence map
 
-Status: T01 case specification; all implementation verdicts UNPROVEN until observed.
+Status: accepted T01 case specification; all release-gate verdicts remain UNPROVEN until observed.
 Oracle conditions are unchanged. [DESIGN](DESIGN.md) fixes implementation choices; [STATUS](STATUS.md) tracks actual accepted checkpoints.
 
 Every case records input, expected/actual MCP exchange, independently counted transport delta, persisted state and/or anonymous HTTP observation, tested source/build/config/fixture identity and PASS/FAIL/UNPROVEN. A fixture case proves only the actual implementation under fixtures. A real-host case requires genuine retained conversation/browser evidence.

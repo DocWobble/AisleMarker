@@ -5,7 +5,7 @@ Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
 Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
-Tally: **0 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
+Tally: **2 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
 Production remains v3; no v4 deployment or live provider calls have been performed by this execution.
 
 ## Restart procedure — read before changing code
@@ -23,9 +23,9 @@ Production remains v3; no v4 deployment or live provider calls have been perform
 
 | Task | State | Accepted candidate | Evidence / next action |
 | --- | --- | --- | --- |
-| T00 baseline | In progress | — | Luna `v4_baseline`; candidate `95864ed`; [task card](tasks/T00.md), [partial report](evidence/baseline.md); resume remaining command-reference/build/package checks using explicit documented Node 24 executable |
-| T01 design and acceptance | Pending T00 | — | Coordinator decisions; draft only until T00 accepted |
-| T02 executable v4 contract | Pending T01 | — | Provisional until T09 freeze |
+| T00 baseline | Accepted | `25201ae` | [baseline](evidence/baseline.md), [independent Sol verification](evidence/T00-verification.md); 67 contract / 39 core / 97 Worker / 17 package tests; raw bundle mismatch proven comment-path-only |
+| T01 design and acceptance | Accepted | `57f8d1a` | [design](DESIGN.md), [cases](ACCEPTANCE.md); Sol spec/quality review accepted; coordinator adopted decisions after T00 acceptance |
+| T02 executable v4 contract | In progress | — | [task card](tasks/T02.md); T02a RED tests next; provisional until T09 freeze |
 | T03 provider SDK boundary | Pending T02 | — | Adapter/dispatch contract |
 | T04 shared engine migration | Pending T03 | — | Persistence, budgets, identity |
 | T05 SerpApi adapter | Pending T04 | — | Luna bounded functions |
@@ -51,3 +51,6 @@ Production remains v3; no v4 deployment or live provider calls have been perform
 Every task links a verifier report containing author and independent verifier/model, exact candidate/prerequisite commits, commands/counts/exits, source/build/config/fixture hashes, expected versus actual state/HTTP/dispatch observations, scope diff, verdict and blockers. Accepted source and acceptance-record commit may differ; the latter must name the former. Coordinator commits/pushes Luna partial reports promptly; Luna does not write the shared ledger or commit other writers files. WIP substeps never increment the tally.
 
 - T00 progress: Node24 drift check, core/Worker typechecks and 39 core / 97 Worker tests passed. npm exec misresolved the direct command-reference script and selected a cached/downloaded Node26 package; no product source or lockfile changes reported. Remaining direct script/build checks use the explicit existing Node24 binary, never npm exec package resolution. T01 decision/case documents drafted provisionally; not consumed yet.
+
+- T00 accepted by independent Sol at candidate `25201ae`: contracts drift/core/Worker rerun passed; primary build equals tracked bundle and worktree differs only in 104 dependency source-comment paths. No executable drift. See verifier report.
+- T01 accepted: Sol reviewed spec compliance then design quality at `57f8d1a`; coordinator adopts exact error/retry, evidence identity, earliest expiry and reversible cutover decisions after accepted T00. Tally 2/16. Next T02a: add failing neutral product contract tests, then implementation.

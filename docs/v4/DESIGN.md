@@ -1,6 +1,6 @@
 # v4 broker decisions
 
-Status: coordinator design for T01; requires baseline acceptance and independent review before implementation consumes it.
+Status: T01 accepted after baseline acceptance and independent Sol spec/quality review. Coordinator adopts these decisions; implementation evidence remains separate.
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html). Running state: [STATUS](STATUS.md).
 
 ## ADR-001 — stable shopper commands, extensible server catalog role
