@@ -39,10 +39,13 @@ describe('provider identity helpers', () => {
     const same = await canonicalIdentity({ ...identity, providerId: 'provider_two', merchantId: 'shop_two', nativeId: 'listing-2' });
     const changedCase = await canonicalIdentity({ ...identity, model: 'pump X', providerId: 'provider_two', merchantId: 'shop_two', nativeId: 'listing-3' });
     const changedVariant = await canonicalIdentity({ ...identity, variant: 'Green', providerId: 'provider_two', merchantId: 'shop_two', nativeId: 'listing-4' });
+    const ordinaryToken = await canonicalIdentity({ providerId: 'provider_one', merchantId: 'shop_one', nativeId: 'listing-5',
+      manufacturer: 'Acme', model: 'pump.model-1', variant: 'Blue', authority: 'Acme catalog' });
     expect(first).toEqual(same);
     expect(first).toMatchObject({ manufacturer: 'Acme  Tools', model: 'Pump X', variant: 'Blue', basis: 'manufacturer_model_variant', gtin: null });
     expect(changedCase.canonical_id).not.toBe(first.canonical_id);
     expect(changedVariant.canonical_id).not.toBe(first.canonical_id);
+    expect(ordinaryToken).toMatchObject({ model: 'pump.model-1', basis: 'manufacturer_model_variant' });
   });
 
   it('keeps unknown or invalid evidence scoped, including a supplied bad GTIN', async () => {
@@ -70,6 +73,27 @@ describe('provider identity helpers', () => {
     const result = await canonicalIdentity({ providerId: 'provider', merchantId: 'shop', nativeId: 'item',
       manufacturer: 'https://evil.test', model: 'valid model', variant: `x${'y'.repeat(200)}`, authority: 'auth' });
     expect(result).toMatchObject({ manufacturer: null, model: 'valid model', variant: null, basis: 'provider_scoped' });
+  });
+
+  it.each(['shop.example.org?item=123', 'shop.example.org#item'])(
+    'rejects bare-domain URL syntax in native IDs: %s', async nativeId => {
+      await expect(canonicalIdentity({ providerId: 'provider', merchantId: 'shop', nativeId }))
+        .rejects.toThrowError(/^INVALID_IDENTITY$/);
+    },
+  );
+
+  it.each([
+    { field: 'model', value: 'shop.example.org?item=123' },
+    { field: 'authority', value: 'shop.example.org#catalog' },
+  ])('drops URL-like optional $field and falls back to a scoped identity', async ({ field, value }) => {
+    const base = { providerId: 'provider_one', merchantId: 'shop_one', nativeId: 'item-1',
+      manufacturer: 'Acme', model: 'Pump X', variant: 'Blue', authority: 'Acme catalog' };
+    const identity = await canonicalIdentity({ ...base, [field]: value });
+    const otherSource = await canonicalIdentity({ ...base, providerId: 'provider_two', [field]: value });
+    expect(identity.basis).toBe('provider_scoped');
+    if (field === 'model') expect(identity.model).toBeNull();
+    else expect(identity).not.toHaveProperty('authority');
+    expect(otherSource.canonical_id).not.toBe(identity.canonical_id);
   });
 
   it('does not depend on network access or mutable time', async () => {

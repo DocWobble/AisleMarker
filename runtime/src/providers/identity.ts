@@ -21,7 +21,7 @@ export type CanonicalIdentity = {
 const scopedKeyPattern = /^[a-z][a-z0-9_.:-]{0,79}$/;
 const controlPattern = /[\u0000-\u001f\u007f-\u009f]/u;
 const urlPattern = /(?:^[a-z][a-z0-9+.-]*:\/\/|^\/\/|^www\.|\b(?:https?|ftp):\/\/|\bwww\.)/iu;
-const domainUrlPattern = /(?:^|\s)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}(?::\d+)?(?:\/[^\s]*)?(?:$|\s)/iu;
+const domainUrlPattern = /(?:^|\s)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}(?::\d+)?(?:[/?#][^\s]*)?(?:$|\s)/iu;
 
 /** Validate a GTIN-8/12/13/14 and return its canonical, zero-padded GTIN-14. */
 export function normalizeGtin(value: unknown): string | null {
