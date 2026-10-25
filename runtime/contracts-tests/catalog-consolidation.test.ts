@@ -20,7 +20,8 @@ describe('neutral product consolidation',()=>{
   expect(result!.data.offers.map(x=>x.merchant_id)).toEqual(['shop_a','shop_b']);
   expect(new Set(result!.data.offers.map(x=>x.offer_ref)).size).toBe(2);
   expect(result!.data.identity.canonical_id).toBe(a.identity.canonical_id);
-  expect(result!.data.rating).toBe(4);expect(result!.expiresAt).toBe(b.expiresAt);
+  expect(result!.data.rating).toBe(4);expect(result!.data.offers.map(x=>x.facts.rating)).toEqual([4,2]);
+  expect(result!.data.offers.map(x=>x.facts.title)).toEqual(['TEST fixture item','TEST fixture item']);expect(result!.expiresAt).toBe(b.expiresAt);
   expect(JSON.stringify(result!.data)).not.toContain('shop.example.test');
   expect(JSON.stringify(result!.data)).not.toContain('destination');
   expect(JSON.stringify([a,b])).toBe(before);
@@ -33,6 +34,7 @@ describe('neutral product consolidation',()=>{
   const result=await consolidateProduct(ref,[old,recent],now,now+100000);
   expect(result!.observations).toHaveLength(2);expect(result!.data.offers).toHaveLength(1);
   expect(result!.data.offers[0]!.source.source_id).toBe('source_b');expect(result!.data.rating).toBe(5);
+  expect(result!.data.offers[0]!.facts.rating).toBe(5);
   expect(result!.expiresAt).toBe(now+100000);
   const previous=await consolidateProduct(ref,[old],now,now+100000);
   expect(previous!.data.offers[0]!.offer_ref).toBe(result!.data.offers[0]!.offer_ref);
