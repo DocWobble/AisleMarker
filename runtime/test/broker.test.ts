@@ -225,6 +225,28 @@ describe('ProviderBroker — synthetic transport fixtures only', () => {
     expect(use.usage).toMatchObject({ attempted: 1, possible: 1 });
   });
 
+  it('does not persist URL-encoded or JSON-escaped dynamic credentials', async () => {
+    const secret = 's"ecret/+é';
+    const h = createHarness({ fetcher: async () => Response.json({ title: `TEST fixture ${secret}` }) });
+    const registration = organic();
+    registration.adapter.descriptor = { ...registration.adapter.descriptor,
+      apiPolicy: { ...registration.adapter.descriptor.apiPolicy, queryKeys: ['q', 'token'] } };
+    const reply = await h.broker.request(registration, request({ method: 'POST',
+      url: `https://catalog-a.example.test/search?q=TEST&token=${encodeURIComponent(secret)}`,
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: secret }),
+    }), budget());
+    expect(JSON.stringify(reply.payload)).not.toContain(secret);
+    const rows = await db.prepare('SELECT parameters_json,payload_json FROM runtime_snapshots')
+      .all<{ parameters_json: string; payload_json: string }>();
+    expect(rows.results).toHaveLength(1);
+    for (const row of rows.results) {
+      expect(decodeURIComponent(row.parameters_json)).not.toContain(secret);
+      const parameters = JSON.parse(row.parameters_json) as Record<string, unknown>;
+      if (typeof parameters.url === 'string') expect(new URL(parameters.url).searchParams.get('token')).not.toBe(secret);
+      if (typeof parameters.body === 'string') expect(JSON.parse(parameters.body).token).not.toBe(secret);
+    }
+  });
+
   it('keeps raw auth payload private but redacts dynamic request secrets from catalog, snapshots, and clean output', async () => {
     const echoed = {
       title: `TEST FIXTURE ordinary text ${BEARER_SECRET} ${HEADER_SECRET} ${ORGANIC_SECRET}`,
