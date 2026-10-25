@@ -1,3 +1,40 @@
+# T03c and parent SDK-boundary acceptance
+
+Current verdict: **ACCEPT T03c** at repair candidate `84accf346515b120ce3b0733d46dc6a553d63562`, incorporating mapping candidate `1316299`. **Parent T03 SDK extension-boundary milestone: ACCEPT** on the accepted prerequisites and evidence below. T04a may proceed after coordinator records this verdict. Original rejection and exact diagnostics are retained below.
+
+## Stage 1 — bounded repair review
+
+Exact source/config diff changes only `globalThis.crypto.subtle` to Worker-conventional bare `crypto.subtle` and enables allowImportingTsExtensions under the existing noEmit core compiler configuration. Strict/noUncheckedIndexedAccess settings remain; no Node/DOM ambient types or error suppression added. Bare crypto uses the same global Web Crypto API; identity inputs/hash encoding/basis/output are unchanged. SDK fixture source/tests/docs are unchanged from the functionally reviewed candidate.
+
+Fresh identity and mapping tests pass, covering deterministic GTIN/scoped/model identity and both SDK source mappings. Both previously failed consumer typechecks now pass, as does contracts typecheck. No remaining blocker identified in this repair. Earlier independent49 mapping assertions and full267 contract tests remain applicable to unchanged code. The narrowly changed identity dependency received its own fresh focused tests; no unaffected full-contract rerun was needed.
+
+## Stage 2 — quality/security and parent decision
+
+Accepted identity11b808d (type repair revalidated here), URL1573bcc, normalizationfb4c096, types89fa9fc, registrya9bca1c, fullT02 at2a9f961 and known-shape fixture1316299 together satisfy the planned server extension-interface milestone: generic unchanged-client queries, reviewed counted asynchronous request boundary, private credential/destination data, explicit supported/unsupported semantics, safe identity/normalization/deadlines/policies and runnable two-shape mapping conformance. Integrated core/Worker compiler surfaces now include this seam successfully.
+
+This acceptance **does not** establish real outbound transport isolation or budgets, persisted shared-engine deduplication, authenticated Worker/D1/MCP behavior, immutable HTTP publication, real provider eligibility or the post-freeze independent unfamiliar-provider oracle. Those remain later implementation/acceptance gates. Type signatures/documentation plus mocked requests cannot substitute for their measured runtime evidence.
+
+## Fresh commands/results
+
+At HEAD `84accf346515b120ce3b0733d46dc6a553d63562`, root:
+
+- `sh scripts/runtime-npm.sh run test:contracts -- provider-identity provider-sdk-example`: exit0; **2 files / 13 tests passed**.
+- `sh scripts/runtime-npm.sh run typecheck:core`: exit0; no diagnostics.
+- `sh scripts/runtime-npm.sh run typecheck:worker`: exit0; no diagnostics.
+- `sh scripts/runtime-npm.sh run contracts:typecheck`: exit0; no diagnostics.
+- `git diff --check 84accf3^ 84accf3`: exit0.
+
+Retained independent prior evidence at1316299: **267 tests / 12 files**, contracts typecheck and49 direct assertions passed. No lost/overwritten rejection history.
+
+Changed hashes:
+
+- providers/identity.ts: `fe990be18283eb8e44f9512e29f300c1c2ea98fc7134f30b0e15389e9f7fb782`
+- tsconfig.core.json: `ba68c3f7bb4c2204332af4d910eed3e2740ea87707c62ac25736bbcedad8a266`
+
+Only this report edited. No source/config/test/ledger/audit changes, provider/network calls, installs or deployment.
+
+---
+
 # T03c independent verification
 
 Current verdict: **REJECT** candidate `131629987015e389f7f02e3984ce105aa8279f9a` for integrated typecheck failures. Author Luna; independent resumed Sol verification lead. Parent **T03 not accepted / T04a remains blocked** pending repair and independent recheck. Accepted SDK prerequisites remain accepted: identity11b808d, URL1573bcc, normalizationfb4c096, types89fa9fc, registrya9bca1c, full T02 at2a9f961. This report does not invalidate their bounded functional evidence.

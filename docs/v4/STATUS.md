@@ -5,7 +5,7 @@ Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
 Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
-Tally: **3 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
+Tally: **4 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
 Production remains v3; no v4 deployment or live provider calls have been performed by this execution.
 
 ## Restart procedure — read before changing code
@@ -26,8 +26,8 @@ Production remains v3; no v4 deployment or live provider calls have been perform
 | T00 baseline | Accepted | `25201ae` | [baseline](evidence/baseline.md), [independent Sol verification](evidence/T00-verification.md); 67 contract / 39 core / 97 Worker / 17 package tests; raw bundle mismatch proven comment-path-only |
 | T01 design and acceptance | Accepted | `57f8d1a` | [design](DESIGN.md), [cases](ACCEPTANCE.md); Sol spec/quality review accepted; coordinator adopted decisions after T00 acceptance |
 | T02 executable v4 contract | Accepted | `2a9f961` | [Sol6.1 integrated export verification](evidence/T02f-verification.md); five typed operations, safe builders/exchange, validated examples and23 deterministic provisional artifacts. Not deployed/frozen until later gates |
-| T03 provider SDK boundary | Helpers and registry accepted; T03c example GREEN in progress | — | [T03c card](tasks/T03c.md); recovered RED checkpoint `2b74dc8`, independent acceptance still required |
-| T04 shared engine migration | Pending T03 | — | Persistence, budgets, identity |
+| T03 provider SDK boundary | Accepted | `84accf3` | [Independent SDK acceptance](evidence/T03c-verification.md); two native shapes, 267 contract tests, repaired consumer typechecks; runtime broker proof remains later |
+| T04 shared engine migration | T04a RED queued on accepted T03 | — | [Bounded shared-store card](tasks/T04a.md); aggregate budgets and generic persistence first |
 | T05 SerpApi adapter | Pending T04 | — | Luna bounded functions |
 | T06 MCP integration | Pending T04/T05 | — | Real isolated MCP flow |
 | T07 multi-merchant publication | Pending T06 | — | Legacy routes and expiry preserved |
@@ -100,3 +100,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - Restart recovery: inspected current audit, ledger, remote and agent statuses. Prior T03c Luna author stopped at quota; replacement Luna reproduced missing-module RED with zero tests executed. Committed/pushed existing test and read-only T04 inventory as `2b74dc8`; GREEN resumed from those files. T04a storage task card is queued only, no dependency execution before full T03 acceptance.
 
 - T03c candidate `1316299` rejected at integrated typecheck gate: independent Sol observed267 contract tests pass but core TS5097 (.ts imports now reached through fixture) and core/Worker TS2339 globalThis.crypto typing. Replacement Luna independently reproduced both exits1 at `2ef6954` before edits. Bounded repair: enable .ts imports under existing noEmit core config and use existing Worker bare crypto binding in identity helper; no algorithm/schema changes. Full T03 remains pending, T04 remains blocked.
+
+- T03 accepted at repaired candidate `84accf3` by independent Sol6.1: fresh13 focused tests and contracts/core/Worker typechecks pass, prior267contracts/49directassertions retained. Tally4/16. Coordinator records acceptance and unlocks T04a RED. SDK acceptance does not claim real transport, D1 merge/budgets, Worker/MCP or unknown-provider proof.
