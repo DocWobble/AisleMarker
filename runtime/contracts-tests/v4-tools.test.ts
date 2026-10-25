@@ -18,12 +18,14 @@ const expires = '2026-01-02T00:00:00Z';
 const fault = { code: 'provider_unavailable', message: 'TEST private transport detail', retry: 'new_request_after_review' };
 const localLedger: Accounting = {
   reserved_calls: 0, dispatched_calls: 0, confirmed_consumed_calls: 0, possibly_consumed_calls: 0,
-  confirmed_free_calls: 0, cache_hits: 1, coalesced_calls: 0,
+  confirmed_free_calls: 0, cache_hits: 0, coalesced_calls: 0,
   quota_remaining: { workspace_remaining: 5, global_remaining: 50, resets_at: expires },
 };
-const liveLedger: Accounting = { ...localLedger, reserved_calls: 1, dispatched_calls: 1, cache_hits: 0,
+const cachedLedger: Accounting = { ...localLedger, cache_hits: 1 };
+const liveLedger: Accounting = { ...localLedger, reserved_calls: 1, dispatched_calls: 1,
   possibly_consumed_calls: 1 };
 const localHeader = { contract_version: CONTRACT_VERSION, request_id: requestId, data_mode: 'fixture' as const, accounting: localLedger };
+const cachedHeader = { ...localHeader, accounting: cachedLedger };
 const inputBase = { contract_version: CONTRACT_VERSION, client_request_id: requestId, workspace_id: workspaceId };
 const workspace = {
   workspace_id: workspaceId, created_at: retrieved, expires_at: expires, draft_version: 2,
@@ -59,14 +61,14 @@ const successfulQueryOutcome = {
 };
 const errorOutcome = { query_id: queryId, status: 'error', product_refs: [], pages_requested: 1,
   pages_completed: 0, sources: [], error: fault };
+const searchSuccess = {
+  ...cachedHeader, status: 'success', workspace, search_batch_id: batchId,
+  results: [successfulQueryOutcome], products: [product], expires_at: expires,
+};
 const partialSearch = {
   ...searchSuccess, status: 'partial', results: [{ ...successfulQueryOutcome, status: 'partial',
     pages_requested: 2, error: fault, sources: [{ source_id: 'provider_eu', merchant_ids: ['market_eu'],
       status: 'partial', pages_completed: 1, exhausted: false, coverage: [], error: fault }] }],
-};
-const searchSuccess = {
-  ...localHeader, status: 'success', workspace, search_batch_id: batchId,
-  results: [successfulQueryOutcome], products: [product], expires_at: expires,
 };
 const structuredSearchError = {
   ...localHeader, status: 'error', workspace, search_batch_id: null,
@@ -172,6 +174,7 @@ describe('provider-neutral v4 tool definitions', () => {
     expect(() => makeError('internal_error', requestId, { ...localLedger, dispatched_calls: 2 })).toThrow();
     expect(() => (makeError as (...args: unknown[]) => unknown)(
       'provider_unavailable', requestId, localLedger, 'fixture', 'TEST untrusted override')).not.toThrow();
+    expect(makeError('provider_unavailable', requestId, liveLedger).data_mode).toBe('live');
     expect(makeError('provider_unavailable', requestId, localLedger, 'fixture').error.message)
       .toBe(errorMessages.provider_unavailable);
   });
@@ -202,7 +205,14 @@ describe('provider-neutral v4 tool definitions', () => {
 
   it('validates and summarizes all five operation outputs, preserving false and zero', () => {
     for (const name of Object.keys(outputs) as ToolName[]) {
-      const result = modelResult(name, outputs[name]);
+      const valid = contracts[name].output.safeParse(outputs[name]);
+      if (!valid.success) throw new Error(`${name} fixture failed its schema: ${JSON.stringify(valid.error.issues)}`);
+      let result: { structuredContent: unknown; content: [{ type: 'text'; text: string }]; isError: boolean };
+      try {
+        result = modelResult(name, outputs[name]);
+      } catch (error) {
+        throw new Error(`${name}: ${error instanceof Error ? error.message : String(error)}`);
+      }
       expect(result.structuredContent).toEqual(contracts[name].output.parse(outputs[name]));
       expect(result.content).toHaveLength(1);
       expect(result.content[0].type).toBe('text');
@@ -211,8 +221,11 @@ describe('provider-neutral v4 tool definitions', () => {
     const search = modelResult('search_products', searchSuccess);
     expect(search.structuredContent.accounting.dispatched_calls).toBe(0);
     expect(search.structuredContent.accounting.cache_hits).toBe(1);
-    expect(search.structuredContent.products[0].offers[0].available).toBe(false);
-    expect(search.structuredContent.products[0].offers[0].sponsored).toBe(false);
+    expect('products' in search.structuredContent).toBe(true);
+    if ('products' in search.structuredContent) {
+      expect(search.structuredContent.products[0].offers[0].available).toBe(false);
+      expect(search.structuredContent.products[0].offers[0].sponsored).toBe(false);
+    }
     expect(search.content[0].text).toContain('products=1');
     expect(search.content[0].text).toContain('query outcomes');
     expect(search.content[0].text).toContain('dispatched_calls=0');
@@ -265,17 +278,19 @@ describe('provider-neutral v4 tool definitions', () => {
   it('retains defaulted input and output schema metadata when constructing definitions', () => {
     const definitions = toolDefinitions();
     const search = definitions.find(item => item.name === 'search_products')!;
-    expect(search.inputSchema.required).not.toContain('delivery_zip');
-    expect(search.outputSchema.required).toContain('status');
-    expect(search.inputSchema.properties.queries.items.required).not.toContain('country');
-    expect(search.inputSchema.properties.queries.items.required).not.toContain('delivery_zip');
-    expect(search.inputSchema.properties.merchant_filter.uniqueItems).toBe(true);
-    expect(search.inputSchema.allOf).toBeTruthy();
-    expect(hasRule(search.inputSchema, 'v4.query.unique-merchant-filter')).toBe(true);
-    expect(hasRule(search.inputSchema, 'v4.query-outcome.status-source-truth')).toBe(false);
-    expect(hasRule(search.outputSchema, 'v4.query-outcome.status-source-truth')).toBe(true);
-    expect(search.outputSchema.anyOf).toBeTruthy();
-    expect(search.outputSchema.anyOf[0].allOf).toBeTruthy();
+    const inputSchema = search.inputSchema as Record<string, any>;
+    const outputSchema = search.outputSchema as Record<string, any>;
+    expect(inputSchema.required).not.toContain('delivery_zip');
+    expect(outputSchema.anyOf[0].required).toContain('status');
+    expect(inputSchema.properties.queries.items.required).not.toContain('country');
+    expect(inputSchema.properties.queries.items.required).not.toContain('delivery_zip');
+    expect(inputSchema.properties.queries.items.properties.merchant_filter.uniqueItems).toBe(true);
+    expect(inputSchema.properties.queries.items.allOf).toBeTruthy();
+    expect(hasRule(inputSchema, 'v4.query.unique-merchant-filter')).toBe(true);
+    expect(hasRule(inputSchema, 'v4.query-outcome.status-source-truth')).toBe(false);
+    expect(hasRule(outputSchema, 'v4.query-outcome.status-source-truth')).toBe(true);
+    expect(outputSchema.anyOf).toBeTruthy();
+    expect(outputSchema.anyOf[0].allOf).toBeTruthy();
     expect(z.toJSONSchema(accounting, { io: 'output' })).toBeTruthy();
     expect(errorCode.safeParse('provider_unavailable').success).toBe(true);
   });
