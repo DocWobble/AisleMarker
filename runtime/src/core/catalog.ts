@@ -54,6 +54,11 @@ export async function consolidateProduct(ref: string, input: readonly Normalized
     offer_ref: `offer_${(await fingerprint([ref, value.merchantId, value.nativeId])).slice(0, 40)}`,
     merchant_id: value.merchantId, native_id: value.nativeId, price: value.price, currency: value.currency,
     available: value.available, sponsored: value.sponsored, signals: value.signals,
+    facts: { title: value.title, description: value.description, attributes: value.attributes,
+      rating: value.rating, review_count: value.reviewCount, reviews: value.reviews,
+      thumbnail: value.thumbnail === null ? null : {
+        url: value.thumbnail, alt: value.title ?? 'Product image', expires_at: iso(value.expiresAt),
+      } },
     source: { source_id: value.sourceId, retrieved_at: iso(value.retrievedAt), expires_at: iso(value.expiresAt) },
   })));
   const data = product.parse({
