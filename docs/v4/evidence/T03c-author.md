@@ -31,3 +31,21 @@ sh ../scripts/runtime-npm.sh exec -- tsc --noEmit --target ES2023 --module NodeN
 ```
 
 Appended a runnable development-fixture section to `docs/v4/PROVIDER_SDK.md`; prior reviewed text was not changed. The examples use fictional APIs and do not establish real provider eligibility, shared-engine deduplication, Worker dispatch, broker budget behavior, D1 persistence, or actual MCP behavior. No network, API call, dependency installation or commit was performed. This author report does not claim independent acceptance.
+
+## Core and Worker typecheck repair
+
+Before the repair, `sh scripts/runtime-npm.sh run typecheck:core` exited 1 with TS5097 for v4 `.ts` imports in `common.ts`, `operations.ts`, and `observation.ts`, and TS2339 for `globalThis.crypto` in `identity.ts`. `sh scripts/runtime-npm.sh run typecheck:worker` exited 1 with the same TS2339 in `identity.ts`.
+
+Enabled `allowImportingTsExtensions` in `runtime/tsconfig.core.json`, which already uses `noEmit`. Changed the identity digest to the worker-typed bare `crypto.subtle`; algorithm and input are unchanged.
+
+GREEN checks, each run from the repository root:
+
+```text
+sh scripts/runtime-npm.sh run test:contracts -- provider-identity
+sh scripts/runtime-npm.sh run test:contracts -- provider-sdk-example
+sh scripts/runtime-npm.sh run typecheck:core
+sh scripts/runtime-npm.sh run typecheck:worker
+sh scripts/runtime-npm.sh run contracts:typecheck
+```
+
+Observed exits 0: provider-identity 1 file/10 tests passed; provider-sdk-example 1 file/3 tests passed; core, Worker, and contracts typechecks completed with no diagnostics.
