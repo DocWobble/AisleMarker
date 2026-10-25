@@ -55,7 +55,7 @@ describe('private provider observation normalization', () => {
   it('derives scoped and authoritative identities through canonicalIdentity', async () => {
     const scopedItem = item({ identity: undefined });
     const scopedExpected = await canonicalIdentity({ providerId: 'retailer_api', merchantId: 'retailer_shop', nativeId: 'sku-001' });
-    expect((await normalizeObservation(scopedItem, baseContext)?.then(value => value?.identity))).toEqual(scopedExpected);
+    expect((await normalizeObservation(scopedItem, baseContext))?.identity).toEqual(scopedExpected);
 
     const authoritativeItem = item({ identity: {
       manufacturer: 'Acme', model: 'Pump X', variant: 'Blue', authority: 'Acme catalog',
@@ -76,7 +76,7 @@ describe('private provider observation normalization', () => {
     { providerId: 'retailer_api', merchantId: 'retailer_shop', ttlMs: 86_400_001 },
     { providerId: 'retailer_api', merchantId: 'retailer_shop', ttlMs: 1.5 },
   ])('rejects invalid required observation context %#', async patch => {
-    expect(await normalizeObservation(item(), context(patch))).toBeNull();
+    expect(await normalizeObservation(item(), context(patch as Partial<ObservationContext>))).toBeNull();
   });
 
   it.each([
@@ -136,19 +136,20 @@ describe('private provider observation normalization', () => {
     expect(catalogText('https://retailer.example.test/item', 100)).toBe('[link omitted]');
   });
 
-  it('maps only the first 100 validly shaped attribute entries and never leaks object values', async () => {
+  it('maps only the first 100 source attribute entries and never leaks object values', async () => {
     const attributes: Record<string, unknown> = {
       first: 'one', numeric: 2, object: { secret: 'raw JSON' }, bool: true, linked: 'https://other.example.test/p',
     };
     for (let index = 5; index < 105; index += 1) attributes[`key${index}`] = `value${index}`;
     const observation = await normalizeObservation(item({ attributes }), baseContext);
-    expect(observation?.attributes).toHaveLength(100);
+    expect(observation?.attributes).toHaveLength(98);
     expect(observation?.attributes.slice(0, 5)).toEqual([
       { name: 'first', value: 'one' }, { name: 'numeric', value: '2' },
       { name: 'linked', value: '[link omitted]' }, { name: 'key5', value: 'value5' },
       { name: 'key6', value: 'value6' },
     ]);
     expect(JSON.stringify(observation)).not.toContain('raw JSON');
+    expect(observation?.attributes.some(attribute => attribute.name === 'key99')).toBe(true);
     expect(observation?.attributes.some(attribute => attribute.name === 'key100')).toBe(false);
   });
 
@@ -187,9 +188,9 @@ describe('private provider observation normalization', () => {
   it('preserves explicit dates and applies the earlier of source expiry and observation TTL', async () => {
     expect(await normalizeObservation(item({ retrievedAt: 8_000, expiresAt: 12_000 }), baseContext))
       .toMatchObject({ retrievedAt: 8_000, expiresAt: 12_000 });
-    expect(await normalizeObservation(item({ retrievedAt: 8_000, expiresAt: 20_000 }), context({ ttlMs: 1_000 })))
+    expect(await normalizeObservation(item({ retrievedAt: 8_000, expiresAt: 20_000 }), context({ now: 8_000, ttlMs: 1_000 })))
       .toMatchObject({ retrievedAt: 8_000, expiresAt: 9_000 });
-    expect(await normalizeObservation(item({ retrievedAt: 8_000 }), context({ ttlMs: 1_000 })))
+    expect(await normalizeObservation(item({ retrievedAt: 8_000 }), context({ now: 8_000, ttlMs: 1_000 })))
       .toMatchObject({ retrievedAt: 8_000, expiresAt: 9_000 });
     expect(await normalizeObservation(item({}), baseContext)).toMatchObject({ retrievedAt: 10_000, expiresAt: 15_000 });
   });
