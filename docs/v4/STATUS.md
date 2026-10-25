@@ -5,7 +5,7 @@ Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
 Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
-Tally: **4 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
+Tally: **3 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
 Production remains v3; no v4 deployment or live provider calls have been performed by this execution.
 
 ## Restart procedure — read before changing code
@@ -25,7 +25,7 @@ Production remains v3; no v4 deployment or live provider calls have been perform
 | --- | --- | --- | --- |
 | T00 baseline | Accepted | `25201ae` | [baseline](evidence/baseline.md), [independent Sol verification](evidence/T00-verification.md); 67 contract / 39 core / 97 Worker / 17 package tests; raw bundle mismatch proven comment-path-only |
 | T01 design and acceptance | Accepted | `57f8d1a` | [design](DESIGN.md), [cases](ACCEPTANCE.md); Sol spec/quality review accepted; coordinator adopted decisions after T00 acceptance |
-| T02 executable v4 contract | Accepted | `2a9f961` | [Sol6.1 integrated export verification](evidence/T02f-verification.md); five typed operations, safe builders/exchange, validated examples and23 deterministic provisional artifacts. Not deployed/frozen until later gates |
+| T02 executable v4 contract | Reopened: generic offer/query evidence repair before freeze | Prior `2a9f961` | [Sol6.1 integrated export verification](evidence/T02f-verification.md); five typed operations, safe builders/exchange, validated examples and23 deterministic provisional artifacts. Not deployed/frozen until later gates |
 | T03 provider SDK boundary | Accepted | `84accf3` | [Independent SDK acceptance](evidence/T03c-verification.md); two native shapes, 267 contract tests, repaired consumer typechecks; runtime broker proof remains later |
 | T04 shared engine migration | T04a RED queued on accepted T03 | — | [Bounded shared-store card](tasks/T04a.md); aggregate budgets and generic persistence first |
 | T05 SerpApi adapter | Pending T04 | — | Luna bounded functions |
@@ -118,3 +118,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - T04b independently ACCEPT repaired `6ead513`:56core/97Worker tests, all3typechecks and61 independent actualD1 assertions pass; encoded snapshot credential bypass closed, original rejection preserved in report. T04d pure filtering RED `dd0e6a2` pushed and Luna GREEN in progress. Root engine integration decisions preserved in T04e-notes; no engine source or route consumer yet. FullT04/tally4/16 unchanged.
 
 - T04e neutral search engine RED added by coordinator on accepted T04a/T04b/T04c: actualD1 SDKfactory scenarios for physicalmerge/merchantoffers, querycorrelationcache/sourceexpiry, allfaildraftpreservation, partialfail/callceilings, unsupportedrequired/region, idempotency. Focusedcatalog-engine exits1 for missingmodule/0tests. No engine source yet; T04d filtering remains in progress and must be independently accepted before consumption. All proposed engine details in taskcard/notes, not accepted functionality.
+
+- T02 reopened after T04e preflight identified cross-query physicalproduct/offer ambiguity and merchant-specific rating evidence gap. Coordinator adopts generic per-query matchedofferrefs + offer-local safe facts + durable statequerymatches before T09freeze. No engine source uses the ambiguous contract. T02g repair will revalidate affected schemas/exchange/examples/exports/helperprojection; unchanged queryinput/SDK/privatehelpers remain accepted. Tally temporarily3/16 (T00/T01/T03); this is a reported acceptance withdrawal, not loss of completed source. T04d GREEN explicitly resumed after send_message to completedagent failed to triggerturn; committedREDnotrepeated.
