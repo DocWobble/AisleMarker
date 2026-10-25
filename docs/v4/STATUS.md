@@ -61,9 +61,12 @@ Every task links a verifier report containing author and independent verifier/mo
 
 | Substep | State | Candidate / evidence | First unfinished action |
 | --- | --- | --- | --- |
-| T02a neutral product schema | Accepted | `5c686a6`; [author evidence](evidence/T02a-author.md), [Sol verification](evidence/T02a-verification.md) | T02b may consume this exact schema |
-| T02b operation schemas | Accepted | `c8056b8`; [author](evidence/T02b-author.md), [Sol6.1 verification](evidence/T02b-verification.md) | T02c wire builders/exchange/export next |
-| T03a independent identity helper | Accepted | `11b808d`; [author evidence](evidence/T03a-author.md), [Sol verification](evidence/T03a-verification.md) | Full T03 SDK integration still waits for T02 |
+| T02a neutral product schema | Accepted; targeted text-CPU revalidation pending | `5c686a6`; [Sol verification](evidence/T02a-verification.md) | Reaccept changed text regex after T03n bounded repair; do not replay baseline |
+| T02b operation schemas | Accepted; common dependency revalidation pending | `c8056b8`; [Sol6.1 verification](evidence/T02b-verification.md) | Targeted schema corpus after common text patch |
+| T02c1 safe wire builders | RED checkpointed; held | `f76adfe`; [card](tasks/T02c1.md), [author](evidence/T02c1-author.md) | Resume GREEN after common/ops revalidation |
+| T03a identity helper | Accepted | `11b808d`; [Sol verification](evidence/T03a-verification.md) | Full SDK integration waits T02 |
+| T03u URL policy helper | Accepted | `1573bcc`; [independent verification](evidence/T03u-verification.md) | Full SDK integration waits T02 |
+| T03n observation normalization | Rejected; repair in progress | `f78dfb2`; [Sol6.1 finding](evidence/T03n-verification.md), [repair card](tasks/T03n-repair.md) | Luna fixes bounded text pipeline; independent functional/performance re-review |
 
 These substeps do not increment the 16-checkpoint tally until their parent T02/T03 criteria are fully accepted. Full typecheck can temporarily observe another writer's intentional RED test; do not repair the other writer's files or mistake their WIP for a regression in an accepted dependency.
 
@@ -75,7 +78,6 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 
 - Quota recovery: Sol and T02b Luna turns errored with usage_limit_exceeded. Accepted T00/T01/T02a/T03a remain accepted; no repeat. Restored the interrupted deletion of v4-operations.test.ts exactly from committed RED0dfddde (no expanded uncommitted test existed). Sol left a durable T03u REJECT report for encoded path traversal; retain it and repair before SDK consumption. Coordinator will cover judgment-dependent verification while Sol quota is unavailable.
 
-| T03u URL policy helper | Accepted | `1573bcc`; [author](evidence/T03u-author.md), [independent verification](evidence/T03u-verification.md) | Full SDK still waits accepted T02 |
 
 - T03u accepted `1573bcc`: coordinator independently reviewed Luna repair after Sol quota error;58tests, direct original/extrapath probes and scoped typecheck passed. Encoded path-policy escapes rejected while safe encoded query values remain valid. No v3 production change or real catalog call.
 
@@ -84,3 +86,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - T02b accepted by independent Sol6.1 at `c8056b8`:14focusedtests/fulltypecheck and15 independent runtime/JSONschema decisions pass. T02c1 safe wire builders queued on accepted contracts; [card](tasks/T02c1.md). T03n private normalizer submitted `f78dfb2`,40author tests/scopedtypecheck pass; independent review pending. Parent tally2/16.
 
 - T03n rejected `f78dfb2` for measured text-CPU stall. Independent profiling also found50–93ms allowed-max v4 text validation. [Bounded repair card](tasks/T03n-repair.md) transfers only common text regex and normalizer text function/tests to Luna. T02c1 remains at RED checkpoint until common/ops dependency revalidation; no v4 routing consumer starts. Existing acceptance history remains preserved, not redone from scratch.
+
+- Sol6.1 verification lead (`v4_verifier_resume`) continues independent reviews after prior Sol quota error. T02b accepted with15 runtime/JSONschema parity probes. Repair-card preflight preserves punycode URL rejection alongside original text safety. See canonical subcheckpoint table for current state; journal entries above are historical.
