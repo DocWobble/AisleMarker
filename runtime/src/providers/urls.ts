@@ -10,6 +10,7 @@ const backslashOrControl = /[\\\u0000-\u001f\u007f-\u009f]/u;
 const authorityPattern = /^[A-Za-z0-9.-]+$/u;
 const dnsLabelPattern = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/u;
 const ipv4Pattern = /^(?:0|[1-9][0-9]{0,2})(?:\.(?:0|[1-9][0-9]{0,2})){3}$/u;
+const encodedPathSeparatorOrControl = /%(?:2f|5c|25|0[0-9a-f]|1[0-9a-f]|7f|8[0-9a-f]|9[0-9a-f])/iu;
 
 function isCanonicalIpv4(host: string): boolean {
   if (!ipv4Pattern.test(host)) return false;
@@ -69,6 +70,7 @@ export function approvedUrl(value: unknown, policy: UrlPolicy): string | null {
       || parsed.port !== '' || parsed.hash !== '' || value.includes('#')) return null;
     if (parsed.hostname.toLowerCase() !== rawAuthority.toLowerCase()
       || !checkedPolicy.hosts.has(parsed.hostname.toLowerCase())) return null;
+    if (encodedPathSeparatorOrControl.test(parsed.pathname)) return null;
     if (!checkedPolicy.pathPrefixes.some(prefix => parsed.pathname.startsWith(prefix))) return null;
 
     const hasQueryDelimiter = value.includes('?');

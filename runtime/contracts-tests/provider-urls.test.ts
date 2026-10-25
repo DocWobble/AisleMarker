@@ -86,6 +86,28 @@ describe('provider URL policy helper', () => {
       .toBe('https://shop.example.test/admin');
   });
 
+  it.each([
+    '/products/%2e%2e%2fadmin',
+    '/products/..%2fadmin',
+    '/products/%2F..%2Fadmin',
+    '/products/%5c..%5cadmin',
+    '/products/%252f..%252fadmin',
+    '/products/%255c..%255cadmin',
+    '/products/%25252f..%25252fadmin',
+    '/products/%252e%252e%252fadmin',
+    '/products/%2f..%5cadmin',
+    '/products/%00admin',
+  ])('rejects encoded path traversal or encoded separators: %s', pathname => {
+    expect(approvedUrl(`https://shop.example.test${pathname}`, basePolicy)).toBeNull();
+  });
+
+  it('retains safe encoded path characters and encoded query values', () => {
+    expect(approvedUrl('https://shop.example.test/products/soft%20pump%2Dkit?variant=blue%2Fred', basePolicy))
+      .toBe('https://shop.example.test/products/soft%20pump%2Dkit?variant=blue%2Fred');
+    expect(approvedUrl('https://shop.example.test/products/item?variant=%252F', basePolicy))
+      .toBe('https://shop.example.test/products/item?variant=%252F');
+  });
+
   it('rejects repeated or unknown query keys while allowing explicitly listed keys', () => {
     expect(approvedUrl('https://shop.example.test/products/item?lang=en', basePolicy)).not.toBeNull();
     expect(approvedUrl('https://shop.example.test/products/item?lang=en&lang=fr', basePolicy)).toBeNull();
