@@ -82,3 +82,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - T03n normalization may run independently using only accepted T02a/T03a/T03u helpers. Full SDK integration retains T02 prerequisite; [card](tasks/T03n.md) fixes precise private observation shape and source-deadline behavior before implementation.
 
 - T02b accepted by independent Sol6.1 at `c8056b8`:14focusedtests/fulltypecheck and15 independent runtime/JSONschema decisions pass. T02c1 safe wire builders queued on accepted contracts; [card](tasks/T02c1.md). T03n private normalizer submitted `f78dfb2`,40author tests/scopedtypecheck pass; independent review pending. Parent tally2/16.
+
+- T03n rejected `f78dfb2` for measured text-CPU stall. Independent profiling also found50–93ms allowed-max v4 text validation. [Bounded repair card](tasks/T03n-repair.md) transfers only common text regex and normalizer text function/tests to Luna. T02c1 remains at RED checkpoint until common/ops dependency revalidation; no v4 routing consumer starts. Existing acceptance history remains preserved, not redone from scratch.
