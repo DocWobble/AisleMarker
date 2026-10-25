@@ -144,7 +144,16 @@ export class ProviderBroker {
       catch { throw unavailable(); }
       const now = this.clock();
       const expiresAt = now + Math.min(this.config.ttlMs, registration.adapter.descriptor.ttlMs, 86400000);
-      await this.store.snapshot(request.operation, this.clean({ ...request, url }),
+      const endpoint = new URL(url);
+      let path: string;
+      try { path = decodeURIComponent(endpoint.pathname); } catch { path = '[omitted]'; }
+      // Capture structure rather than reversible serialized credential envelopes.
+      // Raw request bodies are never persisted, including non-JSON authentication formats.
+      const parameters = this.clean({ operation: request.operation, method: request.method,
+        endpoint: { origin: endpoint.origin, path }, query: Object.fromEntries(endpoint.searchParams),
+        headers: Object.fromEntries(headers), body_present: request.body !== undefined,
+        body_bytes: request.body === undefined ? 0 : new TextEncoder().encode(request.body).byteLength });
+      await this.store.snapshot(request.operation, parameters,
         request.operation === 'auth' ? { auth_response_omitted: true } : this.clean(payload), response.status, now, expiresAt);
       const successful = response.status >= 200 && response.status < 300;
       await this.store.settle(reservation, successful ? 'completed' : 'possibly_consumed');
