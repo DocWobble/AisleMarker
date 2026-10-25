@@ -316,6 +316,16 @@ describe('provider-neutral v4 common contract', () => {
     expect(text(12_000).safeParse('a.'.repeat(6_000)).success).toBe(true);
   });
 
+  it('scans URL markers across Unicode line separators in runtime and exported patterns', () => {
+    const safe = 'first\u2028second';
+    const unsafe = 'first\u2028shop.example.org/item';
+    const patterns = jsonPatterns(z.toJSONSchema(text(500))).map(pattern => new RegExp(pattern));
+    expect(text(500).safeParse(safe).success).toBe(true);
+    expect(text(500).safeParse(unsafe).success).toBe(false);
+    expect(patterns.every(pattern => pattern.test(safe))).toBe(true);
+    expect(patterns.every(pattern => pattern.test(unsafe))).toBe(false);
+  });
+
   it('exports identity basis conditions as discriminated JSON Schema branches', () => {
     const schema = z.toJSONSchema(identity) as Record<string, unknown>;
     const branches = schema.oneOf as Array<Record<string, unknown>> | undefined;

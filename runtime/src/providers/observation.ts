@@ -62,13 +62,66 @@ export interface NormalizedObservation {
 }
 
 const controlCharacters = /[\u0000-\u001f\u007f-\u009f]/gu;
-const urlToken = /(?<![A-Za-z0-9_])(?:(?:https?:\/\/|www\.)[^\s<>"'`]+|(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+(?:[A-Za-z]{2,}|xn--[A-Za-z0-9-]{2,})(?::\d+)?(?:[/?#][^\s<>"'`]*)?(?![A-Za-z0-9-]))/giu;
 const trailingSentencePunctuation = /[.,!?;:)\]}]+$/u;
 
-function stripUrlToken(token: string): string {
+function isAsciiLetter(character: string | undefined): boolean {
+  if (character === undefined) return false;
+  const code = character.charCodeAt(0);
+  return code >= 65 && code <= 90 || code >= 97 && code <= 122;
+}
+
+function isAsciiHostCharacter(character: string | undefined): boolean {
+  return isAsciiLetter(character) || character !== undefined && (
+    character >= '0' && character <= '9' || character === '-' || character === '.'
+  );
+}
+
+function isTldContinuation(character: string | undefined): boolean {
+  return isAsciiLetter(character) || character !== undefined && (
+    character >= '0' && character <= '9' || character === '-'
+  );
+}
+
+function suffixTerminated(token: string, index: number): boolean {
+  return !isTldContinuation(token[index]);
+}
+
+function hasBareDomainSuffix(token: string, dot: number, lowercase: string): boolean {
+  const suffixStart = dot + 1;
+  if (lowercase.startsWith('xn--', suffixStart)) {
+    let end = suffixStart + 4;
+    const bodyStart = end;
+    while (isAsciiHostCharacter(token[end]) && token[end] !== '.') end += 1;
+    if (end - bodyStart >= 2 && suffixTerminated(token, end)) return true;
+  }
+
+  let end = suffixStart;
+  while (isAsciiLetter(token[end])) end += 1;
+  return end - suffixStart >= 2 && suffixTerminated(token, end);
+}
+
+function findUrlStart(token: string): { start: number; bareDomain: boolean } | null {
+  const lowercase = token.toLowerCase();
+  for (let index = 0; index < token.length; index += 1) {
+    if (lowercase.startsWith('https://', index) || lowercase.startsWith('http://', index)
+      || lowercase.startsWith('www.', index)) return { start: index, bareDomain: false };
+    if (token[index] === '.' && hasBareDomainSuffix(token, index, lowercase)) {
+      return { start: index, bareDomain: true };
+    }
+  }
+  return null;
+}
+
+function redactUrlToken(token: string): string {
+  const marker = findUrlStart(token);
+  if (marker === null) return token;
+  let start = marker.start;
+  if (marker.bareDomain) {
+    while (start > 0 && isAsciiHostCharacter(token[start - 1])) start -= 1;
+  }
   const trailing = token.match(trailingSentencePunctuation)?.[0] ?? '';
-  const core = trailing ? token.slice(0, -trailing.length) : token;
-  return core ? `[link omitted]${trailing}` : token;
+  const prefix = token.slice(0, start);
+  return `${prefix}[link omitted]${trailing}`;
 }
 
 /** Convert a safe scalar to bounded display text while replacing URL tokens. */
@@ -76,8 +129,10 @@ export function catalogText(value: unknown, max: number): string | null {
   if (!Number.isInteger(max) || max < 1 || max > 12_000) return null;
   if (typeof value !== 'string' && !(typeof value === 'number' && Number.isFinite(value))) return null;
 
-  const converted = String(value);
-  const withoutUrls = converted.replace(urlToken, stripUrlToken);
+  const bounded = String(value).slice(0, max + 2_048);
+  const tokens = bounded.split(/(\s+|[<>"'`])/u);
+  const withoutUrls = tokens.map(token => /^\s+$/u.test(token) || token.length === 1 && /[<>"'`]/u.test(token)
+    ? token : redactUrlToken(token)).join('');
   const cleaned = withoutUrls.replace(controlCharacters, '').trim().slice(0, max);
   const parsed = textSchema(max).safeParse(cleaned);
   return parsed.success ? parsed.data : null;

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { canonicalIdentity } from '../src/providers/identity.ts';
+import { text as safeText } from '../src/contracts/v4/common.ts';
 import {
   catalogText, normalizeObservation,
   type NativeCatalogItem, type ObservationContext,
@@ -127,6 +128,10 @@ describe('private provider observation normalization', () => {
       .toBe('[link omitted] and [link omitted]');
     expect(catalogText('<a href="HTTPS://shop.example.org/item">WWW.SHOP.EXAMPLE.ORG/item</a>', 500))
       .toBe('<a href="[link omitted]">[link omitted]</a>');
+    const finalText = catalogText('before\u0001 Visit(shop.example.org?item=1) after', 500);
+    expect(finalText).toBe('before Visit([link omitted]) after');
+    expect(safeText(500).safeParse(finalText).success).toBe(true);
+    expect(finalText).not.toMatch(/[\u0000-\u001f\u007f-\u009f]/u);
   });
 
   it('strips controls, caps valid text, preserves hostile HTML as data and rejects unsupported values', () => {

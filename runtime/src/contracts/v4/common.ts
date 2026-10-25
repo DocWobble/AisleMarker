@@ -9,7 +9,7 @@ export { count, errorCode, id, privateResultMeta, requestMeta, retry, timestamp 
 
 export const CONTRACT_VERSION = '4.0.0' as const;
 export const version = z.literal(CONTRACT_VERSION);
-const urlLike = /^(?!.*(?:[Hh][Tt][Tt][Pp][Ss]?:\/\/|[Ww][Ww][Ww]\.|(?:^|[^A-Za-z0-9])(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+(?:[A-Za-z]{2,}|[Xx][Nn]--[A-Za-z0-9-]{2,})(?::\d+)?(?:[/?#][^\s]*)?(?![A-Za-z0-9-]))).*$/u;
+const urlLike = /^(?![\s\S]*(?:[Hh][Tt][Tt][Pp][Ss]?:\/\/|[Ww][Ww][Ww]\.|\.(?:[A-Za-z]{2,}|[Xx][Nn]--[A-Za-z0-9-]{2,})(?![A-Za-z0-9-])))[\s\S]*$/u;
 export const text = (max = 1000) => z.string().min(1).max(max)
   .regex(/\S/u)
   .regex(/^[^\u0000-\u001f\u007f-\u009f]*$/u)
