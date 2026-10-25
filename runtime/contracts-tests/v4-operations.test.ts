@@ -303,6 +303,35 @@ describe('provider-neutral v4 outcomes and results', () => {
       publication: publicationValue }).success).toBe(true);
   });
 
+  it('exports standard JSON Schema uniqueness and conditional constraints', () => {
+    const querySchema = z.toJSONSchema(query, { io: 'input' }) as Record<string, any>;
+    const sourceSchema = z.toJSONSchema(sourceOutcome) as Record<string, any>;
+    const queryOutcomeSchema = z.toJSONSchema(queryOutcome) as Record<string, any>;
+    const selectionSchema = z.toJSONSchema(selection) as Record<string, any>;
+    const openSchema = z.toJSONSchema(openWorkspaceInput, { io: 'input' }) as Record<string, any>;
+    const searchSchema = z.toJSONSchema(searchOutput) as Record<string, any>;
+    const editSchema = z.toJSONSchema(editInput, { io: 'input' }) as Record<string, any>;
+
+    expect(querySchema.properties.merchant_filter.uniqueItems).toBe(true);
+    expect(sourceSchema.oneOf?.every((branch: any) => branch.properties.merchant_ids.uniqueItems)).toBe(true);
+    expect(queryOutcomeSchema.oneOf?.flatMap((branch: any) => branch.properties.product_refs.uniqueItems ? [true] : [])).toHaveLength(3);
+    expect(selectionSchema.oneOf?.find((branch: any) => branch.properties.kind.const === 'products')
+      .properties.product_refs.uniqueItems).toBe(true);
+    expect(editSchema.properties.product_refs.uniqueItems).toBe(true);
+
+    expect(querySchema.allOf).toEqual(expect.arrayContaining([
+      expect.objectContaining({ if: expect.any(Object), then: expect.any(Object) }),
+    ]));
+    expect(sourceSchema.oneOf).toHaveLength(4);
+    expect(openSchema.oneOf).toHaveLength(2);
+    expect(queryOutcomeSchema.allOf).toEqual(expect.arrayContaining([
+      expect.objectContaining({ if: expect.any(Object), then: expect.any(Object) }),
+    ]));
+    expect(searchSchema.anyOf?.[0].allOf).toEqual(expect.arrayContaining([
+      expect.objectContaining({ if: expect.any(Object), then: expect.any(Object) }),
+    ]));
+  });
+
   it('exports JSON Schema, runtime-only rule metadata, and valid/error outputs for all five operations', () => {
     const ruleCases: Array<[unknown, string, unknown]> = [
       [constraint, 'v4.constraint.unique-key-operator-pairs', [{ key: 'x', operator: 'eq', value: 1, required: true }, { key: 'x', operator: 'eq', value: 2, required: false }]],

@@ -4,12 +4,12 @@ import {
   text, timestamp, version, workspace, key, currency, country, scalar,
 } from './common.ts';
 
-const uniqueStrings = (max: number) => z.array(z.string()).max(max)
-  .refine(values => new Set(values).size === values.length, 'Values must be unique');
 const uniqueKeys = (max: number) => z.array(key).max(max)
-  .refine(values => new Set(values).size === values.length, 'Keys must be unique');
+  .refine(values => new Set(values).size === values.length, 'Keys must be unique')
+  .meta({ uniqueItems: true });
 const uniqueIds = (min: number, max: number) => z.array(id).min(min).max(max)
-  .refine(values => new Set(values).size === values.length, 'References must be unique');
+  .refine(values => new Set(values).size === values.length, 'References must be unique')
+  .meta({ uniqueItems: true });
 const operators = z.enum(['eq', 'gte', 'gt', 'lte', 'lt', 'contains']);
 export const constraint = z.strictObject({
   key, operator: operators, value: scalar, required: z.boolean().default(true),
@@ -58,6 +58,10 @@ export const query = z.strictObject({
   .refine(value => value.country === 'US' || value.delivery_zip === undefined,
     'delivery_zip is supported only for country US')
   .meta({
+    allOf: [{
+      if: { properties: { country: { not: { const: 'US' } } }, required: ['country'] },
+      then: { not: { required: ['delivery_zip'] } },
+    }],
     'x-aislemarker-runtime-rules': [
       'v4.query.budget-zip-and-constraints', 'v4.query.unique-merchant-filter',
     ],
@@ -91,19 +95,19 @@ const sourceMerchantIds = uniqueKeys(8).meta({
   'x-aislemarker-runtime-rules': ['v4.source-outcome.unique-merchant-ids'],
   description: 'Runtime Zod requires distinct merchant IDs in each source outcome merchant_ids array.',
 });
-export const sourceOutcome = z.strictObject({
+const sourceOutcomeShape = {
   source_id: key,
   merchant_ids: sourceMerchantIds,
-  status: z.enum(['success', 'partial', 'error', 'not_dispatched']),
-  pages_completed: z.number().int().min(0).max(3),
   exhausted: z.boolean(),
   coverage: z.array(coverage).max(30),
-  error: outcomeError,
-}).refine(value => {
-  if (value.status === 'success') return value.error === null && value.pages_completed >= 1;
-  if (value.status === 'partial') return value.error !== null && value.pages_completed >= 1;
-  return value.error !== null && value.pages_completed === 0;
-}, 'Source status determines required error and completed-page fields').meta({
+};
+const sourcePageCount = z.number().int().min(0).max(3);
+export const sourceOutcome = z.discriminatedUnion('status', [
+  z.strictObject({ ...sourceOutcomeShape, status: z.literal('success'), pages_completed: sourcePageCount.min(1), error: z.null() }),
+  z.strictObject({ ...sourceOutcomeShape, status: z.literal('partial'), pages_completed: sourcePageCount.min(1), error: fault }),
+  z.strictObject({ ...sourceOutcomeShape, status: z.literal('error'), pages_completed: z.literal(0), error: fault }),
+  z.strictObject({ ...sourceOutcomeShape, status: z.literal('not_dispatched'), pages_completed: z.literal(0), error: fault }),
+]).meta({
   'x-aislemarker-runtime-rules': ['v4.source-outcome.error-status-and-bounds'],
   description: 'Runtime Zod requires success=(error null, pages_completed >= 1), partial=(error nonnull, pages_completed >= 1), error/not_dispatched=(error nonnull, pages_completed=0).',
 });
@@ -146,6 +150,24 @@ export const queryOutcome = queryOutcomeVariant.refine(value => {
   }
   return !anySuccessful && value.product_refs.length === 0 && value.error !== null && value.pages_completed === 0;
 }, 'Query status, source outcomes, page counts, and retained products must agree').meta({
+  allOf: [
+    {
+      if: { properties: { status: { const: 'success' } }, required: ['status'] },
+      then: { properties: { error: { const: null }, pages_completed: { minimum: 1 },
+        sources: { minItems: 1, items: { properties: { status: { const: 'success' } } } } } },
+    },
+    {
+      if: { properties: { status: { const: 'partial' } }, required: ['status'] },
+      then: { properties: { error: { not: { const: null } }, pages_completed: { minimum: 1 },
+        sources: { minItems: 1, contains: { properties: { status: { enum: ['success', 'partial'] } }, required: ['status'] } } },
+        not: { properties: { sources: { items: { properties: { status: { const: 'success' } } } } } } },
+    },
+    {
+      if: { properties: { status: { const: 'error' } }, required: ['status'] },
+      then: { properties: { error: { not: { const: null } }, pages_completed: { const: 0 }, product_refs: { maxItems: 0 } },
+        not: { properties: { sources: { contains: { properties: { status: { enum: ['success', 'partial'] } }, required: ['status'] } } } } },
+    },
+  ],
   'x-aislemarker-runtime-rules': [
     'v4.query-outcome.status-source-truth', 'v4.query-outcome.unique-source-ids',
     'v4.query-outcome.unique-product-refs', 'v4.query-outcome.maximum-pages-and-exhaustion',
@@ -154,11 +176,10 @@ export const queryOutcome = queryOutcomeVariant.refine(value => {
   description: 'Runtime Zod requires unique source IDs and product_refs; query pages_completed equals the maximum source pages_completed and does not exceed pages_requested; successful sources stopped early must be exhausted. Success requires all sources successful, null error, and >=1 page. Partial requires some success/partial source, not all-success, nonnull error, and >=1 page. Error requires no success/partial sources, empty product_refs, nonnull error, and zero pages; zero sources are allowed only for this error state.',
 });
 
-export const openWorkspaceInput = z.strictObject({
-  ...mutationInput,
-  action: z.enum(['create', 'rotate_capability']),
-}).refine(value => value.action === 'create' ? value.workspace_id === undefined : value.workspace_id !== undefined,
-  'Create has no workspace selector; rotation requires one').meta({
+export const openWorkspaceInput = z.discriminatedUnion('action', [
+  z.strictObject({ ...mutationInput, action: z.literal('create'), workspace_id: z.never().optional() }),
+  z.strictObject({ ...mutationInput, action: z.literal('rotate_capability'), workspace_id: id }),
+]).meta({
     'x-aislemarker-runtime-rules': ['v4.open-workspace.action-selector'],
     description: 'Runtime Zod permits no workspace_id for create and requires workspace_id for rotate_capability.',
   });
@@ -195,7 +216,26 @@ const searchOutputStructured = z.strictObject({
   }
   if (value.status === 'error') return value.search_batch_id === null && value.products.length === 0;
   return value.search_batch_id !== null;
-}, 'Search batch ID and expiry must agree with structured results and products');
+}, 'Search batch ID and expiry must agree with structured results and products').meta({
+  allOf: [
+    {
+      if: { properties: { status: { const: 'error' } }, required: ['status'] },
+      then: { properties: { search_batch_id: { const: null }, products: { maxItems: 0 } } },
+    },
+    {
+      if: { properties: { status: { enum: ['success', 'partial'] } }, required: ['status'] },
+      then: { properties: { search_batch_id: { type: 'string' } } },
+    },
+    {
+      if: { properties: { products: { maxItems: 0 } }, required: ['products'] },
+      then: { properties: { expires_at: { const: null } } },
+    },
+    {
+      if: { properties: { products: { minItems: 1 } }, required: ['products'] },
+      then: { properties: { expires_at: { type: 'string' } } },
+    },
+  ],
+});
 export const searchOutput = z.union([searchOutputStructured, errorResult]).meta({
   'x-aislemarker-runtime-rules': ['v4.search-output.products-expiry-and-batch-status'],
   description: 'For structured search results, expires_at is null iff products is empty; otherwise it equals the earliest product expires_at. Structured error batches have null search_batch_id and no products; success/partial batches have a nonnull search_batch_id. Request-level errors use errorResult.',
