@@ -32,6 +32,8 @@
     "typecheck:core": "tsc --noEmit -p tsconfig.core.json",
     "build": "esbuild src/worker/index.ts --bundle --format=esm --platform=browser --target=es2023 --external:cloudflare:* --external:node:* --outfile=../dist/runtime/worker.mjs",
     "typecheck:worker": "tsc --noEmit -p tsconfig.worker.json",
-    "test:worker": "vitest run --config vitest.worker.config.ts"
+    "test:worker": "vitest run --config vitest.worker.config.ts",
+    "v4:contracts:export": "node scripts/export-v4-contracts.ts",
+    "v4:contracts:check": "node scripts/export-v4-contracts.ts --check"
   }
 }

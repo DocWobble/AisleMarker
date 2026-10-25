@@ -1,3 +1,36 @@
+# T02e repair acceptance
+
+Current verdict: **ACCEPT** candidate `ba1c5e8b1caae39683c7904cefd944114761425f`. Original rejection retained below. Independent resumed Sol verifier; author Luna.
+
+## Stage 1 — specification re-review
+
+Exact source diff sets publishedWorkspace.draft_version to3. The successful publication now increments expected_draft_version2 as required. Added exchange-backed test and explicit input/output version assertions cover the original defect; the examples module itself still has no exchange/tool import. The coordinator explicitly authorized the exchange-backed repair test.
+
+Independent fresh loop parses every matching contract input/output and invokes accepted validateExchange: **12/12** complete pairs accepted, including publication, generic errors, zero-source total failure and partial-page retention. All **5/5** malformed inputs reject. Recursive JSON-shape inspection observes **0 undefined values** and only the synthetic AisleMarker publication URL, with no merchant URL. Fixture-only labeling and deterministic original deadlines remain unchanged.
+
+## Stage 2 — quality/security
+
+No remaining blocking finding identified in the narrow fixture repair. No live behavior, actual provider call/product, usable merchant link or host acceptance is claimed. The added test checks cross-exchange consistency previously missed by independent input/output schema parsing.
+
+## Fresh evidence
+
+At HEAD `ba1c5e8b1caae39683c7904cefd944114761425f`, worktree root:
+
+- `sh scripts/runtime-npm.sh run test:contracts -- v4-examples`: exit0; **1 file / 8 tests passed**.
+- `sh scripts/runtime-npm.sh run contracts:typecheck`: no diagnostics, successful completion.
+- Existing Node24 `--input-type=module` independent asserted loop: exit0; **12/12 schema/exchange pairs, 5/5 invalid inputs rejected, undefined0**, URL list only `https://aislemarker.xyz/list/fixture-publication-0001`.
+- `git diff --check ba1c5e8^ ba1c5e8`: exit0.
+- Exact source/test diff inspected; source change only publication draft version, tests add exchange loop and version regression.
+
+SHA-256:
+
+- examples.ts: `a0d142121973523f644f082b9f13c5c5386f4f2502c47bb6f74fd3b74d398b12`
+- v4-examples.test.ts: `9ec170a36c53dd8d25c5cbe20344cc16f157d2a22f70483b0223957e027e05f6`
+
+Only this report edited. No source/test/ledger/audit changes, provider/network/install or deployment actions.
+
+---
+
 # T02e independent verification
 
 Verdict: **REJECT** candidate `a3aa2c9841293849c52bf62e480454d3c079fca8`. Author Luna; independent resumed Sol verification lead. Prerequisites accepted common/operations; independent pair checks also use accepted exchange `46aad13` without changing the author's intentionally independent examples module.

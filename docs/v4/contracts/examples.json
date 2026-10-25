@@ -1,0 +1,1112 @@
+{
+  "notice": "TEST FIXTURES — all examples are synthetic illustrations only. They represent no actual provider calls or products, contain no usable merchant links, and show no host acceptance or production behavior.",
+  "calls": [
+    {
+      "tool": "open_workspace",
+      "input": {
+        "contract_version": "4.0.0",
+        "client_request_id": "request_fixture_open_0001",
+        "action": "create"
+      },
+      "output": {
+        "contract_version": "4.0.0",
+        "request_id": "request_fixture_open_0001",
+        "data_mode": "fixture",
+        "accounting": {
+          "reserved_calls": 0,
+          "dispatched_calls": 0,
+          "confirmed_consumed_calls": 0,
+          "possibly_consumed_calls": 0,
+          "confirmed_free_calls": 0,
+          "cache_hits": 0,
+          "coalesced_calls": 0,
+          "quota_remaining": {
+            "workspace_remaining": 5,
+            "global_remaining": 50,
+            "resets_at": "2026-10-25T12:00:00Z"
+          }
+        },
+        "status": "success",
+        "workspace": {
+          "workspace_id": "workspace_fixture_0001",
+          "created_at": "2026-10-24T12:00:00Z",
+          "expires_at": "2026-10-25T12:00:00Z",
+          "draft_version": 0,
+          "draft_product_refs": [],
+          "label": null,
+          "latest_search_batch_id": null,
+          "active_list_id": null,
+          "replacement_warning": null
+        },
+        "access_delivery": "session_metadata"
+      }
+    },
+    {
+      "tool": "search_products",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "workspace_fixture_0001",
+        "client_request_id": "request_fixture_search_0001",
+        "expected_draft_version": 0,
+        "queries": [
+          {
+            "query_id": "query_fixture_0001",
+            "query": "TEST fixture neutral pump"
+          }
+        ],
+        "max_upstream_calls": 1
+      },
+      "output": {
+        "contract_version": "4.0.0",
+        "request_id": "request_fixture_search_0001",
+        "data_mode": "fixture",
+        "accounting": {
+          "reserved_calls": 1,
+          "dispatched_calls": 1,
+          "confirmed_consumed_calls": 1,
+          "possibly_consumed_calls": 0,
+          "confirmed_free_calls": 0,
+          "cache_hits": 0,
+          "coalesced_calls": 0,
+          "quota_remaining": {
+            "workspace_remaining": 5,
+            "global_remaining": 50,
+            "resets_at": "2026-10-25T12:00:00Z"
+          }
+        },
+        "status": "success",
+        "workspace": {
+          "workspace_id": "workspace_fixture_0001",
+          "created_at": "2026-10-24T12:00:00Z",
+          "expires_at": "2026-10-25T12:00:00Z",
+          "draft_version": 1,
+          "draft_product_refs": [
+            "product_fixture_0001",
+            "product_fixture_0002"
+          ],
+          "label": null,
+          "latest_search_batch_id": "batch_fixture_0001",
+          "active_list_id": null,
+          "replacement_warning": null
+        },
+        "search_batch_id": "batch_fixture_0001",
+        "results": [
+          {
+            "query_id": "query_fixture_0001",
+            "status": "success",
+            "product_refs": [
+              "product_fixture_0001",
+              "product_fixture_0002"
+            ],
+            "pages_requested": 1,
+            "pages_completed": 1,
+            "sources": [
+              {
+                "source_id": "fixture_catalog",
+                "merchant_ids": [
+                  "fixture_market"
+                ],
+                "status": "success",
+                "pages_completed": 1,
+                "exhausted": true,
+                "coverage": [],
+                "error": null
+              }
+            ],
+            "error": null
+          }
+        ],
+        "products": [
+          {
+            "product_ref": "product_fixture_0001",
+            "identity": {
+              "canonical_id": "fixture_catalog.fixture-sku-001",
+              "manufacturer": null,
+              "model": null,
+              "variant": null,
+              "gtin": null,
+              "basis": "provider_scoped"
+            },
+            "title": "TEST fixture neutral pump, item one",
+            "description": null,
+            "attributes": [
+              {
+                "name": "TEST fixture wattage",
+                "value": "1200 W"
+              }
+            ],
+            "rating": null,
+            "review_count": null,
+            "reviews": [],
+            "thumbnail": null,
+            "signals": [
+              {
+                "key": "compatibility.example",
+                "value": "fixture fact"
+              }
+            ],
+            "offers": [
+              {
+                "offer_ref": "offer_fixture_fixture-sku-001",
+                "merchant_id": "fixture_market",
+                "native_id": "fixture-sku-001",
+                "price": 120,
+                "currency": "USD",
+                "available": true,
+                "sponsored": false,
+                "signals": [],
+                "source": {
+                  "source_id": "fixture_catalog",
+                  "retrieved_at": "2026-10-24T12:00:00Z",
+                  "expires_at": "2026-10-25T12:00:00Z"
+                }
+              }
+            ],
+            "retrieved_at": "2026-10-24T12:00:00Z",
+            "expires_at": "2026-10-25T12:00:00Z",
+            "freshness": [
+              {
+                "field": "identity",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              },
+              {
+                "field": "title",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              },
+              {
+                "field": "attributes",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              },
+              {
+                "field": "signals",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              }
+            ],
+            "match_reasons": [
+              "TEST fixture category match"
+            ],
+            "unverified_requirements": []
+          },
+          {
+            "product_ref": "product_fixture_0002",
+            "identity": {
+              "canonical_id": "fixture_catalog.fixture-sku-002",
+              "manufacturer": null,
+              "model": null,
+              "variant": null,
+              "gtin": null,
+              "basis": "provider_scoped"
+            },
+            "title": "TEST fixture neutral pump, item two",
+            "description": null,
+            "attributes": [
+              {
+                "name": "TEST fixture wattage",
+                "value": "1200 W"
+              }
+            ],
+            "rating": null,
+            "review_count": null,
+            "reviews": [],
+            "thumbnail": null,
+            "signals": [
+              {
+                "key": "compatibility.example",
+                "value": "fixture fact"
+              }
+            ],
+            "offers": [
+              {
+                "offer_ref": "offer_fixture_fixture-sku-002",
+                "merchant_id": "fixture_market",
+                "native_id": "fixture-sku-002",
+                "price": 120,
+                "currency": "USD",
+                "available": true,
+                "sponsored": false,
+                "signals": [],
+                "source": {
+                  "source_id": "fixture_catalog",
+                  "retrieved_at": "2026-10-24T12:00:00Z",
+                  "expires_at": "2026-10-25T12:00:00Z"
+                }
+              }
+            ],
+            "retrieved_at": "2026-10-24T12:00:00Z",
+            "expires_at": "2026-10-25T12:00:00Z",
+            "freshness": [
+              {
+                "field": "identity",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              },
+              {
+                "field": "title",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              },
+              {
+                "field": "attributes",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              },
+              {
+                "field": "signals",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              }
+            ],
+            "match_reasons": [
+              "TEST fixture category match"
+            ],
+            "unverified_requirements": []
+          }
+        ],
+        "expires_at": "2026-10-25T12:00:00Z"
+      }
+    },
+    {
+      "tool": "get_list_state",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "workspace_fixture_0001",
+        "page_size": 30
+      },
+      "output": {
+        "contract_version": "4.0.0",
+        "request_id": "request_fixture_state_0001",
+        "data_mode": "fixture",
+        "accounting": {
+          "reserved_calls": 0,
+          "dispatched_calls": 0,
+          "confirmed_consumed_calls": 0,
+          "possibly_consumed_calls": 0,
+          "confirmed_free_calls": 0,
+          "cache_hits": 0,
+          "coalesced_calls": 0,
+          "quota_remaining": {
+            "workspace_remaining": 5,
+            "global_remaining": 50,
+            "resets_at": "2026-10-25T12:00:00Z"
+          }
+        },
+        "status": "success",
+        "workspace": {
+          "workspace_id": "workspace_fixture_0001",
+          "created_at": "2026-10-24T12:00:00Z",
+          "expires_at": "2026-10-25T12:00:00Z",
+          "draft_version": 1,
+          "draft_product_refs": [
+            "product_fixture_0001",
+            "product_fixture_0002"
+          ],
+          "label": null,
+          "latest_search_batch_id": "batch_fixture_0001",
+          "active_list_id": null,
+          "replacement_warning": null
+        },
+        "products": [
+          {
+            "product_ref": "product_fixture_0001",
+            "identity": {
+              "canonical_id": "fixture_catalog.fixture-sku-001",
+              "manufacturer": null,
+              "model": null,
+              "variant": null,
+              "gtin": null,
+              "basis": "provider_scoped"
+            },
+            "title": "TEST fixture neutral pump, item one",
+            "description": null,
+            "attributes": [
+              {
+                "name": "TEST fixture wattage",
+                "value": "1200 W"
+              }
+            ],
+            "rating": null,
+            "review_count": null,
+            "reviews": [],
+            "thumbnail": null,
+            "signals": [
+              {
+                "key": "compatibility.example",
+                "value": "fixture fact"
+              }
+            ],
+            "offers": [
+              {
+                "offer_ref": "offer_fixture_fixture-sku-001",
+                "merchant_id": "fixture_market",
+                "native_id": "fixture-sku-001",
+                "price": 120,
+                "currency": "USD",
+                "available": true,
+                "sponsored": false,
+                "signals": [],
+                "source": {
+                  "source_id": "fixture_catalog",
+                  "retrieved_at": "2026-10-24T12:00:00Z",
+                  "expires_at": "2026-10-25T12:00:00Z"
+                }
+              }
+            ],
+            "retrieved_at": "2026-10-24T12:00:00Z",
+            "expires_at": "2026-10-25T12:00:00Z",
+            "freshness": [
+              {
+                "field": "identity",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              },
+              {
+                "field": "title",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              },
+              {
+                "field": "attributes",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              },
+              {
+                "field": "signals",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              }
+            ],
+            "match_reasons": [
+              "TEST fixture category match"
+            ],
+            "unverified_requirements": []
+          },
+          {
+            "product_ref": "product_fixture_0002",
+            "identity": {
+              "canonical_id": "fixture_catalog.fixture-sku-002",
+              "manufacturer": null,
+              "model": null,
+              "variant": null,
+              "gtin": null,
+              "basis": "provider_scoped"
+            },
+            "title": "TEST fixture neutral pump, item two",
+            "description": null,
+            "attributes": [
+              {
+                "name": "TEST fixture wattage",
+                "value": "1200 W"
+              }
+            ],
+            "rating": null,
+            "review_count": null,
+            "reviews": [],
+            "thumbnail": null,
+            "signals": [
+              {
+                "key": "compatibility.example",
+                "value": "fixture fact"
+              }
+            ],
+            "offers": [
+              {
+                "offer_ref": "offer_fixture_fixture-sku-002",
+                "merchant_id": "fixture_market",
+                "native_id": "fixture-sku-002",
+                "price": 120,
+                "currency": "USD",
+                "available": true,
+                "sponsored": false,
+                "signals": [],
+                "source": {
+                  "source_id": "fixture_catalog",
+                  "retrieved_at": "2026-10-24T12:00:00Z",
+                  "expires_at": "2026-10-25T12:00:00Z"
+                }
+              }
+            ],
+            "retrieved_at": "2026-10-24T12:00:00Z",
+            "expires_at": "2026-10-25T12:00:00Z",
+            "freshness": [
+              {
+                "field": "identity",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              },
+              {
+                "field": "title",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              },
+              {
+                "field": "attributes",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              },
+              {
+                "field": "signals",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              }
+            ],
+            "match_reasons": [
+              "TEST fixture category match"
+            ],
+            "unverified_requirements": []
+          }
+        ],
+        "next_cursor": null,
+        "search_batches": [
+          {
+            "search_batch_id": "batch_fixture_0001",
+            "query_labels": [
+              "TEST fixture neutral pump"
+            ],
+            "product_refs": [
+              "product_fixture_0001",
+              "product_fixture_0002"
+            ],
+            "expires_at": "2026-10-25T12:00:00Z"
+          }
+        ],
+        "publications": []
+      }
+    },
+    {
+      "tool": "edit_list",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "workspace_fixture_0001",
+        "client_request_id": "request_fixture_edit_0001",
+        "expected_draft_version": 1,
+        "product_refs": [
+          "product_fixture_0002",
+          "product_fixture_0001"
+        ],
+        "label": "TEST fixture combined list"
+      },
+      "output": {
+        "contract_version": "4.0.0",
+        "request_id": "request_fixture_edit_0001",
+        "data_mode": "fixture",
+        "accounting": {
+          "reserved_calls": 0,
+          "dispatched_calls": 0,
+          "confirmed_consumed_calls": 0,
+          "possibly_consumed_calls": 0,
+          "confirmed_free_calls": 0,
+          "cache_hits": 0,
+          "coalesced_calls": 0,
+          "quota_remaining": {
+            "workspace_remaining": 5,
+            "global_remaining": 50,
+            "resets_at": "2026-10-25T12:00:00Z"
+          }
+        },
+        "status": "success",
+        "workspace": {
+          "workspace_id": "workspace_fixture_0001",
+          "created_at": "2026-10-24T12:00:00Z",
+          "expires_at": "2026-10-25T12:00:00Z",
+          "draft_version": 2,
+          "draft_product_refs": [
+            "product_fixture_0002",
+            "product_fixture_0001"
+          ],
+          "label": "TEST fixture combined list",
+          "latest_search_batch_id": "batch_fixture_0001",
+          "active_list_id": null,
+          "replacement_warning": null
+        }
+      }
+    },
+    {
+      "tool": "publish_list",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "workspace_fixture_0001",
+        "client_request_id": "request_fixture_publish_0001",
+        "expected_draft_version": 2,
+        "selection": {
+          "kind": "products",
+          "product_refs": [
+            "product_fixture_0002",
+            "product_fixture_0001"
+          ]
+        },
+        "label": "TEST fixture combined list",
+        "affiliate_mode": "allow_unmonetized"
+      },
+      "output": {
+        "contract_version": "4.0.0",
+        "request_id": "request_fixture_publish_0001",
+        "data_mode": "fixture",
+        "accounting": {
+          "reserved_calls": 0,
+          "dispatched_calls": 0,
+          "confirmed_consumed_calls": 0,
+          "possibly_consumed_calls": 0,
+          "confirmed_free_calls": 0,
+          "cache_hits": 0,
+          "coalesced_calls": 0,
+          "quota_remaining": {
+            "workspace_remaining": 5,
+            "global_remaining": 50,
+            "resets_at": "2026-10-25T12:00:00Z"
+          }
+        },
+        "status": "success",
+        "workspace": {
+          "workspace_id": "workspace_fixture_0001",
+          "created_at": "2026-10-24T12:00:00Z",
+          "expires_at": "2026-10-25T12:00:00Z",
+          "draft_version": 3,
+          "draft_product_refs": [
+            "product_fixture_0002",
+            "product_fixture_0001"
+          ],
+          "label": "TEST fixture combined list",
+          "latest_search_batch_id": "batch_fixture_0001",
+          "active_list_id": "list_fixture_0001",
+          "replacement_warning": null
+        },
+        "publication": {
+          "list_id": "list_fixture_0001",
+          "revision": 1,
+          "results_url": "https://aislemarker.xyz/list/fixture-publication-0001",
+          "label": "TEST fixture combined list",
+          "item_count": 2,
+          "published_at": "2026-10-24T12:00:00Z",
+          "source_expires_at": "2026-10-25T12:00:00Z",
+          "expires_at": "2026-10-25T12:00:00Z",
+          "replaced_existing": false,
+          "affiliate_status": "unmonetized",
+          "preview": [
+            {
+              "product_ref": "product_fixture_0002",
+              "title": "TEST fixture neutral pump, item two",
+              "thumbnail": null
+            },
+            {
+              "product_ref": "product_fixture_0001",
+              "title": "TEST fixture neutral pump, item one",
+              "thumbnail": null
+            }
+          ],
+          "preview_truncated": false
+        }
+      }
+    },
+    {
+      "tool": "open_workspace",
+      "input": {
+        "contract_version": "4.0.0",
+        "client_request_id": "request_fixture_open_error_01",
+        "action": "create"
+      },
+      "output": {
+        "contract_version": "4.0.0",
+        "request_id": "request_fixture_open_error_01",
+        "data_mode": "fixture",
+        "accounting": {
+          "reserved_calls": 0,
+          "dispatched_calls": 0,
+          "confirmed_consumed_calls": 0,
+          "possibly_consumed_calls": 0,
+          "confirmed_free_calls": 0,
+          "cache_hits": 0,
+          "coalesced_calls": 0,
+          "quota_remaining": {
+            "workspace_remaining": 5,
+            "global_remaining": 50,
+            "resets_at": "2026-10-25T12:00:00Z"
+          }
+        },
+        "status": "error",
+        "error": {
+          "code": "capability_invalid",
+          "message": "Workspace access was denied.",
+          "retry": "never"
+        }
+      }
+    },
+    {
+      "tool": "search_products",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "workspace_fixture_0001",
+        "client_request_id": "request_fixture_search_error_01",
+        "expected_draft_version": 0,
+        "queries": [
+          {
+            "query_id": "query_fixture_0001",
+            "query": "TEST fixture neutral pump"
+          }
+        ],
+        "max_upstream_calls": 1
+      },
+      "output": {
+        "contract_version": "4.0.0",
+        "request_id": "request_fixture_search_error_01",
+        "data_mode": "fixture",
+        "accounting": {
+          "reserved_calls": 0,
+          "dispatched_calls": 0,
+          "confirmed_consumed_calls": 0,
+          "possibly_consumed_calls": 0,
+          "confirmed_free_calls": 0,
+          "cache_hits": 0,
+          "coalesced_calls": 0,
+          "quota_remaining": {
+            "workspace_remaining": 5,
+            "global_remaining": 50,
+            "resets_at": "2026-10-25T12:00:00Z"
+          }
+        },
+        "status": "error",
+        "error": {
+          "code": "capability_invalid",
+          "message": "Workspace access was denied.",
+          "retry": "never"
+        }
+      }
+    },
+    {
+      "tool": "get_list_state",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "workspace_fixture_0001",
+        "page_size": 30
+      },
+      "output": {
+        "contract_version": "4.0.0",
+        "request_id": "request_fixture_state_error_01",
+        "data_mode": "fixture",
+        "accounting": {
+          "reserved_calls": 0,
+          "dispatched_calls": 0,
+          "confirmed_consumed_calls": 0,
+          "possibly_consumed_calls": 0,
+          "confirmed_free_calls": 0,
+          "cache_hits": 0,
+          "coalesced_calls": 0,
+          "quota_remaining": {
+            "workspace_remaining": 5,
+            "global_remaining": 50,
+            "resets_at": "2026-10-25T12:00:00Z"
+          }
+        },
+        "status": "error",
+        "error": {
+          "code": "capability_invalid",
+          "message": "Workspace access was denied.",
+          "retry": "never"
+        }
+      }
+    },
+    {
+      "tool": "edit_list",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "workspace_fixture_0001",
+        "client_request_id": "request_fixture_edit_error_01",
+        "expected_draft_version": 1,
+        "product_refs": [
+          "product_fixture_0002",
+          "product_fixture_0001"
+        ],
+        "label": "TEST fixture combined list"
+      },
+      "output": {
+        "contract_version": "4.0.0",
+        "request_id": "request_fixture_edit_error_01",
+        "data_mode": "fixture",
+        "accounting": {
+          "reserved_calls": 0,
+          "dispatched_calls": 0,
+          "confirmed_consumed_calls": 0,
+          "possibly_consumed_calls": 0,
+          "confirmed_free_calls": 0,
+          "cache_hits": 0,
+          "coalesced_calls": 0,
+          "quota_remaining": {
+            "workspace_remaining": 5,
+            "global_remaining": 50,
+            "resets_at": "2026-10-25T12:00:00Z"
+          }
+        },
+        "status": "error",
+        "error": {
+          "code": "capability_invalid",
+          "message": "Workspace access was denied.",
+          "retry": "never"
+        }
+      }
+    },
+    {
+      "tool": "publish_list",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "workspace_fixture_0001",
+        "client_request_id": "request_fixture_publish_error_01",
+        "expected_draft_version": 2,
+        "selection": {
+          "kind": "products",
+          "product_refs": [
+            "product_fixture_0002",
+            "product_fixture_0001"
+          ]
+        },
+        "label": "TEST fixture combined list",
+        "affiliate_mode": "allow_unmonetized"
+      },
+      "output": {
+        "contract_version": "4.0.0",
+        "request_id": "request_fixture_publish_error_01",
+        "data_mode": "fixture",
+        "accounting": {
+          "reserved_calls": 0,
+          "dispatched_calls": 0,
+          "confirmed_consumed_calls": 0,
+          "possibly_consumed_calls": 0,
+          "confirmed_free_calls": 0,
+          "cache_hits": 0,
+          "coalesced_calls": 0,
+          "quota_remaining": {
+            "workspace_remaining": 5,
+            "global_remaining": 50,
+            "resets_at": "2026-10-25T12:00:00Z"
+          }
+        },
+        "status": "error",
+        "error": {
+          "code": "capability_invalid",
+          "message": "Workspace access was denied.",
+          "retry": "never"
+        }
+      }
+    },
+    {
+      "tool": "search_products",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "workspace_fixture_0001",
+        "client_request_id": "request_fixture_total_failure_01",
+        "expected_draft_version": 0,
+        "queries": [
+          {
+            "query_id": "query_fixture_empty_0001",
+            "query": "TEST fixture no source"
+          }
+        ],
+        "max_upstream_calls": 0
+      },
+      "output": {
+        "contract_version": "4.0.0",
+        "request_id": "request_fixture_total_failure_01",
+        "data_mode": "fixture",
+        "accounting": {
+          "reserved_calls": 0,
+          "dispatched_calls": 0,
+          "confirmed_consumed_calls": 0,
+          "possibly_consumed_calls": 0,
+          "confirmed_free_calls": 0,
+          "cache_hits": 0,
+          "coalesced_calls": 0,
+          "quota_remaining": {
+            "workspace_remaining": 5,
+            "global_remaining": 50,
+            "resets_at": "2026-10-25T12:00:00Z"
+          }
+        },
+        "status": "error",
+        "workspace": {
+          "workspace_id": "workspace_fixture_0001",
+          "created_at": "2026-10-24T12:00:00Z",
+          "expires_at": "2026-10-25T12:00:00Z",
+          "draft_version": 0,
+          "draft_product_refs": [],
+          "label": null,
+          "latest_search_batch_id": null,
+          "active_list_id": null,
+          "replacement_warning": null
+        },
+        "search_batch_id": null,
+        "results": [
+          {
+            "query_id": "query_fixture_empty_0001",
+            "status": "error",
+            "product_refs": [],
+            "pages_requested": 1,
+            "pages_completed": 0,
+            "sources": [],
+            "error": {
+              "code": "provider_unavailable",
+              "message": "No fixture catalog source is configured for this request.",
+              "retry": "new_request_after_review"
+            }
+          }
+        ],
+        "products": [],
+        "expires_at": null
+      }
+    },
+    {
+      "tool": "search_products",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "workspace_fixture_0001",
+        "client_request_id": "request_fixture_partial_page_01",
+        "expected_draft_version": 0,
+        "queries": [
+          {
+            "query_id": "query_fixture_partial_0001",
+            "query": "TEST fixture page one retained",
+            "pages": 2
+          }
+        ],
+        "max_upstream_calls": 2
+      },
+      "output": {
+        "contract_version": "4.0.0",
+        "request_id": "request_fixture_partial_page_01",
+        "data_mode": "fixture",
+        "accounting": {
+          "reserved_calls": 2,
+          "dispatched_calls": 2,
+          "confirmed_consumed_calls": 1,
+          "possibly_consumed_calls": 1,
+          "confirmed_free_calls": 0,
+          "cache_hits": 0,
+          "coalesced_calls": 0,
+          "quota_remaining": {
+            "workspace_remaining": 5,
+            "global_remaining": 50,
+            "resets_at": "2026-10-25T12:00:00Z"
+          }
+        },
+        "status": "partial",
+        "workspace": {
+          "workspace_id": "workspace_fixture_0001",
+          "created_at": "2026-10-24T12:00:00Z",
+          "expires_at": "2026-10-25T12:00:00Z",
+          "draft_version": 1,
+          "draft_product_refs": [
+            "product_fixture_0001",
+            "product_fixture_0002"
+          ],
+          "label": null,
+          "latest_search_batch_id": "batch_fixture_0001",
+          "active_list_id": null,
+          "replacement_warning": null
+        },
+        "search_batch_id": "batch_fixture_partial_0001",
+        "results": [
+          {
+            "query_id": "query_fixture_partial_0001",
+            "status": "partial",
+            "product_refs": [
+              "product_fixture_0001"
+            ],
+            "pages_requested": 2,
+            "pages_completed": 1,
+            "sources": [
+              {
+                "source_id": "fixture_catalog",
+                "merchant_ids": [
+                  "fixture_market"
+                ],
+                "status": "partial",
+                "pages_completed": 1,
+                "exhausted": false,
+                "coverage": [],
+                "error": {
+                  "code": "provider_unavailable",
+                  "message": "TEST fixture source failed while requesting page two.",
+                  "retry": "new_request_after_review"
+                }
+              }
+            ],
+            "error": {
+              "code": "provider_unavailable",
+              "message": "TEST fixture source failed while requesting page two.",
+              "retry": "new_request_after_review"
+            }
+          }
+        ],
+        "products": [
+          {
+            "product_ref": "product_fixture_0001",
+            "identity": {
+              "canonical_id": "fixture_catalog.fixture-sku-001",
+              "manufacturer": null,
+              "model": null,
+              "variant": null,
+              "gtin": null,
+              "basis": "provider_scoped"
+            },
+            "title": "TEST fixture neutral pump, item one",
+            "description": null,
+            "attributes": [
+              {
+                "name": "TEST fixture wattage",
+                "value": "1200 W"
+              }
+            ],
+            "rating": null,
+            "review_count": null,
+            "reviews": [],
+            "thumbnail": null,
+            "signals": [
+              {
+                "key": "compatibility.example",
+                "value": "fixture fact"
+              }
+            ],
+            "offers": [
+              {
+                "offer_ref": "offer_fixture_fixture-sku-001",
+                "merchant_id": "fixture_market",
+                "native_id": "fixture-sku-001",
+                "price": 120,
+                "currency": "USD",
+                "available": true,
+                "sponsored": false,
+                "signals": [],
+                "source": {
+                  "source_id": "fixture_catalog",
+                  "retrieved_at": "2026-10-24T12:00:00Z",
+                  "expires_at": "2026-10-25T12:00:00Z"
+                }
+              }
+            ],
+            "retrieved_at": "2026-10-24T12:00:00Z",
+            "expires_at": "2026-10-25T12:00:00Z",
+            "freshness": [
+              {
+                "field": "identity",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              },
+              {
+                "field": "title",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              },
+              {
+                "field": "attributes",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              },
+              {
+                "field": "signals",
+                "source_id": "fixture_catalog",
+                "retrieved_at": "2026-10-24T12:00:00Z",
+                "expires_at": "2026-10-25T12:00:00Z"
+              }
+            ],
+            "match_reasons": [
+              "TEST fixture category match"
+            ],
+            "unverified_requirements": []
+          }
+        ],
+        "expires_at": "2026-10-25T12:00:00Z"
+      }
+    }
+  ],
+  "invalid_inputs": [
+    {
+      "tool": "open_workspace",
+      "input": {
+        "contract_version": "4.0.0",
+        "client_request_id": "request_fixture_invalid_open_0001",
+        "action": "rotate_capability"
+      },
+      "reason": "INVALID: rotate_capability requires a workspace_id selector."
+    },
+    {
+      "tool": "search_products",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "workspace_fixture_0001",
+        "client_request_id": "request_fixture_invalid_search_01",
+        "expected_draft_version": 0,
+        "queries": [
+          {
+            "query_id": "query_fixture_0001",
+            "query": "TEST fixture neutral pump"
+          }
+        ],
+        "max_upstream_calls": 11
+      },
+      "reason": "INVALID: max_upstream_calls exceeds the contract maximum of 10."
+    },
+    {
+      "tool": "get_list_state",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "workspace_fixture_0001",
+        "page_size": 31
+      },
+      "reason": "INVALID: page_size exceeds the contract maximum of 30."
+    },
+    {
+      "tool": "edit_list",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "workspace_fixture_0001",
+        "client_request_id": "request_fixture_invalid_edit_0001",
+        "product_refs": [
+          "product_fixture_0002",
+          "product_fixture_0001"
+        ],
+        "label": "TEST fixture combined list"
+      },
+      "reason": "INVALID: expected_draft_version is required."
+    },
+    {
+      "tool": "publish_list",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "workspace_fixture_0001",
+        "client_request_id": "request_fixture_invalid_publish_01",
+        "expected_draft_version": 2,
+        "selection": {
+          "kind": "products",
+          "product_refs": [
+            "product_fixture_0002",
+            "product_fixture_0001"
+          ]
+        },
+        "label": "TEST fixture combined list",
+        "affiliate_mode": "allow_unmonetized",
+        "expected_revision": 1
+      },
+      "reason": "INVALID: expected_revision is not an accepted publish_list field."
+    }
+  ]
+}

@@ -4,5 +4,5 @@
     "strict": true, "noEmit": true, "allowImportingTsExtensions": true,
     "skipLibCheck": true, "types": ["node"]
   },
-  "include": ["src/contracts/**/*.ts", "scripts/export-contracts.ts", "contracts-tests/**/*.ts"]
+  "include": ["src/contracts/**/*.ts", "scripts/export-contracts.ts", "contracts-tests/**/*.ts", "scripts/export-v4-contracts.ts"]
 }

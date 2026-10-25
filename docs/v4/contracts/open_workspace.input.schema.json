@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "const": "4.0.0"
+        },
+        "workspace_id": {
+          "not": {}
+        },
+        "client_request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{12,80}$"
+        },
+        "action": {
+          "type": "string",
+          "const": "create"
+        }
+      },
+      "required": [
+        "contract_version",
+        "client_request_id",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "const": "4.0.0"
+        },
+        "workspace_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{12,80}$"
+        },
+        "client_request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{12,80}$"
+        },
+        "action": {
+          "type": "string",
+          "const": "rotate_capability"
+        }
+      },
+      "required": [
+        "contract_version",
+        "workspace_id",
+        "client_request_id",
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "x-aislemarker-runtime-rules": [
+    "v4.open-workspace.action-selector"
+  ],
+  "description": "Runtime Zod permits no workspace_id for create and requires workspace_id for rotate_capability."
+}

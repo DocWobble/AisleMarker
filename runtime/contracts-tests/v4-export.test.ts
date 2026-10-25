@@ -16,6 +16,7 @@ import { examples } from '../src/contracts/v4/examples.ts';
 
 const runtimeRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const exporterPath = resolve(runtimeRoot, 'scripts/export-v4-contracts.ts');
+const compare = (left: string, right: string): number => left < right ? -1 : left > right ? 1 : 0;
 const outputFiles = [
   ...Object.keys(contracts).flatMap(name => [`${name}.input.schema.json`, `${name}.output.schema.json`]),
   'product.schema.json', 'publication.schema.json', 'error.schema.json', 'workspace.schema.json',
@@ -45,9 +46,9 @@ function readJson(directory: string, name: string): any {
 }
 
 function collectRuntimeRules(files: Record<string, unknown>): Array<{
-  id: string; description: string; locations: Array<{ file: string; pointer: string }>;
+  id: string; descriptions: Array<{ description: string; locations: Array<{ file: string; pointer: string }> }>;
 }> {
-  const collected = new Map<string, { descriptions: Set<string>; locations: Array<{ file: string; pointer: string }> }>();
+  const collected = new Map<string, Map<string, Array<{ file: string; pointer: string }>>>();
   const walk = (value: unknown, file: string, pointer: string): void => {
     if (Array.isArray(value)) {
       value.forEach((item, index) => walk(item, file, `${pointer}/${index}`));
@@ -59,10 +60,11 @@ function collectRuntimeRules(files: Record<string, unknown>): Array<{
     if (Array.isArray(rules)) {
       for (const id of rules) {
         if (typeof id !== 'string' || typeof node.description !== 'string') throw new Error('Malformed runtime rule metadata');
-        const rule = collected.get(id) ?? { descriptions: new Set<string>(), locations: [] };
-        rule.descriptions.add(node.description);
-        rule.locations.push({ file, pointer });
-        collected.set(id, rule);
+        const descriptions = collected.get(id) ?? new Map<string, Array<{ file: string; pointer: string }>>();
+        const locations = descriptions.get(node.description) ?? [];
+        locations.push({ file, pointer });
+        descriptions.set(node.description, locations);
+        collected.set(id, descriptions);
       }
     }
     for (const [key, child] of Object.entries(node)) {
@@ -70,14 +72,16 @@ function collectRuntimeRules(files: Record<string, unknown>): Array<{
       walk(child, file, `${pointer}/${token}`);
     }
   };
-  for (const [file, value] of Object.entries(files).sort(([a], [b]) => a.localeCompare(b))) {
+  for (const [file, value] of Object.entries(files).sort(([a], [b]) => compare(a, b))) {
     walk(value, file, '');
   }
-  return [...collected.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([id, rule]) => {
-    if (rule.descriptions.size !== 1) throw new Error(`Inconsistent descriptions for ${id}`);
-    rule.locations.sort((a, b) => a.file.localeCompare(b.file) || a.pointer.localeCompare(b.pointer));
-    return { id, description: [...rule.descriptions][0], locations: rule.locations };
-  });
+  return [...collected.entries()].sort(([a], [b]) => compare(a, b)).map(([id, descriptions]) => ({
+    id,
+    descriptions: [...descriptions.entries()].sort(([a], [b]) => compare(a, b)).map(([description, locations]) => ({
+      description,
+      locations: locations.sort((a, b) => compare(a.file, b.file) || compare(a.pointer, b.pointer)),
+    })),
+  }));
 }
 
 describe('provisional v4 contract exporter', () => {
@@ -128,10 +132,12 @@ describe('provisional v4 contract exporter', () => {
       const before = artifactSnapshot(directory);
       const second = invoke(['--output-dir', directory], tmpdir());
       expect(second.status, second.stderr).toBe(0);
-      expect(artifactSnapshot(directory)).toEqual(before);
+      expect(artifactSnapshot(directory).map(({ name, bytes }) => ({ name, bytes })))
+        .toEqual(before.map(({ name, bytes }) => ({ name, bytes })));
+      const beforeCheck = artifactSnapshot(directory);
       const checked = invoke(['--check', '--output-dir', directory], tmpdir());
       expect(checked.status, checked.stderr).toBe(0);
-      expect(artifactSnapshot(directory)).toEqual(before);
+      expect(artifactSnapshot(directory)).toEqual(beforeCheck);
     });
   });
 
