@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { spawnSync } from 'node:child_process';
 import { canonicalIdentity } from '../src/providers/identity.ts';
 import {
   catalogText, normalizeObservation,
@@ -121,6 +122,11 @@ describe('private provider observation normalization', () => {
       .toBe('Store [link omitted], then [link omitted] and [link omitted] next');
     expect(catalogText('Model pump.model-1 remains available', 500)).toBe('Model pump.model-1 remains available');
     expect(catalogText('HTTP://retailer.example.test/item', 500)).toBe('[link omitted]');
+    expect(catalogText('Visit(shop.example.org?item=1) suffix', 500)).toBe('Visit([link omitted]) suffix');
+    expect(catalogText('shop.xn--p1ai/item and SHOP.XN--P1AI/ITEM', 500))
+      .toBe('[link omitted] and [link omitted]');
+    expect(catalogText('<a href="HTTPS://shop.example.org/item">WWW.SHOP.EXAMPLE.ORG/item</a>', 500))
+      .toBe('<a href="[link omitted]">[link omitted]</a>');
   });
 
   it('strips controls, caps valid text, preserves hostile HTML as data and rejects unsupported values', () => {
@@ -215,5 +221,21 @@ describe('private provider observation normalization', () => {
     } finally {
       globalThis.fetch = originalFetch;
     }
+  });
+
+  it('clips 200KB and 2MB malformed scalars in a bounded subprocess', () => {
+    const moduleUrl = new URL('../src/providers/observation.ts', import.meta.url).href;
+    const program = `import {catalogText} from ${JSON.stringify(moduleUrl)};
+const inputs=[100000,1000000].map(count=>'a-'.repeat(count));
+const outputs=inputs.map(input=>catalogText(input,500));
+console.log(JSON.stringify(outputs.map((output,index)=>({length:output?.length,prefix:output===inputs[index].slice(0,500)}))));`;
+    const child = spawnSync(process.execPath, ['--input-type=module', '-e', program], {
+      encoding: 'utf8', timeout: 900, killSignal: 'SIGKILL', maxBuffer: 2_048,
+    });
+    expect(child.error).toBeUndefined();
+    expect(child.status).toBe(0);
+    expect(JSON.parse(child.stdout.trim())).toEqual([
+      { length: 500, prefix: true }, { length: 500, prefix: true },
+    ]);
   });
 });

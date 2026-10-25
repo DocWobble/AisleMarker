@@ -296,6 +296,26 @@ describe('provider-neutral v4 common contract', () => {
     expect(patterns.every(pattern => pattern.test(unsafe))).toBe(false);
   });
 
+  it.each([
+    'Visit(shop.example.org?item=1)',
+    'shop.example.org#item',
+    'shop.example.org/item',
+    'shop.example.org:8443/item',
+    'shop.xn--p1ai/item',
+    'SHOP.XN--P1AI/ITEM',
+    'HTTPS://shop.example.org/item',
+    'WWW.SHOP.EXAMPLE.ORG/item',
+    'Visit shop.example.org, for details',
+  ])('rejects URL suffix markers without relying on nested hostname scans: %s', unsafe => {
+    expect(text(500).safeParse(unsafe).success).toBe(false);
+  });
+
+  it('keeps ordinary dotted models and maximum-length malformed tokens valid', () => {
+    expect(text(500).safeParse('pump.model-1').success).toBe(true);
+    expect(text(12_000).safeParse('a-'.repeat(6_000)).success).toBe(true);
+    expect(text(12_000).safeParse('a.'.repeat(6_000)).success).toBe(true);
+  });
+
   it('exports identity basis conditions as discriminated JSON Schema branches', () => {
     const schema = z.toJSONSchema(identity) as Record<string, unknown>;
     const branches = schema.oneOf as Array<Record<string, unknown>> | undefined;
