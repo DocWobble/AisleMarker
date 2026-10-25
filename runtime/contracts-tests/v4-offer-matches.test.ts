@@ -138,9 +138,8 @@ describe('v4 offer-level evidence and query matching', () => {
     expect(factsSchema.required).toEqual(expect.arrayContaining([
       'title', 'description', 'attributes', 'rating', 'review_count', 'reviews', 'thumbnail',
     ]));
-    expect(productSchema['x-aislemarker-runtime-rules']).toEqual(expect.arrayContaining([
-      'v4.offer-facts.thumbnail-after-source-retrieval', 'v4.product.offer-thumbnail-expiry-containment',
-    ]));
+    expect(offerSchema['x-aislemarker-runtime-rules']).toContain('v4.offer.thumbnail-after-source-retrieval');
+    expect(productSchema['x-aislemarker-runtime-rules']).toContain('v4.product.offer-thumbnail-expiry-containment');
     const outcomeSchema = z.toJSONSchema(queryOutcome) as any;
     expect(outcomeSchema.oneOf.every((branch: any) => branch.required.includes('matches'))).toBe(true);
     expect(outcomeSchema.oneOf.every((branch: any) => branch.properties.matches.maxItems === 100)).toBe(true);

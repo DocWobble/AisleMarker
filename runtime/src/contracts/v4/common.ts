@@ -107,6 +107,11 @@ export const offer = z.strictObject({
   offer_ref: id, merchant_id: key, native_id: text(160), price: z.number().finite().nonnegative().nullable(),
   currency, available: z.boolean().nullable(), sponsored: z.boolean().nullable(),
   signals: uniqueSignals, source, facts: listingFacts,
+}).refine(value => value.facts.thumbnail === null ||
+  Date.parse(value.facts.thumbnail.expires_at) > Date.parse(value.source.retrieved_at),
+'Offer-fact thumbnail must expire after its source retrieval').meta({
+  'x-aislemarker-runtime-rules': ['v4.offer.thumbnail-after-source-retrieval'],
+  description: 'Runtime Zod requires a non-null offer facts thumbnail to expire strictly after the offer source retrieved_at; JSON Schema cannot express this date comparison.',
 });
 export const freshness = z.strictObject({
   field: z.enum(['identity', 'title', 'description', 'attributes', 'rating', 'reviews', 'images', 'signals']),
@@ -137,11 +142,8 @@ export const product = z.strictObject({
     (value.signals.length === 0 || freshnessFields.has('signals'));
   const offerRefsUnique = new Set(value.offers.map(item => item.offer_ref)).size === value.offers.length;
   const merchantListingsUnique = new Set(value.offers.map(item => `${item.merchant_id}\u0000${item.native_id}`)).size === value.offers.length;
-  const offerThumbnailsBound = value.offers.every(item => item.facts.thumbnail === null ||
-    Date.parse(item.facts.thumbnail.expires_at) > Date.parse(item.source.retrieved_at));
   return expiry > retrieved && expiry <= retrieved + 86400000 && freshnessMatchesContent &&
     offerRefsUnique && merchantListingsUnique &&
-    offerThumbnailsBound &&
     observations.every(item => retrieved <= Date.parse(item.retrieved_at) && expiry <= Date.parse(item.expires_at)) &&
     (value.thumbnail === null || expiry <= Date.parse(value.thumbnail.expires_at)) &&
     value.offers.every(item => item.facts.thumbnail === null || expiry <= Date.parse(item.facts.thumbnail.expires_at));
@@ -149,7 +151,7 @@ export const product = z.strictObject({
   'x-aislemarker-runtime-rules': [
     'v4.product.positive-at-most-24h', 'v4.product.observation-containment',
     'v4.product.required-field-freshness', 'v4.product.unique-offers-and-listings',
-    'v4.offer-facts.thumbnail-after-source-retrieval', 'v4.product.offer-thumbnail-expiry-containment',
+    'v4.product.offer-thumbnail-expiry-containment',
   ],
   description: 'Runtime Zod requires a positive product lifetime <= 24 hours; product retrieved_at <= each offer-source and freshness retrieved_at; product expires_at <= every offer-source, freshness, product thumbnail, and included offer-fact thumbnail expiry; every offer-fact thumbnail expires after its source retrieval; identity freshness and freshness for each populated displayed product summary fact; unique offer_ref and merchant_id/native_id pairs.',
 });

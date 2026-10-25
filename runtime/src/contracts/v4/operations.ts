@@ -176,6 +176,18 @@ export const queryOutcome = queryOutcomeVariant.refine(value => {
       then: { properties: { error: { not: { const: null } }, pages_completed: { const: 0 }, product_refs: { maxItems: 0 } },
         not: { properties: { sources: { contains: { properties: { status: { enum: ['success', 'partial'] } }, required: ['status'] } } } } },
     },
+    {
+      if: { properties: { product_refs: { maxItems: 0 } }, required: ['product_refs'] },
+      then: { properties: { matches: { maxItems: 0 } } },
+    },
+    {
+      if: { properties: { matches: { maxItems: 0 } }, required: ['matches'] },
+      then: { properties: { product_refs: { maxItems: 0 } } },
+    },
+    {
+      if: { properties: { status: { const: 'error' } }, required: ['status'] },
+      then: { properties: { matches: { maxItems: 0 } } },
+    },
   ],
   'x-aislemarker-runtime-rules': [
     'v4.query-outcome.status-source-truth', 'v4.query-outcome.unique-source-ids',
