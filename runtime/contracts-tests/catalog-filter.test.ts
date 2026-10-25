@@ -62,6 +62,16 @@ describe('pure returned-evidence catalog filtering', () => {
     expect(coverageRow(result.coverage, 'review_count')).toMatchObject({ unknown_count: 1, excluded_count: 1 });
   });
 
+  it('enforces inclusive lower and upper price bounds on returned currency values', () => {
+    const lower = observation({ nativeId: 'fixture-price-zero', price: 0 });
+    const upper = observation({ nativeId: 'fixture-price-upper', price: 10 });
+    const over = observation({ nativeId: 'fixture-price-over', price: 10.01 });
+    const missing = observation({ nativeId: 'fixture-price-missing', price: null });
+    const result = filterObservations([lower, upper, over, missing], query({ budget_min: 0, budget_max: 10 }));
+    expect(result.items.map(item => item.nativeId)).toEqual(['fixture-price-zero', 'fixture-price-upper']);
+    expect(coverageRow(result.coverage, 'budget')).toMatchObject({ unknown_count: 1, excluded_count: 2 });
+  });
+
   it('enforces strict rating comparison, finite numeric evidence, and matching currency', () => {
     const equal = observation({ nativeId: 'fixture-equal', rating: 4 });
     const greater = observation({ nativeId: 'fixture-greater', rating: 4.1 });
@@ -112,6 +122,7 @@ describe('pure returned-evidence catalog filtering', () => {
     const wrongType = observation({ nativeId: 'fixture-wrong-type', signals: [{ key: 'custom', value: '4' }] });
     const result = filterObservations([hasConstructor, missingConstructor, nullSignal, wrongType], query({ constraints: [
       { key: 'constructor', operator: 'eq', value: 'present', required: true },
+      { key: 'custom', operator: 'eq', value: 4, required: true },
       { key: 'custom', operator: 'gte', value: 4, required: true },
     ] }));
     expect(result.items).toHaveLength(0);
@@ -119,9 +130,28 @@ describe('pure returned-evidence catalog filtering', () => {
     expect(coverageRow(result.coverage, 'custom')).toMatchObject({ unknown_count: 4, excluded_count: 4 });
   });
 
+  it('counts known required-constraint failures as exclusions, not unknowns', () => {
+    const row = observation({ signals: [{ key: 'stock', value: 2 }] });
+    const result = filterObservations([row], query({ constraints: [
+      { key: 'stock', operator: 'gte', value: 5, required: true },
+    ] }));
+    expect(result.items).toHaveLength(0);
+    expect(coverageRow(result.coverage, 'stock')).toMatchObject({ unknown_count: 0, excluded_count: 1 });
+  });
+
+  it('treats a non-string value for contains as unknown, not as coerced text', () => {
+    const row = observation({ signals: [{ key: 'quantity', value: 4 }] });
+    const result = filterObservations([row], query({ constraints: [
+      { key: 'quantity', operator: 'contains', value: '4', required: true },
+    ] }));
+    expect(result.items).toHaveLength(0);
+    expect(coverageRow(result.coverage, 'quantity')).toMatchObject({ unknown_count: 1, excluded_count: 1 });
+  });
+
   it('retains optional constraint mismatches with bounded unverified warnings', () => {
     const row = observation({ signals: [{ key: 'condition', value: 'used' }] });
     const result = filterObservations([row], query({ constraints: [
+      { key: 'condition', operator: 'contains', value: 'us', required: true },
       { key: 'condition', operator: 'eq', value: 'new', required: false },
     ] }));
     expect(result.items).toHaveLength(1);
@@ -147,7 +177,7 @@ describe('pure returned-evidence catalog filtering', () => {
     const unsupported = observation({ nativeId: 'fixture-unsupported', attributes: [{ name: 'Ethernet', value: 'not supported' }] });
     const result = filterObservations([positive, titleOnly, negative, unsupported], query({ required_features: ['Ethernet'] }));
     expect(result.items.map(item => item.nativeId)).toEqual(['fixture-positive']);
-    expect(coverageRow(result.coverage, 'features')).toMatchObject({ unknown_count: 3, excluded_count: 3 });
+    expect(coverageRow(result.coverage, 'features')).toMatchObject({ unknown_count: 1, excluded_count: 3 });
   });
 
   it.each(['no Ethernet', 'not Ethernet', 'without Ethernet', 'unsupported Ethernet',
@@ -190,11 +220,11 @@ describe('pure returned-evidence catalog filtering', () => {
   });
 
   it('keeps numeric sorting ahead of preferences, missing values last, and newest in input order', () => {
-    const expensive = observation({ nativeId: 'fixture-expensive', price: 50, rating: 4.2,
+    const expensive = observation({ nativeId: 'fixture-expensive', retrievedAt: now - 300, price: 50, rating: 4.2,
       attributes: [{ name: 'Ports', value: 'Ethernet' }] });
-    const cheap = observation({ nativeId: 'fixture-cheap', price: 0, rating: 4.9,
+    const cheap = observation({ nativeId: 'fixture-cheap', retrievedAt: now - 200, price: 0, rating: 4.9,
       attributes: [{ name: 'Ports', value: 'USB' }] });
-    const missing = observation({ nativeId: 'fixture-missing-sort', price: null, rating: null,
+    const missing = observation({ nativeId: 'fixture-missing-sort', retrievedAt: now - 100, price: null, rating: null,
       attributes: [{ name: 'Ports', value: 'Ethernet USB' }] });
     const rows = [expensive, cheap, missing];
     expect(filterObservations(rows, query({ sort: 'price_asc', preferred_features: ['Ethernet'] })).items.map(item => item.nativeId))
