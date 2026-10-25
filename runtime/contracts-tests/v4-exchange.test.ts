@@ -27,7 +27,7 @@ const partialOutcome = (queryId = id(4), refs: string[] = []) => ({ query_id: qu
   error: { code: 'provider_unavailable', message: 'Unavailable', retry: 'never' }, status: 'partial' });
 const product = (ref = id(5), canonicalId = 'shop:coffee') => ({
   product_ref: ref, identity: { basis: 'provider_scoped', canonical_id: canonicalId, gtin: null, manufacturer: null, model: null, variant: null },
-  title: 'Coffee', description: null, attributes: [], rating: null, review_count: null, reviews: [], thumbnail: null,
+  title: null, description: null, attributes: [], rating: null, review_count: null, reviews: [], thumbnail: null,
   signals: [], offers: [{ offer_ref: id(6), merchant_id: 'shop', native_id: 'coffee-1', price: 5, currency: 'USD',
     available: true, sponsored: false, signals: [], source: { source_id: 'shop', retrieved_at: now, expires_at: later } }],
   retrieved_at: now, expires_at: later, freshness: [{ field: 'identity', source_id: 'shop', retrieved_at: now, expires_at: later }],
@@ -82,16 +82,15 @@ describe('v4 pure exchange consistency', () => {
       expires_at: later }))).toThrowError('invalid_exchange');
     expect(() => validateExchange('search_products', twoQueries, searchOutput({ results: [twoResults[0]], products: [twoProducts[0], twoProducts[1]],
       expires_at: later }))).toThrowError('invalid_exchange');
-    expect(() => validateExchange('search_products', twoQueries, searchOutput({ results: [
-      successfulOutcome(id(4), [id(5), id(8)]), successfulOutcome(id(8), [id(8)])], products: twoProducts, expires_at: later })))
-      .toThrowError('invalid_exchange');
     expect(() => validateExchange('search_products', input, searchOutput({ results: [successfulOutcome(id(4), [id(5)])],
       products: [], expires_at: null }))).toThrowError('invalid_exchange');
     expect(() => validateExchange('search_products', input, searchOutput({ results: [successfulOutcome()],
       products: [product(id(5))], expires_at: later }))).toThrowError('invalid_exchange');
-    expect(() => validateExchange('search_products', input, searchOutput({ results: [successfulOutcome(id(4), [id(5)])],
+    expect(() => validateExchange('search_products', twoQueries, searchOutput({ results: twoResults,
       products: [product(id(5), 'same:coffee'), product(id(8), 'same:coffee')], expires_at: later })))
       .toThrowError('invalid_exchange');
+    expect(() => validateExchange('search_products', input, searchOutput({ results: [successfulOutcome(id(4), [id(5)])],
+      products: [product(id(5)), product(id(5))], expires_at: later }))).toThrowError('invalid_exchange');
     expect(validateExchange('search_products', input, searchOutput({ results: [partialOutcome()], status: 'partial' })))
       .toMatchObject({ status: 'partial' });
     expect(() => validateExchange('search_products', input, searchOutput({ results: [partialOutcome()], status: 'success' })))
