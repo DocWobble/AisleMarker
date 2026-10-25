@@ -134,6 +134,15 @@ describe('private provider observation normalization', () => {
     expect(finalText).not.toMatch(/[\u0000-\u001f\u007f-\u009f]/u);
   });
 
+  it('preserves Unicode prefixes when redacting URL markers', () => {
+    expect(catalogText('İhttps://shop.example.org/path', 500)).toBe('İ[link omitted]');
+    expect(catalogText('İWWW.SHOP.EXAMPLE.ORG/path', 500)).toBe('İ[link omitted]');
+    expect(catalogText('İshop.xn--p1ai/path', 500)).toBe('İ[link omitted]');
+    const prefix = 'İ'.repeat(64);
+    expect(catalogText(`${prefix}https://shop.example.org/path`, 500)).toBe(`${prefix}[link omitted]`);
+    expect(catalogText(`${prefix}WWW.SHOP.EXAMPLE.ORG/path`, 500)).toBe(`${prefix}[link omitted]`);
+  });
+
   it('strips controls, caps valid text, preserves hostile HTML as data and rejects unsupported values', () => {
     expect(catalogText('  <b>Hello\u0001</b>\n ', 100)).toBe('<b>Hello</b>');
     expect(catalogText('x'.repeat(150), 120)).toBe('x'.repeat(120));

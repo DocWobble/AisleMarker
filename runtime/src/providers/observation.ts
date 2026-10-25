@@ -101,7 +101,7 @@ function hasBareDomainSuffix(token: string, dot: number, lowercase: string): boo
 }
 
 function findUrlStart(token: string): { start: number; bareDomain: boolean } | null {
-  const lowercase = token.toLowerCase();
+  const lowercase = token.replace(/[A-Z]/g, character => character.toLowerCase());
   for (let index = 0; index < token.length; index += 1) {
     if (lowercase.startsWith('https://', index) || lowercase.startsWith('http://', index)
       || lowercase.startsWith('www.', index)) return { start: index, bareDomain: false };

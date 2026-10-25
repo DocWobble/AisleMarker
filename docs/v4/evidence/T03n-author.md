@@ -73,3 +73,15 @@ b69906218c233be8fa610ff36593c2da72cb333a63a40da762d0220a8f3ca170  runtime/contra
 4854d76b3fea72eeed8371ef925041be42ad0f0161d5f1d5dfa1fa2a6c0918c7  runtime/src/providers/observation.ts
 1e7c244df180e6a5f7ab55dade0d22f0da10363c1f6a4b0c3019b2d494bade67  runtime/contracts-tests/provider-observation.test.ts
 ```
+
+## Unicode prefix index repair
+
+An independent review found that JavaScript `toLowerCase()` can expand Unicode characters, shifting indices used to redact URL markers. Added regressions for `İ` prefixes before HTTPS, WWW, and bare punycode URLs, including a 64-character prefix. The first RED run exited 1: 1 file, 42 tests, 1 failure and 41 passed; the HTTPS case produced `İh[link omitted]` instead of `İ[link omitted]`.
+
+Changed only `findUrlStart` to lowercase ASCII uppercase characters with `/[A-Z]/g`, preserving UTF-16 indices without Unicode case expansion. GREEN focused provider-observation filter exited 0: 1 file, 42 tests passed. Scoped strict typecheck exited 0 with no diagnostics:
+
+```text
+sh ../scripts/runtime-npm.sh exec -- tsc --noEmit --target ES2023 --module NodeNext --moduleResolution NodeNext --strict --skipLibCheck --allowImportingTsExtensions --types node src/providers/observation.ts src/providers/identity.ts src/providers/urls.ts contracts-tests/provider-observation.test.ts
+```
+
+No common.ts change, network, provider call, package installation or commit was made.
