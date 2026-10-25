@@ -1,3 +1,47 @@
+# T04b repaired transport acceptance
+
+Current verdict: **ACCEPT** candidate `6ead513f1d0547861947b08a2ceabfc0954c3a62`. Root authored source; resumed independent Sol verifier. Original rejected candidate/history retained below. This accepts only metered transport, not full T04/engine/cache/MCP integration.
+
+## Stage 1 — repair specification review
+
+Exact source diff replaces opaque request-envelope snapshotting with structurally cleaned operation/method, endpoint origin+decoded path, decoded query object, normalized headers and body presence/byte count. Raw URL and raw body are never persisted. Auth payload snapshots still omit the entire response while the private auth parser receives it. Reservation, transport and settlement logic is unchanged.
+
+Independent isolated actual-D1 encoding probes passed **23 assertions** with four exactly counted dispatches:
+
+- Original synthetic secret `s"ecret/+é` in percent-encoded token query and JSON-escaped body: catalog reply redacted; snapshot contains no raw URL/body or recoverable original representations.
+- Same value in form-urlencoded body; arbitrary opaque percent-encoded body; base64-containing auth body: raw bodies omitted, only nonzero byte count/presence retained.
+- Configured credential encoded character-by-character in path: decoded path is structurally redacted.
+- Dynamic Authorization/X-Client-Secret header values and other-source constructor fifth-argument secret redact from ordinary and unknown nested catalog fields/snapshot metadata.
+- All four callback meters remain attempted1/confirmed1/possible0, with exactly four completed D1 request rows. Auth return remains private/raw while persisted auth payload is auth_response_omitted.
+
+## Stage 2 — security/quality re-review
+
+The structural representation closes the confirmed reversible serialization bypass without general credential-decoding guesses. Omitting raw body handles arbitrary auth body formats. URL policy remains authority before dispatch; decoded paths are snapshot metadata only. No additional blocker identified.
+
+Fresh rerun of the entire independent actual-D1 adverse harness passed **38 assertions**: cross-instance shared request ceiling; eight-way mixed-provider global race; invalid-envelope no-charge behavior; snapshot/reservation D1 failure counters and closed errors; fetch/stream ignoring abort; rejecting cancellation with zero unhandled rejections; empty redirect/empty200 handling; fifth-argument configured secrets/final clean; bounded deep JSON. These are fresh results on the repaired source, not just carried-forward prior results.
+
+## Fresh commands/results
+
+At HEAD/candidate `6ead513f1d0547861947b08a2ceabfc0954c3a62`, worktree root:
+
+- `sh scripts/runtime-npm.sh run test:core`: exit0; **2 files / 56 tests passed** (including9 broker regressions).
+- `sh scripts/runtime-npm.sh run test:worker`: exit0; **9 files / 97 tests passed**.
+- `sh scripts/runtime-npm.sh run contracts:typecheck`: exit0.
+- `sh scripts/runtime-npm.sh run typecheck:core`: exit0.
+- `sh scripts/runtime-npm.sh run typecheck:worker`: exit0.
+- Existing Node24 in-memory-bundled standalone Miniflare D1 encoding probe: exit0; **23 assertions / 4 exactly counted dispatches**.
+- Same independent actual-D1 adverse harness as original report: exit0; **38 assertions / 0 unhandled rejections**.
+- `git diff --check 6ead513^ 6ead513`: exit0; source/test diff to final HEAD empty.
+
+SHA-256:
+
+- core/broker.ts: `6af20d52143978535041f68f04d08d56909300c0313b913c36737b2095be63b5`
+- test/broker.test.ts: `7e76eb5feaccd959c3d6b6801a24b6a94484e2e20da48befeb25f411782b3cab`
+
+Only this report edited. No source/tests/config/ledger/audit changes, installs, external network/provider requests or deployment. Actual local D1 was isolated and disposed. Engine consumers still must bind grant-derived owner, seed all configured source secrets, share one request budget and clean native records before normalization; those implementations and actual MCP/persistence outcomes remain separately unproven.
+
+---
+
 # T04b independent verification
 
 Verdict: **REJECT** candidate `55095064c18be3fbff334b7fd0a24ca925f211e9` for recoverable serialized request credentials in D1 snapshots. Root authored source; independent resumed Sol verification lead. Accepted store1408ece and catalog50672e5 prerequisites retained. No consumer should use this candidate before repair acceptance; full T04 remains incomplete.
