@@ -26,7 +26,7 @@ Production remains v3; no v4 deployment or live provider calls have been perform
 | T00 baseline | Accepted | `25201ae` | [baseline](evidence/baseline.md), [independent Sol verification](evidence/T00-verification.md); 67 contract / 39 core / 97 Worker / 17 package tests; raw bundle mismatch proven comment-path-only |
 | T01 design and acceptance | Accepted | `57f8d1a` | [design](DESIGN.md), [cases](ACCEPTANCE.md); Sol spec/quality review accepted; coordinator adopted decisions after T00 acceptance |
 | T02 executable v4 contract | Accepted | `2a9f961` | [Sol6.1 integrated export verification](evidence/T02f-verification.md); five typed operations, safe builders/exchange, validated examples and23 deterministic provisional artifacts. Not deployed/frozen until later gates |
-| T03 provider SDK boundary | T03a/T03u accepted; normalization substep queued; integration pending T02 | — | [independent identity helper card](tasks/T03a.md); accepted T01 identity rules only, no schema dependency |
+| T03 provider SDK boundary | Helpers and registry accepted; T03c example GREEN in progress | — | [T03c card](tasks/T03c.md); recovered RED checkpoint `2b74dc8`, independent acceptance still required |
 | T04 shared engine migration | Pending T03 | — | Persistence, budgets, identity |
 | T05 SerpApi adapter | Pending T04 | — | Luna bounded functions |
 | T06 MCP integration | Pending T04/T05 | — | Real isolated MCP flow |
@@ -96,3 +96,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - T02 accepted `2a9f961`: all subchecks accepted; independent export verification covers7focusedtests/typecheck/v4+legacy drift,23-artifact cwd determinism/readonly checks,12schema+exchange pairs and semantic-rule inventory. Tally3/16. No deployment/clientfreeze claimed. SDK contract acceptedforimplementation; repairedregistry `a9bca1c` underindependentreview, then known-shapeSDKconformance before T03 acceptance.
 
 - Repaired registry `a9bca1c` accepted by Sol6.1: original secret/query-key probes,8tests andtypechecks pass. SDK known-shape example/conformance [T03c card](tasks/T03c.md) now unlocked on accepted fullT02 and helpers; this remains a limited interface test, not Worker/unknown-provider release proof.
+
+- Restart recovery: inspected current audit, ledger, remote and agent statuses. Prior T03c Luna author stopped at quota; replacement Luna reproduced missing-module RED with zero tests executed. Committed/pushed existing test and read-only T04 inventory as `2b74dc8`; GREEN resumed from those files. T04a storage task card is queued only, no dependency execution before full T03 acceptance.
