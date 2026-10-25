@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { ProviderRegistry } from '../src/providers/registry.ts';
-import type { CatalogProvider, ProviderRegistration } from '../src/providers/types.ts';
+import type { CatalogProvider, CatalogQuery, ProviderRegistration } from '../src/providers/types.ts';
 
 const urlPolicy = (hosts: string[], pathPrefixes: string[], queryKeys: string[] = []) => ({ hosts, pathPrefixes, queryKeys });
 const merchant = (overrides: Record<string, unknown> = {}) => ({
@@ -24,7 +24,7 @@ const registration = (id = 'provider-a', overrides: Record<string, unknown> = {}
 const query = (overrides: Record<string, unknown> = {}) => ({
   query_id: 'query_00000001', query: 'coffee', country: 'US', currency: 'USD', merchant_filter: [],
   sort: 'relevance', constraints: [], pages: 1, max_results: 10, ...overrides,
-});
+}) as unknown as CatalogQuery;
 
 describe('private provider registry', () => {
   it('accepts arbitrary providers and merchants and returns registrations without exposing public data', () => {
@@ -49,7 +49,7 @@ describe('private provider registry', () => {
     expect(registry.select(query({ merchant_filter: ['no-such-merchant'] }))).toEqual([]);
     expect(registry.select(query({ merchant_filter: ['merchant-a'] })).map(item => item.registration.adapter.descriptor.id))
       .toEqual(['provider-first', 'provider-second']);
-    expect(registry.select({ ...query(), country: 'bad' } as never)).toEqual([]);
+    expect(() => registry.select({ ...query(), country: 'bad' } as never)).toThrowError(new Error('INVALID_INPUT'));
   });
 
   it('reports only required unsupported constraints and keeps the provider selectable', () => {
@@ -60,6 +60,8 @@ describe('private provider registry', () => {
       .toMatchObject([{ unsupportedConstraints: [] }]);
     expect(registry.select(query({ constraints: [{ key: 'price', operator: 'gt', value: 10 },
       { key: 'rating', operator: 'lt', value: 5 }] }))[0].unsupportedConstraints).toEqual(['price', 'rating']);
+    expect(registry.select(query({ constraints: [{ key: 'constructor', operator: 'eq', value: 'x' }] }))[0]
+      .unsupportedConstraints).toEqual(['constructor']);
   });
 
   it('allows an honest empty registry and rejects malformed selection queries closed', () => {
@@ -76,6 +78,14 @@ describe('private provider registry', () => {
     expect(() => new ProviderRegistry([registration(), registration()])).toThrowError('INVALID_PROVIDER');
     expect(() => new ProviderRegistry([registration('provider-disabled', { enabled: false }),
       registration('provider-disabled')])).toThrowError('INVALID_PROVIDER');
+    expect(() => new ProviderRegistry([registration('provider-a', { enabled: 'yes' }) as never])).toThrowError('INVALID_PROVIDER');
+    expect(() => new ProviderRegistry([registration('provider-a', { secrets: [''] })])).toThrowError('INVALID_PROVIDER');
+    expect(() => new ProviderRegistry([registration('provider-a', { secrets: ['same', 'same'] })])).toThrowError('INVALID_PROVIDER');
+    expect(() => new ProviderRegistry([registration('provider-a', { secrets: ['x'.repeat(8193)] })])).toThrowError('INVALID_PROVIDER');
+    expect(() => new ProviderRegistry([registration('provider-a', { adapter: adapter({ extra: true }) })]))
+      .toThrowError('INVALID_PROVIDER');
+    expect(() => new ProviderRegistry([registration('provider-a', { adapter: adapter({ searchPage: null }) })]))
+      .toThrowError('INVALID_PROVIDER');
     const bad = (mutate: (base: ReturnType<typeof descriptor>) => Record<string, unknown>) => {
       const d = mutate(descriptor());
       expect(() => new ProviderRegistry([registration('provider-a', { adapter: adapter({ descriptor: d }) })]))
@@ -95,6 +105,11 @@ describe('private provider registry', () => {
     bad(d => ({ ...d, maxPageSize: 0 }));
     bad(d => ({ ...d, ttlMs: 86_400_001 }));
     bad(d => ({ ...d, apiPolicy: { hosts: ['api.example.test'], pathPrefixes: [], queryKeys: [] } }));
+    bad(d => ({ ...d, merchants: [merchant({ imagePolicy: urlPolicy([], ['/image/']) })] }));
+    bad(d => ({ ...d, merchants: [merchant({ destinationPolicy: urlPolicy(['shop.example.test'], []) })] }));
+    bad(d => ({ ...d, merchants: [merchant({ countries: ['us'] })] }));
+    bad(d => ({ ...d, merchants: [merchant({ currencies: ['usd'] })] }));
+    bad(d => ({ ...d, nativeSorts: ['invalid'] }));
     bad(d => ({ ...d, merchants: [merchant({ extra: true })] }));
     bad(d => ({ ...d, merchants: [merchant({ affiliateRequired: 'false' })] }));
   });
@@ -129,9 +144,10 @@ describe('private provider registry', () => {
     const original = registration('provider-a', { secrets: ['original-secret'] });
     const search = original.adapter.searchPage;
     const registry = new ProviderRegistry([original]);
-    original.adapter.descriptor.merchants[0].countries[0] = 'CA';
-    original.adapter.descriptor.apiPolicy.hosts[0] = 'mutated.example.test';
+    (original.adapter.descriptor.merchants[0].countries as string[])[0] = 'CA';
+    (original.adapter.descriptor.apiPolicy.hosts as string[])[0] = 'mutated.example.test';
     (original.secrets as string[])[0] = 'mutated-secret';
+    original.adapter.searchPage = vi.fn(async () => ({ items: [], nextCursor: null, exhausted: false }));
     expect(registry.select(query()).map(item => item.merchants[0].countries)).toEqual([['US']]);
     expect(registry.get('provider-a')?.secrets).toEqual(['original-secret']);
     expect(registry.get('provider-a')?.adapter.searchPage).toBe(search);
