@@ -75,4 +75,6 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 
 - Quota recovery: Sol and T02b Luna turns errored with usage_limit_exceeded. Accepted T00/T01/T02a/T03a remain accepted; no repeat. Restored the interrupted deletion of v4-operations.test.ts exactly from committed RED0dfddde (no expanded uncommitted test existed). Sol left a durable T03u REJECT report for encoded path traversal; retain it and repair before SDK consumption. Coordinator will cover judgment-dependent verification while Sol quota is unavailable.
 
-| T03u URL policy helper | Rejected; repair queued | `b4245ac`; [author](evidence/T03u-author.md), [Sol finding](evidence/T03u-verification.md) | Reject encoded path separators/traversal, add RED regression, then independent acceptance |
+| T03u URL policy helper | Accepted | `1573bcc`; [author](evidence/T03u-author.md), [independent verification](evidence/T03u-verification.md) | Full SDK still waits accepted T02 |
+
+- T03u accepted `1573bcc`: coordinator independently reviewed Luna repair after Sol quota error;58tests, direct original/extrapath probes and scoped typecheck passed. Encoded path-policy escapes rejected while safe encoded query values remain valid. No v3 production change or real catalog call.
