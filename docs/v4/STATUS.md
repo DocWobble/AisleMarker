@@ -67,6 +67,14 @@ Every task links a verifier report containing author and independent verifier/mo
 | T03a identity helper | Accepted | `11b808d`; [Sol verification](evidence/T03a-verification.md) | Full SDK integration waits T02 |
 | T03u URL policy helper | Accepted | `1573bcc`; [independent verification](evidence/T03u-verification.md) | Full SDK integration waits T02 |
 | T03n observation normalization | Accepted | `fb4c096`; [Sol6.1 verification](evidence/T03n-verification.md) | SDK may consume private observations |
+| T03r provider registry | Accepted | `a9bca1c`; [review](evidence/T03r-verification.md) | No repeat unless SDK registration changes |
+| T03c SDK known-shape conformance | Accepted | `84accf3`; [review](evidence/T03c-verification.md) | Unchanged query/SDK input remains valid |
+| T04a generic store/aggregate ledger | Accepted | `1408ece`; [review](evidence/T04a-verification.md) | Shared store is usable |
+| T04b metered transport | Accepted after repair | `6ead513`; [review](evidence/T04b-verification.md) | Engine must seed all configured secrets/shared budget |
+| T04c public consolidation | Prior accepted; offer-facts projection revalidation pending | `50672e5`; [review](evidence/T04c-verification.md) | Update projection only after G1 acceptance |
+| T04d local evidence filters | Accepted | `2d69524`; [review](evidence/T04d-verification.md) | Query input unchanged; safe dotted-key warning repaired |
+| T02g1 revised output shapes | Bounded schema accepted; integrated T02 pending | `14e0c4b`; [review](evidence/T02g1-verification.md) | G2 fixtures/exchange/helperprojection, then regenerated artifacts |
+
 
 These substeps do not increment the 16-checkpoint tally until their parent T02/T03 criteria are fully accepted. Full typecheck can temporarily observe another writer's intentional RED test; do not repair the other writer's files or mistake their WIP for a regression in an accepted dependency.
 
@@ -124,3 +132,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - Submitted/pushed independent bounded candidates: T04d localfilter `0808ad8` (27focusedtests/contracts+Worker typechecks authorpass; coreblockedonlybyintentionalmissingengine); T02g1 outputcontractrepair `a9b20b0` (5newfocusedtests/contractstypecheck authorpass). Independent Sol reviewing both. Newrequired offerfacts/matches/statequery_matches make historical v4 fixtures/examples/exports intentionally stale until G2 repair; no consumer may use this new outputcontract before G1 acceptance. Client notfrozen/deployed. Tally3/16 remains.
 
 - Independent Sol rejected T04d `0808ad8`: optional dotted semantic key appeared in prose rejected by safe-text schema. Also rejected T02g1 `a9b20b0`: standaloneoffer thumbnail/source date rule missing, and standardJSONschema omitted zero/error matches implications that runtimeZod enforced. Both exact regressions committed `96b4648` before source repair (filter28tests1fail; offer/match2focusedfailures). Boundedauthorrepairs inprogress; existingrejectionreports preserved. No engine consumer started.
+
+- Independent Sol ACCEPT T04d repair `2d69524` and bounded G1 `14e0c4b`:33focusedtests/typechecks/7runtime+JSONschema probes pass, originalrejections preserved. G2 unlocked. IntegratedT02 remainsreopened until fixtures/exchange/consolidation/exportrevalidation; no clientfreeze. Currentacceptedsubsteps summarized in recoverytable toavoid rerunning unchanged work.

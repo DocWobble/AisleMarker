@@ -1,3 +1,36 @@
+# T02g1 repair acceptance
+
+Current verdict: **ACCEPT bounded G1 schema revision** candidate `14e0c4bbb7ccdcee89b7a82e990016b754d71b4d`. Luna author; resumed independent Sol verifier. G2 may now consume this exact revision. **Integrated T02 remains reopened** until exchange/examples/projections/exports are revised and independently verified. Prior rejection retained below.
+
+## Stage1 — repaired specification review
+
+Offer now enforces its thumbnail/source date relation locally and exports stable `v4.offer.thumbnail-after-source-retrieval` metadata. Product still bounds whole-projection expiry by every included offer thumbnail. Independent original standalone expired-thumbnail probe rejects; a valid later thumbnail accepts; actual exported offer metadata includes the exact date rule. JSON Schema is not claimed to execute cross-date arithmetic.
+
+QueryOutcome exports standard conditionals enforcing empty product_refs implies empty matches, empty matches implies empty product_refs, and error implies empty matches. Exact nonempty ordered equality remains a named runtime relational check. Independent Draft202012Validator/runtime decisions match in **7/7** cases: original error counterexample rejected by both; valid error/empty success accepted; both directions of empty mismatch rejected; valid matched success accepted; duplicate offer refs rejected.
+
+State retains original query criteria/mapping and explicitly unproven evidence_current boolean semantics. Keyed uniqueness runtime rules remain documented; actual fingerprint freshness and cross-pool membership remain G2/engine responsibilities. Old incompatible fixtures/exports were intentionally not accepted or rewritten in this schema-only phase.
+
+## Stage2 — quality/security
+
+No remaining blocker identified in the narrow repair. Nested strict facts, bounded strings/arrays, open neutral identifiers and source lifetime semantics remain intact. The source diff moves local date authority onto the exported offer rather than weakening product containment, and adds only expressible empty-array JSON Schema constraints. No query/SDK input schema change.
+
+## Fresh checks
+
+At HEAD/candidate14e0c4b:
+
+- `sh scripts/runtime-npm.sh run test:contracts -- catalog-filter v4-offer-matches`: exit0; **33 tests/2files, including5G1**.
+- `sh scripts/runtime-npm.sh run contracts:typecheck`: successful, no diagnostics.
+- `sh scripts/runtime-npm.sh run typecheck:worker`: successful, no diagnostics.
+- Existing Node24 direct offer-date invalid/valid + actual exported metadata assertions: exit0.
+- Existing Node24 exported query schemas piped to Python Draft202012Validator, comparing expected/runtime/export decisions: exit0; **7/7** cases matched.
+- `git diff --check 14e0c4b^ 14e0c4b`: exit0.
+
+SHA256 common.ts `0b6126a3dd81f5e8c4a8c0a4fce98554ae59d99a4c2fedf2b9a0f62e679d7294`; operations.ts `911021018599ffa2215089e4382c74f16e73693609c68271ee9f7f3006c80628`; test `a01f69ad1632bd4ea3316da383fc0f44b300f35f277a3f3f351dc236adffbf7a`.
+
+Only this report edited for G1 re-review. No source/test/config/ledger/audit edits, installs/network/providers/deployment.
+
+---
+
 # T02g1 independent verification
 
 Verdict: **REJECT** bounded contract candidate `a9b20b04c8aef69f563d3c6acaa8250146e0a08b`. Luna author; resumed independent Sol verifier. Integrated T02 remains reopened; G2 consumers must wait for repaired G1 acceptance.

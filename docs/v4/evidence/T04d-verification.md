@@ -1,3 +1,25 @@
+# T04d repair acceptance
+
+Current verdict: **ACCEPT** candidate `2d69524deafbb4a75f0146a078d7ac40d15898cb`. Luna author; resumed independent Sol verifier. Prior rejection retained below.
+
+Stage1: exact source repair replaces interpolated key text with fixed `Optional requested filter is unverified in returned data.`. Exact criterion key remains in coverage, while prose now satisfies safe text. Original `eligibility.snap` probe retains one item and every warning passes text(1000); unknown optional evidence is still flagged, not inferred true.
+
+Stage2: no additional blocker identified in this one-line repair. Numeric/operator/negation/ordering/coverage behavior is unchanged from the independently reviewed18-assertion corpus. G1 changes only output schemas, leaving relevant query/key/text blocks unchanged as proved below.
+
+Fresh checks at HEAD14e0c4b:
+
+- `sh scripts/runtime-npm.sh run test:contracts -- catalog-filter v4-offer-matches`: exit0; **33 tests/2files =28filter+5G1**.
+- `sh scripts/runtime-npm.sh run contracts:typecheck`: successful, no diagnostics.
+- `sh scripts/runtime-npm.sh run typecheck:worker`: successful, no diagnostics.
+- Existing Node24 original dotted-key warning assertion: exit0, retained1, all warning strings safe; exact new warning observed above.
+- `git diff --check 2d69524^ 2d69524`: exit0.
+
+Core typecheck remains intentionally blocked by the missing engine RED module recorded in prior report; no unrelated core repair demanded. Source SHA256 `ce90cf25389cc176eb29eb30fd83ed7c12eb8a06ac95a739b8738771d4d8cbd2`; test `fc031a54c227623552a1aad3b62abe3c108ddb4c6cef424e4778cc0f9199682a`.
+
+Only this report edited for filter re-review; no source/tests, external requests/install/deployment.
+
+---
+
 # T04d independent verification
 
 Verdict: **REJECT** candidate `0808ad892794237bc8a14f324b200461d0614f58`. Luna author; resumed independent Sol verifier. Only this report written for T04d.
