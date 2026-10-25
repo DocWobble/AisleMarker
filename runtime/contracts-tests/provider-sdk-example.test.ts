@@ -139,7 +139,7 @@ describe('provider SDK mapping example (TEST FIXTURE only)', () => {
         .rejects.toThrowError(new Error('PROVIDER_UNAVAILABLE'));
       await expect(registration.adapter.searchPage(query, 1, 'fixture-cursor', contextFor(registration, request)))
         .rejects.toThrowError(new Error('PROVIDER_UNAVAILABLE'));
-      expect(request).toHaveBeenCalledTimes(2);
+      expect(request).toHaveBeenCalledTimes(1);
     }
 
     const serverFailure = exampleOrganicProvider(organicSecret);

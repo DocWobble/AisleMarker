@@ -34,3 +34,17 @@ Registry tests must reject malformed/duplicate/secret-bearing descriptors, >8 en
 Transport tests must prove aggregate budgets across auth/catalog/failure, no refund of ambiguous dispatch, source-scoped cache/leases, redaction, bounded failure and zero-calls read/edit/publish. Normalization tests already cover unknown truth, exact source deadlines and hostile content; they are prerequisites, not proof of the actual Worker. New adapter conformance must also invoke the compiled Worker through authenticated MCP and independent D1/HTTP observations.
 
 The post-freeze withheld-provider exercise must change only adapter/registration/backend configuration. Capture before/after client/schema/engine hashes and actual source dispatch/public mixed-source lists. Fixed fixtures or a coached rehearsal cannot alone claim the independent stranger visit or real provider eligibility.
+
+## Runnable development fixture and focused conformance
+
+`runtime/test/provider-sdk-example.ts` exports `exampleOrganicProvider(apiKey)` and `exampleInventoryProvider(apiKey)`. These are development-only `TEST FIXTURE` mappings for two fictional response shapes. Their API hosts, merchant destinations, and credentials are fictional; they do not establish an installed plugin or eligibility for a real provider. Credentials are sent only as `Authorization: Bearer ...` through `context.request` and held in registration secrets.
+
+Run the bounded mapping example from the repository root:
+
+```sh
+sh scripts/runtime-npm.sh run test:contracts -- provider-sdk-example
+```
+
+The test selects both registrations with one accepted query, counts two mocked `context.request` calls, validates API and destination URLs, and passes both records through the shared normalizer. Both records use the same explicit GTIN but retain separate merchant and native IDs. The test rejects malformed/error/oversize responses and later-page requests, and checks credentials, unknown fields, and unavailable sponsorship/availability truth.
+
+This is interface mapping evidence only. It does not prove shared-engine deduplication, real Worker dispatch, aggregate broker budgets, D1 persistence, actual MCP behavior, or a real provider's eligibility. Those require their separate Worker, persistence, and integration gates, including the later T04/T08 work.
