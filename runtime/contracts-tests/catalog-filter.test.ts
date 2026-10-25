@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { text as safeText } from '../src/contracts/v4/common.ts';
 import { coverage as coverageSchema, query as querySchema } from '../src/contracts/v4/operations.ts';
 import type { CatalogQuery } from '../src/providers/types.ts';
 import { normalizeObservation, type NativeCatalogItem, type NormalizedObservation, type ObservationContext } from '../src/providers/observation.ts';
@@ -157,6 +158,17 @@ describe('pure returned-evidence catalog filtering', () => {
     expect(result.items).toHaveLength(1);
     expect(result.items[0]?.warnings.some(warning => /unverified|condition/i.test(warning))).toBe(true);
     expect(coverageRow(result.coverage, 'condition')).toMatchObject({ enforcement: 'local', unknown_count: 1, excluded_count: 0 });
+  });
+
+  it('keeps dotted optional keys structured while all warnings remain safe public text', () => {
+    const row = observation({ signals: [{ key: 'eligibility.snap', value: 'unknown' }] });
+    const result = filterObservations([row], query({ constraints: [
+      { key: 'eligibility.snap', operator: 'eq', value: 'eligible', required: false },
+    ] }));
+    expect(result.items).toHaveLength(1);
+    expect(coverageRow(result.coverage, 'eligibility.snap')).toMatchObject({ criterion: 'eligibility.snap', excluded_count: 0 });
+    expect(result.items[0]?.warnings.length).toBeGreaterThan(base.warnings.length);
+    expect(result.items[0]?.warnings.every(warning => safeText(1000).safeParse(warning).success)).toBe(true);
   });
 
   it('deduplicates retained warnings and caps additions at 30', () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { CONTRACT_VERSION, product } from '../src/contracts/v4/common.ts';
+import { CONTRACT_VERSION, offer, product } from '../src/contracts/v4/common.ts';
 import { queryMatch, queryOutcome, stateOutput } from '../src/contracts/v4/operations.ts';
 
 const retrieved = '2026-01-01T00:00:00Z';
@@ -77,6 +77,8 @@ describe('v4 offer-level evidence and query matching', () => {
       facts: { ...offer.facts, description: 'bad.example/item' } })) }).success).toBe(false);
     expect(product.safeParse({ ...productValue, offers: productValue.offers.map(offer => ({ ...offer,
       facts: { ...offer.facts, secret: 'TEST hidden payload' } })) }).success).toBe(false);
+    expect(offer.safeParse({ ...productValue.offers[0], facts: { ...facts,
+      thumbnail: { url: 'https://images.example.test/item.png', alt: 'TEST image', expires_at: retrieved } } }).success).toBe(false);
   });
 
   it('requires query matches to map exactly and in order to product_refs with unique offer refs', () => {
@@ -143,6 +145,32 @@ describe('v4 offer-level evidence and query matching', () => {
     expect(outcomeSchema.oneOf.every((branch: any) => branch.required.includes('matches'))).toBe(true);
     expect(outcomeSchema.oneOf.every((branch: any) => branch.properties.matches.maxItems === 100)).toBe(true);
     expect(outcomeSchema.oneOf.every((branch: any) => branch.properties.matches.items.additionalProperties === false)).toBe(true);
+    expect(outcomeSchema.allOf).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        if: expect.objectContaining({ properties: expect.objectContaining({
+          product_refs: expect.objectContaining({ maxItems: 0 }),
+        }) }),
+        then: expect.objectContaining({ properties: expect.objectContaining({
+          matches: expect.objectContaining({ maxItems: 0 }),
+        }) }),
+      }),
+      expect.objectContaining({
+        if: expect.objectContaining({ properties: expect.objectContaining({
+          matches: expect.objectContaining({ maxItems: 0 }),
+        }) }),
+        then: expect.objectContaining({ properties: expect.objectContaining({
+          product_refs: expect.objectContaining({ maxItems: 0 }),
+        }) }),
+      }),
+      expect.objectContaining({
+        if: expect.objectContaining({ properties: expect.objectContaining({
+          status: expect.objectContaining({ const: 'error' }),
+        }) }),
+        then: expect.objectContaining({ properties: expect.objectContaining({
+          matches: expect.objectContaining({ maxItems: 0 }),
+        }) }),
+      }),
+    ]));
     expect(outcomeSchema['x-aislemarker-runtime-rules']).toContain('v4.query-outcome.matches-equal-ordered-product-refs');
     const stateSchema = z.toJSONSchema(stateOutput) as any;
     expect(JSON.stringify(stateSchema)).toContain('query_matches');
