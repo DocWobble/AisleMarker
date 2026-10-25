@@ -5,7 +5,7 @@ Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
 Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
-Tally: **2 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
+Tally: **3 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
 Production remains v3; no v4 deployment or live provider calls have been performed by this execution.
 
 ## Restart procedure — read before changing code
@@ -25,7 +25,7 @@ Production remains v3; no v4 deployment or live provider calls have been perform
 | --- | --- | --- | --- |
 | T00 baseline | Accepted | `25201ae` | [baseline](evidence/baseline.md), [independent Sol verification](evidence/T00-verification.md); 67 contract / 39 core / 97 Worker / 17 package tests; raw bundle mismatch proven comment-path-only |
 | T01 design and acceptance | Accepted | `57f8d1a` | [design](DESIGN.md), [cases](ACCEPTANCE.md); Sol spec/quality review accepted; coordinator adopted decisions after T00 acceptance |
-| T02 executable v4 contract | In progress | — | [task card](tasks/T02.md); T02a accepted; T02b RED persisted at0dfddde; resume operations schema; provisional until T09 freeze |
+| T02 executable v4 contract | Accepted | `2a9f961` | [Sol6.1 integrated export verification](evidence/T02f-verification.md); five typed operations, safe builders/exchange, validated examples and23 deterministic provisional artifacts. Not deployed/frozen until later gates |
 | T03 provider SDK boundary | T03a/T03u accepted; normalization substep queued; integration pending T02 | — | [independent identity helper card](tasks/T03a.md); accepted T01 identity rules only, no schema dependency |
 | T04 shared engine migration | Pending T03 | — | Persistence, budgets, identity |
 | T05 SerpApi adapter | Pending T04 | — | Luna bounded functions |
@@ -92,3 +92,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - Sol6.1 independently accepted common/ops text dependency revalidation at `37d441f`:87tests, scopedtypecheck,13 JSONschema probes;2MBtextprocessing1.423ms. T02c1 unblocked. T03n observation remains rejected only for Unicode prefix-index corruption; exactASCII-fold repair assigned, no URLleak claimed.
 
 - T03n accepted `fb4c096` after independentUnicode/performance re-review; T02c1 accepted `dcdcf76`; T02c2 accepted `46aad13` (8tests/16independentcases). Provider SDK types/document written as provisional contract using already-accepted query/helpers; registry implementation waits independent contract review. FullT03 acceptance still waits completeT02.
+
+- T02 accepted `2a9f961`: all subchecks accepted; independent export verification covers7focusedtests/typecheck/v4+legacy drift,23-artifact cwd determinism/readonly checks,12schema+exchange pairs and semantic-rule inventory. Tally3/16. No deployment/clientfreeze claimed. SDK contract acceptedforimplementation; repairedregistry `a9bca1c` underindependentreview, then known-shapeSDKconformance before T03 acceptance.
