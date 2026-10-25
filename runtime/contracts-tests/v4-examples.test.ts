@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CONTRACT_VERSION } from '../src/contracts/v4/common.ts';
 import { contracts, type ToolName } from '../src/contracts/v4/operations.ts';
+import { validateExchange } from '../src/contracts/v4/exchange.ts';
 import { examples } from '../src/contracts/v4/examples.ts';
 
 const toolNames = Object.keys(contracts) as ToolName[];
@@ -26,6 +27,18 @@ describe('provider-neutral v4 deterministic examples', () => {
       expect(call.input).toMatchObject({ contract_version: CONTRACT_VERSION });
       expect(call.output).toMatchObject({ contract_version: CONTRACT_VERSION, data_mode: 'fixture' });
     }
+  });
+
+  it('satisfies the accepted exchange validator for every success and error pair', () => {
+    const failures: string[] = [];
+    for (const call of examples.calls) {
+      try {
+        validateExchange(call.tool, call.input, call.output);
+      } catch (error) {
+        failures.push(`${call.tool}: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
+    expect(failures).toEqual([]);
   });
 
   it('shows an all-query failure with ordered zero-source outcomes and no fabricated source', () => {
@@ -66,6 +79,8 @@ describe('provider-neutral v4 deterministic examples', () => {
     expect((edit.input as { product_refs: string[] }).product_refs).toEqual(expected);
     expect((edit.output as { workspace: { draft_product_refs: string[] } }).workspace.draft_product_refs).toEqual(expected);
     expect((publish.input as { selection: { product_refs: string[] } }).selection.product_refs).toEqual(expected);
+    expect((publish.input as { expected_draft_version: number }).expected_draft_version).toBe(2);
+    expect((publish.output as { workspace: { draft_version: number } }).workspace.draft_version).toBe(3);
     expect((publish.output as { publication: { preview: Array<{ product_ref: string }> } }).publication.preview
       .map(item => item.product_ref)).toEqual(expected);
   });

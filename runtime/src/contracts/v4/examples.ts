@@ -108,6 +108,7 @@ const editedWorkspace = {
 };
 const publishedWorkspace = {
   ...editedWorkspace,
+  draft_version: 3,
   active_list_id: 'list_fixture_0001',
 };
 const query = { query_id: queryId, query: 'TEST fixture neutral pump' };
