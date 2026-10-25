@@ -1,7 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { applyD1Migrations } from 'cloudflare:test';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { DAY, fingerprint, id, parseQuery, type JsonObject } from '../src/core/model';
+import { DAY, fingerprint, id, parseQuery, RuntimeFault, type JsonObject } from '../src/core/model';
 import { searchParameters } from '../src/core/serpapi';
 import { CatalogCore } from '../src/core/service';
 import { CoreStore } from '../src/core/store';
@@ -54,7 +54,125 @@ function harness(options: { records?: JsonObject[]; delay?: number; dailyCap?: n
   return { core, calls, advance: (ms: number) => { now += ms; }, maxActive: () => maximumActive };
 }
 
+async function seedProviderRequest(provider: string, state: 'reserved' | 'possibly_consumed', now: number, workspaceId: string | null = null) {
+  const stamp = new Date(now).toISOString();
+  await db.prepare(`INSERT INTO runtime_provider_requests(id,provider,operation,created_at,day,month,state,workspace_id)
+    VALUES (?,?, 'fixture', ?, ?, ?, ?, ?)`)
+    .bind(id(), provider, now, stamp.slice(0, 10), stamp.slice(0, 7), state, workspaceId).run();
+}
+
+function reserveForProvider(provider: string, operation: string, now: number, dailyCap: number, monthlyCap: number,
+  workspaceId: string | null, workspaceCap: number, lifetimeCap: number): Promise<string> {
+  return Reflect.apply(store.reserve, store,
+    [operation, now, dailyCap, monthlyCap, workspaceId, workspaceCap, lifetimeCap, provider]) as Promise<string>;
+}
+
+interface NeutralStoredProduct { ref: string; expiresAt: number; title: string; }
+
 describe('Anonymous runtime core — local test fixtures only', () => {
+  it('shares the daily cap across concurrent legacy and mixed-provider reservations', async () => {
+    const now = Date.UTC(2026, 9, 17);
+    await seedProviderRequest('serpapi', 'reserved', now, 'owner-a');
+    await seedProviderRequest('fixture_inventory', 'possibly_consumed', now, 'owner-b');
+    const providers = ['fixture_organic', 'fixture_inventory', 'serpapi', 'fixture_organic'];
+    const attempts = await Promise.all(providers.map(provider => reserveForProvider(provider, 'catalog', now, 3, 3, null, 10, 3)
+      .then(() => 'reserved', error => error instanceof RuntimeFault && error.code === 'QUOTA_EXCEEDED' ? 'denied' : Promise.reject(error))));
+    expect(attempts.filter(value => value === 'reserved')).toHaveLength(1);
+    expect(attempts.filter(value => value === 'denied')).toHaveLength(3);
+    expect(await db.prepare('SELECT count(*) AS n FROM runtime_provider_requests').first('n')).toBe(3);
+    expect(await db.prepare(`SELECT count(*) AS n FROM runtime_provider_requests
+      WHERE provider='fixture_inventory' AND state='possibly_consumed'`).first('n')).toBe(1);
+  });
+
+  it('applies the monthly ceiling to mixed-provider rows', async () => {
+    const now = Date.UTC(2026, 9, 17);
+    await seedProviderRequest('serpapi', 'reserved', now - 10 * DAY);
+    await seedProviderRequest('fixture_inventory', 'possibly_consumed', now - 2 * DAY);
+    await expect(reserveForProvider('fixture_organic', 'catalog', now, 10, 2, null, 10, 10))
+      .rejects.toMatchObject({ code: 'QUOTA_EXCEEDED' });
+
+  });
+
+  it('applies the lifetime ceiling to mixed-provider rows', async () => {
+    const now = Date.UTC(2026, 9, 17);
+    await seedProviderRequest('serpapi', 'reserved', now - 40 * DAY);
+    await seedProviderRequest('fixture_inventory', 'possibly_consumed', now - 2 * DAY);
+    await expect(reserveForProvider('fixture_organic', 'catalog', now, 10, 10, null, 10, 2))
+      .rejects.toMatchObject({ code: 'QUOTA_EXCEEDED' });
+  });
+
+  it('applies workspace caps to mixed-provider rows for that owner', async () => {
+    const now = Date.UTC(2026, 9, 17);
+    await seedProviderRequest('serpapi', 'reserved', now, 'owner-a');
+    await seedProviderRequest('fixture_inventory', 'possibly_consumed', now, 'owner-a');
+    await expect(reserveForProvider('fixture_organic', 'catalog', now, 10, 10, 'owner-a', 2, 10))
+      .rejects.toMatchObject({ code: 'QUOTA_EXCEEDED' });
+  });
+
+  it('keeps workspace budgets distinct across provider owners', async () => {
+    const now = Date.UTC(2026, 9, 17);
+    await seedProviderRequest('serpapi', 'reserved', now, 'owner-a');
+    await seedProviderRequest('fixture_inventory', 'possibly_consumed', now, 'owner-a');
+    await expect(reserveForProvider('fixture_organic', 'catalog', now, 10, 10, 'owner-b', 2, 10)).resolves.toEqual(expect.any(String));
+  });
+
+  it('retains mixed-provider reservations through sweep without refunding caps', async () => {
+    const now = Date.UTC(2026, 9, 17);
+    await seedProviderRequest('serpapi', 'reserved', now, 'owner-a');
+    await seedProviderRequest('fixture_inventory', 'possibly_consumed', now, 'owner-a');
+    await store.sweep(now + DAY);
+    expect(await db.prepare('SELECT count(*) AS n FROM runtime_provider_requests').first('n')).toBe(2);
+    expect(await db.prepare(`SELECT count(*) AS n FROM runtime_provider_requests
+      WHERE state IN ('reserved','possibly_consumed')`).first('n')).toBe(2);
+    await expect(reserveForProvider('fixture_inventory', 'catalog', now, 10, 10, 'owner-a', 2, 10))
+      .rejects.toMatchObject({ code: 'QUOTA_EXCEEDED' });
+  });
+
+  it('persists a generic ref/expiry product shape through workspace, cache, publication and sweep', async () => {
+    const now = Date.UTC(2026, 9, 17);
+    const genericStore = new CoreStore<NeutralStoredProduct>(db);
+    const row = await genericStore.createWorkspace(now);
+    const products: Record<string, NeutralStoredProduct> = {
+      neutral_a: { ref: 'neutral_a', expiresAt: now + 1_000, title: 'TEST fixture neutral A' },
+      neutral_b: { ref: 'neutral_b', expiresAt: now + 60_000, title: 'TEST fixture neutral B' },
+    };
+    const neutralState = row.state as unknown as {
+      products: Record<string, NeutralStoredProduct>;
+      batches: { id: string; label: string; refs: string[]; createdAt: number }[];
+      draft: string[]; label: string; activeList: string | null;
+    };
+    neutralState.products = products;
+    neutralState.batches = [{ id: 'batch-neutral', label: 'TEST fixture batch', refs: ['neutral_a', 'neutral_b'], createdAt: now }];
+    neutralState.draft = ['neutral_b', 'neutral_a'];
+    neutralState.label = 'TEST fixture neutral workspace';
+    neutralState.activeList = 'neutral-list-0001';
+    await genericStore.saveWorkspace(row, now);
+    const readBack = await genericStore.workspace(row.id);
+    expect(readBack.state.products).toEqual(products);
+    expect(readBack.state.draft).toEqual(['neutral_b', 'neutral_a']);
+    expect(JSON.stringify(readBack.state)).not.toContain('asin');
+
+    const retrieval = { products: [products.neutral_b!, products.neutral_a!] };
+    await genericStore.saveCache('neutral-cache-key', retrieval, now + DAY);
+    expect(await genericStore.cache('neutral-cache-key', now)).toEqual(retrieval);
+
+    const listItems = [products.neutral_b!, products.neutral_a!];
+    await genericStore.publish(row, 'neutral-list-0001', 'neutral-slug-0001', 0,
+      'TEST fixture neutral publication', listItems, now, now + DAY);
+    const published = await genericStore.list('neutral-slug-0001');
+    expect(JSON.parse(published!.items_json)).toEqual(listItems);
+    expect(published?.expires_at).toBe(now + DAY);
+    expect(published?.revision).toBe(1);
+    expect(published?.items_json).not.toContain('asin');
+
+    await genericStore.sweep(now + 2_000);
+    const swept = await genericStore.workspace(row.id);
+    expect(swept.state.products).toEqual({ neutral_b: products.neutral_b });
+    expect(swept.state.draft).toEqual(['neutral_b']);
+    expect(swept.state.batches[0]?.refs).toEqual(['neutral_b']);
+    expect(swept.state.products.neutral_b?.expiresAt).toBe(now + 60_000);
+  });
+
   it('uses explicit product Prime delivery evidence on cache replay but never generic shipping or banners', async () => {
     const h=harness({records:[
       record(1,{prime:null,delivery:['Join Prime to get FREE delivery Sun, Oct 18']}),
