@@ -94,10 +94,19 @@ const uniqueSignals = z.array(signal).max(30).refine(values =>
     'x-aislemarker-runtime-rules': ['v4.signals.unique-keys-per-array'],
     description: 'Runtime Zod requires unique signal.key values within each signals array.',
   });
+export const listingFacts = z.strictObject({
+  title: text(500).nullable(), description: text(12000).nullable(),
+  attributes: z.array(z.strictObject({ name: text(120), value: text(2000) })).max(100),
+  rating: z.number().finite().min(0).max(5).nullable(), review_count: count.nullable(),
+  reviews: z.array(z.strictObject({
+    text: text(6000), rating: z.number().finite().min(0).max(5).nullable(), verified_purchase: z.boolean().nullable(),
+  })).max(10),
+  thumbnail: thumbnail.nullable(),
+});
 export const offer = z.strictObject({
   offer_ref: id, merchant_id: key, native_id: text(160), price: z.number().finite().nonnegative().nullable(),
   currency, available: z.boolean().nullable(), sponsored: z.boolean().nullable(),
-  signals: uniqueSignals, source,
+  signals: uniqueSignals, source, facts: listingFacts,
 });
 export const freshness = z.strictObject({
   field: z.enum(['identity', 'title', 'description', 'attributes', 'rating', 'reviews', 'images', 'signals']),
@@ -107,13 +116,7 @@ export const freshness = z.strictObject({
   description: 'Runtime Zod requires freshness expires_at > retrieved_at and no later than retrieved_at + 86400000 milliseconds.',
 });
 export const product = z.strictObject({
-  product_ref: id, identity, title: text(500).nullable(), description: text(12000).nullable(),
-  attributes: z.array(z.strictObject({ name: text(120), value: text(2000) })).max(100),
-  rating: z.number().finite().min(0).max(5).nullable(), review_count: count.nullable(),
-  reviews: z.array(z.strictObject({
-    text: text(6000), rating: z.number().finite().min(0).max(5).nullable(), verified_purchase: z.boolean().nullable(),
-  })).max(10),
-  thumbnail: thumbnail.nullable(), signals: uniqueSignals, offers: z.array(offer).min(1).max(16),
+  product_ref: id, identity, ...listingFacts.shape, signals: uniqueSignals, offers: z.array(offer).min(1).max(16),
   retrieved_at: timestamp, expires_at: timestamp, freshness: z.array(freshness).min(1).max(64),
   match_reasons: z.array(text(1000)).max(20), unverified_requirements: z.array(text(1000)).max(30),
 }).refine(value => {
@@ -134,16 +137,21 @@ export const product = z.strictObject({
     (value.signals.length === 0 || freshnessFields.has('signals'));
   const offerRefsUnique = new Set(value.offers.map(item => item.offer_ref)).size === value.offers.length;
   const merchantListingsUnique = new Set(value.offers.map(item => `${item.merchant_id}\u0000${item.native_id}`)).size === value.offers.length;
+  const offerThumbnailsBound = value.offers.every(item => item.facts.thumbnail === null ||
+    Date.parse(item.facts.thumbnail.expires_at) > Date.parse(item.source.retrieved_at));
   return expiry > retrieved && expiry <= retrieved + 86400000 && freshnessMatchesContent &&
     offerRefsUnique && merchantListingsUnique &&
+    offerThumbnailsBound &&
     observations.every(item => retrieved <= Date.parse(item.retrieved_at) && expiry <= Date.parse(item.expires_at)) &&
-    (value.thumbnail === null || expiry <= Date.parse(value.thumbnail.expires_at));
+    (value.thumbnail === null || expiry <= Date.parse(value.thumbnail.expires_at)) &&
+    value.offers.every(item => item.facts.thumbnail === null || expiry <= Date.parse(item.facts.thumbnail.expires_at));
 }, 'Product fields require fresh observations and the product deadline cannot outlive included source data').meta({
   'x-aislemarker-runtime-rules': [
     'v4.product.positive-at-most-24h', 'v4.product.observation-containment',
     'v4.product.required-field-freshness', 'v4.product.unique-offers-and-listings',
+    'v4.offer-facts.thumbnail-after-source-retrieval', 'v4.product.offer-thumbnail-expiry-containment',
   ],
-  description: 'Runtime Zod requires a positive product lifetime <= 24 hours; product retrieved_at <= each offer-source and freshness retrieved_at; product expires_at <= every offer-source, freshness, and thumbnail expiry; identity freshness and freshness for each populated displayed fact; unique offer_ref and merchant_id/native_id pairs.',
+  description: 'Runtime Zod requires a positive product lifetime <= 24 hours; product retrieved_at <= each offer-source and freshness retrieved_at; product expires_at <= every offer-source, freshness, product thumbnail, and included offer-fact thumbnail expiry; every offer-fact thumbnail expires after its source retrieval; identity freshness and freshness for each populated displayed product summary fact; unique offer_ref and merchant_id/native_id pairs.',
 });
 
 export const publication = z.strictObject({

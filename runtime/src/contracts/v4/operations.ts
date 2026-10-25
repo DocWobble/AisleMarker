@@ -10,6 +10,12 @@ const uniqueKeys = (max: number) => z.array(key).max(max)
 const uniqueIds = (min: number, max: number) => z.array(id).min(min).max(max)
   .refine(values => new Set(values).size === values.length, 'References must be unique')
   .meta({ uniqueItems: true });
+export const queryMatch = z.strictObject({
+  product_ref: id, offer_refs: uniqueIds(1, 16),
+}).meta({
+  'x-aislemarker-runtime-rules': ['v4.query-match.nonempty-distinct-offer-refs'],
+  description: 'Each query match maps one product to 1..16 distinct offer references; global offer membership is validated by the exchange layer.',
+});
 const operators = z.enum(['eq', 'gte', 'gt', 'lte', 'lt', 'contains']);
 export const constraint = z.strictObject({
   key, operator: operators, value: scalar, required: z.boolean().default(true),
@@ -118,6 +124,7 @@ const queryOutcomeShape = {
     'x-aislemarker-runtime-rules': ['v4.query-outcome.unique-product-refs'],
     description: 'Runtime Zod requires distinct product_refs within each query outcome.',
   }),
+  matches: z.array(queryMatch).max(100),
   pages_requested: z.number().int().min(1).max(3),
   pages_completed: z.number().int().min(0).max(3),
   sources: z.array(sourceOutcome).max(8),
@@ -129,6 +136,8 @@ const queryOutcomeVariant = z.discriminatedUnion('status', [
   z.strictObject({ ...queryOutcomeShape, status: z.literal('error') }),
 ]);
 export const queryOutcome = queryOutcomeVariant.refine(value => {
+  if (value.matches.length !== value.product_refs.length ||
+    value.matches.some((match, index) => match.product_ref !== value.product_refs[index])) return false;
   const sourceIds = value.sources.map(source => source.source_id);
   if (new Set(sourceIds).size !== sourceIds.length) return false;
   if (value.pages_completed > value.pages_requested) return false;
@@ -149,7 +158,7 @@ export const queryOutcome = queryOutcomeVariant.refine(value => {
       value.error !== null && value.pages_completed >= 1;
   }
   return !anySuccessful && value.product_refs.length === 0 && value.error !== null && value.pages_completed === 0;
-}, 'Query status, source outcomes, page counts, and retained products must agree').meta({
+}, 'Query status, source outcomes, page counts, retained products, and matched offers must agree').meta({
   allOf: [
     {
       if: { properties: { status: { const: 'success' } }, required: ['status'] },
@@ -171,9 +180,9 @@ export const queryOutcome = queryOutcomeVariant.refine(value => {
   'x-aislemarker-runtime-rules': [
     'v4.query-outcome.status-source-truth', 'v4.query-outcome.unique-source-ids',
     'v4.query-outcome.unique-product-refs', 'v4.query-outcome.maximum-pages-and-exhaustion',
-    'v4.query-outcome.error-empty-results',
+    'v4.query-outcome.error-empty-results', 'v4.query-outcome.matches-equal-ordered-product-refs',
   ],
-  description: 'Runtime Zod requires unique source IDs and product_refs; query pages_completed equals the maximum source pages_completed and does not exceed pages_requested; successful sources stopped early must be exhausted. Success requires all sources successful, null error, and >=1 page. Partial requires some success/partial source, not all-success, nonnull error, and >=1 page. Error requires no success/partial sources, empty product_refs, nonnull error, and zero pages; zero sources are allowed only for this error state.',
+  description: 'Runtime Zod requires unique source IDs and product_refs; matches must have exactly one entry per product_ref in identical order, with unique product refs by that equality and distinct nonempty offer_refs; query pages_completed equals the maximum source pages_completed and does not exceed pages_requested; successful sources stopped early must be exhausted. Success requires all sources successful, null error, and >=1 page. Partial requires some success/partial source, not all-success, nonnull error, and >=1 page. Error requires no success/partial sources, empty product_refs and matches, nonnull error, and zero pages; zero sources are allowed only for this error state.',
 });
 
 export const openWorkspaceInput = z.discriminatedUnion('action', [
@@ -252,6 +261,16 @@ export const stateOutput = result({
   next_cursor: id.nullable(),
   search_batches: z.array(z.strictObject({
     search_batch_id: id, query_labels: z.array(text(160)).max(5), product_refs: z.array(id).max(100), expires_at: timestamp,
+    query_matches: z.array(z.strictObject({
+      query, matches: z.array(queryMatch).max(100), evidence_current: z.boolean(),
+    })).max(5).refine(entries => {
+      const queryIds = entries.map(entry => entry.query.query_id);
+      return new Set(queryIds).size === queryIds.length && entries.every(entry =>
+        new Set(entry.matches.map(match => match.product_ref)).size === entry.matches.length);
+    }, 'Saved query IDs and matched product references must be unique within a batch').meta({
+      'x-aislemarker-runtime-rules': ['v4.state.unique-query-ids-and-match-product-refs'],
+      description: 'Runtime Zod requires unique query.query_id values within each saved batch and unique product_ref values within each query match list; evidence_current is retained metadata and does not itself prove fingerprints.',
+    }),
   })).max(30),
   publications: z.array(publication).max(30),
 });

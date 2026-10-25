@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
 import { CONTRACT_VERSION, product } from '../src/contracts/v4/common.ts';
-import { queryOutcome, stateOutput } from '../src/contracts/v4/operations.ts';
+import { queryMatch, queryOutcome, stateOutput } from '../src/contracts/v4/operations.ts';
 
 const retrieved = '2026-01-01T00:00:00Z';
 const noon = '2026-01-01T12:00:00Z';
@@ -26,6 +27,8 @@ const productValue = {
   freshness: [
     { field: 'identity', source_id: 'provider_one', retrieved_at: retrieved, expires_at: expires },
     { field: 'title', source_id: 'provider_one', retrieved_at: retrieved, expires_at: expires },
+    { field: 'rating', source_id: 'provider_one', retrieved_at: retrieved, expires_at: expires },
+    { field: 'reviews', source_id: 'provider_one', retrieved_at: retrieved, expires_at: expires },
   ],
   match_reasons: [], unverified_requirements: [],
 };
@@ -33,9 +36,11 @@ const productValue = {
 const fault = { code: 'provider_unavailable', message: 'TEST provider unavailable', retry: 'never' };
 const sourceError = { source_id: 'provider_one', merchant_ids: [], exhausted: false, coverage: [],
   status: 'error', pages_completed: 0, error: fault };
+const sourceSuccess = { source_id: 'provider_one', merchant_ids: ['market_one'], exhausted: false,
+  coverage: [], status: 'success', pages_completed: 1, error: null };
 const outcome = {
   query_id: 'query_test_0001', product_refs: ['product_test_001'], pages_requested: 1,
-  pages_completed: 1, sources: [], error: null, status: 'success',
+  pages_completed: 1, sources: [sourceSuccess], error: null, status: 'success',
   matches: [{ product_ref: 'product_test_001', offer_refs: ['offer_test_0001'] }],
 };
 
@@ -59,12 +64,33 @@ describe('v4 offer-level evidence and query matching', () => {
       offers: productValue.offers.map((offer, index) => ({ ...offer, source,
         facts: { ...offer.facts, thumbnail: index === 1 ? thumbnail : null } })) };
     expect(product.safeParse(withEarlyImage).success).toBe(false);
+    expect(product.safeParse({ ...withEarlyImage, expires_at: noon }).success).toBe(true);
+    expect(product.safeParse({ ...withEarlyImage, expires_at: noon, offers: withEarlyImage.offers.map((offer, index) => ({
+      ...offer, facts: { ...offer.facts, thumbnail: index === 1 ? { ...thumbnail, expires_at: retrieved } : null },
+    })) }).success).toBe(false);
+    expect(product.safeParse({ ...productValue, offers: productValue.offers.map(offer => ({ ...offer,
+      facts: { ...offer.facts, description: null, attributes: [], rating: null, review_count: null, reviews: [], thumbnail: null },
+    })) }).success).toBe(true);
+    expect(product.safeParse({ ...productValue, offers: productValue.offers.map(offer => ({ ...offer,
+      facts: { ...offer.facts, rating: 5.1 } })) }).success).toBe(false);
+    expect(product.safeParse({ ...productValue, offers: productValue.offers.map(offer => ({ ...offer,
+      facts: { ...offer.facts, description: 'bad.example/item' } })) }).success).toBe(false);
+    expect(product.safeParse({ ...productValue, offers: productValue.offers.map(offer => ({ ...offer,
+      facts: { ...offer.facts, secret: 'TEST hidden payload' } })) }).success).toBe(false);
   });
 
   it('requires query matches to map exactly and in order to product_refs with unique offer refs', () => {
     expect(queryOutcome.safeParse(outcome).success).toBe(true);
+    const emptySuccess = { ...outcome, product_refs: [], matches: [] };
+    expect(queryOutcome.safeParse(emptySuccess).success).toBe(true);
+    expect(queryOutcome.safeParse({ ...outcome, matches: [] }).success).toBe(false);
     expect(queryOutcome.safeParse({ ...outcome, matches: [{ ...outcome.matches[0], product_ref: 'product_test_002' }] }).success).toBe(false);
     expect(queryOutcome.safeParse({ ...outcome, matches: [outcome.matches[0], outcome.matches[0]] }).success).toBe(false);
+    const secondMatch = { product_ref: 'product_test_002', offer_refs: ['offer_test_0002'] };
+    expect(queryOutcome.safeParse({ ...outcome, product_refs: ['product_test_001', 'product_test_002'],
+      matches: [...outcome.matches, secondMatch] }).success).toBe(true);
+    expect(queryOutcome.safeParse({ ...outcome, product_refs: ['product_test_001', 'product_test_002'],
+      matches: [secondMatch, ...outcome.matches] }).success).toBe(false);
     expect(queryOutcome.safeParse({ ...outcome, matches: [{ ...outcome.matches[0], offer_refs: ['offer_test_0001', 'offer_test_0001'] }] }).success).toBe(false);
     expect(queryOutcome.safeParse({ ...outcome, status: 'error', product_refs: [], pages_completed: 0,
       sources: [sourceError], error: fault, matches: [] }).success).toBe(true);
@@ -89,8 +115,37 @@ describe('v4 offer-level evidence and query matching', () => {
           matches: outcome.matches, evidence_current: false }] }],
     };
     expect(stateOutput.safeParse(state).success).toBe(true);
+    expect(queryMatch.safeParse({ product_ref: 'product_test_001', offer_refs: ['offer_test_0001'] }).success).toBe(true);
+    expect(queryMatch.safeParse({ product_ref: 'product_test_001', offer_refs: [] }).success).toBe(false);
     expect(stateOutput.safeParse({ ...state, search_batches: state.search_batches.map(batch => ({ ...batch,
       query_matches: [{ ...batch.query_matches[0], matches: [...batch.query_matches[0].matches,
         batch.query_matches[0].matches[0]] }] })) }).success).toBe(false);
+    expect(stateOutput.safeParse({ ...state, search_batches: state.search_batches.map(batch => ({ ...batch,
+      query_matches: [batch.query_matches[0], batch.query_matches[0]] })) }).success).toBe(false);
+    expect(stateOutput.safeParse({ ...state, search_batches: state.search_batches.map(batch => ({ ...batch,
+      query_matches: [{ ...batch.query_matches[0], matches: [batch.query_matches[0].matches[0],
+        batch.query_matches[0].matches[0]] }] })) }).success).toBe(false);
+  });
+
+  it('exports required strict listing facts and matches in JSON Schema with runtime semantic rules', () => {
+    const productSchema = z.toJSONSchema(product) as any;
+    const offerSchema = productSchema.properties.offers.items;
+    const factsSchema = offerSchema.properties.facts;
+    expect(offerSchema.required).toContain('facts');
+    expect(factsSchema.additionalProperties).toBe(false);
+    expect(factsSchema.required).toEqual(expect.arrayContaining([
+      'title', 'description', 'attributes', 'rating', 'review_count', 'reviews', 'thumbnail',
+    ]));
+    expect(productSchema['x-aislemarker-runtime-rules']).toEqual(expect.arrayContaining([
+      'v4.offer-facts.thumbnail-after-source-retrieval', 'v4.product.offer-thumbnail-expiry-containment',
+    ]));
+    const outcomeSchema = z.toJSONSchema(queryOutcome) as any;
+    expect(outcomeSchema.oneOf.every((branch: any) => branch.required.includes('matches'))).toBe(true);
+    expect(outcomeSchema.oneOf.every((branch: any) => branch.properties.matches.maxItems === 100)).toBe(true);
+    expect(outcomeSchema.oneOf.every((branch: any) => branch.properties.matches.items.additionalProperties === false)).toBe(true);
+    expect(outcomeSchema['x-aislemarker-runtime-rules']).toContain('v4.query-outcome.matches-equal-ordered-product-refs');
+    const stateSchema = z.toJSONSchema(stateOutput) as any;
+    expect(JSON.stringify(stateSchema)).toContain('query_matches');
+    expect(JSON.stringify(stateSchema)).toContain('v4.state.unique-query-ids-and-match-product-refs');
   });
 });
