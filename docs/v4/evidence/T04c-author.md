@@ -1,0 +1,5 @@
+# T04c coordinator-authored candidate
+
+Prerequisite T03 accepted84accf3. RED checkpointa5faf79: focused catalog-consolidation suite exited1 for missing module, zero tests executed. Added pure source module then focused3tests pass. Contracts typecheck initially failed because importing legacy core/model fingerprint dragged extensionless v3 imports into NodeNext; removed that dependency and used local bounded canonical SHA256 helper without changing legacy model. Fresh contracts:typecheck and focused3tests exit0; core/Worker typechecks passed before that local helper substitution, independent verifier must rerun them on submitted candidate.
+
+No dispatch/storage/routing changes. Public schema validates actual returned facts. Private retained observations are cloned, public facts use one newest primary, merchant listing offers choose newest source; source deadlines and workspace deadline constrain whole projection. Input max128 and public offers max16 reject overflow instead of silently losing evidence. This helper does not implement engine grouping, strict query filtering, persistence, budgets or publication HTTP. Await independent Sol review; no self-acceptance.
