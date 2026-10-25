@@ -1,6 +1,47 @@
+# T02b repair acceptance
+
+Current verdict: **ACCEPT** at repaired candidate `c8056b83f13ef23538432e55b0f79e8d416304ce`, prerequisite accepted common `5c686a6`. Independent resumed Sol verifier; author remains Luna. The original rejection report below is retained as history.
+
+Review ran with HEAD `f78dfb2662c1473a2ae9e01a800850f2adf30142`; `git diff c8056b8 HEAD -- runtime/src/contracts/v4/operations.ts runtime/contracts-tests/v4-operations.test.ts` was empty. The later observation-helper change does not alter this candidate's operations source/tests.
+
+## Stage 1 — repaired specification compliance
+
+Repair closes the export-parity blocker: scalar reference/key arrays export `uniqueItems`; source status/page/error and workspace action/selector use discriminated strict branches; ZIP, query status/source truth, structured batch status and products/null-expiry implications export standard conditional constraints. Named metadata remains for cross-value and cross-array runtime semantics. Defaults are truthful in exported input mode (`io: 'input'`). Runtime ceilings, neutral fields and five exact names remain intact. No v3 source changed by repair.
+
+Fresh independent Node24-to-Python Draft202012Validator probe covered **15 cases**, comparing both Zod and exported input JSON Schema with the expected result. All 15 matched:
+
+- Original five rejected counterexamples: non-US ZIP; duplicate merchant_filter; successful source with zero pages; create with workspace selector; duplicate selected refs.
+- Valid omitted defaults: query (including ZIP with omitted country default US), search (max_upstream_calls 0), publish (default draft selection/affiliate mode), create without selector.
+- Rotation missing selector rejected; valid success query accepted; success with zero sources rejected; zero-source error accepted; partial-page result with retained refs accepted; false partial with all-success sources rejected.
+
+The probe used `z.toJSONSchema(schema, {io:'input'})` and actual `Draft202012Validator(...).is_valid(value)`, rather than keyword-presence assertions. No fixture/network dispatch was involved.
+
+## Stage 2 — quality and security
+
+Repair reviewed after spec compliance. No remaining blocking finding identified. Conditional export metadata only adds constraints; strict branches retain bounded safe field shapes and runtime behavior. Error/partial/null-expiry logic is preserved. Pure schema code introduces no provider client, credentials, network access or side effect. Cross-batch correlation remains assigned to T02c.
+
+## Fresh commands and results
+
+Working directory `/home/director/worktrees/aislemarker-v4`:
+
+- `sh scripts/runtime-npm.sh run test:contracts -- v4-operations`: exit 0; **1 file / 14 tests passed**.
+- `sh scripts/runtime-npm.sh run contracts:typecheck`: exit 0; full contract typecheck, no diagnostics (including current disjoint helper tests).
+- Existing Node24 executable `--input-type=module` piped emitted JSON cases to Python `jsonschema.Draft202012Validator`: exit 0; **15/15 expected runtime and JSON Schema decisions**. Same command pattern retained in rejection history below, with input-mode export and expected-decision comparison added.
+- `git diff --check c8056b8^ c8056b8`: exit 0.
+- `git diff-tree --no-commit-id --name-only -r c8056b8`: exit 0; exactly author evidence, operations source and operations tests. No v3 change.
+
+SHA-256:
+
+- operations.ts: `8373b80033f9a131a756390f9695ed3a07fe68df525f3fe73cf6d7416f420638`
+- v4-operations.test.ts: `3839fe4c853871cdeb0544af3773f77d31c20b0f525db99c8b0e5f992b17c63f`
+
+Only this verifier evidence file was edited. No source/test/audit/ledger changes, install, provider request, network, build or deployment performed. T02c may consume the exact repaired candidate after coordinator records this acceptance; parent T02 remains incomplete until its other gates pass.
+
+---
+
 # T02b independent verification
 
-Verdict: **REJECT** at candidate `8aae2f314cbe9f64165002b04ecc0f59725ba106`. Do not consume this candidate in T02c.
+Historical verdict: **REJECT** at candidate `8aae2f314cbe9f64165002b04ecc0f59725ba106`. That original candidate was not accepted for T02c.
 
 Author: Luna. Independent verifier: resumed Sol verification lead (Codex GPT-6.1 Sol); no authorship of implementation or tests. Prerequisite common schema: accepted `5c686a6`. Reviewed exact task card, accepted-state ledger, source and tests. No accepted baseline work was rerun.
 

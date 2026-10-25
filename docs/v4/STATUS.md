@@ -62,7 +62,7 @@ Every task links a verifier report containing author and independent verifier/mo
 | Substep | State | Candidate / evidence | First unfinished action |
 | --- | --- | --- | --- |
 | T02a neutral product schema | Accepted | `5c686a6`; [author evidence](evidence/T02a-author.md), [Sol verification](evidence/T02a-verification.md) | T02b may consume this exact schema |
-| T02b operation schemas | In progress | Accepted T02a `5c686a6`; [card](tasks/T02b.md), [spec review](evidence/T02b-spec-review.md) | Luna RED operation tests next; preserve partial-page and zero-source semantics |
+| T02b operation schemas | Accepted | `c8056b8`; [author](evidence/T02b-author.md), [Sol6.1 verification](evidence/T02b-verification.md) | T02c wire builders/exchange/export next |
 | T03a independent identity helper | Accepted | `11b808d`; [author evidence](evidence/T03a-author.md), [Sol verification](evidence/T03a-verification.md) | Full T03 SDK integration still waits for T02 |
 
 These substeps do not increment the 16-checkpoint tally until their parent T02/T03 criteria are fully accepted. Full typecheck can temporarily observe another writer's intentional RED test; do not repair the other writer's files or mistake their WIP for a regression in an accepted dependency.
@@ -80,3 +80,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - T03u accepted `1573bcc`: coordinator independently reviewed Luna repair after Sol quota error;58tests, direct original/extrapath probes and scoped typecheck passed. Encoded path-policy escapes rejected while safe encoded query values remain valid. No v3 production change or real catalog call.
 
 - T03n normalization may run independently using only accepted T02a/T03a/T03u helpers. Full SDK integration retains T02 prerequisite; [card](tasks/T03n.md) fixes precise private observation shape and source-deadline behavior before implementation.
+
+- T02b accepted by independent Sol6.1 at `c8056b8`:14focusedtests/fulltypecheck and15 independent runtime/JSONschema decisions pass. T02c1 safe wire builders queued on accepted contracts; [card](tasks/T02c1.md). T03n private normalizer submitted `f78dfb2`,40author tests/scopedtypecheck pass; independent review pending. Parent tally2/16.
