@@ -61,9 +61,9 @@ Every task links a verifier report containing author and independent verifier/mo
 
 | Substep | State | Candidate / evidence | First unfinished action |
 | --- | --- | --- | --- |
-| T02a neutral product schema | Accepted; targeted text-CPU revalidation pending | `5c686a6`; [Sol verification](evidence/T02a-verification.md) | Reaccept changed text regex after T03n bounded repair; do not replay baseline |
-| T02b operation schemas | Accepted; common dependency revalidation pending | `c8056b8`; [Sol6.1 verification](evidence/T02b-verification.md) | Targeted schema corpus after common text patch |
-| T02c1 safe wire builders | RED checkpointed; held | `f76adfe`; [card](tasks/T02c1.md), [author](evidence/T02c1-author.md) | Resume GREEN after common/ops revalidation |
+| T02a neutral product schema | Accepted / text revalidated | `37d441f`; [original review](evidence/T02a-verification.md), [Sol6.1 revalidation](evidence/T03n-verification.md) | T02c consumers unlocked |
+| T02b operation schemas | Accepted / dependency revalidated | `c8056b8` with common `37d441f`; [Sol6.1 verification](evidence/T03n-verification.md) | T02c consumers unlocked |
+| T02c1 safe wire builders | In progress after dependency revalidation | RED `f76adfe`; [card](tasks/T02c1.md), [author](evidence/T02c1-author.md) | Luna GREEN implementation |
 | T03a identity helper | Accepted | `11b808d`; [Sol verification](evidence/T03a-verification.md) | Full SDK integration waits T02 |
 | T03u URL policy helper | Accepted | `1573bcc`; [independent verification](evidence/T03u-verification.md) | Full SDK integration waits T02 |
 | T03n observation normalization | Rejected; repair in progress | `f78dfb2`; [Sol6.1 finding](evidence/T03n-verification.md), [repair card](tasks/T03n-repair.md) | Luna fixes bounded text pipeline; independent functional/performance re-review |
@@ -88,3 +88,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - T03n rejected `f78dfb2` for measured text-CPU stall. Independent profiling also found50–93ms allowed-max v4 text validation. [Bounded repair card](tasks/T03n-repair.md) transfers only common text regex and normalizer text function/tests to Luna. T02c1 remains at RED checkpoint until common/ops dependency revalidation; no v4 routing consumer starts. Existing acceptance history remains preserved, not redone from scratch.
 
 - Sol6.1 verification lead (`v4_verifier_resume`) continues independent reviews after prior Sol quota error. T02b accepted with15 runtime/JSONschema parity probes. Repair-card preflight preserves punycode URL rejection alongside original text safety. See canonical subcheckpoint table for current state; journal entries above are historical.
+
+- Sol6.1 independently accepted common/ops text dependency revalidation at `37d441f`:87tests, scopedtypecheck,13 JSONschema probes;2MBtextprocessing1.423ms. T02c1 unblocked. T03n observation remains rejected only for Unicode prefix-index corruption; exactASCII-fold repair assigned, no URLleak claimed.

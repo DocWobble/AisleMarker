@@ -1,3 +1,62 @@
+# T03n repair review at 37d441f
+
+Current observation verdict: **REJECT** candidate `37d441f99db422763ba4501af08746cbd15956ba` for the Unicode indexing defect below. Original CPU blocker is resolved in measured probes. Original rejection and follow-up evidence remain below.
+
+Affected dependency verdicts: **common text revalidation ACCEPT** at changed common SHA-256 `834374bfe4f675dad6391b7a4b7e3e3b3dc427016b156c39b1519b5b07b1de33`; **operations dependency revalidation ACCEPT** against this common candidate. These targeted results do not accept the separate observation scanner or complete T02/T03. No baseline suite replay performed.
+
+## Stage 1 — specification review
+
+Common suffix-marker implementation follows the revised repair card, including explicit punycode and original ASCII terminator; schemas retain exportable checks. Existing common/operations/normalizer suites pass. Independent URL corpus confirmed uppercase schemes/WWW and punycode redaction, preserved `pump.model-1`, Japanese/Latin/Greek ordinary text, HTML delimiters, and `Visit(shop.example.org?item=1)` -> `Visit([link omitted])`. Independent Draft202012Validator checks match runtime text decisions in **13/13** URL/control/Unicode/max-length cases.
+
+Remaining concrete defect in observation `findUrlStart`: it searches `token.toLowerCase()` by indexes later applied to the original token. Unicode lowercase can expand UTF-16 length: U+0130 LATIN CAPITAL LETTER I WITH DOT ABOVE becomes `i` plus combining dot. Thus original-token offsets are not preserved.
+
+Direct Node24 observations (`catalogText(s,12000)`):
+
+| Input | Actual | Required prefix-preserving output |
+| --- | --- | --- |
+| `İhttps://x/path` | `İh[link omitted]` | `İ[link omitted]` |
+| `İWWW.X/path` | `İW[link omitted]` | `İ[link omitted]` |
+| `İ`.repeat(4) + `https://x/path` | `İİİİhttp[link omitted]` | `İİİİ[link omitted]` |
+| `İ`.repeat(20) + `https://x/path` | null | original 20-character prefix + `[link omitted]` |
+
+Final common validation prevents a usable URL leak in these probes, but catalog text is incorrectly lost/corrupted. Fix case-insensitive ASCII URL matching without using an expanded Unicode string's offsets (e.g. ASCII-only case folding or original-position comparisons). Add these regressions. No source code authored by verifier.
+
+## Stage 2 — performance and quality
+
+Independent subprocess performance probes used existing Node24 with Python timeout **0.9 seconds** per child. Every child and wrapper exited 0; no timeout or hanging process:
+
+| Input to catalogText(max=500) | Output length | Milliseconds |
+| --- | --- | --- |
+| 2 KB `'a-'` repetition | 500 | 0.629 |
+| 20 KB repetition | 500 | 0.695 |
+| 200 KB repetition | 500 | 0.765 |
+| 2 MB repetition | 500 | 1.423 |
+
+Common `text(12000)` accepted 12 KB hyphen input in 0.330 ms and dotted input in 1.140 ms. This closes the earlier measured CPU finding for the exact samples. Bounded-prefix scanning is explicit; no provider/public projection/date/currency/identity code changed. Unicode indexing above is the only additional blocker identified.
+
+## Fresh verification commands/results
+
+At HEAD/candidate `37d441f99db422763ba4501af08746cbd15956ba`, working directory worktree root unless specified:
+
+- `sh scripts/runtime-npm.sh run test:contracts -- v4-common v4-operations provider-observation`: exit 0; **3 files / 87 tests** (32 common, 14 operations, 41 observation).
+- Initial scoped tsc command invoked from root: exit 2, files/node types not found because relative paths were runtime-relative (verifier invocation error).
+- Corrected from `runtime/`: `sh ../scripts/runtime-npm.sh exec -- tsc --noEmit --target ES2023 --module NodeNext --moduleResolution NodeNext --strict --skipLibCheck --allowImportingTsExtensions --types node src/contracts/v4/common.ts src/contracts/v4/operations.ts src/providers/observation.ts contracts-tests/v4-common.test.ts contracts-tests/v4-operations.test.ts contracts-tests/provider-observation.test.ts`: exit 0, no diagnostics. Existing installed tsc used; no package installation.
+- Node24 direct scalar corpus and Unicode counterexamples: exit 0; observations above.
+- Node24 JSON output piped to Python Draft202012Validator: exit 0; **13 common runtime/export parity cases**, zero mismatches. Operations focused suite also verifies retained uniqueness/conditional export rules.
+- Same Python subprocess harness retained below, with n=[1000,10000,100000,1000000] and timeout=0.9: exit 0; all performance children exit 0. Common text probes used the same timeout.
+- `git diff --check 37d441f^ 37d441f`: exit 0.
+
+Changed-source/test SHA-256:
+
+- common.ts: `834374bfe4f675dad6391b7a4b7e3e3b3dc427016b156c39b1519b5b07b1de33`
+- observation.ts: `4854d76b3fea72eeed8371ef925041be42ad0f0161d5f1d5dfa1fa2a6c0918c7`
+- v4-common.test.ts: `b69906218c233be8fa610ff36593c2da72cb333a63a40da762d0220a8f3ca170`
+- provider-observation.test.ts: `1e7c244df180e6a5f7ab55dade0d22f0da10363c1f6a4b0c3019b2d494bade67`
+
+Only this report edited; no source/tests/ledger/audit, network/provider, install or deployment actions.
+
+---
+
 # T03n independent verification
 
 Verdict: **REJECT** candidate `f78dfb2662c1473a2ae9e01a800850f2adf30142` before SDK consumption. Author Luna; independent resumed Sol verification lead. Accepted dependencies: common `5c686a6`, identity `11b808d`, URL policy `1573bcc`. Review writes only this report.
