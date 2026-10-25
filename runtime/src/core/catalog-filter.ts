@@ -195,7 +195,7 @@ export function filterObservations(input: readonly NormalizedObservation[], quer
     const excludedTermPass = !containsExcludedTerm(item, excludedTerms);
     const constraintPass = [...constraintsByKey.values()].flat().every(constraint => {
       const evaluation = evaluateConstraint(item, constraint);
-      if (!evaluation.satisfied && !constraint.required) additions.push(`Optional constraint ${constraint.key} is unverified in returned data.`);
+      if (!evaluation.satisfied && !constraint.required) additions.push('Optional requested filter is unverified in returned data.');
       return !constraint.required || evaluation.satisfied;
     });
 
