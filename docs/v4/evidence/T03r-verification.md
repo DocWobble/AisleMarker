@@ -1,3 +1,40 @@
+# T03r repaired registry acceptance
+
+Current verdict: **ACCEPT** candidate `a9bca1ca4398fc59a34b1f92aa296cf0bd9f8456`. Original rejection retained below. Author Luna; independent resumed Sol verification lead. Full T03 SDK/transport milestone remains separately gated.
+
+## Stage 1 — repaired specification compliance
+
+Exact source diff removes the queryKeys exemption and unused skip argument, so every descriptor string follows configured-value matching. Tests now distinguish a legitimate api_key name from a distinct configured secret and assert exact/substring configured-secret query-key rejection. Original independent probes rerun:
+
+- queryKeys=['api_key'], secrets=['real-private-secret']: accepted.
+- queryKeys=['real-private-secret'], same configured secret: INVALID_PROVIDER.
+- queryKeys=['prefix-real-private-secret-suffix'], same configured secret: INVALID_PROVIDER.
+
+All **3/3** expected decisions observed. This closes the sole observed specification blocker. Other unchanged routing, policy, snapshot and bounds checks retain the prior review evidence.
+
+## Stage 2 — quality/security
+
+No remaining blocking finding identified in this narrow repair. Structural validation precedes the recursive walk; the walk checks actual string/key values, including quotes, rather than serialized JSON. No credential-name blacklist or descriptor exception remains. No provider/transport/public schema change introduced.
+
+## Fresh checks
+
+At HEAD `a9bca1ca4398fc59a34b1f92aa296cf0bd9f8456`, root unless specified:
+
+- `sh scripts/runtime-npm.sh run test:contracts -- provider-registry`: exit0; **1 file / 8 tests passed**.
+- `sh scripts/runtime-npm.sh run contracts:typecheck`: successful, no diagnostics.
+- From runtime/: `sh ../scripts/runtime-npm.sh exec -- tsc --noEmit --target ES2023 --module NodeNext --moduleResolution NodeNext --strict --skipLibCheck --allowImportingTsExtensions --types node src/providers/registry.ts contracts-tests/provider-registry.test.ts`: exit0, no diagnostics; existing compiler only.
+- Existing Node24 direct original-three-probe assertion script: exit0, **3/3 pass**.
+- `git diff --check a9bca1c^ a9bca1c`: exit0.
+
+SHA-256:
+
+- registry.ts: `169da53e7e8e27bdb8a570ed7d96b9eeb1d5612601d0b48906fcdd74f97baa99`
+- provider-registry.test.ts: `3c69bc03e3c015af5f6682ad122924642fd0a7d0e2fd1106e4f6f2eccad07634`
+
+Only this report edited for registry re-review. No source/test/ledger/audit changes, provider/network calls, installs or deployment.
+
+---
+
 # T03r independent verification
 
 Verdict: **REJECT** candidate `f45695f643cf258e81dbeb5cf5cc2c26188213d0` before registry consumption. Author Luna; independent resumed Sol verification lead. Prerequisites reviewed: SDK contract89fa9fc, common37d441f, operationsc8056b8, observationfb4c096.

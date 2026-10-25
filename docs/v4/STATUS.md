@@ -94,3 +94,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - T03n accepted `fb4c096` after independentUnicode/performance re-review; T02c1 accepted `dcdcf76`; T02c2 accepted `46aad13` (8tests/16independentcases). Provider SDK types/document written as provisional contract using already-accepted query/helpers; registry implementation waits independent contract review. FullT03 acceptance still waits completeT02.
 
 - T02 accepted `2a9f961`: all subchecks accepted; independent export verification covers7focusedtests/typecheck/v4+legacy drift,23-artifact cwd determinism/readonly checks,12schema+exchange pairs and semantic-rule inventory. Tally3/16. No deployment/clientfreeze claimed. SDK contract acceptedforimplementation; repairedregistry `a9bca1c` underindependentreview, then known-shapeSDKconformance before T03 acceptance.
+
+- Repaired registry `a9bca1c` accepted by Sol6.1: original secret/query-key probes,8tests andtypechecks pass. SDK known-shape example/conformance [T03c card](tasks/T03c.md) now unlocked on accepted fullT02 and helpers; this remains a limited interface test, not Worker/unknown-provider release proof.
