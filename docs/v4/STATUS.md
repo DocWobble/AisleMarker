@@ -25,8 +25,8 @@ Production remains v3; no v4 deployment or live provider calls have been perform
 | --- | --- | --- | --- |
 | T00 baseline | Accepted | `25201ae` | [baseline](evidence/baseline.md), [independent Sol verification](evidence/T00-verification.md); 67 contract / 39 core / 97 Worker / 17 package tests; raw bundle mismatch proven comment-path-only |
 | T01 design and acceptance | Accepted | `57f8d1a` | [design](DESIGN.md), [cases](ACCEPTANCE.md); Sol spec/quality review accepted; coordinator adopted decisions after T00 acceptance |
-| T02 executable v4 contract | In progress | — | [task card](tasks/T02.md); T02a RED tests next; provisional until T09 freeze |
-| T03 provider SDK boundary | T03a in progress; integration pending T02 | — | [independent identity helper card](tasks/T03a.md); accepted T01 identity rules only, no schema dependency |
+| T02 executable v4 contract | In progress | — | [task card](tasks/T02.md); T02a accepted; T02b RED persisted at0dfddde; resume operations schema; provisional until T09 freeze |
+| T03 provider SDK boundary | T03a accepted; T03u repair pending; integration pending T02 | — | [independent identity helper card](tasks/T03a.md); accepted T01 identity rules only, no schema dependency |
 | T04 shared engine migration | Pending T03 | — | Persistence, budgets, identity |
 | T05 SerpApi adapter | Pending T04 | — | Luna bounded functions |
 | T06 MCP integration | Pending T04/T05 | — | Real isolated MCP flow |
@@ -72,3 +72,7 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - T02a rejection recorded: runtime schema passed16 tests, but JSON Schema export omitted URL/identity/relational refinements. Repair exports expressible constraints and declares named executable server semantic rules for cross-date/correlation checks. No contract consumer started.
 
 - T02a accepted by Sol at `5c686a6`: exported URL/identity rules and declared executable relational rules verified;21 focused tests and full contract typecheck pass. T02b now unlocked. T03u submitted for review; source and47 author tests/typecheck pass but no consumer may use it until accepted. Parent tally2/16.
+
+- Quota recovery: Sol and T02b Luna turns errored with usage_limit_exceeded. Accepted T00/T01/T02a/T03a remain accepted; no repeat. Restored the interrupted deletion of v4-operations.test.ts exactly from committed RED0dfddde (no expanded uncommitted test existed). Sol left a durable T03u REJECT report for encoded path traversal; retain it and repair before SDK consumption. Coordinator will cover judgment-dependent verification while Sol quota is unavailable.
+
+| T03u URL policy helper | Rejected; repair queued | `b4245ac`; [author](evidence/T03u-author.md), [Sol finding](evidence/T03u-verification.md) | Reject encoded path separators/traversal, add RED regression, then independent acceptance |
