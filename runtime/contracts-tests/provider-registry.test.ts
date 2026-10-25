@@ -128,7 +128,7 @@ describe('private provider registry', () => {
       }) })])).toThrowError('INVALID_PROVIDER');
     }
     const apiKeyPolicy = urlPolicy(['api.example.test'], ['/v1/'], ['api_key']);
-    const allowedKeyRegistration = registration('provider-a', { secrets: ['api_key'], adapter: adapter({
+    const allowedKeyRegistration = registration('provider-a', { secrets: ['different-real-secret'], adapter: adapter({
       descriptor: descriptor({ apiPolicy: apiKeyPolicy }),
     }) });
     expect(new ProviderRegistry([allowedKeyRegistration]).select(query())).toHaveLength(1);
@@ -140,6 +140,17 @@ describe('private provider registry', () => {
       descriptor: descriptor({ merchants: [merchant({ label: `Store ${secret}` })] }),
     }) });
     expect(() => new ProviderRegistry([leaked])).toThrowError(new Error('INVALID_PROVIDER'));
+
+    for (const queryKey of ['real-private-secret', 'prefix-real-private-secret-suffix']) {
+      const queryKeyLeak = registration('provider-a', { secrets: ['real-private-secret'], adapter: adapter({
+        descriptor: descriptor({ apiPolicy: urlPolicy(['api.example.test'], ['/v1/'], [queryKey]) }),
+      }) });
+      expect(() => new ProviderRegistry([queryKeyLeak])).toThrowError(new Error('INVALID_PROVIDER'));
+    }
+    const credentialName = registration('provider-a', { secrets: ['different-real-secret'], adapter: adapter({
+      descriptor: descriptor({ apiPolicy: urlPolicy(['api.example.test'], ['/v1/'], ['api_key']) }),
+    }) });
+    expect(new ProviderRegistry([credentialName]).select(query())).toHaveLength(1);
 
     const original = registration('provider-a', { secrets: ['original-secret'] });
     const search = original.adapter.searchPage;

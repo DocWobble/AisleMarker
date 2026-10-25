@@ -23,3 +23,9 @@ sh ../scripts/runtime-npm.sh exec -- tsc --noEmit --target ES2023 --module NodeN
 ```
 
 Observed exit 0 with no diagnostics. `git diff --check` on the three assigned paths passed. No network, real credentials, provider calls, dependency installation, or commit was performed. This is an author candidate for independent verification and does not claim full T03 acceptance.
+
+## Secret-in-query-key repair
+
+Sol review found that skipping `queryKeys` values admitted a configured secret stored there. Added cases requiring rejection when `apiPolicy.queryKeys` contains `real-private-secret` or a string containing it, while allowing the name `api_key` when the configured secret is distinct. Before the repair, the provider-registry filter exited 1: 1 test failed and 7 passed because the exact-secret query key did not throw `INVALID_PROVIDER`.
+
+Removed the query-key array exemption from the recursive descriptor secret scan. The same Node 24 focused filter then exited 0: 1 test file, 8 tests passed. The scoped strict typecheck above exited 0 with no diagnostics. No other source path was changed.

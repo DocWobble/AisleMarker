@@ -116,13 +116,12 @@ function uniqueBy(values: readonly unknown[], keyOf: (value: unknown) => unknown
   return new Set(keys).size === keys.length;
 }
 
-function containsSecret(value: unknown, secrets: readonly string[], skipQueryKeyNames = false): boolean {
-  if (typeof value === 'string') return !skipQueryKeyNames && secrets.some(secret => value.includes(secret));
-  if (Array.isArray(value)) return value.some(item => containsSecret(item, secrets, skipQueryKeyNames));
+function containsSecret(value: unknown, secrets: readonly string[]): boolean {
+  if (typeof value === 'string') return secrets.some(secret => value.includes(secret));
+  if (Array.isArray(value)) return value.some(item => containsSecret(item, secrets));
   if (!isRecord(value)) return false;
   for (const [keyName, child] of Object.entries(value)) {
     if (secrets.some(secret => keyName.includes(secret))) return true;
-    if (keyName === 'queryKeys' && Array.isArray(child)) continue;
     if (containsSecret(child, secrets)) return true;
   }
   return false;
