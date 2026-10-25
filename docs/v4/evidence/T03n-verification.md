@@ -1,3 +1,37 @@
+# T03n final acceptance
+
+Current verdict: **ACCEPT** private normalizer candidate `fb4c096b40e84bf719661d3b8a779c476eb8bc18` after independent spec/quality re-review. Author Luna; resumed independent Sol verifier. Prior rejection/measurement history remains below. The accepted helper may be consumed by SDK work; acceptance does not claim SDK integration, provider dispatch or deployment.
+
+## Stage 1 — repair compliance
+
+Exact source diff from prior candidate is one line: ASCII-only A–Z folding replaces Unicode-wide lowercasing in `findUrlStart`. ASCII folding preserves UTF-16 positions while matching the same ASCII HTTP/WWW/punycode markers. Added regression test covers Unicode prefix preservation. No common source change: `git diff 37d441f fb4c096 -- runtime/src/contracts/v4/common.ts` is empty. Common and operations targeted acceptance recorded at `37d441f` therefore remains valid; unaffected baseline checks were not replayed.
+
+Fresh direct independent assertions covered prefix `'İ'.repeat(n)` with n=1,4,20,64 against each suffix `https://x/path`, `HTTPS://SHOP.EXAMPLE/p`, `WWW.X/path`, and `shop.xn--p1ai/item`: **16/16** returned the exact unchanged prefix plus `[link omitted]`. This includes the original failure on short scheme-only hosts and the long expanded prefix. No remaining specification mismatch identified in this bounded change.
+
+## Stage 2 — quality/performance
+
+The one-line fix is index-stable for ASCII marker detection and retains bounded scanning. The same subprocess reran 2 KB, 20 KB, 200 KB and 2 MB malformed hyphen strings; each produced 500 characters. Measured function times were 0.360, 0.206, 0.211 and 0.855 ms respectively. Entire Node child completed within Python timeout 0.9 seconds, exited 0 and was reaped normally. No remaining blocking finding identified. Earlier measured common improvement and independent JSON Schema parity evidence remain applicable because common bytes did not change.
+
+## Fresh commands/results and scope
+
+At HEAD `fb4c096b40e84bf719661d3b8a779c476eb8bc18`:
+
+- Worktree root: `sh scripts/runtime-npm.sh run test:contracts -- provider-observation`: exit 0; **1 file / 42 tests passed**.
+- From runtime/: `sh ../scripts/runtime-npm.sh exec -- tsc --noEmit --target ES2023 --module NodeNext --moduleResolution NodeNext --strict --skipLibCheck --allowImportingTsExtensions --types node src/providers/observation.ts src/providers/identity.ts src/providers/urls.ts contracts-tests/provider-observation.test.ts`: exit 0, no diagnostics; existing installed compiler only.
+- Python `subprocess.run([existingNode24,'--input-type=module','-e',code], capture_output=True,text=True,timeout=.9)` executing the 16 asserted Unicode cases and four timed samples: wrapper and child exit 0, results above.
+- `git diff --check fb4c096^ fb4c096`: exit 0.
+- Exact source/test diff inspected: one source-line repair and one regression test; no v3/runtime integration change.
+
+SHA-256:
+
+- observation.ts: `8e1f63181449ceb3c13b34764156bbe83b0621343df1402af7dd0673cf542710`
+- provider-observation.test.ts: `633849126b6f9b606841ecbf72f413126486909740cfe88466f5694fbd439791`
+- unchanged reaccepted common.ts: `834374bfe4f675dad6391b7a4b7e3e3b3dc427016b156c39b1519b5b07b1de33`
+
+Only this report edited. No source/tests/ledger/audit writes, providers/network/install, deployment or build performed.
+
+---
+
 # T03n repair review at 37d441f
 
 Current observation verdict: **REJECT** candidate `37d441f99db422763ba4501af08746cbd15956ba` for the Unicode indexing defect below. Original CPU blocker is resolved in measured probes. Original rejection and follow-up evidence remain below.

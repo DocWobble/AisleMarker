@@ -63,10 +63,10 @@ Every task links a verifier report containing author and independent verifier/mo
 | --- | --- | --- | --- |
 | T02a neutral product schema | Accepted / text revalidated | `37d441f`; [original review](evidence/T02a-verification.md), [Sol6.1 revalidation](evidence/T03n-verification.md) | T02c consumers unlocked |
 | T02b operation schemas | Accepted / dependency revalidated | `c8056b8` with common `37d441f`; [Sol6.1 verification](evidence/T03n-verification.md) | T02c consumers unlocked |
-| T02c1 safe wire builders | In progress after dependency revalidation | RED `f76adfe`; [card](tasks/T02c1.md), [author](evidence/T02c1-author.md) | Luna GREEN implementation |
+| T02c1 safe wire builders | Accepted | `dcdcf76`; [Sol6.1 verification](evidence/T02c1-verification.md) | Export/discovery can consume wire helpers |
 | T03a identity helper | Accepted | `11b808d`; [Sol verification](evidence/T03a-verification.md) | Full SDK integration waits T02 |
 | T03u URL policy helper | Accepted | `1573bcc`; [independent verification](evidence/T03u-verification.md) | Full SDK integration waits T02 |
-| T03n observation normalization | Rejected; repair in progress | `f78dfb2`; [Sol6.1 finding](evidence/T03n-verification.md), [repair card](tasks/T03n-repair.md) | Luna fixes bounded text pipeline; independent functional/performance re-review |
+| T03n observation normalization | Accepted | `fb4c096`; [Sol6.1 verification](evidence/T03n-verification.md) | SDK may consume private observations |
 
 These substeps do not increment the 16-checkpoint tally until their parent T02/T03 criteria are fully accepted. Full typecheck can temporarily observe another writer's intentional RED test; do not repair the other writer's files or mistake their WIP for a regression in an accepted dependency.
 
@@ -90,3 +90,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - Sol6.1 verification lead (`v4_verifier_resume`) continues independent reviews after prior Sol quota error. T02b accepted with15 runtime/JSONschema parity probes. Repair-card preflight preserves punycode URL rejection alongside original text safety. See canonical subcheckpoint table for current state; journal entries above are historical.
 
 - Sol6.1 independently accepted common/ops text dependency revalidation at `37d441f`:87tests, scopedtypecheck,13 JSONschema probes;2MBtextprocessing1.423ms. T02c1 unblocked. T03n observation remains rejected only for Unicode prefix-index corruption; exactASCII-fold repair assigned, no URLleak claimed.
+
+- T03n accepted `fb4c096` after independentUnicode/performance re-review; T02c1 accepted `dcdcf76`; T02c2 accepted `46aad13` (8tests/16independentcases). Provider SDK types/document written as provisional contract using already-accepted query/helpers; registry implementation waits independent contract review. FullT03 acceptance still waits completeT02.
