@@ -71,7 +71,7 @@ Every task links a verifier report containing author and independent verifier/mo
 | T03c SDK known-shape conformance | Accepted | `84accf3`; [review](evidence/T03c-verification.md) | Unchanged query/SDK input remains valid |
 | T04a generic store/aggregate ledger | Accepted | `1408ece`; [review](evidence/T04a-verification.md) | Shared store is usable |
 | T04b metered transport | Accepted after repair | `6ead513`; [review](evidence/T04b-verification.md) | Engine must seed all configured secrets/shared budget |
-| T04c public consolidation | Prior accepted; offer-facts projection revalidation pending | `50672e5`; [review](evidence/T04c-verification.md) | Update projection only after G1 acceptance |
+| T04c public consolidation | Accepted / revised offer facts revalidated | `7e7517f`; [review](evidence/T04c-verification.md) | Source-specific facts, 23 independent assertions |
 | T04d local evidence filters | Accepted | `2d69524`; [review](evidence/T04d-verification.md) | Query input unchanged; safe dotted-key warning repaired |
 | T02g1 revised output shapes | Bounded schema accepted; integrated T02 pending | `14e0c4b`; [review](evidence/T02g1-verification.md) | G2 fixtures/exchange/helperprojection, then regenerated artifacts |
 
@@ -138,3 +138,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - G2 consolidation dependency RED observed after accepted G1: all3existing focusedconsolidation tests fail on required offer.facts missing, not identity/date algorithm drift. Added direct assertions that merchant ratings4/2 remain separate and newest same-listing source rating5 is the displayed offer fact. Coordinator will add only explicit offerfact projection, then independent revalidation.
 
 - G2a fixture adaptation RED observed by Luna before edits: scoped5files/71tests =>12failed59passed (common3/examples2/operations4/tools3; exporter tests pass), due requirednewofferfacts/matches/statequery_matches. Sourceexamples exchange failures also reflect root-owned pendingvalidator adaptation. AcceptedG1 candidate unchanged; fixtureauthor can now update only assigned syntheticdata/assertions without weakening oldcases.
+
+- G2 consolidation independently ACCEPT `7e7517f`:3tests/types/23independentassertions verify source-specific facts, originaldeadlines/determinism/clones. Root exchangefixture adaptation +newmatched-offer tests RED:9tests1fail8pass, currentvalidator acceptsunknownofferref. This is actualmembershipgap, not missingnewfields. Commitbeforevalidatorrepair; G2a fixtureauthorworkingdisjointfiles.

@@ -14,13 +14,13 @@ const meta = { contract_version: '4.0.0', request_id: id(2), data_mode: 'fixture
 const mutation = { contract_version: '4.0.0', workspace_id: id(1), client_request_id: id(3) };
 const query = { query_id: id(4), query: 'coffee', pages: 1, max_results: 2 };
 const successfulOutcome = (queryId = id(4), refs: string[] = [], pagesRequested = 1) => ({
-  query_id: queryId, product_refs: refs, pages_requested: pagesRequested, pages_completed: 1,
+  query_id: queryId, product_refs: refs, matches: refs.map(ref => ({product_ref:ref,offer_refs:[`offer_${ref}`]})), pages_requested: pagesRequested, pages_completed: 1,
   sources: [{ source_id: 'shop', merchant_ids: [], exhausted: false, coverage: [], status: 'success', pages_completed: 1, error: null }],
   error: null, status: 'success',
 });
-const errorOutcome = (queryId = id(4)) => ({ query_id: queryId, product_refs: [], pages_requested: 1, pages_completed: 0,
+const errorOutcome = (queryId = id(4)) => ({ query_id: queryId, product_refs: [], matches: [], pages_requested: 1, pages_completed: 0,
   sources: [], error: { code: 'provider_unavailable', message: 'Unavailable', retry: 'never' }, status: 'error' });
-const partialOutcome = (queryId = id(4), refs: string[] = []) => ({ query_id: queryId, product_refs: refs,
+const partialOutcome = (queryId = id(4), refs: string[] = []) => ({ query_id: queryId, product_refs: refs, matches: refs.map(ref => ({product_ref:ref,offer_refs:[`offer_${ref}`]})),
   pages_requested: 1, pages_completed: 1,
   sources: [{ source_id: 'shop', merchant_ids: [], exhausted: false, coverage: [], status: 'partial', pages_completed: 1,
     error: { code: 'provider_unavailable', message: 'Unavailable', retry: 'never' } }],
@@ -28,8 +28,8 @@ const partialOutcome = (queryId = id(4), refs: string[] = []) => ({ query_id: qu
 const product = (ref = id(5), canonicalId = 'shop:coffee') => ({
   product_ref: ref, identity: { basis: 'provider_scoped', canonical_id: canonicalId, gtin: null, manufacturer: null, model: null, variant: null },
   title: null, description: null, attributes: [], rating: null, review_count: null, reviews: [], thumbnail: null,
-  signals: [], offers: [{ offer_ref: id(6), merchant_id: 'shop', native_id: 'coffee-1', price: 5, currency: 'USD',
-    available: true, sponsored: false, signals: [], source: { source_id: 'shop', retrieved_at: now, expires_at: later } }],
+  signals: [], offers: [{ offer_ref: `offer_${ref}`, merchant_id: 'shop', native_id: 'coffee-1', price: 5, currency: 'USD',
+    available: true, sponsored: false, signals: [], facts: {title:null,description:null,attributes:[],rating:null as number|null,review_count:null,reviews:[],thumbnail:null}, source: { source_id: 'shop', retrieved_at: now, expires_at: later } }],
   retrieved_at: now, expires_at: later, freshness: [{ field: 'identity', source_id: 'shop', retrieved_at: now, expires_at: later }],
   match_reasons: [], unverified_requirements: [],
 });
@@ -99,6 +99,28 @@ describe('v4 pure exchange consistency', () => {
       search_batch_id: null }), products: [], expires_at: null })).toMatchObject({ status: 'error' });
     expect(() => validateExchange('search_products', input, { ...searchOutput({ results: [errorOutcome()], status: 'partial',
       search_batch_id: id(7) }), products: [], expires_at: null })).toThrowError('invalid_exchange');
+  });
+
+  it('keeps strict and broad matched offer subsets exact within the shared product pool', () => {
+    const shared = product();
+    const extra = {...shared.offers[0]!,offer_ref:id(40),merchant_id:'other_shop',native_id:'other-coffee',
+      facts:{...shared.offers[0]!.facts,rating:2}};
+    shared.offers[0]!.facts.rating=5;
+    shared.offers.push(extra);
+    const strict=successfulOutcome(id(4),[id(5)]);
+    const broad={...successfulOutcome(id(8),[id(5)]),matches:[{product_ref:id(5),offer_refs:[`offer_${id(5)}`,id(40)]}]};
+    const input={...mutation,expected_draft_version:0,queries:[{...query,min_rating:4},{...query,query_id:id(8)}],max_upstream_calls:1};
+    const output=searchOutput({results:[strict,broad],products:[shared],expires_at:later});
+    expect(validateExchange('search_products',input,output)).toMatchObject({status:'success'});
+    const unknown={...strict,matches:[{product_ref:id(5),offer_refs:[id(99)]}]};
+    expect(()=>validateExchange('search_products',input,{...output,results:[unknown,broad]})).toThrowError('invalid_exchange');
+    expect(()=>validateExchange('search_products',input,{...output,results:[strict,{...broad,matches:strict.matches}]})).toThrowError('invalid_exchange');
+    const other=product(id(9),'shop:other');
+    const otherQuery={...query,query_id:id(8)};
+    const foreign={...strict,matches:[{product_ref:id(5),offer_refs:[other.offers[0]!.offer_ref]}]};
+    expect(()=>validateExchange('search_products',{...input,queries:[query,otherQuery]},searchOutput({
+      results:[foreign,successfulOutcome(id(8),[id(9)])],products:[product(),other],expires_at:later,
+    }))).toThrowError('invalid_exchange');
   });
 
   it('enforces explicit call ceilings on successes and errors', () => {

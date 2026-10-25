@@ -1,3 +1,29 @@
+# T04c offer-facts revision acceptance
+
+Current verdict: **ACCEPT** projection revision `7e7517f876351142c71d137be54567fe6c6d4ed2` against accepted G1 contract14e0c4b. Coordinator author; resumed independent Sol verifier. Earlier acceptance/history retained below. Engine may consume this revised helper; full T04 and integrated T02 remain separate gates.
+
+Stage1: exact source diff adds explicit per-offer facts from that listing's selected NormalizedObservation. Title/description/attributes/rating/review_count/reviews and safe thumbnail use the same own source and original expiry. No private observation spread. Product summary/primary selection, listing deduplication, stable ref derivation, original deadlines and bounds are unchanged.
+
+Stage2: no blocking finding identified. Actual product schema parsing deep-clones public nested facts; stored observations remain separately cloned. New facts do not alias caller or private state and do not introduce destinations/native bodies. Thumbnail policy comes from accepted normalizer; whole projection expiry retains included-source containment.
+
+Fresh independent **23 assertions** verify per-merchant title/description/attributes/rating/review_count/reviews plus own thumbnail expiry; reverse-input identical public bytes; actual schema acceptance; earliest included deadline; no private merchant destination; input/public/private nested alias isolation; same-listing newest-source rating4 and two retained private observations; discarded older source does not shorten displayed expiry.
+
+Commands at HEAD7e7517f, worktree root:
+
+- `sh scripts/runtime-npm.sh run test:contracts -- catalog-consolidation`: exit0; **1 file/3tests**.
+- `sh scripts/runtime-npm.sh run contracts:typecheck`: successful, no diagnostics.
+- `sh scripts/runtime-npm.sh run typecheck:worker`: successful, no diagnostics.
+- Existing Node24 direct offer-facts assertions: exit0; **23 passed**.
+- `git diff --check 7e7517f^ 7e7517f`: exit0.
+
+Full core compiler remains under intentional missing-engine RED described in current task ledger; no unrelated source repair or passing claim made. Previous T04a integrated-core revalidation remains historical, not a claim the new engine test now compiles.
+
+SHA256 catalog.ts `07639fcd594019131ae55966ae5d5932d41ef4e33553e0bc6a8bf53e95af645b`; consolidation test `80753cf5d14d34795a75500268dbebc30907a51cd46e677731f75cfbf82aaf14`.
+
+Only this report edited. No source/test/config/ledger/audit changes, external provider calls/install/deployment.
+
+---
+
 # T04c independent verification
 
 Verdict: **ACCEPT** pure helper candidate `50672e53492b92eb459533935831719071f12eac`. Author coordinator/root; independent resumed Sol verification lead (not author). Prerequisite full T03 accepted84accf3. This accepts only pure consolidation/projection, not full T04 or engine/storage/routing.
