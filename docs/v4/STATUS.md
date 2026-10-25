@@ -26,7 +26,7 @@ Production remains v3; no v4 deployment or live provider calls have been perform
 | T00 baseline | Accepted | `25201ae` | [baseline](evidence/baseline.md), [independent Sol verification](evidence/T00-verification.md); 67 contract / 39 core / 97 Worker / 17 package tests; raw bundle mismatch proven comment-path-only |
 | T01 design and acceptance | Accepted | `57f8d1a` | [design](DESIGN.md), [cases](ACCEPTANCE.md); Sol spec/quality review accepted; coordinator adopted decisions after T00 acceptance |
 | T02 executable v4 contract | In progress | — | [task card](tasks/T02.md); T02a accepted; T02b RED persisted at0dfddde; resume operations schema; provisional until T09 freeze |
-| T03 provider SDK boundary | T03a accepted; T03u repair pending; integration pending T02 | — | [independent identity helper card](tasks/T03a.md); accepted T01 identity rules only, no schema dependency |
+| T03 provider SDK boundary | T03a/T03u accepted; normalization substep queued; integration pending T02 | — | [independent identity helper card](tasks/T03a.md); accepted T01 identity rules only, no schema dependency |
 | T04 shared engine migration | Pending T03 | — | Persistence, budgets, identity |
 | T05 SerpApi adapter | Pending T04 | — | Luna bounded functions |
 | T06 MCP integration | Pending T04/T05 | — | Real isolated MCP flow |
@@ -78,3 +78,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 | T03u URL policy helper | Accepted | `1573bcc`; [author](evidence/T03u-author.md), [independent verification](evidence/T03u-verification.md) | Full SDK still waits accepted T02 |
 
 - T03u accepted `1573bcc`: coordinator independently reviewed Luna repair after Sol quota error;58tests, direct original/extrapath probes and scoped typecheck passed. Encoded path-policy escapes rejected while safe encoded query values remain valid. No v3 production change or real catalog call.
+
+- T03n normalization may run independently using only accepted T02a/T03a/T03u helpers. Full SDK integration retains T02 prerequisite; [card](tasks/T03n.md) fixes precise private observation shape and source-deadline behavior before implementation.
