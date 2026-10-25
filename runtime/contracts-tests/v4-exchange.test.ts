@@ -176,6 +176,18 @@ describe('v4 pure exchange consistency', () => {
       .toThrowError('invalid_exchange');
   });
 
+  it('checks current saved-match offer scope only when the product appears on this state page', () => {
+    const input={contract_version:'4.0.0',page_size:10};
+    const batch={search_batch_id:id(20),query_labels:['coffee'],product_refs:[id(5)],expires_at:later,
+      query_matches:[{query,matches:[{product_ref:id(5),offer_refs:[id(99)]}],evidence_current:true}]};
+    const output={...meta,accounting:accounting(),status:'success',workspace:workspace(),products:[product()],
+      next_cursor:null,search_batches:[batch],publications:[]};
+    expect(()=>validateExchange('get_list_state',input,output)).toThrowError('invalid_exchange');
+    expect(validateExchange('get_list_state',input,{...output,search_batches:[{...batch,
+      query_matches:[{...batch.query_matches[0]!,evidence_current:false}]}]})).toMatchObject({status:'success'});
+    expect(validateExchange('get_list_state',input,{...output,products:[]})).toMatchObject({status:'success'});
+  });
+
   it('rejects unknown names and malformed objects with one closed error', () => {
     expect(() => validateExchange('unknown' as never, {}, {})).toThrowError(new Error('invalid_exchange'));
     expect(() => validateExchange('edit_list', {}, {})).toThrowError(new Error('invalid_exchange'));
