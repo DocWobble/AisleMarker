@@ -63,11 +63,10 @@ async function seedProviderRequest(provider: string, state: 'reserved' | 'possib
 
 function reserveForProvider(provider: string, operation: string, now: number, dailyCap: number, monthlyCap: number,
   workspaceId: string | null, workspaceCap: number, lifetimeCap: number): Promise<string> {
-  return Reflect.apply(store.reserve, store,
-    [operation, now, dailyCap, monthlyCap, workspaceId, workspaceCap, lifetimeCap, provider]) as Promise<string>;
+  return store.reserve(operation, now, dailyCap, monthlyCap, workspaceId, workspaceCap, lifetimeCap, provider);
 }
 
-interface NeutralStoredProduct { ref: string; expiresAt: number; title: string; }
+interface NeutralStoredProduct extends JsonObject { ref: string; expiresAt: number; title: string; }
 
 describe('Anonymous runtime core — local test fixtures only', () => {
   it('shares the daily cap across concurrent legacy and mixed-provider reservations', async () => {
@@ -116,6 +115,21 @@ describe('Anonymous runtime core — local test fixtures only', () => {
     await expect(reserveForProvider('fixture_organic', 'catalog', now, 10, 10, 'owner-b', 2, 10)).resolves.toEqual(expect.any(String));
   });
 
+  it('stores the supplied bounded provider ID and preserves the legacy SerpApi default', async () => {
+    const now = Date.UTC(2026, 9, 17);
+    const legacy = await store.reserve('catalog', now, 10, 10);
+    const fixture = await reserveForProvider('fixture.name:one', 'catalog', now, 10, 10, null, 10, 10);
+    const rows = await db.prepare('SELECT id,provider FROM runtime_provider_requests ORDER BY id').all<{ id: string; provider: string }>();
+    expect(Object.fromEntries(rows.results.map(row => [row.id, row.provider]))).toMatchObject({
+      [legacy]: 'serpapi', [fixture]: 'fixture.name:one',
+    });
+    await expect(reserveForProvider('Fixture-UPPER', 'catalog', now, 10, 10, null, 10, 10))
+      .rejects.toMatchObject({ code: 'INVALID_INPUT' });
+    await expect(reserveForProvider(`provider-${'x'.repeat(80)}`, 'catalog', now, 10, 10, null, 10, 10))
+      .rejects.toMatchObject({ code: 'INVALID_INPUT' });
+    expect(await db.prepare('SELECT count(*) AS n FROM runtime_provider_requests').first('n')).toBe(2);
+  });
+
   it('retains mixed-provider reservations through sweep without refunding caps', async () => {
     const now = Date.UTC(2026, 9, 17);
     await seedProviderRequest('serpapi', 'reserved', now, 'owner-a');
@@ -136,16 +150,11 @@ describe('Anonymous runtime core — local test fixtures only', () => {
       neutral_a: { ref: 'neutral_a', expiresAt: now + 1_000, title: 'TEST fixture neutral A' },
       neutral_b: { ref: 'neutral_b', expiresAt: now + 60_000, title: 'TEST fixture neutral B' },
     };
-    const neutralState = row.state as unknown as {
-      products: Record<string, NeutralStoredProduct>;
-      batches: { id: string; label: string; refs: string[]; createdAt: number }[];
-      draft: string[]; label: string; activeList: string | null;
-    };
-    neutralState.products = products;
-    neutralState.batches = [{ id: 'batch-neutral', label: 'TEST fixture batch', refs: ['neutral_a', 'neutral_b'], createdAt: now }];
-    neutralState.draft = ['neutral_b', 'neutral_a'];
-    neutralState.label = 'TEST fixture neutral workspace';
-    neutralState.activeList = 'neutral-list-0001';
+    row.state.products = products;
+    row.state.batches = [{ id: 'batch-neutral', label: 'TEST fixture batch', refs: ['neutral_a', 'neutral_b'], createdAt: now }];
+    row.state.draft = ['neutral_b', 'neutral_a'];
+    row.state.label = 'TEST fixture neutral workspace';
+    row.state.activeList = 'neutral-list-0001';
     await genericStore.saveWorkspace(row, now);
     const readBack = await genericStore.workspace(row.id);
     expect(readBack.state.products).toEqual(products);

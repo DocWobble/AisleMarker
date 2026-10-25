@@ -38,8 +38,8 @@ export const querySchema = z.object({
 export type Query = z.infer<typeof querySchema>;
 export type QueryInput = z.input<typeof querySchema>;
 
-export interface Product {
-  ref: string;
+export interface StoredProduct { ref: string; expiresAt: number; }
+export interface Product extends StoredProduct {
   asin: string;
   marketplace: 'US';
   title: string | null;
@@ -56,7 +56,6 @@ export interface Product {
   details: JsonObject;
   warnings: string[];
   fetchedAt: number;
-  expiresAt: number;
 }
 export interface Batch {
   id: string;
@@ -64,17 +63,17 @@ export interface Batch {
   refs: string[];
   createdAt: number;
 }
-export interface Workspace {
-  products: Record<string, Product>;
+export interface Workspace<P extends StoredProduct = Product> {
+  products: Record<string, P>;
   batches: Batch[];
   draft: string[];
   label: string;
   activeList: string | null;
 }
-export interface WorkspaceRow { id: string; version: number; state: Workspace; }
+export interface WorkspaceRow<P extends StoredProduct = Product> { id: string; version: number; state: Workspace<P>; }
 export interface Usage { confirmed?: number; possible?: number; attempted: number; cacheHits: number; replayed: boolean; originalAttempted?: number; }
-export interface Retrieval {
-  products: Product[];
+export interface Retrieval<P extends StoredProduct = Product> {
+  products: P[];
   error?: FaultCode;
   sourceRequestId?: string;
   snapshotId?: string;

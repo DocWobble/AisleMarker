@@ -1,4 +1,4 @@
-import { DAY, id, RuntimeFault, type Json, type Retrieval, type Workspace, type WorkspaceRow } from './model';
+import { DAY, id, RuntimeFault, type Json, type Product, type Retrieval, type StoredProduct, type Workspace, type WorkspaceRow } from './model';
 
 type WorkspaceSql = { id: string; version: number; state_json: string };
 export interface PublicationRow {
@@ -6,32 +6,34 @@ export interface PublicationRow {
   published_at: number; expires_at: number;
 }
 
-export class CoreStore {
+const providerPattern = /^[a-z][a-z0-9_.:-]{0,79}$/;
+
+export class CoreStore<P extends StoredProduct = Product> {
   constructor(readonly db: D1Database) {}
 
-  async createWorkspace(now: number): Promise<WorkspaceRow> {
-    const state: Workspace = { products: {}, batches: [], draft: [], label: '', activeList: null };
+  async createWorkspace(now: number): Promise<WorkspaceRow<P>> {
+    const state: Workspace<P> = { products: {}, batches: [], draft: [], label: '', activeList: null };
     const key = id();
     await this.db.prepare('INSERT INTO runtime_workspaces(id,state_json,updated_at) VALUES (?,?,?)')
       .bind(key, JSON.stringify(state), now).run();
     return { id: key, version: 0, state };
   }
-  async workspace(key: string): Promise<WorkspaceRow> {
+  async workspace(key: string): Promise<WorkspaceRow<P>> {
     const row = await this.db.prepare('SELECT id,version,state_json FROM runtime_workspaces WHERE id=?').bind(key).first<WorkspaceSql>();
     if (!row) throw new RuntimeFault('WORKSPACE_NOT_FOUND');
-    return { id: row.id, version: row.version, state: JSON.parse(row.state_json) as Workspace };
+    return { id: row.id, version: row.version, state: JSON.parse(row.state_json) as Workspace<P> };
   }
-  async saveWorkspace(row: WorkspaceRow, now: number): Promise<void> {
+  async saveWorkspace(row: WorkspaceRow<P>, now: number): Promise<void> {
     const result = await this.db.prepare('UPDATE runtime_workspaces SET state_json=?,version=version+1,updated_at=? WHERE id=? AND version=?')
       .bind(JSON.stringify(row.state), now, row.id, row.version).run();
     if (result.meta.changes !== 1) throw new RuntimeFault('CONFLICT');
     row.version++;
   }
-  async cache(key: string, now: number): Promise<Retrieval | null> {
+  async cache(key: string, now: number): Promise<Retrieval<P> | null> {
     const row = await this.db.prepare('SELECT payload_json FROM runtime_cache WHERE key=? AND expires_at>?').bind(key, now).first<{ payload_json: string }>();
-    return row ? JSON.parse(row.payload_json) as Retrieval : null;
+    return row ? JSON.parse(row.payload_json) as Retrieval<P> : null;
   }
-  async saveCache(key: string, result: Retrieval, expiresAt: number): Promise<void> {
+  async saveCache(key: string, result: Retrieval<P>, expiresAt: number): Promise<void> {
     await this.db.prepare('INSERT INTO runtime_cache(key,payload_json,expires_at) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET payload_json=excluded.payload_json,expires_at=excluded.expires_at')
       .bind(key, JSON.stringify(result), expiresAt).run();
   }
@@ -46,17 +48,20 @@ export class CoreStore {
   async release(key: string, token: string): Promise<void> {
     await this.db.prepare('DELETE FROM runtime_leases WHERE key=? AND token=?').bind(key, token).run();
   }
-  async reserve(operation: string, now: number, dailyCap: number, monthlyCap: number, workspaceId: string | null = null, workspaceCap = 10, lifetimeCap = 250): Promise<string> {
+  async reserve(operation: string, now: number, dailyCap: number, monthlyCap: number, workspaceId: string | null = null,
+    workspaceCap = 10, lifetimeCap = 250, provider = 'serpapi'): Promise<string> {
+    if (typeof provider !== 'string' || !providerPattern.test(provider)) throw new RuntimeFault('INVALID_INPUT');
     const stamp = new Date(now).toISOString();
     const rid = id();
     // One SQLite write statement evaluates both limits and inserts one attempt atomically.
     const result = await this.db.prepare(`INSERT INTO runtime_provider_requests(id,provider,operation,created_at,day,month,state,workspace_id)
-      SELECT ?,'serpapi',?,?,?,?,'reserved',?
-      WHERE (SELECT count(*) FROM runtime_provider_requests WHERE provider='serpapi' AND day=?)<?
-      AND (SELECT count(*) FROM runtime_provider_requests WHERE provider='serpapi' AND month=?)<?
-      AND (? IS NULL OR (SELECT count(*) FROM runtime_provider_requests WHERE provider='serpapi' AND workspace_id=?)<?)
-      AND (SELECT count(*) FROM runtime_provider_requests WHERE provider='serpapi')<?`)
-      .bind(rid, operation, now, stamp.slice(0, 10), stamp.slice(0, 7), workspaceId, stamp.slice(0, 10), dailyCap, stamp.slice(0, 7), monthlyCap, workspaceId, workspaceId, workspaceCap, lifetimeCap).run();
+      SELECT ?,?,?,?,?,?,'reserved',?
+      WHERE (SELECT count(*) FROM runtime_provider_requests WHERE day=?)<?
+      AND (SELECT count(*) FROM runtime_provider_requests WHERE month=?)<?
+      AND (? IS NULL OR (SELECT count(*) FROM runtime_provider_requests WHERE workspace_id=?)<?)
+      AND (SELECT count(*) FROM runtime_provider_requests)<?`)
+      .bind(rid, provider, operation, now, stamp.slice(0, 10), stamp.slice(0, 7), workspaceId,
+        stamp.slice(0, 10), dailyCap, stamp.slice(0, 7), monthlyCap, workspaceId, workspaceId, workspaceCap, lifetimeCap).run();
     if (result.meta.changes !== 1) throw new RuntimeFault('QUOTA_EXCEEDED');
     return rid;
   }
@@ -86,7 +91,7 @@ export class CoreStore {
     await this.db.prepare('UPDATE runtime_operations SET state=?,result_json=?,expires_at=? WHERE workspace_id=? AND operation=? AND request_id=?')
       .bind(failed ? 'failed' : 'done', JSON.stringify(result), expiresAt, workspace, operation, request).run();
   }
-  async publish(row: WorkspaceRow, listId: string, slug: string, expectedRevision: number, name: string, items: Json, now: number, expiresAt: number): Promise<void> {
+  async publish(row: WorkspaceRow<P>, listId: string, slug: string, expectedRevision: number, name: string, items: Json, now: number, expiresAt: number): Promise<void> {
     const revisionId = id();
     const gate = 'EXISTS(SELECT 1 FROM runtime_workspaces WHERE id=? AND version=?)';
     const results = await this.db.batch([
@@ -124,8 +129,8 @@ export class CoreStore {
       const page = await this.db.prepare('SELECT id,version,state_json FROM runtime_workspaces WHERE id>? ORDER BY id LIMIT 50').bind(cursor).all<WorkspaceSql>();
       if (!page.results.length) break;
       for (const sql of page.results) {
-        const state = JSON.parse(sql.state_json) as Workspace;
-        const products = Object.fromEntries(Object.entries(state.products).filter(([, p]) => p.expiresAt > now));
+        const state = JSON.parse(sql.state_json) as Workspace<P>;
+        const products = Object.fromEntries(Object.entries(state.products).filter(([, product]) => product.expiresAt > now));
         if (Object.keys(products).length === Object.keys(state.products).length) continue;
         state.products = products;
         state.draft = state.draft.filter(ref => products[ref]);
