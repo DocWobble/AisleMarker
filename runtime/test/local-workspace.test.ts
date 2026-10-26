@@ -310,6 +310,66 @@ describe('LocalWorkspaceOperations — seeded local data only', () => {
     await expectNoProviderUse(h);
   });
 
+  it('paginates mixed-case product refs without skipping a ref at the cursor boundary', async () => {
+    const h = harness();
+    const entries = [
+      { ref: 'product_a_0001', items: [{ sourceId: 'example_organic' as const, item: nativeItem('example_organic', 'lower-ref') }] },
+      { ref: 'product_B_0001', items: [{ sourceId: 'example_inventory' as const, item: nativeItem('example_inventory', 'upper-ref') }] },
+    ];
+    const { row } = await seedWorkspace(h, entries);
+    const first = await h.operations.read(row.id, stateInput(row.id, { page_size: 1 }), h.window);
+    expect(first.products).toHaveLength(1);
+    expect(first.next_cursor).not.toBeNull();
+    const second = await h.operations.read(row.id, stateInput(row.id, { page_size: 1, cursor: first.next_cursor }), h.window);
+    expect(second.products).toHaveLength(1);
+    expect(new Set([...first.products, ...second.products].map(value => value.product_ref))).toEqual(
+      new Set(entries.map(value => value.ref)));
+    await expectNoProviderUse(h);
+  });
+
+  it('preserves dated query mappings when the original product and offer are no longer live', async () => {
+    const h = harness();
+    const ref = productRef();
+    const identity = { gtin: '036000291452' };
+    const { row } = await seedWorkspace(h, [{ ref, items: [
+      { sourceId: 'example_organic', item: nativeItem('example_organic', 'historical-organic', { identity }) },
+      { sourceId: 'example_inventory', item: nativeItem('example_inventory', 'historical-inventory', { identity }) },
+    ] }], { batch: true });
+    const original = await h.operations.read(row.id, stateInput(row.id), h.window);
+    const originalMatch = original.search_batches[0]!.query_matches[0]!.matches;
+    expect(originalMatch).toHaveLength(1);
+    expect(originalMatch[0]!.offer_refs).toHaveLength(2);
+
+    const changed = await h.store.workspace(row.id);
+    delete changed.state.products[ref];
+    await h.store.saveWorkspace(changed, h.clock());
+    const historical = await h.operations.read(row.id, stateInput(row.id), h.window);
+    expect(historical.search_batches).toHaveLength(1);
+    expect(historical.search_batches[0]!.product_refs).toEqual([]);
+    expect(historical.search_batches[0]!.query_matches[0]!.matches).toEqual(originalMatch);
+    expect(historical.search_batches[0]!.query_matches[0]!.evidence_current).toBe(false);
+    await expectNoProviderUse(h);
+  });
+
+  it('validates built destinations against the unchanged admitted merchant policy', async () => {
+    const h = harness({ builder: (merchant) => {
+      (merchant.destinationPolicy as unknown as { hosts: string[] }).hosts = ['evil.example.test'];
+      return { url: 'https://evil.example.test/item/stolen', affiliate: false, disclosure: null };
+    } });
+    const ref = productRef();
+    const { row } = await seedWorkspace(h, [{ ref, items: [{
+      sourceId: 'example_organic', item: nativeItem('example_organic', 'policy-isolation'),
+    }] }]);
+    const command = publishInput(row.id, row.version, { selection: { kind: 'products', product_refs: [ref] } });
+    await expectFault(h.operations.publish(row.id, command, h.window), 'internal_error');
+    const stored = await h.store.workspace(row.id);
+    const productValue = stored.state.products[ref] as PrivateProduct;
+    const originalPolicy = Object.values(productValue.admittedDestinations)[0]!.merchant.destinationPolicy;
+    expect(originalPolicy.hosts).toEqual(['shop-a.example.test']);
+    expect(await db.prepare('SELECT COUNT(*) AS count FROM runtime_lists').first<{ count: number }>()).toMatchObject({ count: 0 });
+    await expectNoProviderUse(h);
+  });
+
   it('paginates products, batches, and publication history together and binds cursors to workspace version', async () => {
     const h = harness();
     const refs = [productRef(), productRef()];

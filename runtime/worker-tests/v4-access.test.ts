@@ -75,6 +75,32 @@ describe('v4 access owner and namespace isolation',()=>{
   await expect(a.resolve({'aislemarker/workspace_capability':cap},first.row.workspace_id)).rejects.toMatchObject({code:'workspace_expired'});
   expect((await db.prepare('SELECT expires_at FROM runtime_access WHERE workspace_id=?').bind(first.row.workspace_id).first<{expires_at:number}>())?.expires_at).toBe(first.row.expires_at);
  });
+ it('rechecks an existing capability against the clock after asynchronous HMAC work',async()=>{
+  const a=scoped('grant-expiry-race'),first=await a.resolve({},undefined,true,id()),cap=capability(first);
+  now=first.row.expires_at-1;
+  const originalKeyed=a.keyed.bind(a);let advanced=false;
+  a.keyed=async value=>{
+   const result=await originalKeyed(value);
+   if(!advanced){advanced=true;now=first.row.expires_at;}
+   return result;
+  };
+  await expect(a.resolve({'aislemarker/workspace_capability':cap},first.row.workspace_id))
+   .rejects.toMatchObject({code:'workspace_expired'});
+ });
+ it('does not return newly-created v4 metadata when its admission expires during HMAC work',async()=>{
+  const start=now,expiresAt=start+100;let created=false;
+  const shortWindowCore={...core,createWorkspace:async()=>{
+   const row=await store.createWorkspace(now);created=true;return {...row,createdAt:start,expiresAt};
+  }};
+  const a=new Access(shortWindowCore,secret,'same-client-ip',true,{namespace:'v4',role:'oauth',principal:'grant-new-expiry-race'});
+  const originalKeyed=a.keyed.bind(a);
+  a.keyed=async value=>{
+   const result=await originalKeyed(value);
+   if(created)now=expiresAt;
+   return result;
+  };
+  await expect(a.resolve({},undefined,true,id())).rejects.toMatchObject({code:'workspace_expired'});
+ });
  it('rejects cross-principal rotation and stale concurrent rotation without mutating another owner',async()=>{
   const a=scoped('grant-a'),first=await a.resolve({},undefined,true,id());
   await expect(scoped('grant-b').rotate(first.row,id())).rejects.toMatchObject({code:'capability_invalid'});

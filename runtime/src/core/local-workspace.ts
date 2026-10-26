@@ -1,5 +1,6 @@
 import type { z } from 'zod';
 import { approvedUrl } from '../providers/urls.ts';
+import type { NormalizedObservation } from '../providers/observation.ts';
 import type { MerchantDescriptor } from '../providers/types.ts';
 import { ProviderRegistry } from '../providers/registry.ts';
 import { contracts, query as querySchema, type ToolInput, type ToolOutput } from '../contracts/v4/operations.ts';
@@ -34,6 +35,7 @@ const json = (value: unknown): Json => JSON.parse(JSON.stringify(value)) as Json
 const record = (value: unknown): Record<string, unknown> | null =>
   value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : null;
 const bytes = (value: unknown) => new TextEncoder().encode(JSON.stringify(value)).byteLength;
+const compareKey = (left: string, right: string): number => left < right ? -1 : left > right ? 1 : 0;
 const validData = (value: unknown): value is PublicProduct => product.safeParse(value).success;
 
 class LocalWorkspaceFault extends Error {
@@ -113,7 +115,7 @@ export class LocalWorkspaceOperations {
     const label = typeof row.state.label === 'string' && text(120).safeParse(row.state.label).success
       ? row.state.label || null : null;
     const batches = row.state.batches as SavedBatch[];
-    const latest = [...batches].sort((a, b) => b.createdAt - a.createdAt || b.id.localeCompare(a.id))[0];
+    const latest = [...batches].sort((a, b) => b.createdAt - a.createdAt || compareKey(b.id, a.id))[0];
     return workspace.parse({
       workspace_id: workspaceId, created_at: new Date(window.createdAt).toISOString(),
       expires_at: new Date(window.expiresAt).toISOString(), draft_version: row.version,
@@ -143,16 +145,15 @@ export class LocalWorkspaceOperations {
       const matches: Array<{ product_ref: string; offer_refs: string[] }> = [];
       for (const match of saved.matches) {
         const currentProduct = live.get(match.product_ref);
-        if (!currentProduct) { current = false; continue; }
-        const offerRefs: string[] = [];
+        if (!currentProduct) current = false;
         for (const offerRef of match.offer_refs) {
-          const offer = currentProduct.data.offers.find(value => value.offer_ref === offerRef);
+          const offer = currentProduct?.data.offers.find(value => value.offer_ref === offerRef);
           if (!offer) { current = false; continue; }
-          offerRefs.push(offerRef);
           const savedHash = saved.fingerprints?.[JSON.stringify([match.product_ref, offerRef])];
           if (!savedHash || savedHash !== await fingerprint(offer)) current = false;
         }
-        if (offerRefs.length > 0) matches.push({ product_ref: match.product_ref, offer_refs: offerRefs });
+        // Query matches are historical evidence. Keep their original refs when current offers disappear.
+        matches.push({ product_ref: match.product_ref, offer_refs: [...match.offer_refs] });
       }
       queryMatches.push({ query: parsedQuery.data, matches, evidence_current: current });
     }
@@ -205,11 +206,11 @@ export class LocalWorkspaceOperations {
       const after = (phase: CursorState['phase'], key: string) => phaseOrder.indexOf(phase) > phaseIndex ||
         phase === start.phase && key > start.lastKey;
       const entities: PublicEntity[] = [];
-      if (phaseIndex <= 0) for (const [key, value] of [...live.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+      if (phaseIndex <= 0) for (const [key, value] of [...live.entries()].sort(([a], [b]) => compareKey(a, b))) {
         if (after('products', key)) entities.push({ phase: 'products', key, kind: 'product', value: value.data });
       }
       if (phaseIndex <= 1) {
-        const batches = [...(row.state.batches as SavedBatch[])].sort((a, b) => a.id.localeCompare(b.id));
+        const batches = [...(row.state.batches as SavedBatch[])].sort((a, b) => compareKey(a.id, b.id));
         for (const batch of batches) {
           if (!after('batches', batch.id)) continue;
           const value = await this.batchView(batch, live, windowValue, now);
@@ -219,8 +220,8 @@ export class LocalWorkspaceOperations {
       const pubAfter = start.phase === 'publications' ? start.lastKey : '';
       const pubRows = await this.store.db.prepare(`SELECT l.id FROM runtime_lists l
         JOIN runtime_revisions r ON l.current_revision_id=r.id
-        WHERE l.workspace_id=? AND r.expires_at>? AND l.id>?
-        ORDER BY l.id LIMIT ?`).bind(workspaceId, now, pubAfter, input.page_size + 1)
+        WHERE l.workspace_id=? AND r.expires_at>? AND l.id COLLATE BINARY > ?
+        ORDER BY l.id COLLATE BINARY LIMIT ?`).bind(workspaceId, now, pubAfter, input.page_size + 1)
         .all<{ id: string }>();
       for (const listed of pubRows.results) {
         if (!after('publications', listed.id)) continue;
@@ -229,7 +230,7 @@ export class LocalWorkspaceOperations {
         const envelope = this.parseEnvelope(saved.items_json);
         entities.push({ phase: 'publications', key: saved.id, kind: 'publication', value: envelope.publication });
       }
-      entities.sort((a, b) => phaseOrder.indexOf(a.phase) - phaseOrder.indexOf(b.phase) || a.key.localeCompare(b.key));
+      entities.sort((a, b) => phaseOrder.indexOf(a.phase) - phaseOrder.indexOf(b.phase) || compareKey(a.key, b.key));
 
       const selected: PublicEntity[] = [];
       let selectedBytes = 0;
@@ -402,7 +403,8 @@ export class LocalWorkspaceOperations {
     if (!merchant || merchant.id !== offer.merchant_id) fail('affiliate_not_configured');
     let value: unknown = { url: observation.destination, affiliate: false, disclosure: null };
     if (registration?.adapter.buildDestination) {
-      try { value = registration.adapter.buildDestination(merchant, observation); }
+      try { value = registration.adapter.buildDestination(json(merchant) as unknown as MerchantDescriptor,
+        json(observation) as unknown as NormalizedObservation); }
       catch { fail('internal_error'); }
     }
     const candidate = record(value);

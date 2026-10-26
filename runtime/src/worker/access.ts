@@ -17,6 +17,9 @@ export class Access {
  private checkScope(row:AccessRow,prefix:string):void {
   if(this.scope ? !row.creation_hash?.startsWith(prefix) : row.creation_hash?.startsWith('v4:'))throw new WireFault('capability_invalid');
  }
+ private checkV4Expiry(row:AccessRow):void {
+  if(this.scope&&row.expires_at<=this.core.clock())throw new WireFault('workspace_expired');
+ }
  private capability(workspace:string,request:string,prefix:string,rotate=false):Promise<string> {
   return this.keyed(this.scope?JSON.stringify([prefix,rotate?'rotate':'capability',workspace,request]):`${rotate?'rotate':'capability'}:${workspace}:${request}`);
  }
@@ -69,7 +72,7 @@ export class Access {
   if(row)this.checkScope(row,prefix);
   if(row&&this.scope){
    const authorization=await this.authorizeV4(row,meta,session,selector,create,requestId,prefix);
-   if(row.expires_at>now)return {row,...authorization};
+   if(row.expires_at>now){this.checkV4Expiry(row);return {row,...authorization};}
    if(selector||!create||row.creation_hash===creationHash)throw new WireFault('workspace_expired');
    await db.prepare('UPDATE runtime_access SET session_hash=NULL WHERE workspace_id=? AND expires_at<=?').bind(row.workspace_id,now).run();row=null;
   }
@@ -111,9 +114,12 @@ export class Access {
    this.checkScope(row,prefix);
    if(row.workspace_id!==fresh.workspace_id)await db.prepare('DELETE FROM runtime_workspaces WHERE id=? AND NOT EXISTS(SELECT 1 FROM runtime_access WHERE workspace_id=?)').bind(fresh.workspace_id,fresh.workspace_id).run();
    if(row.expires_at<=now)throw new WireFault('workspace_expired');
+   this.checkV4Expiry(row);
    if(!this.trustedSession&&row.workspace_id!==fresh.workspace_id)throw new WireFault('capability_required');
-   if(row.workspace_id===fresh.workspace_id)return {row,...(!(this.trustedSession&&session)?{privateMeta:this.privateMeta(row,capability)}:{})};
-   return {row,...await this.authorizeV4(row,meta,session,selector,create,requestId,prefix)};
+   if(row.workspace_id===fresh.workspace_id){this.checkV4Expiry(row);return {row,...(!(this.trustedSession&&session)?{privateMeta:this.privateMeta(row,capability)}:{})};}
+   const authorization=await this.authorizeV4(row,meta,session,selector,create,requestId,prefix);
+   this.checkV4Expiry(row);
+   return {row,...authorization};
   }
   // A duplicate bootstrap is not ownership proof. Only the request that inserted
   // the fresh workspace may receive its capability without already possessing it.
