@@ -279,12 +279,20 @@
           "description": "Runtime Zod requires unique (key, operator) pairs within each query constraints array.",
           "locations": [
             {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/constraints"
+            },
+            {
               "file": "search_products.input.schema.json",
               "pointer": "/properties/queries/items/properties/constraints"
             },
             {
               "file": "tools.json",
               "pointer": "/tools/1/inputSchema/properties/queries/items/properties/constraints"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/constraints"
             }
           ]
         },
@@ -292,12 +300,20 @@
           "description": "When multiple constraints occur in one query, Runtime Zod requires each (key, operator) pair to be unique.",
           "locations": [
             {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/constraints/items"
+            },
+            {
               "file": "search_products.input.schema.json",
               "pointer": "/properties/queries/items/properties/constraints/items"
             },
             {
               "file": "tools.json",
               "pointer": "/tools/1/inputSchema/properties/queries/items/properties/constraints/items"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/constraints/items"
             }
           ]
         }
@@ -356,6 +372,40 @@
       ]
     },
     {
+      "id": "v4.offer.thumbnail-after-source-retrieval",
+      "descriptions": [
+        {
+          "description": "Runtime Zod requires a non-null offer facts thumbnail to expire strictly after the offer source retrieved_at; JSON Schema cannot express this date comparison.",
+          "locations": [
+            {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items/properties/offers/items"
+            },
+            {
+              "file": "offer.schema.json",
+              "pointer": ""
+            },
+            {
+              "file": "product.schema.json",
+              "pointer": "/properties/offers/items"
+            },
+            {
+              "file": "search_products.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items/properties/offers/items"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/1/outputSchema/anyOf/0/properties/products/items/properties/offers/items"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/products/items/properties/offers/items"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "v4.open-workspace.action-selector",
       "descriptions": [
         {
@@ -377,7 +427,37 @@
       "id": "v4.product.observation-containment",
       "descriptions": [
         {
-          "description": "Runtime Zod requires a positive product lifetime <= 24 hours; product retrieved_at <= each offer-source and freshness retrieved_at; product expires_at <= every offer-source, freshness, and thumbnail expiry; identity freshness and freshness for each populated displayed fact; unique offer_ref and merchant_id/native_id pairs.",
+          "description": "Runtime Zod requires a positive product lifetime <= 24 hours; product retrieved_at <= each offer-source and freshness retrieved_at; product expires_at <= every offer-source, freshness, product thumbnail, and included offer-fact thumbnail expiry; every offer-fact thumbnail expires after its source retrieval; identity freshness and freshness for each populated displayed product summary fact; unique offer_ref and merchant_id/native_id pairs.",
+          "locations": [
+            {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items"
+            },
+            {
+              "file": "product.schema.json",
+              "pointer": ""
+            },
+            {
+              "file": "search_products.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/1/outputSchema/anyOf/0/properties/products/items"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/products/items"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v4.product.offer-thumbnail-expiry-containment",
+      "descriptions": [
+        {
+          "description": "Runtime Zod requires a positive product lifetime <= 24 hours; product retrieved_at <= each offer-source and freshness retrieved_at; product expires_at <= every offer-source, freshness, product thumbnail, and included offer-fact thumbnail expiry; every offer-fact thumbnail expires after its source retrieval; identity freshness and freshness for each populated displayed product summary fact; unique offer_ref and merchant_id/native_id pairs.",
           "locations": [
             {
               "file": "get_list_state.output.schema.json",
@@ -407,7 +487,7 @@
       "id": "v4.product.positive-at-most-24h",
       "descriptions": [
         {
-          "description": "Runtime Zod requires a positive product lifetime <= 24 hours; product retrieved_at <= each offer-source and freshness retrieved_at; product expires_at <= every offer-source, freshness, and thumbnail expiry; identity freshness and freshness for each populated displayed fact; unique offer_ref and merchant_id/native_id pairs.",
+          "description": "Runtime Zod requires a positive product lifetime <= 24 hours; product retrieved_at <= each offer-source and freshness retrieved_at; product expires_at <= every offer-source, freshness, product thumbnail, and included offer-fact thumbnail expiry; every offer-fact thumbnail expires after its source retrieval; identity freshness and freshness for each populated displayed product summary fact; unique offer_ref and merchant_id/native_id pairs.",
           "locations": [
             {
               "file": "get_list_state.output.schema.json",
@@ -437,7 +517,7 @@
       "id": "v4.product.required-field-freshness",
       "descriptions": [
         {
-          "description": "Runtime Zod requires a positive product lifetime <= 24 hours; product retrieved_at <= each offer-source and freshness retrieved_at; product expires_at <= every offer-source, freshness, and thumbnail expiry; identity freshness and freshness for each populated displayed fact; unique offer_ref and merchant_id/native_id pairs.",
+          "description": "Runtime Zod requires a positive product lifetime <= 24 hours; product retrieved_at <= each offer-source and freshness retrieved_at; product expires_at <= every offer-source, freshness, product thumbnail, and included offer-fact thumbnail expiry; every offer-fact thumbnail expires after its source retrieval; identity freshness and freshness for each populated displayed product summary fact; unique offer_ref and merchant_id/native_id pairs.",
           "locations": [
             {
               "file": "get_list_state.output.schema.json",
@@ -467,7 +547,7 @@
       "id": "v4.product.unique-offers-and-listings",
       "descriptions": [
         {
-          "description": "Runtime Zod requires a positive product lifetime <= 24 hours; product retrieved_at <= each offer-source and freshness retrieved_at; product expires_at <= every offer-source, freshness, and thumbnail expiry; identity freshness and freshness for each populated displayed fact; unique offer_ref and merchant_id/native_id pairs.",
+          "description": "Runtime Zod requires a positive product lifetime <= 24 hours; product retrieved_at <= each offer-source and freshness retrieved_at; product expires_at <= every offer-source, freshness, product thumbnail, and included offer-fact thumbnail expiry; every offer-fact thumbnail expires after its source retrieval; identity freshness and freshness for each populated displayed product summary fact; unique offer_ref and merchant_id/native_id pairs.",
           "locations": [
             {
               "file": "get_list_state.output.schema.json",
@@ -554,10 +634,70 @@
       ]
     },
     {
+      "id": "v4.query-match.nonempty-distinct-offer-refs",
+      "descriptions": [
+        {
+          "description": "Each query match maps one product to 1..16 distinct offer references; global offer membership is validated by the exchange layer.",
+          "locations": [
+            {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/matches/items"
+            },
+            {
+              "file": "search_products.output.schema.json",
+              "pointer": "/anyOf/0/properties/results/items/oneOf/0/properties/matches/items"
+            },
+            {
+              "file": "search_products.output.schema.json",
+              "pointer": "/anyOf/0/properties/results/items/oneOf/1/properties/matches/items"
+            },
+            {
+              "file": "search_products.output.schema.json",
+              "pointer": "/anyOf/0/properties/results/items/oneOf/2/properties/matches/items"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/1/outputSchema/anyOf/0/properties/results/items/oneOf/0/properties/matches/items"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/1/outputSchema/anyOf/0/properties/results/items/oneOf/1/properties/matches/items"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/1/outputSchema/anyOf/0/properties/results/items/oneOf/2/properties/matches/items"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/matches/items"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "v4.query-outcome.error-empty-results",
       "descriptions": [
         {
-          "description": "Runtime Zod requires unique source IDs and product_refs; query pages_completed equals the maximum source pages_completed and does not exceed pages_requested; successful sources stopped early must be exhausted. Success requires all sources successful, null error, and >=1 page. Partial requires some success/partial source, not all-success, nonnull error, and >=1 page. Error requires no success/partial sources, empty product_refs, nonnull error, and zero pages; zero sources are allowed only for this error state.",
+          "description": "Runtime Zod requires unique source IDs and product_refs; matches must have exactly one entry per product_ref in identical order, with unique product refs by that equality and distinct nonempty offer_refs; query pages_completed equals the maximum source pages_completed and does not exceed pages_requested; successful sources stopped early must be exhausted. Success requires all sources successful, null error, and >=1 page. Partial requires some success/partial source, not all-success, nonnull error, and >=1 page. Error requires no success/partial sources, empty product_refs and matches, nonnull error, and zero pages; zero sources are allowed only for this error state.",
+          "locations": [
+            {
+              "file": "search_products.output.schema.json",
+              "pointer": "/anyOf/0/properties/results/items"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/1/outputSchema/anyOf/0/properties/results/items"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v4.query-outcome.matches-equal-ordered-product-refs",
+      "descriptions": [
+        {
+          "description": "Runtime Zod requires unique source IDs and product_refs; matches must have exactly one entry per product_ref in identical order, with unique product refs by that equality and distinct nonempty offer_refs; query pages_completed equals the maximum source pages_completed and does not exceed pages_requested; successful sources stopped early must be exhausted. Success requires all sources successful, null error, and >=1 page. Partial requires some success/partial source, not all-success, nonnull error, and >=1 page. Error requires no success/partial sources, empty product_refs and matches, nonnull error, and zero pages; zero sources are allowed only for this error state.",
           "locations": [
             {
               "file": "search_products.output.schema.json",
@@ -575,7 +715,7 @@
       "id": "v4.query-outcome.maximum-pages-and-exhaustion",
       "descriptions": [
         {
-          "description": "Runtime Zod requires unique source IDs and product_refs; query pages_completed equals the maximum source pages_completed and does not exceed pages_requested; successful sources stopped early must be exhausted. Success requires all sources successful, null error, and >=1 page. Partial requires some success/partial source, not all-success, nonnull error, and >=1 page. Error requires no success/partial sources, empty product_refs, nonnull error, and zero pages; zero sources are allowed only for this error state.",
+          "description": "Runtime Zod requires unique source IDs and product_refs; matches must have exactly one entry per product_ref in identical order, with unique product refs by that equality and distinct nonempty offer_refs; query pages_completed equals the maximum source pages_completed and does not exceed pages_requested; successful sources stopped early must be exhausted. Success requires all sources successful, null error, and >=1 page. Partial requires some success/partial source, not all-success, nonnull error, and >=1 page. Error requires no success/partial sources, empty product_refs and matches, nonnull error, and zero pages; zero sources are allowed only for this error state.",
           "locations": [
             {
               "file": "search_products.output.schema.json",
@@ -593,7 +733,7 @@
       "id": "v4.query-outcome.status-source-truth",
       "descriptions": [
         {
-          "description": "Runtime Zod requires unique source IDs and product_refs; query pages_completed equals the maximum source pages_completed and does not exceed pages_requested; successful sources stopped early must be exhausted. Success requires all sources successful, null error, and >=1 page. Partial requires some success/partial source, not all-success, nonnull error, and >=1 page. Error requires no success/partial sources, empty product_refs, nonnull error, and zero pages; zero sources are allowed only for this error state.",
+          "description": "Runtime Zod requires unique source IDs and product_refs; matches must have exactly one entry per product_ref in identical order, with unique product refs by that equality and distinct nonempty offer_refs; query pages_completed equals the maximum source pages_completed and does not exceed pages_requested; successful sources stopped early must be exhausted. Success requires all sources successful, null error, and >=1 page. Partial requires some success/partial source, not all-success, nonnull error, and >=1 page. Error requires no success/partial sources, empty product_refs and matches, nonnull error, and zero pages; zero sources are allowed only for this error state.",
           "locations": [
             {
               "file": "search_products.output.schema.json",
@@ -640,7 +780,7 @@
           ]
         },
         {
-          "description": "Runtime Zod requires unique source IDs and product_refs; query pages_completed equals the maximum source pages_completed and does not exceed pages_requested; successful sources stopped early must be exhausted. Success requires all sources successful, null error, and >=1 page. Partial requires some success/partial source, not all-success, nonnull error, and >=1 page. Error requires no success/partial sources, empty product_refs, nonnull error, and zero pages; zero sources are allowed only for this error state.",
+          "description": "Runtime Zod requires unique source IDs and product_refs; matches must have exactly one entry per product_ref in identical order, with unique product refs by that equality and distinct nonempty offer_refs; query pages_completed equals the maximum source pages_completed and does not exceed pages_requested; successful sources stopped early must be exhausted. Success requires all sources successful, null error, and >=1 page. Partial requires some success/partial source, not all-success, nonnull error, and >=1 page. Error requires no success/partial sources, empty product_refs and matches, nonnull error, and zero pages; zero sources are allowed only for this error state.",
           "locations": [
             {
               "file": "search_products.output.schema.json",
@@ -658,7 +798,7 @@
       "id": "v4.query-outcome.unique-source-ids",
       "descriptions": [
         {
-          "description": "Runtime Zod requires unique source IDs and product_refs; query pages_completed equals the maximum source pages_completed and does not exceed pages_requested; successful sources stopped early must be exhausted. Success requires all sources successful, null error, and >=1 page. Partial requires some success/partial source, not all-success, nonnull error, and >=1 page. Error requires no success/partial sources, empty product_refs, nonnull error, and zero pages; zero sources are allowed only for this error state.",
+          "description": "Runtime Zod requires unique source IDs and product_refs; matches must have exactly one entry per product_ref in identical order, with unique product refs by that equality and distinct nonempty offer_refs; query pages_completed equals the maximum source pages_completed and does not exceed pages_requested; successful sources stopped early must be exhausted. Success requires all sources successful, null error, and >=1 page. Partial requires some success/partial source, not all-success, nonnull error, and >=1 page. Error requires no success/partial sources, empty product_refs and matches, nonnull error, and zero pages; zero sources are allowed only for this error state.",
           "locations": [
             {
               "file": "search_products.output.schema.json",
@@ -679,12 +819,20 @@
           "description": "Runtime Zod requires budget_min <= budget_max when both are present, delivery_zip only with country US, unique merchant_filter keys, and unique constraint (key, operator) pairs.",
           "locations": [
             {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query"
+            },
+            {
               "file": "search_products.input.schema.json",
               "pointer": "/properties/queries/items"
             },
             {
               "file": "tools.json",
               "pointer": "/tools/1/inputSchema/properties/queries/items"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query"
             }
           ]
         }
@@ -697,12 +845,20 @@
           "description": "Runtime Zod requires budget_min <= budget_max when both are present, delivery_zip only with country US, unique merchant_filter keys, and unique constraint (key, operator) pairs.",
           "locations": [
             {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query"
+            },
+            {
               "file": "search_products.input.schema.json",
               "pointer": "/properties/queries/items"
             },
             {
               "file": "tools.json",
               "pointer": "/tools/1/inputSchema/properties/queries/items"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query"
             }
           ]
         },
@@ -710,12 +866,20 @@
           "description": "Runtime Zod requires distinct merchant keys in each query merchant_filter.",
           "locations": [
             {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/merchant_filter"
+            },
+            {
               "file": "search_products.input.schema.json",
               "pointer": "/properties/queries/items/properties/merchant_filter"
             },
             {
               "file": "tools.json",
               "pointer": "/tools/1/inputSchema/properties/queries/items/properties/merchant_filter"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/merchant_filter"
             }
           ]
         }
@@ -1026,6 +1190,24 @@
       ]
     },
     {
+      "id": "v4.state.unique-query-ids-and-match-product-refs",
+      "descriptions": [
+        {
+          "description": "Runtime Zod requires unique query.query_id values within each saved batch and unique product_ref values within each query match list; evidence_current is retained metadata and does not itself prove fingerprints.",
+          "locations": [
+            {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/search_batches/items/properties/query_matches"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/search_batches/items/properties/query_matches"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "v4.text.nonblank-no-control-no-url",
       "descriptions": [
         {
@@ -1113,6 +1295,30 @@
             },
             {
               "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/attributes/items/properties/name"
+            },
+            {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/attributes/items/properties/value"
+            },
+            {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/description/anyOf/0"
+            },
+            {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/reviews/items/properties/text"
+            },
+            {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/thumbnail/anyOf/0/properties/alt"
+            },
+            {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/title/anyOf/0"
+            },
+            {
+              "file": "get_list_state.output.schema.json",
               "pointer": "/anyOf/0/properties/products/items/properties/offers/items/properties/native_id"
             },
             {
@@ -1154,6 +1360,30 @@
             {
               "file": "get_list_state.output.schema.json",
               "pointer": "/anyOf/0/properties/search_batches/items/properties/query_labels/items"
+            },
+            {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/category"
+            },
+            {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/constraints/items/properties/value/anyOf/2"
+            },
+            {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/excluded_terms/items"
+            },
+            {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/preferred_features/items"
+            },
+            {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/query"
+            },
+            {
+              "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/required_features/items"
             },
             {
               "file": "get_list_state.output.schema.json",
@@ -1210,6 +1440,30 @@
             {
               "file": "identity.schema.json",
               "pointer": "/oneOf/2/properties/variant/anyOf/0"
+            },
+            {
+              "file": "offer.schema.json",
+              "pointer": "/properties/facts/properties/attributes/items/properties/name"
+            },
+            {
+              "file": "offer.schema.json",
+              "pointer": "/properties/facts/properties/attributes/items/properties/value"
+            },
+            {
+              "file": "offer.schema.json",
+              "pointer": "/properties/facts/properties/description/anyOf/0"
+            },
+            {
+              "file": "offer.schema.json",
+              "pointer": "/properties/facts/properties/reviews/items/properties/text"
+            },
+            {
+              "file": "offer.schema.json",
+              "pointer": "/properties/facts/properties/thumbnail/anyOf/0/properties/alt"
+            },
+            {
+              "file": "offer.schema.json",
+              "pointer": "/properties/facts/properties/title/anyOf/0"
             },
             {
               "file": "offer.schema.json",
@@ -1290,6 +1544,30 @@
             {
               "file": "product.schema.json",
               "pointer": "/properties/match_reasons/items"
+            },
+            {
+              "file": "product.schema.json",
+              "pointer": "/properties/offers/items/properties/facts/properties/attributes/items/properties/name"
+            },
+            {
+              "file": "product.schema.json",
+              "pointer": "/properties/offers/items/properties/facts/properties/attributes/items/properties/value"
+            },
+            {
+              "file": "product.schema.json",
+              "pointer": "/properties/offers/items/properties/facts/properties/description/anyOf/0"
+            },
+            {
+              "file": "product.schema.json",
+              "pointer": "/properties/offers/items/properties/facts/properties/reviews/items/properties/text"
+            },
+            {
+              "file": "product.schema.json",
+              "pointer": "/properties/offers/items/properties/facts/properties/thumbnail/anyOf/0/properties/alt"
+            },
+            {
+              "file": "product.schema.json",
+              "pointer": "/properties/offers/items/properties/facts/properties/title/anyOf/0"
             },
             {
               "file": "product.schema.json",
@@ -1442,6 +1720,30 @@
             {
               "file": "search_products.output.schema.json",
               "pointer": "/anyOf/0/properties/products/items/properties/match_reasons/items"
+            },
+            {
+              "file": "search_products.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/attributes/items/properties/name"
+            },
+            {
+              "file": "search_products.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/attributes/items/properties/value"
+            },
+            {
+              "file": "search_products.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/description/anyOf/0"
+            },
+            {
+              "file": "search_products.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/reviews/items/properties/text"
+            },
+            {
+              "file": "search_products.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/thumbnail/anyOf/0/properties/alt"
+            },
+            {
+              "file": "search_products.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/title/anyOf/0"
             },
             {
               "file": "search_products.output.schema.json",
@@ -1673,6 +1975,30 @@
             },
             {
               "file": "tools.json",
+              "pointer": "/tools/1/outputSchema/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/attributes/items/properties/name"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/1/outputSchema/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/attributes/items/properties/value"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/1/outputSchema/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/description/anyOf/0"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/1/outputSchema/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/reviews/items/properties/text"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/1/outputSchema/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/thumbnail/anyOf/0/properties/alt"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/1/outputSchema/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/title/anyOf/0"
+            },
+            {
+              "file": "tools.json",
               "pointer": "/tools/1/outputSchema/anyOf/0/properties/products/items/properties/offers/items/properties/native_id"
             },
             {
@@ -1869,6 +2195,30 @@
             },
             {
               "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/attributes/items/properties/name"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/attributes/items/properties/value"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/description/anyOf/0"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/reviews/items/properties/text"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/thumbnail/anyOf/0/properties/alt"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/title/anyOf/0"
+            },
+            {
+              "file": "tools.json",
               "pointer": "/tools/2/outputSchema/anyOf/0/properties/products/items/properties/offers/items/properties/native_id"
             },
             {
@@ -1910,6 +2260,30 @@
             {
               "file": "tools.json",
               "pointer": "/tools/2/outputSchema/anyOf/0/properties/search_batches/items/properties/query_labels/items"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/category"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/constraints/items/properties/value/anyOf/2"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/excluded_terms/items"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/preferred_features/items"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/query"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/search_batches/items/properties/query_matches/items/properties/query/properties/required_features/items"
             },
             {
               "file": "tools.json",
@@ -1971,11 +2345,23 @@
           "locations": [
             {
               "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/thumbnail/anyOf/0"
+            },
+            {
+              "file": "get_list_state.output.schema.json",
               "pointer": "/anyOf/0/properties/products/items/properties/thumbnail/anyOf/0"
             },
             {
               "file": "get_list_state.output.schema.json",
               "pointer": "/anyOf/0/properties/publications/items/properties/preview/items/properties/thumbnail/anyOf/0"
+            },
+            {
+              "file": "offer.schema.json",
+              "pointer": "/properties/facts/properties/thumbnail/anyOf/0"
+            },
+            {
+              "file": "product.schema.json",
+              "pointer": "/properties/offers/items/properties/facts/properties/thumbnail/anyOf/0"
             },
             {
               "file": "product.schema.json",
@@ -1991,11 +2377,23 @@
             },
             {
               "file": "search_products.output.schema.json",
+              "pointer": "/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/thumbnail/anyOf/0"
+            },
+            {
+              "file": "search_products.output.schema.json",
               "pointer": "/anyOf/0/properties/products/items/properties/thumbnail/anyOf/0"
             },
             {
               "file": "tools.json",
+              "pointer": "/tools/1/outputSchema/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/thumbnail/anyOf/0"
+            },
+            {
+              "file": "tools.json",
               "pointer": "/tools/1/outputSchema/anyOf/0/properties/products/items/properties/thumbnail/anyOf/0"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/products/items/properties/offers/items/properties/facts/properties/thumbnail/anyOf/0"
             },
             {
               "file": "tools.json",
@@ -2072,9 +2470,11 @@
     "v4.exchange.call-ceiling": "When max_upstream_calls is present, reserved_calls and dispatched_calls do not exceed it, including error responses.",
     "v4.exchange.search-correlation": "Structured search result rows preserve request query order and IDs, requested page counts, and per-query max_results bounds.",
     "v4.exchange.search-membership": "Search products exactly match the unique product references retained by non-error query outcomes, with unique product references and canonical identities.",
+    "v4.exchange.search-offer-matches": "Each search match references only offers of its matched product; offer references are unique across returned products and their union exactly covers all returned offers.",
     "v4.exchange.search-status": "Search batch status reflects whether all, some, or none of its query outcomes succeeded or partially succeeded.",
     "v4.exchange.edit-selection": "A successful edit returns the exact ordered requested draft references and increments draft_version by one.",
     "v4.exchange.publication": "A successful publish creates revision one, does not replace an existing snapshot, increments draft_version by one, and keeps preview and expiry facts consistent with the selection.",
-    "v4.exchange.state-page": "A successful state page respects page_size and contains unique product references and canonical identities."
+    "v4.exchange.state-page": "A successful state page respects page_size and contains unique product references and canonical identities.",
+    "v4.exchange.state-match-scope": "State-page offer references are unique; current saved matches are checked against their product when it appears on the page, while absent or historical products are not attested by this page."
   }
 }

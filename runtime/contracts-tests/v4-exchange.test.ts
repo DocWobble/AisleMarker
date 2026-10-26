@@ -44,10 +44,12 @@ describe('v4 pure exchange consistency', () => {
       'v4.exchange.call-ceiling': expect.any(String),
       'v4.exchange.search-correlation': expect.any(String),
       'v4.exchange.search-membership': expect.any(String),
+      'v4.exchange.search-offer-matches': expect.any(String),
       'v4.exchange.search-status': expect.any(String),
       'v4.exchange.edit-selection': expect.any(String),
       'v4.exchange.publication': expect.any(String),
       'v4.exchange.state-page': expect.any(String),
+      'v4.exchange.state-match-scope': expect.any(String),
     });
   });
 
@@ -121,6 +123,19 @@ describe('v4 pure exchange consistency', () => {
     expect(()=>validateExchange('search_products',{...input,queries:[query,otherQuery]},searchOutput({
       results:[foreign,successfulOutcome(id(8),[id(9)])],products:[product(),other],expires_at:later,
     }))).toThrowError('invalid_exchange');
+
+    const unqualified=product();
+    unqualified.offers.push({...unqualified.offers[0]!,offer_ref:id(41),native_id:'another-coffee'});
+    expect(()=>validateExchange('search_products',{...mutation,expected_draft_version:0,queries:[query],max_upstream_calls:1},
+      searchOutput({results:[successfulOutcome(id(4),[id(5)])],products:[unqualified],expires_at:later})))
+      .toThrowError('invalid_exchange');
+
+    const duplicateAcrossProducts=product(id(9),'shop:other');
+    duplicateAcrossProducts.offers.push({...product().offers[0]!,merchant_id:'other_shop',native_id:'coffee-copy'});
+    expect(()=>validateExchange('search_products',{...input,queries:[query,otherQuery]},searchOutput({
+      results:[successfulOutcome(id(4),[id(5)]),successfulOutcome(id(8),[id(9)])],
+      products:[product(),duplicateAcrossProducts],expires_at:later,
+    }))).toThrowError('invalid_exchange');
   });
 
   it('enforces explicit call ceilings on successes and errors', () => {
@@ -186,6 +201,16 @@ describe('v4 pure exchange consistency', () => {
     expect(validateExchange('get_list_state',input,{...output,search_batches:[{...batch,
       query_matches:[{...batch.query_matches[0]!,evidence_current:false}]}]})).toMatchObject({status:'success'});
     expect(validateExchange('get_list_state',input,{...output,products:[]})).toMatchObject({status:'success'});
+
+    const foreignPageProduct=product(id(9),'shop:tea');
+    const foreignCurrentBatch={...batch,query_matches:[{query,matches:[{product_ref:id(5),offer_refs:[foreignPageProduct.offers[0]!.offer_ref]}],evidence_current:true}]};
+    expect(()=>validateExchange('get_list_state',input,{...output,products:[product(),foreignPageProduct],
+      search_batches:[foreignCurrentBatch]})).toThrowError('invalid_exchange');
+
+    const duplicatePageProduct=product(id(9),'shop:tea');
+    duplicatePageProduct.offers[0]!.offer_ref=product().offers[0]!.offer_ref;
+    expect(()=>validateExchange('get_list_state',input,{...output,products:[product(),duplicatePageProduct],
+      search_batches:[]})).toThrowError('invalid_exchange');
   });
 
   it('rejects unknown names and malformed objects with one closed error', () => {

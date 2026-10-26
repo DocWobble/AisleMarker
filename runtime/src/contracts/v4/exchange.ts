@@ -7,10 +7,12 @@ export const EXCHANGE_RULES = {
   'v4.exchange.call-ceiling': 'When max_upstream_calls is present, reserved_calls and dispatched_calls do not exceed it, including error responses.',
   'v4.exchange.search-correlation': 'Structured search result rows preserve request query order and IDs, requested page counts, and per-query max_results bounds.',
   'v4.exchange.search-membership': 'Search products exactly match the unique product references retained by non-error query outcomes, with unique product references and canonical identities.',
+  'v4.exchange.search-offer-matches': 'Each search match references only offers of its matched product; offer references are unique across returned products and their union exactly covers all returned offers.',
   'v4.exchange.search-status': 'Search batch status reflects whether all, some, or none of its query outcomes succeeded or partially succeeded.',
   'v4.exchange.edit-selection': 'A successful edit returns the exact ordered requested draft references and increments draft_version by one.',
   'v4.exchange.publication': 'A successful publish creates revision one, does not replace an existing snapshot, increments draft_version by one, and keeps preview and expiry facts consistent with the selection.',
   'v4.exchange.state-page': 'A successful state page respects page_size and contains unique product references and canonical identities.',
+  'v4.exchange.state-match-scope': 'State-page offer references are unique; current saved matches are checked against their product when it appears on the page, while absent or historical products are not attested by this page.',
 } as const;
 
 function invalidExchange(): never {
@@ -28,6 +30,25 @@ function sameOrderedStrings(actual: unknown, expected: readonly string[]): boole
 
 function unique(values: readonly unknown[]): boolean {
   return new Set(values).size === values.length;
+}
+
+function indexOffers(products: readonly unknown[]): { byProduct: Map<string, Set<string>>; all: Set<string> } {
+  const byProduct = new Map<string, Set<string>>();
+  const all = new Set<string>();
+  for (const product of products) {
+    if (!isRecord(product) || typeof product.product_ref !== 'string' || !Array.isArray(product.offers) ||
+      byProduct.has(product.product_ref)) invalidExchange();
+    const ownOffers = new Set<string>();
+    for (const offer of product.offers) {
+      if (!isRecord(offer) || typeof offer.offer_ref !== 'string' || ownOffers.has(offer.offer_ref) || all.has(offer.offer_ref)) {
+        invalidExchange();
+      }
+      ownOffers.add(offer.offer_ref);
+      all.add(offer.offer_ref);
+    }
+    byProduct.set(product.product_ref, ownOffers);
+  }
+  return { byProduct, all };
 }
 
 function validateSemantics(name: ToolName, input: Record<string, unknown>, output: Record<string, unknown>): void {
@@ -67,8 +88,24 @@ function validateSemantics(name: ToolName, input: Record<string, unknown>, outpu
       productRefs.push(item.product_ref);
       canonicalIds.push(item.identity.canonical_id);
     }
+    const offers = indexOffers(products);
+    const matchedOfferRefs = new Set<string>();
+    for (const result of results) {
+      if (!isRecord(result) || result.status === 'error') continue;
+      if (!Array.isArray(result.matches)) invalidExchange();
+      for (const match of result.matches) {
+        if (!isRecord(match) || typeof match.product_ref !== 'string' || !Array.isArray(match.offer_refs)) invalidExchange();
+        const productOffers = offers.byProduct.get(match.product_ref);
+        if (!productOffers) invalidExchange();
+        for (const offerRef of match.offer_refs) {
+          if (typeof offerRef !== 'string' || !productOffers.has(offerRef)) invalidExchange();
+          matchedOfferRefs.add(offerRef);
+        }
+      }
+    }
     if (!unique(productRefs) || !unique(canonicalIds) || productRefs.length !== refs.size ||
-      productRefs.some(ref => !refs.has(ref)) || [...refs].some(ref => !productRefs.includes(ref))) invalidExchange();
+      productRefs.some(ref => !refs.has(ref)) || [...refs].some(ref => !productRefs.includes(ref)) ||
+      matchedOfferRefs.size !== offers.all.size || [...offers.all].some(ref => !matchedOfferRefs.has(ref))) invalidExchange();
     const anySuccess = statuses.some(status => status === 'success' || status === 'partial');
     const allSuccess = statuses.every(status => status === 'success');
     const expectedStatus = allSuccess ? 'success' : anySuccess ? 'partial' : 'error';
@@ -132,6 +169,21 @@ function validateSemantics(name: ToolName, input: Record<string, unknown>, outpu
       canonicalIds.push(product.identity.canonical_id);
     }
     if (!unique(refs) || !unique(canonicalIds)) invalidExchange();
+    const offers = indexOffers(products);
+    for (const batch of batches) {
+      if (!isRecord(batch) || !Array.isArray(batch.query_matches)) invalidExchange();
+      for (const queryMatch of batch.query_matches) {
+        if (!isRecord(queryMatch)) invalidExchange();
+        if (queryMatch.evidence_current !== true) continue;
+        if (!Array.isArray(queryMatch.matches)) invalidExchange();
+        for (const match of queryMatch.matches) {
+          if (!isRecord(match) || typeof match.product_ref !== 'string' || !Array.isArray(match.offer_refs)) invalidExchange();
+          const productOffers = offers.byProduct.get(match.product_ref);
+          if (productOffers === undefined) continue;
+          if (match.offer_refs.some(offerRef => typeof offerRef !== 'string' || !productOffers.has(offerRef))) invalidExchange();
+        }
+      }
+    }
   }
 }
 

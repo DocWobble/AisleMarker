@@ -138,6 +138,11 @@ describe('provider-neutral v4 tool definitions', () => {
     expect(instructions).toMatch(/shopper-supplied/i);
     expect(instructions).toMatch(/never request/i);
     expect(instructions).toMatch(/website-only/i);
+    expect(instructions).toMatch(/product summary describes the physical item generally/i);
+    expect(instructions).toMatch(/matches mapping to identify qualifying offer references/i);
+    expect(instructions).toMatch(/evidence_current=false means the mapping is original dated history, not current eligibility/i);
+    expect(instructions).toMatch(/explicit fresh search before asserting stale eligibility/i);
+    expect(instructions).toMatch(/one offer does not make other offers or the whole published list SNAP-qualified/i);
     expect(instructions).toMatch(/TEST FIXTURES/i);
     expect(instructions).not.toMatch(/amazon|serpapi|asin|creator(s)? api|affiliate tag/i);
     expect(instructions).not.toMatch(/https?:\/\/|\bwww\.|[a-z0-9-]+\.com\b/i);
@@ -155,11 +160,17 @@ describe('provider-neutral v4 tool definitions', () => {
     expect(descriptions.search_products).toContain('max_upstream_calls');
     expect(descriptions.search_products).toMatch(/combined maximum of 100/i);
     expect(descriptions.search_products).toMatch(/ZIP is optional/i);
+    expect(descriptions.search_products).toMatch(/specific qualifying offer references/i);
     expect(descriptions.get_list_state).toMatch(/cursor|paginated/i);
+    expect(descriptions.get_list_state).toMatch(/evidence_current=false/i);
+    expect(descriptions.get_list_state).toMatch(/original dated evidence/i);
+    expect(descriptions.get_list_state).toMatch(/fresh explicit search/i);
     expect(descriptions.edit_list).toMatch(/zero provider calls/i);
     expect(descriptions.publish_list).toMatch(/zero provider calls/i);
     expect(descriptions.publish_list).toMatch(/no purchase/i);
     expect(descriptions.publish_list).toMatch(/new immutable/i);
+    expect(descriptions.publish_list).toMatch(/currently admitted offer facts/i);
+    expect(descriptions.publish_list).toMatch(/whole list meets SNAP eligibility/i);
   });
 
   it('reuses only the closed shared error vocabulary and applies its exact retry mapping', () => {

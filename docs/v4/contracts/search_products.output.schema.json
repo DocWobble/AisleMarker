@@ -255,6 +255,38 @@
                     ],
                     "description": "Runtime Zod requires distinct product_refs within each query outcome."
                   },
+                  "matches": {
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "product_ref": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{12,80}$"
+                        },
+                        "offer_refs": {
+                          "minItems": 1,
+                          "maxItems": 16,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{12,80}$"
+                          },
+                          "uniqueItems": true
+                        }
+                      },
+                      "required": [
+                        "product_ref",
+                        "offer_refs"
+                      ],
+                      "additionalProperties": false,
+                      "x-aislemarker-runtime-rules": [
+                        "v4.query-match.nonempty-distinct-offer-refs"
+                      ],
+                      "description": "Each query match maps one product to 1..16 distinct offer references; global offer membership is validated by the exchange layer."
+                    }
+                  },
                   "pages_requested": {
                     "type": "integer",
                     "minimum": 1,
@@ -1033,6 +1065,7 @@
                 "required": [
                   "query_id",
                   "product_refs",
+                  "matches",
                   "pages_requested",
                   "pages_completed",
                   "sources",
@@ -1061,6 +1094,38 @@
                       "v4.query-outcome.unique-product-refs"
                     ],
                     "description": "Runtime Zod requires distinct product_refs within each query outcome."
+                  },
+                  "matches": {
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "product_ref": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{12,80}$"
+                        },
+                        "offer_refs": {
+                          "minItems": 1,
+                          "maxItems": 16,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{12,80}$"
+                          },
+                          "uniqueItems": true
+                        }
+                      },
+                      "required": [
+                        "product_ref",
+                        "offer_refs"
+                      ],
+                      "additionalProperties": false,
+                      "x-aislemarker-runtime-rules": [
+                        "v4.query-match.nonempty-distinct-offer-refs"
+                      ],
+                      "description": "Each query match maps one product to 1..16 distinct offer references; global offer membership is validated by the exchange layer."
+                    }
                   },
                   "pages_requested": {
                     "type": "integer",
@@ -1840,6 +1905,7 @@
                 "required": [
                   "query_id",
                   "product_refs",
+                  "matches",
                   "pages_requested",
                   "pages_completed",
                   "sources",
@@ -1868,6 +1934,38 @@
                       "v4.query-outcome.unique-product-refs"
                     ],
                     "description": "Runtime Zod requires distinct product_refs within each query outcome."
+                  },
+                  "matches": {
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "product_ref": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9_-]{12,80}$"
+                        },
+                        "offer_refs": {
+                          "minItems": 1,
+                          "maxItems": 16,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]{12,80}$"
+                          },
+                          "uniqueItems": true
+                        }
+                      },
+                      "required": [
+                        "product_ref",
+                        "offer_refs"
+                      ],
+                      "additionalProperties": false,
+                      "x-aislemarker-runtime-rules": [
+                        "v4.query-match.nonempty-distinct-offer-refs"
+                      ],
+                      "description": "Each query match maps one product to 1..16 distinct offer references; global offer membership is validated by the exchange layer."
+                    }
                   },
                   "pages_requested": {
                     "type": "integer",
@@ -2647,6 +2745,7 @@
                 "required": [
                   "query_id",
                   "product_refs",
+                  "matches",
                   "pages_requested",
                   "pages_completed",
                   "sources",
@@ -2787,6 +2886,63 @@
                     }
                   }
                 }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "product_refs": {
+                      "maxItems": 0
+                    }
+                  },
+                  "required": [
+                    "product_refs"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "matches": {
+                      "maxItems": 0
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "matches": {
+                      "maxItems": 0
+                    }
+                  },
+                  "required": [
+                    "matches"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "product_refs": {
+                      "maxItems": 0
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "error"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "matches": {
+                      "maxItems": 0
+                    }
+                  }
+                }
               }
             ],
             "x-aislemarker-runtime-rules": [
@@ -2794,9 +2950,10 @@
               "v4.query-outcome.unique-source-ids",
               "v4.query-outcome.unique-product-refs",
               "v4.query-outcome.maximum-pages-and-exhaustion",
-              "v4.query-outcome.error-empty-results"
+              "v4.query-outcome.error-empty-results",
+              "v4.query-outcome.matches-equal-ordered-product-refs"
             ],
-            "description": "Runtime Zod requires unique source IDs and product_refs; query pages_completed equals the maximum source pages_completed and does not exceed pages_requested; successful sources stopped early must be exhausted. Success requires all sources successful, null error, and >=1 page. Partial requires some success/partial source, not all-success, nonnull error, and >=1 page. Error requires no success/partial sources, empty product_refs, nonnull error, and zero pages; zero sources are allowed only for this error state."
+            "description": "Runtime Zod requires unique source IDs and product_refs; matches must have exactly one entry per product_ref in identical order, with unique product refs by that equality and distinct nonempty offer_refs; query pages_completed equals the maximum source pages_completed and does not exceed pages_requested; successful sources stopped early must be exhausted. Success requires all sources successful, null error, and >=1 page. Partial requires some success/partial source, not all-success, nonnull error, and >=1 page. Error requires no success/partial sources, empty product_refs and matches, nonnull error, and zero pages; zero sources are allowed only for this error state."
           }
         },
         "products": {
@@ -3620,6 +3777,258 @@
                         "v4.source.positive-at-most-24h"
                       ],
                       "description": "Runtime Zod requires source expires_at > retrieved_at and no later than retrieved_at + 86400000 milliseconds."
+                    },
+                    "facts": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500,
+                              "allOf": [
+                                {
+                                  "pattern": "\\S"
+                                },
+                                {
+                                  "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]*$"
+                                },
+                                {
+                                  "pattern": "^(?![\\s\\S]*(?:[Hh][Tt][Tt][Pp][Ss]?:\\/\\/|[Ww][Ww][Ww]\\.|\\.(?:[A-Za-z]{2,}|[Xx][Nn]--[A-Za-z0-9-]{2,})(?![A-Za-z0-9-])))[\\s\\S]*$"
+                                }
+                              ],
+                              "x-aislemarker-runtime-rules": [
+                                "v4.text.nonblank-no-control-no-url"
+                              ],
+                              "description": "Safe scalar text: nonblank, bounded, control-free, and excludes HTTP(S), WWW, and bare-domain URL text."
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "description": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 12000,
+                              "allOf": [
+                                {
+                                  "pattern": "\\S"
+                                },
+                                {
+                                  "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]*$"
+                                },
+                                {
+                                  "pattern": "^(?![\\s\\S]*(?:[Hh][Tt][Tt][Pp][Ss]?:\\/\\/|[Ww][Ww][Ww]\\.|\\.(?:[A-Za-z]{2,}|[Xx][Nn]--[A-Za-z0-9-]{2,})(?![A-Za-z0-9-])))[\\s\\S]*$"
+                                }
+                              ],
+                              "x-aislemarker-runtime-rules": [
+                                "v4.text.nonblank-no-control-no-url"
+                              ],
+                              "description": "Safe scalar text: nonblank, bounded, control-free, and excludes HTTP(S), WWW, and bare-domain URL text."
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "attributes": {
+                          "maxItems": 100,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 120,
+                                "allOf": [
+                                  {
+                                    "pattern": "\\S"
+                                  },
+                                  {
+                                    "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]*$"
+                                  },
+                                  {
+                                    "pattern": "^(?![\\s\\S]*(?:[Hh][Tt][Tt][Pp][Ss]?:\\/\\/|[Ww][Ww][Ww]\\.|\\.(?:[A-Za-z]{2,}|[Xx][Nn]--[A-Za-z0-9-]{2,})(?![A-Za-z0-9-])))[\\s\\S]*$"
+                                  }
+                                ],
+                                "x-aislemarker-runtime-rules": [
+                                  "v4.text.nonblank-no-control-no-url"
+                                ],
+                                "description": "Safe scalar text: nonblank, bounded, control-free, and excludes HTTP(S), WWW, and bare-domain URL text."
+                              },
+                              "value": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 2000,
+                                "allOf": [
+                                  {
+                                    "pattern": "\\S"
+                                  },
+                                  {
+                                    "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]*$"
+                                  },
+                                  {
+                                    "pattern": "^(?![\\s\\S]*(?:[Hh][Tt][Tt][Pp][Ss]?:\\/\\/|[Ww][Ww][Ww]\\.|\\.(?:[A-Za-z]{2,}|[Xx][Nn]--[A-Za-z0-9-]{2,})(?![A-Za-z0-9-])))[\\s\\S]*$"
+                                  }
+                                ],
+                                "x-aislemarker-runtime-rules": [
+                                  "v4.text.nonblank-no-control-no-url"
+                                ],
+                                "description": "Safe scalar text: nonblank, bounded, control-free, and excludes HTTP(S), WWW, and bare-domain URL text."
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "value"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "rating": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 5
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "review_count": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "reviews": {
+                          "maxItems": 10,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "text": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 6000,
+                                "allOf": [
+                                  {
+                                    "pattern": "\\S"
+                                  },
+                                  {
+                                    "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]*$"
+                                  },
+                                  {
+                                    "pattern": "^(?![\\s\\S]*(?:[Hh][Tt][Tt][Pp][Ss]?:\\/\\/|[Ww][Ww][Ww]\\.|\\.(?:[A-Za-z]{2,}|[Xx][Nn]--[A-Za-z0-9-]{2,})(?![A-Za-z0-9-])))[\\s\\S]*$"
+                                  }
+                                ],
+                                "x-aislemarker-runtime-rules": [
+                                  "v4.text.nonblank-no-control-no-url"
+                                ],
+                                "description": "Safe scalar text: nonblank, bounded, control-free, and excludes HTTP(S), WWW, and bare-domain URL text."
+                              },
+                              "rating": {
+                                "anyOf": [
+                                  {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 5
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "verified_purchase": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "text",
+                              "rating",
+                              "verified_purchase"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "thumbnail": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "type": "string",
+                                  "maxLength": 2048,
+                                  "pattern": "^https:\\/\\/(?:\\[[0-9a-f:.]+\\]|[^/?#@:\\s]+)(?:[/?][^#]*)?$"
+                                },
+                                "alt": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 500,
+                                  "allOf": [
+                                    {
+                                      "pattern": "\\S"
+                                    },
+                                    {
+                                      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]*$"
+                                    },
+                                    {
+                                      "pattern": "^(?![\\s\\S]*(?:[Hh][Tt][Tt][Pp][Ss]?:\\/\\/|[Ww][Ww][Ww]\\.|\\.(?:[A-Za-z]{2,}|[Xx][Nn]--[A-Za-z0-9-]{2,})(?![A-Za-z0-9-])))[\\s\\S]*$"
+                                    }
+                                  ],
+                                  "x-aislemarker-runtime-rules": [
+                                    "v4.text.nonblank-no-control-no-url"
+                                  ],
+                                  "description": "Safe scalar text: nonblank, bounded, control-free, and excludes HTTP(S), WWW, and bare-domain URL text."
+                                },
+                                "expires_at": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                                }
+                              },
+                              "required": [
+                                "url",
+                                "alt",
+                                "expires_at"
+                              ],
+                              "additionalProperties": false,
+                              "x-aislemarker-runtime-rules": [
+                                "v4.thumbnail.valid-https-without-credentials-port-fragment"
+                              ],
+                              "description": "Runtime Zod parses the URL and requires HTTPS, a nonempty hostname, no credentials, no explicit port, and no fragment."
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "description",
+                        "attributes",
+                        "rating",
+                        "review_count",
+                        "reviews",
+                        "thumbnail"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -3631,9 +4040,14 @@
                     "available",
                     "sponsored",
                     "signals",
-                    "source"
+                    "source",
+                    "facts"
                   ],
-                  "additionalProperties": false
+                  "additionalProperties": false,
+                  "x-aislemarker-runtime-rules": [
+                    "v4.offer.thumbnail-after-source-retrieval"
+                  ],
+                  "description": "Runtime Zod requires a non-null offer facts thumbnail to expire strictly after the offer source retrieved_at; JSON Schema cannot express this date comparison."
                 }
               },
               "retrieved_at": {
@@ -3766,9 +4180,10 @@
               "v4.product.positive-at-most-24h",
               "v4.product.observation-containment",
               "v4.product.required-field-freshness",
-              "v4.product.unique-offers-and-listings"
+              "v4.product.unique-offers-and-listings",
+              "v4.product.offer-thumbnail-expiry-containment"
             ],
-            "description": "Runtime Zod requires a positive product lifetime <= 24 hours; product retrieved_at <= each offer-source and freshness retrieved_at; product expires_at <= every offer-source, freshness, and thumbnail expiry; identity freshness and freshness for each populated displayed fact; unique offer_ref and merchant_id/native_id pairs."
+            "description": "Runtime Zod requires a positive product lifetime <= 24 hours; product retrieved_at <= each offer-source and freshness retrieved_at; product expires_at <= every offer-source, freshness, product thumbnail, and included offer-fact thumbnail expiry; every offer-fact thumbnail expires after its source retrieval; identity freshness and freshness for each populated displayed product summary fact; unique offer_ref and merchant_id/native_id pairs."
           }
         },
         "expires_at": {

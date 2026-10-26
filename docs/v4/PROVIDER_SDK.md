@@ -21,6 +21,8 @@ All descriptor and adapter code is reviewed server code, not a sandbox for arbit
 
 ## Truth and publication
 
+The product summary is general presentation data for a physical item. A query outcome's `matches` maps each returned product reference to the offer references that qualified for that query; read those offers' `facts` for merchant-specific evidence. In saved state, `evidence_current: false` marks original dated history that no longer establishes present eligibility. Make an explicit fresh search before asserting stale eligibility. Publication selects physical products and their currently admitted offer facts; one strict query matching one offer does not make other offers or the whole published list SNAP-qualified.
+
 Use explicit GTIN or manufacturer-controlled model/variant evidence for physical equivalence; otherwise retain provider/merchant/native-ID scoped identity. Titles never establish equality. An invalid supplied GTIN cannot be laundered into a model-based merge. If native identifiers are URLs, the adapter must map them deterministically into safe opaque native IDs and retain actual request/destination information privately; do not expose retailer purchase URLs as identifiers.
 
 Unsupported required constraints/country/currency cannot be silently ignored or substituted. Registered provider semantic keys can evolve without changing the generic client constraint schema. Standard price/rating/sponsorship predicates may be enforced over returned facts by shared local filtering; coverage must say retrieved subset rather than whole catalog. Optional preferences remain explicitly unverified if not enforceable. No inferred location, Prime/SNAP eligibility or inventory certainty.
