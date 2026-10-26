@@ -63,6 +63,15 @@ describe('one-time legacy admission',()=>{
    expect(await db.prepare('SELECT count(*) AS n FROM runtime_workspaces').first('n')).toBe(1);
   }
  });
+ it('rechecks original source after clone creation before admitting the converted snapshot',async()=>{
+  const old=await oldWorkspace(),e=engine();
+  const bridge=new LegacyAdmissionCore({store:e.store,clock:e.clock,async createWorkspace(){
+   await db.prepare('UPDATE runtime_workspaces SET version=version+1 WHERE id=?').bind(old.row.id).run();return e.createWorkspace();
+  }},old.association);
+  await expect(bridge.createWorkspace()).rejects.toMatchObject({code:'conflict'});
+  expect(await db.prepare('SELECT count(*) AS n FROM runtime_workspaces').first('n')).toBe(1);
+  expect(JSON.stringify((await legacy.workspace(old.row.id)).state)).toBe(old.bytes);
+ });
  it('removes an unadmitted clone when its save fails without changing source bytes',async()=>{
   const old=await oldWorkspace(),delegated={prepare(sql:string){const statement=db.prepare(sql);
    if(!sql.startsWith('UPDATE runtime_workspaces SET state_json'))return statement;

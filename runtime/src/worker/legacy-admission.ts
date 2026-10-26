@@ -50,7 +50,11 @@ export class LegacyAdmissionCore implements AccessCore {
     dropped:converted.dropped,legacyActiveList:converted.legacyActiveList}});
    if(source.expires_at<=this.clock())throw new WireFault('workspace_expired');
    await this.store.saveWorkspace(row,this.clock());
+   const finalSource=await this.store.db.prepare(`SELECT w.version FROM runtime_workspaces w JOIN runtime_access a ON a.workspace_id=w.id
+    WHERE w.id=? AND a.session_hash=? AND a.created_at=? AND a.expires_at=?`)
+    .bind(source.workspace_id,this.association.legacySessionHash,source.created_at,source.expires_at).first<{version:number}>();
    if(source.expires_at<=this.clock())throw new WireFault('workspace_expired');
+   if(!finalSource||finalSource.version!==source.version)throw new WireFault('conflict');
    return {...row,createdAt:source.created_at,expiresAt:source.expires_at};
   }catch(error){
    await this.store.db.prepare('DELETE FROM runtime_workspaces WHERE id=? AND NOT EXISTS(SELECT 1 FROM runtime_access WHERE workspace_id=?)')
