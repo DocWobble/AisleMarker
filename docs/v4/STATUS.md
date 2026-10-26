@@ -5,7 +5,7 @@ Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
 Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
-Tally: **5 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
+Tally: **6 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
 Production remains v3; no v4 deployment or live provider calls have been performed by this execution.
 
 ## Restart procedure — read before changing code
@@ -28,8 +28,8 @@ Production remains v3; no v4 deployment or live provider calls have been perform
 | T02 executable v4 contract | Accepted after generic offer/query evidence repair | `bc37dbf` | [Sol6.1 integrated export verification](evidence/T02f-verification.md); five typed operations, safe builders/exchange, validated examples and23 deterministic provisional artifacts. Not deployed/frozen until later gates |
 | T03 provider SDK boundary | Accepted | `84accf3` | [Independent SDK acceptance](evidence/T03c-verification.md); two native shapes, 267 contract tests, repaired consumer typechecks; runtime broker proof remains later |
 | T04 shared engine migration | Accepted | `e69b480` recovery; `0166223` final application bridge | [Parent independent verification](evidence/fullT04-parent-verification.md); shared engine/import/retention and restored DB restart/rollback accepted |
-| T05 SerpApi adapter | Ready / bounded author task | — | [Exact mapping card](tasks/T05.md); independent comparison required |
-| T06 MCP integration | Pending T04/T05 | — | Real isolated MCP flow |
+| T05 SerpApi adapter | Accepted after bounded repair | `ff850c0` | [Independent review](evidence/T05-verification.md); existing options preserved, unknown department evidence explicit |
+| T06 MCP integration | In progress | — | [Integration card](tasks/T06.md); neutral wire service candidate, actual authenticated HTTP still pending |
 | T07 multi-merchant publication | Pending T06 | — | Legacy routes and expiry preserved |
 | T08 compiled Worker acceptance | Pending T07 | — | Independent ledger, adverse controls |
 | T09 client freeze | Pending T08 | — | Coordinator freeze decision |
@@ -170,3 +170,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - T04 full parent independently ACCEPT at recoverycandidate `e69b480`, finalappbridge `0166223`: independent rerun9groups/62assertions; actualclosedD1backup/restoredcopy/workerdrestart/rollback allverified,17source+migrationhashes match and temporarytreesabsent. Fullsharedsource107core/116Worker regression retained; no productiontransportclaim. Parent[report](evidence/fullT04-parent-verification.md). Tally5/16, T05boundedimplementation nowunlocked. No liveprovider or deployment.
 
 - T06 integration card records versioned /mcp/v4 with existing /mcp compatibility, validated-subject ownership, full-wire idempotency, original response deadlines, legacy omission warning and opt-in cron cleanup. This is pending implementation policy, not a claimed runtime route. T05 author working disjoint adapter/tests; no dependent T06 source change before acceptance.
+
+- T05 independently ACCEPT repaired `ff850c0`: originaloptionaloperator/contradictoryforeignclaimrejections retained andclosed, fresh7adaptertests pass; prior38options/all3types/15D1boundaryassertions retained. Tally6/16. Root neutralT06a wirecomposition observedmissingmoduleRED then2actualD1happy/isolationtests+Workertypespass usingonlyacceptedT04/SDKexamples; Luna addingboundedwireadverse tests. ActualSerpApi registry/HTTPintegration nowunlocked by T05acceptance, notimplemented yet.

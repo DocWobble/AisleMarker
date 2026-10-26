@@ -21,3 +21,14 @@ Direct independently bundled adapter probes (Node24 CommonJS stdin, installed es
 Code review confirms reuse of old pure normalizeSearch for envelope/ASIN/wrapper/100-row/deduplication rules; no fetchProvider, normalizeDetails, hidden detail requests, retries or following pagination URLs. Shared engine retains raw/credential/public URL boundary. Existing explicit booleans remain unknown when absent/nonboolean; exact delivery phrase adds visible Prime membership qualification, generic free delivery/title alone do not. Department request assistance does not fabricate returned per-product membership. Selected-only pure builder validates canonical ASIN/destination, uses existing affiliate helper; no affiliate URL at search time or network in builder. These positives do not close the two findings.
 
 Only this evidence report edited. No implementation/test/config/ledger/audit edits, commits, installs, real provider requests, affiliate clicks or deployment. Actual SerpApi response behavior and US Prime facet remain later finite-budget live gates.
+
+## Bounded repair addendum — ff850c0
+
+Current verdict: **ACCEPT** candidate ff850c051c73d51af03b42dad0bdc46fb53fd3e0 for T05 adapter. Original da6213f rejection retained above. T06 adapters/transport/HTTP consumers are not reviewed by this verdict.
+
+Inspected exact repair diff: refinements require supported eq operator; all supplied supported domain/currency claim fields are inspected independently, including conflicting currency_code and row amazon_domain. Row scan matches the existing parser's first100 admission bound. No unrelated source changes reviewed.
+
+- `sh scripts/runtime-npm.sh run test:core -- serpapi-amazon`: exit0, **1 file / 7 tests passed**, including repaired original regression cases.
+- Original independent Node24/esbuild write:false fake-context probe rerun unchanged: exit0. optionalContainsDepartment now null (no rh); both conflicting top-level foreign claims now REJECTED/PROVIDER_UNAVAILABLE. Same payloads formerly ACCEPTED, no network.
+- Exact candidate adapter/test diff empty when measured; `git diff --check` exit0.
+- Prior fresh38 option tests, all3 typechecks and15 independent actual-D1/parameter/boundary assertions retained for unchanged behavior. No unnecessary full-suite rerun. No source edits/commits.
