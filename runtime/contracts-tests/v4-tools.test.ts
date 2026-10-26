@@ -39,7 +39,9 @@ const product = {
   reviews: [], thumbnail: null, signals: [],
   offers: [{ offer_ref: offerRef, merchant_id: 'market_eu', native_id: 'listing 42', price: 12.5,
     currency: 'EUR', available: false, sponsored: false, signals: [],
-    source: { source_id: 'provider_eu', retrieved_at: retrieved, expires_at: expires } }],
+    source: { source_id: 'provider_eu', retrieved_at: retrieved, expires_at: expires },
+    facts: { title: 'TEST neutral item', description: null, attributes: [], rating: null,
+      review_count: null, reviews: [], thumbnail: null } }],
   retrieved_at: retrieved, expires_at: expires,
   freshness: [
     { field: 'identity', source_id: 'provider_eu', retrieved_at: retrieved, expires_at: expires },
@@ -56,11 +58,12 @@ const publication = {
 const query = { query_id: queryId, query: 'neutral pump' };
 const successfulQueryOutcome = {
   query_id: queryId, status: 'success', product_refs: [productRef], pages_requested: 1,
+  matches: [{ product_ref: productRef, offer_refs: [offerRef] }],
   pages_completed: 1, sources: [{ source_id: 'provider_eu', merchant_ids: ['market_eu'], status: 'success',
     pages_completed: 1, exhausted: false, coverage: [], error: null }], error: null,
 };
 const errorOutcome = { query_id: queryId, status: 'error', product_refs: [], pages_requested: 1,
-  pages_completed: 0, sources: [], error: fault };
+  matches: [], pages_completed: 0, sources: [], error: fault };
 const searchSuccess = {
   ...cachedHeader, status: 'success', workspace, search_batch_id: batchId,
   results: [successfulQueryOutcome], products: [product], expires_at: expires,

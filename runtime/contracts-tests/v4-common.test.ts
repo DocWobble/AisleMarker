@@ -17,9 +17,13 @@ const identityValue = {
   gtin: null, basis: 'provider_scoped',
 };
 const sourceValue = { source_id: 'provider_eu', retrieved_at: retrieved, expires_at: expires };
+const listingFactsValue = {
+  title: 'TEST neutral product', description: null, attributes: [], rating: null,
+  review_count: null, reviews: [], thumbnail: null,
+};
 const offerValue = {
   offer_ref: offerRef, merchant_id: 'market_eu', native_id: 'listing 42', price: 12.5,
-  currency: 'EUR', available: true, sponsored: false, signals: [], source: sourceValue,
+  currency: 'EUR', available: true, sponsored: false, signals: [], source: sourceValue, facts: listingFactsValue,
 };
 const productValue = {
   product_ref: productRef, identity: identityValue, title: 'TEST neutral product', description: null,
@@ -107,6 +111,12 @@ describe('provider-neutral v4 common contract', () => {
     expect(scalar.safeParse('https://merchant.example/').success).toBe(false);
     expect(offer.parse(offerValue)).toMatchObject({ merchant_id: 'market_eu', native_id: 'listing 42', currency: 'EUR' });
     expect(product.parse(productValue)).not.toHaveProperty('asin');
+    const listings = product.parse({ ...productValue, offers: [
+      { ...offerValue, facts: { ...listingFactsValue, rating: 4.1 } },
+      { ...offerValue, offer_ref: 'offer_test_0002', merchant_id: 'market_us', native_id: 'listing 43',
+        facts: { ...listingFactsValue, rating: 4.8 } },
+    ] });
+    expect(listings.offers.map(listing => listing.facts.rating)).toEqual([4.1, 4.8]);
   });
 
   it('rejects destination fields and unknown product, offer, and identity keys', () => {

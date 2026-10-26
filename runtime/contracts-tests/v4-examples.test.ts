@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CONTRACT_VERSION } from '../src/contracts/v4/common.ts';
-import { contracts, type ToolName } from '../src/contracts/v4/operations.ts';
+import { contracts, stateOutput, type ToolName } from '../src/contracts/v4/operations.ts';
 import { validateExchange } from '../src/contracts/v4/exchange.ts';
 import { examples } from '../src/contracts/v4/examples.ts';
 
@@ -68,6 +68,37 @@ describe('provider-neutral v4 deterministic examples', () => {
     expect(output.results[0].sources[0].error).not.toBeNull();
     expect(output.products.map(product => product.product_ref)).toEqual(output.results[0].product_refs);
     expect(output.products.length).toBeGreaterThan(0);
+  });
+
+  it('shows strict query matches as a subset of broad matches and round-trips saved criteria', () => {
+    const search = examples.calls.find(call => call.tool === 'search_products' &&
+      (call.output as { status?: string }).status === 'success')!;
+    const input = search.input as { queries: Array<{ query_id: string; query: string }> };
+    const output = search.output as { results: Array<{ query_id: string; product_refs: string[];
+      matches: Array<{ product_ref: string; offer_refs: string[] }> }> };
+    const [strict, broad] = output.results;
+    expect(input.queries.map(query => query.query_id)).toEqual(output.results.map(result => result.query_id));
+    expect(strict.product_refs).toEqual(['product_fixture_0001']);
+    expect(broad.product_refs).toEqual(['product_fixture_0001', 'product_fixture_0002']);
+    expect(strict.product_refs.every(ref => broad.product_refs.includes(ref))).toBe(true);
+    expect(strict.matches[0].offer_refs).toEqual(['offer_fixture_fixture-sku-001']);
+    expect(broad.matches.map(match => match.product_ref)).toEqual(broad.product_refs);
+    expect(strict.matches[0].offer_refs.every(ref => broad.matches.some(match => match.offer_refs.includes(ref)))).toBe(true);
+
+    const state = examples.calls.find(call => call.tool === 'get_list_state' &&
+      (call.output as { status?: string }).status === 'success')!.output as Record<string, any>;
+    const batch = state.search_batches[0];
+    expect(batch.query_matches.map((entry: any) => entry.query)).toEqual(input.queries);
+    expect(batch.query_matches.map((entry: any) => entry.matches)).toEqual(output.results.map(result => result.matches));
+    expect(batch.query_matches.every((entry: any) => entry.evidence_current === true)).toBe(true);
+    expect(stateOutput.safeParse(state).success).toBe(true);
+
+    // This copy represents original dated history whose facts no longer match current records.
+    const historical = { ...state, search_batches: state.search_batches.map((item: any) => ({ ...item,
+      query_matches: item.query_matches.map((entry: any) => ({ ...entry, evidence_current: false })) })) };
+    expect(stateOutput.safeParse(historical).success).toBe(true);
+    expect(historical.search_batches[0].expires_at).toBe(batch.expires_at);
+    expect(historical.search_batches[0].query_matches.every((entry: any) => entry.evidence_current === false)).toBe(true);
   });
 
   it('keeps edit and publication selections in the exact shopper order', () => {

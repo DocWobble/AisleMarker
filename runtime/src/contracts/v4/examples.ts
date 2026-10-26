@@ -69,6 +69,10 @@ const fixtureProduct = (productRef: string, sku: string, title: string) => ({
     sponsored: false,
     signals: [],
     source: { source_id: 'fixture_catalog', retrieved_at: retrievedAt, expires_at: expiresAt },
+    facts: {
+      title, description: null, attributes: [{ name: 'TEST fixture wattage', value: '1200 W' }],
+      rating: null, review_count: null, reviews: [], thumbnail: null,
+    },
   }],
   retrieved_at: retrievedAt,
   expires_at: expiresAt,
@@ -111,7 +115,14 @@ const publishedWorkspace = {
   draft_version: 3,
   active_list_id: 'list_fixture_0001',
 };
-const query = { query_id: queryId, query: 'TEST fixture neutral pump' };
+const fullQuery = (id: string, text: string) => ({
+  query_id: id, query: text, country: 'US', currency: 'USD', merchant_filter: [],
+  rating_comparison: 'gte', sort: 'relevance', exclude_sponsored: true,
+  unknown_sponsorship: 'include_flagged', required_features: [], preferred_features: [],
+  excluded_terms: [], constraints: [], pages: 1, max_results: 20,
+});
+const query = fullQuery(queryId, 'TEST fixture neutral pump');
+const strictQuery = fullQuery('query_fixture_strict_0001', 'TEST fixture neutral pump, item one');
 const successfulSource = {
   source_id: 'fixture_catalog',
   merchant_ids: ['fixture_market'],
@@ -125,10 +136,19 @@ const successfulOutcome = {
   query_id: queryId,
   status: 'success',
   product_refs: [productOneRef, productTwoRef],
+  matches: [
+    { product_ref: productOneRef, offer_refs: ['offer_fixture_fixture-sku-001'] },
+    { product_ref: productTwoRef, offer_refs: ['offer_fixture_fixture-sku-002'] },
+  ],
   pages_requested: 1,
   pages_completed: 1,
   sources: [successfulSource],
   error: null,
+};
+const strictOutcome = {
+  query_id: strictQuery.query_id, status: 'success', product_refs: [productOneRef],
+  matches: [{ product_ref: productOneRef, offer_refs: ['offer_fixture_fixture-sku-001'] }],
+  pages_requested: 1, pages_completed: 1, sources: [successfulSource], error: null,
 };
 const partialFault = {
   code: 'provider_unavailable',
@@ -148,6 +168,7 @@ const partialOutcome = {
   query_id: 'query_fixture_partial_0001',
   status: 'partial',
   product_refs: [productOneRef],
+  matches: [{ product_ref: productOneRef, offer_refs: ['offer_fixture_fixture-sku-001'] }],
   pages_requested: 2,
   pages_completed: 1,
   sources: [partialSource],
@@ -157,6 +178,7 @@ const zeroSourceOutcome = {
   query_id: 'query_fixture_empty_0001',
   status: 'error',
   product_refs: [],
+  matches: [],
   pages_requested: 1,
   pages_completed: 0,
   sources: [],
@@ -180,7 +202,7 @@ const searchInput = {
   workspace_id: workspaceId,
   client_request_id: 'request_fixture_search_0001',
   expected_draft_version: 0,
-  queries: [query],
+  queries: [strictQuery, query],
   max_upstream_calls: 1,
 };
 const stateInput = { contract_version: CONTRACT_VERSION, workspace_id: workspaceId, page_size: 30 };
@@ -228,15 +250,19 @@ const calls: Array<{ tool: ToolName; input: unknown; output: unknown }> = [
   {
     tool: 'search_products', input: searchInput,
     output: { ...resultHeader(searchInput.client_request_id, successfulSearchAccounting), status: 'success',
-      workspace: searchedWorkspace, search_batch_id: searchBatchId, results: [successfulOutcome],
+      workspace: searchedWorkspace, search_batch_id: searchBatchId, results: [strictOutcome, successfulOutcome],
       products: [productOne, productTwo], expires_at: expiresAt },
   },
   {
     tool: 'get_list_state', input: stateInput,
     output: { ...resultHeader('request_fixture_state_0001', emptyAccounting), status: 'success',
       workspace: searchedWorkspace, products: [productOne, productTwo], next_cursor: null,
-      search_batches: [{ search_batch_id: searchBatchId, query_labels: [query.query],
-        product_refs: [productOneRef, productTwoRef], expires_at: expiresAt }], publications: [] },
+      search_batches: [{ search_batch_id: searchBatchId, query_labels: [strictQuery.query, query.query],
+        product_refs: [productOneRef, productTwoRef], expires_at: expiresAt,
+        query_matches: [
+          { query: strictQuery, matches: strictOutcome.matches, evidence_current: true },
+          { query, matches: successfulOutcome.matches, evidence_current: true },
+        ] }], publications: [] },
   },
   {
     tool: 'edit_list', input: editInput,

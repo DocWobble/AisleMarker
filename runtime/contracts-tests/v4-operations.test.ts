@@ -43,7 +43,9 @@ const productValue = {
   reviews: [], thumbnail: null, signals: [],
   offers: [{ offer_ref: offerRef, merchant_id: 'market_eu', native_id: 'listing 42', price: 12.5,
     currency: 'EUR', available: true, sponsored: false, signals: [],
-    source: { source_id: 'provider_eu', retrieved_at: retrieved, expires_at: expires } }],
+    source: { source_id: 'provider_eu', retrieved_at: retrieved, expires_at: expires },
+    facts: { title: 'TEST neutral item', description: null, attributes: [], rating: null,
+      review_count: null, reviews: [], thumbnail: null } }],
   retrieved_at: retrieved, expires_at: expires,
   freshness: [
     { field: 'identity', source_id: 'provider_eu', retrieved_at: retrieved, expires_at: expires },
@@ -96,15 +98,17 @@ const notDispatchedSource = {
 };
 const successOutcome = (sources = [successSource(1, false)]) => ({
   query_id: queryId, status: 'success', product_refs: [productRef], pages_requested: 1,
+  matches: [{ product_ref: productRef, offer_refs: [offerRef] }],
   pages_completed: Math.max(...sources.map(source => source.pages_completed)), sources, error: null,
 });
 const partialOutcome = {
   query_id: queryId, status: 'partial', product_refs: [productRef], pages_requested: 2,
+  matches: [{ product_ref: productRef, offer_refs: [offerRef] }],
   pages_completed: 1, sources: [partialSource, notDispatchedSource], error: faultValue,
 };
 const errorOutcome = {
   query_id: queryId, status: 'error', product_refs: [], pages_requested: 2,
-  pages_completed: 0, sources: [failedSource, notDispatchedSource], error: faultValue,
+  matches: [], pages_completed: 0, sources: [failedSource, notDispatchedSource], error: faultValue,
 };
 const noSourceErrorOutcome = { ...errorOutcome, sources: [] };
 const searchSuccessOutput = {
@@ -242,20 +246,22 @@ describe('provider-neutral v4 outcomes and results', () => {
 
   it('validates query outcome success, partial, error, empty source, and partial-page retention semantics', () => {
     expect(queryOutcome.safeParse(successOutcome()).success).toBe(true);
-    expect(queryOutcome.safeParse({ ...successOutcome(), product_refs: [] }).success).toBe(true); // empty matches are success
+    expect(queryOutcome.safeParse({ ...successOutcome(), product_refs: [], matches: [] }).success).toBe(true); // empty matches are success
     expect(queryOutcome.safeParse(partialOutcome).success).toBe(true); // page one retained; page two failed
     expect(queryOutcome.safeParse(errorOutcome).success).toBe(true);
     expect(queryOutcome.safeParse(noSourceErrorOutcome).success).toBe(true); // no eligible/configured provider
     expect(queryOutcome.safeParse({ ...successOutcome(), error: faultValue }).success).toBe(false);
     expect(queryOutcome.safeParse({ ...partialOutcome, error: null }).success).toBe(false);
-    expect(queryOutcome.safeParse({ ...errorOutcome, product_refs: [productRef] }).success).toBe(false);
+    expect(queryOutcome.safeParse({ ...errorOutcome, product_refs: [productRef], matches: [{ product_ref: productRef, offer_refs: [offerRef] }] }).success).toBe(false);
     expect(queryOutcome.safeParse({ ...errorOutcome, pages_completed: 1 }).success).toBe(false);
     expect(queryOutcome.safeParse({ ...successOutcome([successSource(1, true)]), pages_requested: 2, pages_completed: 0 }).success).toBe(false);
     expect(queryOutcome.safeParse({ ...successOutcome([successSource(1, false)]), pages_requested: 2 }).success).toBe(false);
     expect(queryOutcome.safeParse({ ...successOutcome([successSource(1, true), successSource(2, false)]), pages_requested: 2, pages_completed: 1 }).success).toBe(false);
     expect(queryOutcome.safeParse({ ...errorOutcome, sources: [failedSource, { ...failedSource, source_id: failedSource.source_id }] }).success).toBe(false);
     expect(queryOutcome.safeParse({ ...errorOutcome, sources: Array(9).fill(failedSource).map((s, n) => ({ ...s, source_id: `provider_${n}` })) }).success).toBe(false);
-    expect(queryOutcome.safeParse({ ...successOutcome(), product_refs: Array(101).fill(productRef) }).success).toBe(false);
+    const refsOverLimit = Array.from({ length: 101 }, (_, index) => `product_test_${String(index).padStart(3, '0')}`);
+    expect(queryOutcome.safeParse({ ...successOutcome(), product_refs: refsOverLimit,
+      matches: refsOverLimit.map(product_ref => ({ product_ref, offer_refs: [offerRef] })) }).success).toBe(false);
     expect(queryOutcome.safeParse({ ...successOutcome(), sources: Array(9).fill(successSource()) }).success).toBe(false);
     expect(queryOutcome.safeParse({ ...successOutcome(), pages_requested: 0 }).success).toBe(false);
     expect(queryOutcome.safeParse({ ...successOutcome(), pages_completed: 4 }).success).toBe(false);
@@ -340,7 +346,8 @@ describe('provider-neutral v4 outcomes and results', () => {
       [openWorkspaceInput, 'v4.open-workspace.action-selector', { ...inputBase, action: 'create', workspace_id: workspaceId }],
       [selection, 'v4.selection.unique-product-refs', { kind: 'products', product_refs: [productRef, productRef] }],
       [sourceOutcome, 'v4.source-outcome.error-status-and-bounds', { ...successSource(), error: faultValue }],
-      [queryOutcome, 'v4.query-outcome.status-source-truth', { ...noSourceErrorOutcome, product_refs: [productRef] }],
+      [queryOutcome, 'v4.query-outcome.status-source-truth', { ...noSourceErrorOutcome,
+        product_refs: [productRef], matches: [{ product_ref: productRef, offer_refs: [offerRef] }] }],
       [searchOutput, 'v4.search-output.products-expiry-and-batch-status', { ...searchErrorOutput, expires_at: expires }],
       [editInput, 'v4.edit.unique-product-refs', { ...inputBase, expected_draft_version: 1, product_refs: [productRef, productRef] }],
     ];
