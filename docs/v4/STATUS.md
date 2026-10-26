@@ -73,7 +73,12 @@ Every task links a verifier report containing author and independent verifier/mo
 | T04b metered transport | Accepted after repair | `6ead513`; [review](evidence/T04b-verification.md) | Engine must seed all configured secrets/shared budget |
 | T04c public consolidation | Accepted / revised offer facts revalidated | `7e7517f`; [review](evidence/T04c-verification.md) | Source-specific facts, 23 independent assertions |
 | T04d local evidence filters | Accepted | `2d69524`; [review](evidence/T04d-verification.md) | Query input unchanged; safe dotted-key warning repaired |
-| T02g1 revised output shapes | Bounded schema accepted; integrated T02 pending | `14e0c4b`; [review](evidence/T02g1-verification.md) | G2 fixtures/exchange/helperprojection, then regenerated artifacts |
+| T02g revised output shapes and exchange | Integrated accepted | `bc37dbf`; [review](evidence/T02g-integrated-verification.md) | Existing five-tool contract remains provisional until T09 freeze |
+| T04e neutral search engine | Accepted | `404dc60`; [review](evidence/T04e-verification.md) | Frozen destination metadata capture in local-operation candidate requires review |
+| T04f local read/edit/publication | Rejected candidate; four-fix batch in progress with T04g | `479527d`; [review](evidence/T04f-verification.md) | Repair pagination/history/immutable policy, then one combined re-review |
+| T04g scoped admission primitive | Rejected candidate; repair in progress | `479527d`; [review](evidence/T04g-verification.md) | Final current-clock checks before v4 admission returns |
+| T04h pure legacy conversion | Interrupted WIP resumed | [card](tasks/T04h.md), [inventory](evidence/T04h-import-inventory.md) | Finish existing converter/tests; independent acceptance before bridge |
+| T03p private response protocol | Authoring bounded repair | [card](tasks/T03p.md), [probe](evidence/T03-protocol-preflight.md) | Preserve private pagination metadata with safe durable boundaries |
 
 
 These substeps do not increment the 16-checkpoint tally until their parent T02/T03 criteria are fully accepted. Full typecheck can temporarily observe another writer's intentional RED test; do not repair the other writer's files or mistake their WIP for a regression in an accepted dependency.
@@ -153,3 +158,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - Quota recovery: checkpoint coherent source candidates before review; author reports and submitted files are durable. Reuse accepted evidence for unchanged source; reviewer runs affected D1/contracts/types once and combines code/security findings. Read-only legacy import inventory runs alongside review, with no dependent implementation before acceptance.
 
 - Combined independent review of `479527d` REJECT: three local-operation defects (mixed-case pagination order, loss of original historical match mappings, mutable callback validation policy) and isolated admission expiry crossing async lookup. Reports [T04f](evidence/T04f-verification.md)/[T04g](evidence/T04g-verification.md). Fresh31 local+engine/10access/40affectedcontract tests and types/drift otherwise pass. Luna repairs all four with regression RED/GREEN in one batch; no dependent Worker/import bridge uses rejected primitives. Read-only import inventory and protocol gap probe checkpointed; pure conversion uses already accepted helpers only. Tally4/16 unchanged.
+
+- 2026-10-26 restart: both Luna authors hit quota before the four-fix repair changed source and during pure-converter WIP. Existing files recovered without recreation; authors resumed from first unfinished step. Independent Sol approved bounded private protocol policy with auth-header secret collection; separate Luna assigned disjoint broker/SDK/engine files. No accepted gate repeated. HEAD48aae66 matched private remote before new author edits; active WIP is not yet mirrored.
