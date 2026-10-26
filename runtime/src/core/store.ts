@@ -116,7 +116,7 @@ export class CoreStore<P extends StoredProduct = Product> {
       FROM runtime_lists l JOIN runtime_revisions r ON l.current_revision_id=r.id WHERE l.id=? OR l.slug=?`)
       .bind(idOrSlug, idOrSlug).first<PublicationRow>();
   }
-  async sweep(now: number): Promise<void> {
+  async sweep(now: number, pruneProduct?: (product: P, now: number) => P | null): Promise<void> {
     await this.db.batch([
       this.db.prepare('DELETE FROM runtime_cache WHERE expires_at<=?').bind(now),
       this.db.prepare('DELETE FROM runtime_snapshots WHERE expires_at<=?').bind(now),
@@ -130,11 +130,21 @@ export class CoreStore<P extends StoredProduct = Product> {
       if (!page.results.length) break;
       for (const sql of page.results) {
         const state = JSON.parse(sql.state_json) as Workspace<P>;
-        const products = Object.fromEntries(Object.entries(state.products).filter(([, product]) => product.expiresAt > now));
-        if (Object.keys(products).length === Object.keys(state.products).length) continue;
+        const products: Record<string, P> = {};
+        let changed = false, removed = false;
+        for (const [ref, product] of Object.entries(state.products)) {
+          if (product.expiresAt <= now) { changed = true; removed = true; continue; }
+          const retained = pruneProduct ? pruneProduct(product, now) : product;
+          if (retained === null) { changed = true; removed = true; continue; }
+          if (retained !== product) changed = true;
+          products[ref] = retained;
+        }
+        if (!changed) continue;
         state.products = products;
-        state.draft = state.draft.filter(ref => products[ref]);
-        state.batches = state.batches.map(batch => ({ ...batch, refs: batch.refs.filter(ref => products[ref]) }));
+        if (removed) {
+          state.draft = state.draft.filter(ref => products[ref]);
+          state.batches = state.batches.map(batch => ({ ...batch, refs: batch.refs.filter(ref => products[ref]) }));
+        }
         try { await this.saveWorkspace({ id: sql.id, version: sql.version, state }, now); }
         catch (error) { if (!(error instanceof RuntimeFault && error.code === 'CONFLICT')) throw error; }
       }
