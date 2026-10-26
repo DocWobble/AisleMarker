@@ -5,7 +5,7 @@ Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
 Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
-Tally: **4 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
+Tally: **5 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
 Production remains v3; no v4 deployment or live provider calls have been performed by this execution.
 
 ## Restart procedure — read before changing code
@@ -27,8 +27,8 @@ Production remains v3; no v4 deployment or live provider calls have been perform
 | T01 design and acceptance | Accepted | `57f8d1a` | [design](DESIGN.md), [cases](ACCEPTANCE.md); Sol spec/quality review accepted; coordinator adopted decisions after T00 acceptance |
 | T02 executable v4 contract | Accepted after generic offer/query evidence repair | `bc37dbf` | [Sol6.1 integrated export verification](evidence/T02f-verification.md); five typed operations, safe builders/exchange, validated examples and23 deterministic provisional artifacts. Not deployed/frozen until later gates |
 | T03 provider SDK boundary | Accepted | `84accf3` | [Independent SDK acceptance](evidence/T03c-verification.md); two native shapes, 267 contract tests, repaired consumer typechecks; runtime broker proof remains later |
-| T04 shared engine migration | Search accepted; local operations/access under combined independent review | `404dc60` search | [Search verification](evidence/T04e-verification.md); local read/edit/publication and scoped access submitted; legacy import and integration pending |
-| T05 SerpApi adapter | Pending T04 | — | Luna bounded functions |
+| T04 shared engine migration | Accepted | `e69b480` recovery; `0166223` final application bridge | [Parent independent verification](evidence/fullT04-parent-verification.md); shared engine/import/retention and restored DB restart/rollback accepted |
+| T05 SerpApi adapter | Ready / bounded author task | — | [Exact mapping card](tasks/T05.md); independent comparison required |
 | T06 MCP integration | Pending T04/T05 | — | Real isolated MCP flow |
 | T07 multi-merchant publication | Pending T06 | — | Legacy routes and expiry preserved |
 | T08 compiled Worker acceptance | Pending T07 | — | Independent ledger, adverse controls |
@@ -77,7 +77,7 @@ Every task links a verifier report containing author and independent verifier/mo
 | T04e neutral search engine | Accepted | `404dc60`; [review](evidence/T04e-verification.md) | Frozen destination metadata capture in local-operation candidate requires review |
 | T04f local read/edit/publication | Accepted after repair | `905af10`; [review](evidence/T04f-verification.md) | Worker composition pending |
 | T04g scoped admission primitive | Accepted after repair | `905af10`; [review](evidence/T04g-verification.md) | Import bridge and actual OAuth transport pending |
-| T04h pure legacy conversion | Accepted; admission bridge pending | [review](evidence/T04h-verification.md) | Root bridge must prove exact old owner/session and fixed dates |
+| T04h legacy conversion and isolated admission | Accepted | `1bf5483` pure / `0166223` bridge | [Pure review](evidence/T04h-verification.md), [bridge review](evidence/T04h-admission-verification.md) |
 | T03p private response protocol | Accepted | `7708110`; [review](evidence/T03p-verification.md) | Raw transport remains private, snapshots/native facts cleaned |
 
 
@@ -166,3 +166,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - T04i cleanup independently ACCEPT `5d9e381`:5focusedD1tests/core+Workertypes/15independentassertions preserve publicfacts/dates and quota while pruning expired unusedprivateobservations via opt-in sweep callback. Root T04h admission bridge candidate now authored with6actualD1tests and Workertypes pass; initial missingmoduleRED preserved in authorreport. Exact owner/session proof, sharedbudgetowner and originaladmissionwindow checked; independent bridgeacceptance pending, actualMCP/publicwarning/cron wiring remains later. FullT04/tally4/16 unchanged.
 
 - Bridge repair `0166223` independently ACCEPT: new source-write-during-clone regression observed7tests1fail6pass before finalcheck; final7pass, independent originalprobe nowconflict withonlyoriginalworkspace retained. Fresh final shared-source regression completed once:107core/116Worker tests, allpass. ParentT04 stillpending exact localrestored-DB/restart/rollbackrehearsal; Luna executing bounded T04j using currentacceptedcore, noactualMCP/productionbundleclaim. T05policycard prepared butimplementation remainsblockeduntilT04acceptance.
+
+- T04 full parent independently ACCEPT at recoverycandidate `e69b480`, finalappbridge `0166223`: independent rerun9groups/62assertions; actualclosedD1backup/restoredcopy/workerdrestart/rollback allverified,17source+migrationhashes match and temporarytreesabsent. Fullsharedsource107core/116Worker regression retained; no productiontransportclaim. Parent[report](evidence/fullT04-parent-verification.md). Tally5/16, T05boundedimplementation nowunlocked. No liveprovider or deployment.
