@@ -1223,6 +1223,10 @@
             },
             {
               "file": "edit_list.output.schema.json",
+              "pointer": "/anyOf/0/properties/workspace/properties/replacement_warning/anyOf/0"
+            },
+            {
+              "file": "edit_list.output.schema.json",
               "pointer": "/anyOf/1/properties/error/properties/message"
             },
             {
@@ -1391,6 +1395,10 @@
             },
             {
               "file": "get_list_state.output.schema.json",
+              "pointer": "/anyOf/0/properties/workspace/properties/replacement_warning/anyOf/0"
+            },
+            {
+              "file": "get_list_state.output.schema.json",
               "pointer": "/anyOf/1/properties/error/properties/message"
             },
             {
@@ -1476,6 +1484,10 @@
             {
               "file": "open_workspace.output.schema.json",
               "pointer": "/anyOf/0/properties/workspace/properties/label/anyOf/0"
+            },
+            {
+              "file": "open_workspace.output.schema.json",
+              "pointer": "/anyOf/0/properties/workspace/properties/replacement_warning/anyOf/0"
             },
             {
               "file": "open_workspace.output.schema.json",
@@ -1628,6 +1640,10 @@
             {
               "file": "publish_list.output.schema.json",
               "pointer": "/anyOf/0/properties/workspace/properties/label/anyOf/0"
+            },
+            {
+              "file": "publish_list.output.schema.json",
+              "pointer": "/anyOf/0/properties/workspace/properties/replacement_warning/anyOf/0"
             },
             {
               "file": "publish_list.output.schema.json",
@@ -1875,11 +1891,19 @@
             },
             {
               "file": "search_products.output.schema.json",
+              "pointer": "/anyOf/0/properties/workspace/properties/replacement_warning/anyOf/0"
+            },
+            {
+              "file": "search_products.output.schema.json",
               "pointer": "/anyOf/1/properties/error/properties/message"
             },
             {
               "file": "tools.json",
               "pointer": "/tools/0/outputSchema/anyOf/0/properties/workspace/properties/label/anyOf/0"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/0/outputSchema/anyOf/0/properties/workspace/properties/replacement_warning/anyOf/0"
             },
             {
               "file": "tools.json",
@@ -2127,6 +2151,10 @@
             },
             {
               "file": "tools.json",
+              "pointer": "/tools/1/outputSchema/anyOf/0/properties/workspace/properties/replacement_warning/anyOf/0"
+            },
+            {
+              "file": "tools.json",
               "pointer": "/tools/1/outputSchema/anyOf/1/properties/error/properties/message"
             },
             {
@@ -2291,6 +2319,10 @@
             },
             {
               "file": "tools.json",
+              "pointer": "/tools/2/outputSchema/anyOf/0/properties/workspace/properties/replacement_warning/anyOf/0"
+            },
+            {
+              "file": "tools.json",
               "pointer": "/tools/2/outputSchema/anyOf/1/properties/error/properties/message"
             },
             {
@@ -2300,6 +2332,10 @@
             {
               "file": "tools.json",
               "pointer": "/tools/3/outputSchema/anyOf/0/properties/workspace/properties/label/anyOf/0"
+            },
+            {
+              "file": "tools.json",
+              "pointer": "/tools/3/outputSchema/anyOf/0/properties/workspace/properties/replacement_warning/anyOf/0"
             },
             {
               "file": "tools.json",
@@ -2327,11 +2363,19 @@
             },
             {
               "file": "tools.json",
+              "pointer": "/tools/4/outputSchema/anyOf/0/properties/workspace/properties/replacement_warning/anyOf/0"
+            },
+            {
+              "file": "tools.json",
               "pointer": "/tools/4/outputSchema/anyOf/1/properties/error/properties/message"
             },
             {
               "file": "workspace.schema.json",
               "pointer": "/properties/label/anyOf/0"
+            },
+            {
+              "file": "workspace.schema.json",
+              "pointer": "/properties/replacement_warning/anyOf/0"
             }
           ]
         }

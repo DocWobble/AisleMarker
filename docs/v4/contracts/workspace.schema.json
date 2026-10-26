@@ -82,7 +82,23 @@
       "anyOf": [
         {
           "type": "string",
-          "const": "Each explicit publication creates a new immutable URL."
+          "minLength": 1,
+          "maxLength": 500,
+          "allOf": [
+            {
+              "pattern": "\\S"
+            },
+            {
+              "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]*$"
+            },
+            {
+              "pattern": "^(?![\\s\\S]*(?:[Hh][Tt][Tt][Pp][Ss]?:\\/\\/|[Ww][Ww][Ww]\\.|\\.(?:[A-Za-z]{2,}|[Xx][Nn]--[A-Za-z0-9-]{2,})(?![A-Za-z0-9-])))[\\s\\S]*$"
+            }
+          ],
+          "x-aislemarker-runtime-rules": [
+            "v4.text.nonblank-no-control-no-url"
+          ],
+          "description": "Safe scalar text: nonblank, bounded, control-free, and excludes HTTP(S), WWW, and bare-domain URL text."
         },
         {
           "type": "null"

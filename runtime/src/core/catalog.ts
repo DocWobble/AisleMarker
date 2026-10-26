@@ -1,12 +1,15 @@
 import type { z } from 'zod';
 import { product } from '../contracts/v4/common.ts';
 import type { NormalizedObservation } from '../providers/observation.ts';
+import type { MerchantDescriptor } from '../providers/types.ts';
 
 export interface StoredCatalogProduct {
   ref: string;
   expiresAt: number;
   data: z.infer<typeof product>;
   observations: NormalizedObservation[];
+  /** Frozen, credential-free merchant policy admitted with each displayed offer. */
+  admittedDestinations?: Record<string, { sourceId: string; merchant: MerchantDescriptor }>;
 }
 async function fingerprint(value: unknown): Promise<string> {
   const stable = (v: unknown): unknown => Array.isArray(v) ? v.map(stable) :

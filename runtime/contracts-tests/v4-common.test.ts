@@ -169,6 +169,13 @@ describe('provider-neutral v4 common contract', () => {
       replacement_warning: 'Each explicit publication creates a new immutable URL.' }).success).toBe(false);
   });
 
+  it('accepts a safe expired-source workspace warning and rejects URL content', () => {
+    const base = { workspace_id: productRef, created_at: retrieved, expires_at: expires,
+      draft_version: 0, draft_product_refs: [], label: null, latest_search_batch_id: null, active_list_id: null };
+    expect(workspace.safeParse({ ...base, replacement_warning: 'Expired source data was omitted from this list.' }).success).toBe(true);
+    expect(workspace.safeParse({ ...base, replacement_warning: 'See https://shop.example.test/item for fresh data.' }).success).toBe(false);
+  });
+
   it('validates identity bases and exact freshness for identity and displayed facts', () => {
     expect(identity.safeParse({ ...identityValue, basis: 'gtin' }).success).toBe(false);
     expect(identity.safeParse({ ...identityValue, basis: 'gtin', gtin: '12345678901234' }).success).toBe(true);

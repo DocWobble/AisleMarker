@@ -1,3 +1,40 @@
+# T04e bounded search repair acceptance
+
+Current verdict: **ACCEPT bounded search service** candidate `404dc607cc2ed95a94ca407891bb207eab8cda16`. Root/Luna repair authors as recorded; resumed independent Sol verifier. Prior rejected candidate and counterexamples retained below. This unlocks later local operations integration, **not full T04, Worker wiring, access cutover, state evidence-current evaluation, publication HTTP or deployment**.
+
+## Stage1 — repair compliance
+
+Exact source review confirms effective min(configTTL,descriptorTTL) participates in page-cache fingerprint. Native normalization rejectedCount persists per page, aggregates through pages/cache hits/partial outcomes and becomes explicit fixed local coverage. Final coverage bounds preserve all substantive rows, removing only the exact synthetic query-summary row and then synthetic sort-summary row as needed. The new maximum case retains20 required constraint rows, normalization and offer_limit counts, category and delivery within30 rows.
+
+Global EngineFault now carries a copied per-request Usage. After a confirmed workspace CAS, completion failures become outcome_unknown; best-effort failure persistence cannot mask the original closed error/usage. Failed stored operations replay with current attempted0/replayedtrue. This closes the previously noted wire-accounting API obligation without claiming the future wire mapper already exists.
+
+## Stage2 — independent actual-D1 recheck
+
+Fresh standalone Miniflare actual-D1 probe passed **10 assertions / 4 exactly counted injected fetches**:
+
+- Original TTL counterexample: after60s-policy cache and clock+2s, new1s-policy/max0 request gives structured error, no product/cache hit/new fetch, workspace version unchanged1. Explicit paid refresh produces new1s deadline without renewing original response's old60s deadline.
+- Original mismatched-currency row is still safely omitted, now with normalization excluded_count1/unknown_count0. A new correlation ID/max0 cache replay retains the exact omission count with no additional fetch.
+- Injected final finish failure after a paid call and successful workspace CAS produces outcome_unknown with attempted1/confirmed1. Persisted workspace version1 proves commit; best-effort failed-operation row retains attempted1.
+- Mutating returned error.usage cannot change persisted failure usage. Repeating the same request returns outcome_unknown with attempted0/replayedtrue and no new fetch.
+
+No remaining blocking finding identified in the submitted repair. Retained previous independent20 engine assertions and18 encoded-broker forms cover unchanged strict/broad eligibility, prior-offer exclusion, two-search append, scopes, idempotency, CAS, byte bounds and input secrecy. No unrelated tests rerun for these unchanged surfaces.
+
+## Fresh integrated checks
+
+At HEAD/candidate404dc60, root `/home/director/worktrees/aislemarker-v4`:
+
+- `sh scripts/runtime-npm.sh run test:core`: exit0; **3files / 78tests**, including20engine and11broker. Full core run chosen once because failure handling around CAS changed.
+- `sh scripts/runtime-npm.sh run typecheck:core`: exit0.
+- `sh scripts/runtime-npm.sh run typecheck:worker`: exit0.
+- Existing Node24 CommonJS standalone in-memory-bundled actual D1 repair probe: exit0; **10 asserted decisions**,4 exactly counted mock transport dispatches.
+- `git diff --check 404dc60^ 404dc60`: exit0.
+
+Source SHA256 engine `3121af1d7731d6b8b7776cb118c58c90e0baa8d770575560ab9664daa7c8d069`; engine test `187db13359e1bb3c6f322cb7a43c9596c077cc3b230b1f27f9e326cce8b11438`.
+
+Accepted306-contract/97-v3Worker evidence reused; no replay of unaffected suites. Only this report edited; no source/test/config/ledger/audit changes, installs, real providers/external network or deployment. D1 fixture instances disposed in finally. Upcoming local operations tests were not activated or inspected as submitted source by this verification.
+
+---
+
 # T04e combined neutral-search verification
 
 Verdict: **REJECT** engine/encoded-broker candidate `c8bcc3c459fc522943d7c01dbb32abe54c9656f4` (base engine3c4b010). Root authored service; Luna authored adverse tests; resumed independent Sol verifier. No engine consumer accepted. Full T04 remains incomplete; no Worker wiring/edit/state/publish/access-cutover/neutral nested cleanup claimed.

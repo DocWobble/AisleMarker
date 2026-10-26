@@ -19,7 +19,11 @@ export const text = (max = 1000) => z.string().min(1).max(max)
     description: 'Safe scalar text: nonblank, bounded, control-free, and excludes HTTP(S), WWW, and bare-domain URL text.',
   });
 export const fault = legacyFault.safeExtend({ message: text(500) });
-export const workspace = legacyWorkspace.safeExtend({ label: text(120).nullable() }).meta({
+export const workspace = z.strictObject({
+  ...legacyWorkspace.shape, label: text(120).nullable(), replacement_warning: text(500).nullable(),
+}).refine(value => Date.parse(value.expires_at) > Date.parse(value.created_at) &&
+  Date.parse(value.expires_at) <= Date.parse(value.created_at) + 86400000,
+'Workspace lifetime must not exceed 24 hours').meta({
   'x-aislemarker-runtime-rules': ['v4.workspace.positive-at-most-24h'],
   description: 'Runtime Zod requires workspace expiry after creation and no later than 24 hours after creation.',
 });

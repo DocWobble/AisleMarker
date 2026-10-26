@@ -211,6 +211,11 @@ export class CatalogEngine {
     }
     if(retained.size>128)throw new EngineFault('response_too_large');
     product.observations=[...retained.values()];
+    product.admittedDestinations=Object.fromEntries(product.data.offers.map(offer=>{
+     const merchant=this.registry.get(offer.source.source_id)?.adapter.descriptor.merchants.find(m=>m.id===offer.merchant_id);
+     if(!merchant)throw new EngineFault('internal_error');
+     return[offer.offer_ref,{sourceId:offer.source.source_id,merchant:structuredClone(merchant)}];
+    }));
     stored.set(canonical,product);products.push(product.data);
    }
    // Bound only synthetic engine coverage after all provider, normalization, filter, sort, and offer-limit rows exist.

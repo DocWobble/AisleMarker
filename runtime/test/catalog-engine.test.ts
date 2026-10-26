@@ -90,6 +90,7 @@ describe('provider-neutral engine search with actual local D1',()=>{
   expect(result.usage.attempted).toBe(2);expect(h.calls).toHaveLength(2);
   const stored=await store.workspace(row.id);expect(stored.state.draft).toEqual([result.products[0]!.product_ref]);
   expect(stored.state.products[result.products[0]!.product_ref]!.observations).toHaveLength(2);
+  expect(Object.keys(stored.state.products[result.products[0]!.product_ref]!.admittedDestinations??{})).toHaveLength(2);
   expect(JSON.stringify(result)).not.toMatch(/shop-[ab]\.example\.test|destination|TEST_ORGANIC_SECRET|TEST_INVENTORY_SECRET/);
  });
  it('reuses business-query cache across correlation IDs without new calls or renewed source dates',async()=>{
