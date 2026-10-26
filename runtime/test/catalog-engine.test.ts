@@ -78,7 +78,7 @@ async function pageCacheKey(registry:ProviderRegistry,queryValue:CatalogQuery):P
  const selection=registry.select(queryValue)[0]!;
  const {query_id:ignored,...criteria}=queryValue;void ignored;
  return fingerprint({namespace:'v4-page',descriptor:selection.registration.adapter.descriptor,criteria,page:1,cursor:null,
-  merchants:selection.merchants,secrets:await fingerprint(selection.registration.secrets)});
+  ttlMs:Math.min(3_600_000,selection.registration.adapter.descriptor.ttlMs),merchants:selection.merchants,secrets:await fingerprint(selection.registration.secrets)});
 }
 describe('provider-neutral engine search with actual local D1',()=>{
  it('merges proven physical identity while keeping merchant offers and original deadlines',async()=>{
@@ -259,6 +259,86 @@ describe('provider-neutral engine search with actual local D1',()=>{
   const after=(await store.workspace(workspace.id)).state.products[originalProduct.product_ref]!;
   expect(after.expiresAt).toBe(originalStored.expiresAt);expect(after.observations[0]!.expiresAt).toBe(originalObservationExpiry);
   expect(after.observations[0]!.retrievedAt).toBe(originalStored.observations[0]!.retrievedAt);
+ });
+
+ it('does not reuse page data after the effective configured TTL is tightened',async()=>{
+  const host='catalog-fixture-ttl-policy.example.test';
+  const registration=fixtureProvider({id:'ttl_policy',host,merchantId:'ttl_shop',merchantHost:'ttl-shop.example.test',ttlMs:60_000});
+  const h=adverseHarness([registration],()=>Response.json({items:[nativeItem('ttl-shop.example.test','ttl-item')]}),{ttlMs:60_000});
+  const workspace=await h.engine.createWorkspace(),deadline=h.clock()+7_200_000;
+  const first=await h.engine.search(workspace.id,batchInput([query('TEST fixture effective ttl')],0,1),deadline,'TEST_quota_owner');
+  expect(first.products).toHaveLength(1);expect(first.expiresAt).toBe(h.clock()+60_000);
+  h.advance(2000);
+  const tighter=new CatalogEngine(store,h.registry,settings({liveRequests:true,dailyCap:50,monthlyCap:100,lifetimeCap:100,
+   workspaceCap:20,ttlMs:1000,timeoutMs:1000}),h.clock,async url=>{const parsed=new URL(url);h.calls.push(parsed);return Response.json({items:[nativeItem('ttl-shop.example.test','ttl-item')]});});
+  const result=await tighter.search(workspace.id,batchInput([query('TEST fixture effective ttl')],1,0),deadline,'TEST_quota_owner');
+  expect(result.products).toEqual([]);expect(result.usage.cacheHits).toBe(0);expect(result.usage.attempted).toBe(0);
+  expect(result.results[0]!.sources[0]!.status).toBe('not_dispatched');
+  expect(result.results[0]!.sources[0]!.error?.code).toBe('call_limit_reached');
+  expect(h.calls).toHaveLength(1);
+ });
+
+ it('reports native observations rejected during normalization and preserves that count on page-cache hits',async()=>{
+  const host='catalog-fixture-normalization-loss.example.test';
+  const registration=fixtureProvider({id:'normalization_loss',host,merchantId:'normalization_shop',merchantHost:'normalization-shop.example.test'});
+  const h=adverseHarness([registration],()=>Response.json({items:[nativeItem('normalization-shop.example.test','bad-currency',{currency:'BAD'})]}));
+  const workspace=await h.engine.createWorkspace(),deadline=h.clock()+7_200_000;
+  const first=await h.engine.search(workspace.id,batchInput([query('TEST fixture invalid native currency')],0,1),deadline,'TEST_quota_owner');
+  const row1=first.results[0]!.sources[0]!.coverage.find(item=>item.criterion==='normalization');
+  expect(row1).toMatchObject({enforcement:'local',unknown_count:0,excluded_count:1});
+  expect(row1!.note).toMatch(/invalid|expired|currency|destination/i);
+  const cached=await h.engine.search(workspace.id,batchInput([query('TEST fixture invalid native currency')],first.draftVersion,0),deadline,'TEST_quota_owner');
+  const row2=cached.results[0]!.sources[0]!.coverage.find(item=>item.criterion==='normalization');
+  expect(row2).toMatchObject({enforcement:'local',unknown_count:0,excluded_count:1});
+  expect(cached.usage.cacheHits).toBe(1);expect(h.calls).toHaveLength(1);
+ });
+
+ it('retains charged usage and outcome-unknown after D1 fails to finish a paid committed batch',async()=>{
+  const host='catalog-fixture-finish-failure.example.test';
+  const registration=fixtureProvider({id:'finish_failure',host,merchantId:'finish_shop',merchantHost:'finish-shop.example.test'});
+  const h=adverseHarness([registration],()=>Response.json({items:[nativeItem('finish-shop.example.test','finish-item')]}));
+  const workspace=await h.engine.createWorkspace();
+  await db.prepare("CREATE TRIGGER TEST_FAIL_OPERATION_FINISH BEFORE UPDATE ON runtime_operations WHEN NEW.state='done' BEGIN SELECT RAISE(FAIL,'TEST_FINISH_FAILURE'); END").run();
+  const command=batchInput([query('TEST fixture finish failure')],0,1),deadline=h.clock()+7_200_000;
+  let caught:{code?:string;usage?:{attempted:number;confirmed:number;possible:number}}|null=null;
+  try{await h.engine.search(workspace.id,command,deadline,'TEST_quota_owner');}
+  catch(error){caught=error as {code?:string;usage?:{attempted:number;confirmed:number;possible:number}};}
+  finally{await db.prepare('DROP TRIGGER IF EXISTS TEST_FAIL_OPERATION_FINISH').run();}
+  expect(caught).toMatchObject({code:'outcome_unknown',usage:{attempted:1,confirmed:1,possible:0}});
+  expect((await store.workspace(workspace.id)).version).toBe(1);
+  expect((await db.prepare('SELECT state FROM runtime_operations').first('state'))).toBe('failed');
+  let replay:{code?:string;usage?:{attempted:number;cacheHits:number;replayed:boolean}}|null=null;
+  try{await h.engine.search(workspace.id,command,deadline,'TEST_quota_owner');}
+  catch(error){replay=error as {code?:string;usage?:{attempted:number;cacheHits:number;replayed:boolean}};}
+  expect(replay).toMatchObject({code:'outcome_unknown',usage:{attempted:0,cacheHits:0,replayed:true}});
+  expect(h.calls).toHaveLength(1);
+  expect(await db.prepare('SELECT count(*) AS n FROM runtime_provider_requests').first('n')).toBe(1);
+ });
+
+ it('keeps both omission rows and all required constraint coverage within the thirty-row limit',async()=>{
+  const host='catalog-fixture-coverage-bound.example.test';
+  const constraintKeys=Array.from({length:20},(_,index)=>`fixture.signal_${String(index+1).padStart(2,'0')}`);
+  const supported=Object.fromEntries(constraintKeys.map(key=>[key,['eq']])) as ProviderDescriptor['constraints'];
+  const registration=fixtureProvider({id:'coverage_bound',host,merchantId:'coverage_shop',merchantHost:'coverage-shop.example.test',
+   maxPageSize:25,constraints:supported});
+  const requiredSignals=Object.fromEntries(constraintKeys.map(key=>[key,true]));
+  const valid=Array.from({length:17},(_,index)=>nativeItem('coverage-shop.example.test',`coverage-${index+1}`,{
+   price:10,rating:5,reviewCount:100,sponsored:false,attributes:{feature:'organic'},signals:requiredSignals}));
+  const invalid=nativeItem('coverage-shop.example.test','bad-currency',{currency:'BAD'});
+  const h=adverseHarness([registration],()=>Response.json({items:[...valid,invalid]}));
+  const workspace=await h.engine.createWorkspace();
+  const criteria=constraintKeys.map(key=>({key,operator:'eq',value:true,required:true}));
+  const request=batchInput([query('TEST fixture coverage bound',{category:'coffee',budget_min:1,budget_max:20,min_rating:4,
+   min_review_count:1,delivery_zip:'94103',sort:'price_asc',required_features:['organic'],excluded_terms:['hazard'],constraints:criteria})],0,1);
+  const result=await h.engine.search(workspace.id,request,h.clock()+7_200_000,'TEST_quota_owner');
+  const coverage=result.results[0]!.sources[0]!.coverage;
+  expect(coverage.length).toBeLessThanOrEqual(30);
+  expect(constraintKeys.every(key=>coverage.some(row=>row.criterion===key))).toBe(true);
+  expect(coverage.some(row=>row.criterion==='category')).toBe(true);expect(coverage.some(row=>row.criterion==='delivery')).toBe(true);
+  expect(coverage.some(row=>row.criterion==='query'&&row.note==='Only requested source pages are searched; no exhaustive inventory claim.')).toBe(false);
+  expect(coverage.some(row=>row.criterion==='sort'&&row.note.startsWith('Ordering covers the retrieved subset;'))).toBe(false);
+  expect(coverage.find(row=>row.criterion==='normalization')).toMatchObject({enforcement:'local',unknown_count:0,excluded_count:1});
+  expect(coverage.find(row=>row.criterion==='offer_limit')).toMatchObject({enforcement:'local',unknown_count:0,excluded_count:1});
  });
 
  it('rejects registered fixture secrets in raw and URI-encoded query text before ledger, fetch, or history echo',async()=>{

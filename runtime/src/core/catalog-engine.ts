@@ -14,13 +14,13 @@ import { makeError, type errorMessages } from '../contracts/v4/tools';
 type ErrorCode = keyof typeof errorMessages;
 type Outcome = z.infer<typeof queryOutcome>;
 type SourceOutcome = z.infer<typeof sourceOutcome>;
-export class EngineFault extends Error { constructor(readonly code: ErrorCode, readonly contacted=false) { super(code); } }
+export class EngineFault extends Error { constructor(readonly code: ErrorCode, readonly contacted=false, readonly usage?:Usage) { super(code); } }
 export interface EngineSearchResult {
   status: 'success'|'partial'|'error'; draftVersion:number; searchBatchId:string|null;
   results:Outcome[]; products:StoredCatalogProduct['data'][]; expiresAt:number|null; usage:Usage;
 }
-interface PageRecord { ref:string; expiresAt:number; observations:NormalizedObservation[]; cursor:string|null; exhausted:boolean; errorCode?:ErrorCode; }
-interface SourceWork { selection:ProviderSelection; observations:NormalizedObservation[]; outcome:SourceOutcome; }
+interface PageRecord { ref:string; expiresAt:number; observations:NormalizedObservation[]; rejectedCount?:number; cursor:string|null; exhausted:boolean; errorCode?:ErrorCode; }
+interface SourceWork { selection:ProviderSelection; observations:NormalizedObservation[]; rejectedCount:number; outcome:SourceOutcome; }
 export type EngineBatch = Batch & {queryLabels:string[];expiresAt:number;queryMatches:Array<{query:CatalogQuery;matches:Outcome['matches'];fingerprints:Record<string,string>}>};
 const zeroAccounting={reserved_calls:0,dispatched_calls:0,confirmed_consumed_calls:0,possibly_consumed_calls:0,
   confirmed_free_calls:0,cache_hits:0,coalesced_calls:0,
@@ -51,7 +51,7 @@ export class CatalogEngine {
  private async page(selection:ProviderSelection,query:CatalogQuery,page:number,cursor:string|null,budget:BrokerBudget):Promise<PageRecord>{
   const {query_id:ignored,...criteria}=query;void ignored;
   const registration=selection.registration,descriptor=registration.adapter.descriptor;
-  const key=await fingerprint({namespace:'v4-page',descriptor,criteria,page,cursor,
+  const key=await fingerprint({namespace:'v4-page',descriptor,criteria,page,cursor,ttlMs:Math.min(this.config.ttlMs,descriptor.ttlMs),
     merchants:selection.merchants,secrets:await fingerprint(registration.secrets)});
   const token=id(),deadline=Date.now()+Math.min(this.config.timeoutMs,15000)+5000;
   const cached=async()=>{
@@ -79,24 +79,24 @@ export class CatalogEngine {
    if(!result||!Array.isArray(result.items)||result.items.length>descriptor.maxPageSize||typeof result.exhausted!=='boolean'||
     !(result.nextCursor===null||typeof result.nextCursor==='string'&&result.nextCursor.length<=1024)||
     result.exhausted&&result.nextCursor!==null)throw new EngineFault('provider_unavailable');
-   const now=this.clock(),observations:NormalizedObservation[]=[];
+   const now=this.clock(),observations:NormalizedObservation[]=[];let rejectedCount=0;
    for(const item of result.items){
     const merchant=selection.merchants.find(m=>m.id===item.merchantId);
     if(!merchant)throw new EngineFault('provider_unavailable');
     const record=this.broker.clean(item.record) as unknown as NativeCatalogItem;
     const normalized=await normalizeObservation(record,{providerId:descriptor.id,merchantId:merchant.id,currency:query.currency,
      now,ttlMs:Math.min(descriptor.ttlMs,this.config.ttlMs),imagePolicy:merchant.imagePolicy,destinationPolicy:merchant.destinationPolicy});
-    if(normalized)observations.push(normalized);
+    if(normalized)observations.push(normalized);else rejectedCount++;
    }
    const record:PageRecord={ref:key,expiresAt:Math.min(now+Math.min(descriptor.ttlMs,this.config.ttlMs),...observations.map(o=>o.expiresAt)),
-    observations,cursor:result.nextCursor,exhausted:result.exhausted};
+    observations,rejectedCount,cursor:result.nextCursor,exhausted:result.exhausted};
    if(record.expiresAt>now)await this.#pages.saveCache(key,{products:[record]},record.expiresAt);
    return record;
   }catch(error){
    const failure=code(brokerFailure??error);
    if(failure==='provider_unavailable'){
     const record:PageRecord={ref:key,expiresAt:this.clock()+Math.min(30000,descriptor.ttlMs,this.config.ttlMs),
-     observations:[],cursor:null,exhausted:false,errorCode:failure};
+     observations:[],rejectedCount:0,cursor:null,exhausted:false,errorCode:failure};
     await this.#pages.saveCache(key,{products:[record]},record.expiresAt);
    }
    throw new EngineFault(failure,contacted);
@@ -109,22 +109,24 @@ export class CatalogEngine {
     note:'Only requested source pages are searched; no exhaustive inventory claim.'}]};
   if(selection.unsupportedConstraints.length||query.sort==='newest'&&!descriptor.nativeSorts.includes('newest')){
    const criteria=selection.unsupportedConstraints.length?selection.unsupportedConstraints:['sort'];
-   return{selection,observations:[],outcome:sourceOutcome.parse({...base,status:'not_dispatched',pages_completed:0,error:fault('unsupported_filter'),
+   return{selection,observations:[],rejectedCount:0,outcome:sourceOutcome.parse({...base,status:'not_dispatched',pages_completed:0,error:fault('unsupported_filter'),
     coverage:criteria.map(criterion=>({criterion,enforcement:'unsupported',unknown_count:0,excluded_count:0,note:'Required capability is unsupported; this source was not dispatched.'}))})};
   }
-  const observations:NormalizedObservation[]=[];let pages=0,cursor:string|null=null,exhausted=false;
+  const observations:NormalizedObservation[]=[];let rejectedCount=0,pages=0,cursor:string|null=null,exhausted=false;
+  const sourceCoverage=()=>rejectedCount? [...base.coverage,{criterion:'normalization',enforcement:'local' as const,unknown_count:0,excluded_count:rejectedCount,
+   note:'Returned native records were omitted when required fields, expiry, currency, or destination policy could not be validated; only normalized retrieved evidence is shown.'}]:base.coverage;
   try{
    for(let page=1;page<=query.pages;page++){
     if(this.clock()>=workspaceExpiresAt)throw new EngineFault('workspace_expired');
     const record=await this.page(selection,query,page,cursor,budget);
-    observations.push(...record.observations);pages++;cursor=record.cursor;exhausted=record.exhausted;
+    observations.push(...record.observations);rejectedCount+=record.rejectedCount??0;pages++;cursor=record.cursor;exhausted=record.exhausted;
     if(exhausted)break;
    }
-   return{selection,observations,outcome:sourceOutcome.parse({...base,exhausted,status:'success',pages_completed:pages,error:null})};
+   return{selection,observations,rejectedCount,outcome:sourceOutcome.parse({...base,coverage:sourceCoverage(),exhausted,status:'success',pages_completed:pages,error:null})};
   }catch(error){
    const failure=code(error),notDispatched=pages===0&&!(error instanceof EngineFault&&error.contacted)&&
     ['call_limit_reached','quota_exhausted','unsupported_filter','request_in_progress','outcome_unknown','workspace_expired'].includes(failure);
-   return{selection,observations,outcome:sourceOutcome.parse({...base,exhausted,status:pages?'partial':notDispatched?'not_dispatched':'error',
+   return{selection,observations,rejectedCount,outcome:sourceOutcome.parse({...base,coverage:sourceCoverage(),exhausted,status:pages?'partial':notDispatched?'not_dispatched':'error',
     pages_completed:pages,error:fault(failure)})};
   }
  }
@@ -142,9 +144,10 @@ export class CatalogEngine {
   catch(error){throw new EngineFault(code(error));}
   if(previous!==null){
    const old=previous as unknown as EngineSearchResult&{fault?:ErrorCode};
-   if(old.fault)throw new EngineFault(old.fault);
+   if(old.fault)throw new EngineFault(old.fault,false,{...usage(),replayed:true});
    return{...old,usage:{...usage(),replayed:true,originalAttempted:old.usage.attempted}};
   }
+  let workspaceCommitted=false;
   try{
    const row=await this.store.workspace(workspaceId);
    if(row.version!==input.expected_draft_version)throw new EngineFault('conflict');
@@ -189,8 +192,6 @@ export class CatalogEngine {
       !pooled.get(o.identity.canonical_id)?.some(selected=>listing(selected)===listing(o))).length;
     if(!omitted)continue;
     const coverage=[...source.outcome.coverage];
-    // Reserve a slot for the explicit omission reason even at the 30-row coverage bound.
-    if(coverage.length>=30){const index=coverage.findIndex(row=>row.criterion==='query');coverage.splice(index>=0?index:coverage.length-1,1);}
     coverage.push({criterion:'offer_limit',enforcement:'local',unknown_count:0,excluded_count:omitted,
       note:`${omitted} additional matching listings were omitted by the 16-offer response limit; results cover only the requested retrieved subset.`});
     source.outcome={...source.outcome,coverage};
@@ -211,6 +212,20 @@ export class CatalogEngine {
     if(retained.size>128)throw new EngineFault('response_too_large');
     product.observations=[...retained.values()];
     stored.set(canonical,product);products.push(product.data);
+   }
+   // Bound only synthetic engine coverage after all provider, normalization, filter, sort, and offer-limit rows exist.
+   for(const item of selected)for(const source of item.sources){
+    const coverage=[...source.outcome.coverage];
+    if(coverage.length>30){
+     const index=coverage.findIndex(row=>row.criterion==='query'&&row.enforcement==='provider'&&
+      row.note==='Only requested source pages are searched; no exhaustive inventory claim.');
+     if(index>=0)coverage.splice(index,1);
+    }
+    if(coverage.length>30){
+     const index=coverage.findIndex(row=>row.criterion==='sort'&&row.note.startsWith('Ordering covers the retrieved subset;'));
+     if(index>=0)coverage.splice(index,1);
+    }
+    source.outcome=sourceOutcome.parse({...source.outcome,coverage});
    }
    const results:Outcome[]=selected.map(item=>{
     const matches:Outcome['matches']=[];
@@ -257,14 +272,16 @@ export class CatalogEngine {
     row.state.batches.push(batch);
     if(new TextEncoder().encode(JSON.stringify(row.state)).byteLength>1000000)throw new EngineFault('response_too_large');
     await this.store.saveWorkspace(row,this.clock());
+    workspaceCommitted=true;
     result.draftVersion=row.version;result.searchBatchId=batch.id;
    }
    await this.store.finish(workspaceId,'v4:search',input.client_request_id,json(result),Math.min(workspaceExpiresAt,result.expiresAt??workspaceExpiresAt));
    return result;
   }catch(error){
-   const failure=code(error);
-   await this.store.finish(workspaceId,'v4:search',input.client_request_id,{fault:failure},workspaceExpiresAt,true);
-   throw new EngineFault(failure);
+   const failure:ErrorCode=workspaceCommitted?'outcome_unknown':code(error);
+   try{await this.store.finish(workspaceId,'v4:search',input.client_request_id,{fault:failure,usage:{...budget.usage}},workspaceExpiresAt,true);}
+   catch{/* Preserve the operation failure; finish is best-effort once execution has failed. */}
+   throw new EngineFault(failure,false,{...budget.usage});
   }
  }
 }

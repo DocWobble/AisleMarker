@@ -106,3 +106,7 @@ SHA-256:
 - test/broker.test.ts: `0fca24b63546602584a830195dda2f3914fb8c96547a0a2a5490a5739fb2e0dc`
 
 Only this report edited. No source/test/config/ledger/audit/migration writes, installs, external network/provider requests or deployment. Ephemeral D1 state was isolated verifier fixture data and disposed in finally.
+
+## Encoded-cleaning validation in combined engine candidate c8bcc3c
+
+Combined candidate remains **REJECT** under T04e-verification.md for cache policy/coverage; this is not a separate consumer unlock. Broker text-clean change independently reviewed: bounded percent-run, JSON escape (including surrogate pair) and form decode checks, at most3 passes; whole affected string redacts; >2MB string omitted.18 independent raw/URI1..3/JSON/Unicode forms across three synthetic secrets pass, including astral Unicode. Final core suite74/3files includes11broker tests and passes; core/Worker typechecks pass. Prior actual-D1 charging/timeout/snapshot evidence remains, with engine probes confirming input-secret guards and charged byte-limit failure. New broker SHA256 `756f79190bdefd565efd72eecadd80cde6dc930bbdb8e383f0f42535caef3b7b`. No broker source edits by verifier; no production/network/deployment claim.
