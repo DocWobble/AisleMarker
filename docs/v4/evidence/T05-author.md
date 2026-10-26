@@ -24,6 +24,8 @@ Tests 7 passed (7)
 
 The tests cover exact request parameters and all sort mappings, omitted ZIP, required Prime/department refinements, old/new parser parity for sponsored wrapper/deduplication/invalid ASIN/zero price and 100-row limit, positive/unknown grocery and badge values, exact Prime evidence qualification, unsupported currency/domain/error with one attempt, pagination-marker handling, pure affiliate-link building, and a local D1 registry/engine boundary that checks output redaction and no dispatch for unknown required capability.
 
+An independent review then identified two adapter defects. A RED run with added cases produced **2 failed / 5 passed**: an optional `department_id` `contains` constraint emitted raw `n:` syntax, and conflicting USD/foreign claims were accepted because null-coalescing hid the foreign claim. The adapter now emits `n:` only for `department_id eq`, and checks every explicit supported domain/currency field (including top-level, search parameters, and returned rows) for foreign claims. The final focused run passed **7 / 7**.
+
 The existing options suite passed **38 / 38**:
 
 ```text
@@ -37,5 +39,7 @@ Tests 38 passed (38)
 - `sh scripts/runtime-npm.sh run contracts:typecheck` — passed.
 - `sh scripts/runtime-npm.sh run typecheck:core` — passed.
 - `sh scripts/runtime-npm.sh run typecheck:worker` — passed.
+
+All three typechecks were rerun after the independent review repairs and passed.
 
 Department membership still requires explicit returned `department_id` evidence. Sending the verified numeric department refinement or Prime facet is request assistance, not proof that any returned item satisfies it. Real SerpApi behavior and the US Prime facet remain unverified until the separately budgeted live gate.

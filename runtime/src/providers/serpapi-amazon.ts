@@ -68,10 +68,11 @@ function requestUrl(query: CatalogQuery, page: number, apiKey: string): string {
   if (mappedSort) params.set('s', mappedSort);
   const refinements: string[] = [];
   for (const constraint of query.constraints) {
-    if (constraint.key === 'department_id' && typeof constraint.value === 'string' && departmentPattern.test(constraint.value)) {
+    if (constraint.key === 'department_id' && constraint.operator === 'eq' &&
+      typeof constraint.value === 'string' && departmentPattern.test(constraint.value)) {
       refinements.push(`n:${constraint.value}`);
     }
-    if (constraint.key === 'prime' && constraint.required && constraint.value === true) {
+    if (constraint.key === 'prime' && constraint.operator === 'eq' && constraint.required && constraint.value === true) {
       refinements.push('p_85:2470955011');
     }
   }
@@ -82,15 +83,17 @@ function requestUrl(query: CatalogQuery, page: number, apiKey: string): string {
 function responseClaimsForeign(payload: unknown): boolean {
   if (!isRecord(payload)) return false;
   const parameters = isRecord(payload.search_parameters) ? payload.search_parameters : {};
-  const domain = parameters.amazon_domain ?? payload.amazon_domain;
-  if (domain !== undefined && domain !== null && domain !== 'amazon.com') return true;
-  const currency = parameters.currency ?? parameters.currency_code ?? payload.currency ?? payload.currency_code;
-  if (currency !== undefined && currency !== null && currency !== 'USD') return true;
+  const domains = [parameters.amazon_domain, payload.amazon_domain];
+  if (domains.some(domain => domain !== undefined && domain !== null && domain !== 'amazon.com')) return true;
+  const currencies = [parameters.currency, parameters.currency_code, payload.currency, payload.currency_code];
+  if (currencies.some(currency => currency !== undefined && currency !== null && currency !== 'USD')) return true;
   if (Array.isArray(payload.organic_results)) {
-    for (const row of payload.organic_results) {
+    for (const row of payload.organic_results.slice(0, 100)) {
       if (!isRecord(row)) continue;
-      const rowCurrency = row.currency ?? row.currency_code;
-      if (rowCurrency !== undefined && rowCurrency !== null && rowCurrency !== 'USD') return true;
+      const rowCurrencies = [row.currency, row.currency_code];
+      if (rowCurrencies.some(currency => currency !== undefined && currency !== null && currency !== 'USD')) return true;
+      const rowDomains = [row.amazon_domain];
+      if (rowDomains.some(domain => domain !== undefined && domain !== null && domain !== 'amazon.com')) return true;
     }
   }
   return false;

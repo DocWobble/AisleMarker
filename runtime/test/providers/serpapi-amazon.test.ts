@@ -162,6 +162,9 @@ describe('SerpApi Amazon provider adapter (local fixtures only)', () => {
     const optional = query({ constraints: [{ key: 'prime', operator: 'eq', value: 'true', required: false }] });
     const { sent } = await params({ organic_results: [] }, optional);
     expect(sent[0]!.searchParams.has('rh')).toBe(false);
+    const optionalContains = query({ constraints: [{ key: 'department_id', operator: 'contains', value: '123', required: false }] });
+    const containsRequest = await params({ organic_results: [] }, optionalContains);
+    expect(containsRequest.sent[0]!.searchParams.has('rh')).toBe(false);
   });
 
   it('rejects foreign domain/currency and provider errors without retry; pagination never copies endpoint URLs', async () => {
@@ -169,6 +172,9 @@ describe('SerpApi Amazon provider adapter (local fixtures only)', () => {
       { search_parameters: { amazon_domain: 'amazon.co.uk' }, organic_results: [] },
       { search_parameters: { currency: 'EUR' }, organic_results: [] },
       { organic_results: [responseRecord('B000000021', { currency: 'CAD' })] },
+      { search_parameters: { currency: 'USD' }, currency: 'EUR', organic_results: [] },
+      { search_parameters: { amazon_domain: 'amazon.com' }, amazon_domain: 'amazon.co.uk', organic_results: [] },
+      { organic_results: [responseRecord('B000000022', { currency: 'USD', currency_code: 'CAD' })] },
       { error: 'TEST provider failure' },
     ]) {
       const registration = serpapiAmazonProvider(apiKey);
