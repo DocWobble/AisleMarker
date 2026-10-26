@@ -5,7 +5,7 @@ Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
 Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
-Tally: **3 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
+Tally: **4 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
 Production remains v3; no v4 deployment or live provider calls have been performed by this execution.
 
 ## Restart procedure — read before changing code
@@ -25,7 +25,7 @@ Production remains v3; no v4 deployment or live provider calls have been perform
 | --- | --- | --- | --- |
 | T00 baseline | Accepted | `25201ae` | [baseline](evidence/baseline.md), [independent Sol verification](evidence/T00-verification.md); 67 contract / 39 core / 97 Worker / 17 package tests; raw bundle mismatch proven comment-path-only |
 | T01 design and acceptance | Accepted | `57f8d1a` | [design](DESIGN.md), [cases](ACCEPTANCE.md); Sol spec/quality review accepted; coordinator adopted decisions after T00 acceptance |
-| T02 executable v4 contract | Reopened: generic offer/query evidence repair before freeze | Prior `2a9f961` | [Sol6.1 integrated export verification](evidence/T02f-verification.md); five typed operations, safe builders/exchange, validated examples and23 deterministic provisional artifacts. Not deployed/frozen until later gates |
+| T02 executable v4 contract | Accepted after generic offer/query evidence repair | `bc37dbf` | [Sol6.1 integrated export verification](evidence/T02f-verification.md); five typed operations, safe builders/exchange, validated examples and23 deterministic provisional artifacts. Not deployed/frozen until later gates |
 | T03 provider SDK boundary | Accepted | `84accf3` | [Independent SDK acceptance](evidence/T03c-verification.md); two native shapes, 267 contract tests, repaired consumer typechecks; runtime broker proof remains later |
 | T04 shared engine migration | T04a RED queued on accepted T03 | — | [Bounded shared-store card](tasks/T04a.md); aggregate budgets and generic persistence first |
 | T05 SerpApi adapter | Pending T04 | — | Luna bounded functions |
@@ -140,3 +140,6 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - G2a fixture adaptation RED observed by Luna before edits: scoped5files/71tests =>12failed59passed (common3/examples2/operations4/tools3; exporter tests pass), due requirednewofferfacts/matches/statequery_matches. Sourceexamples exchange failures also reflect root-owned pendingvalidator adaptation. AcceptedG1 candidate unchanged; fixtureauthor can now update only assigned syntheticdata/assertions without weakening oldcases.
 
 - G2 consolidation independently ACCEPT `7e7517f`:3tests/types/23independentassertions verify source-specific facts, originaldeadlines/determinism/clones. Root exchangefixture adaptation +newmatched-offer tests RED:9tests1fail8pass, currentvalidator acceptsunknownofferref. This is actualmembershipgap, not missingnewfields. Commitbeforevalidatorrepair; G2a fixtureauthorworkingdisjointfiles.
+
+- Quota-efficiency adjustment per owner: one coherent bounded author task may observe RED then implement GREEN without an extra coordinator turn; record exact evidence, commit/push complete candidates, and use one integrated independent review per dependency gate. Batch ledger/document updates with candidates, reuse prior checks unless changed dependencies warrant reruns. No accepted gate or author/verifier separation removed.
+- Integrated G2 independently ACCEPT `bc37dbf`:306contracts/tests+requiredtypes/v3-v4drift+25independentassertions and12exportedexamples pass. T02 restored, tally4/16. Root neutral search candidate now implements pagecache/leases/sharedbrokerfanout/physicalmerge/queryofferadmission/CAS/idempotency; coretypecheck and6actualD1 engine tests pass. Initial5/6 exposed adapter wrapping of broker call-limit errors; service now preserves broker errors outside adapter catch, final6pass. Search-only candidate remains unaccepted/unrouted; adverse tests next before one independent engine gate.
