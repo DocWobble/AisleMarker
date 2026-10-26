@@ -9,6 +9,13 @@ import { ToolAdapter, fault } from './tools';
 import { assets, renderList } from './render';
 import type { OAuthHelpers, OAuthResourceContext } from '@cloudflare/workers-oauth-provider';
 import { createOAuth, WORKSPACE_SCOPE } from './oauth';
+import { contracts as v4Contracts,type ToolName as V4ToolName } from '../contracts/v4/operations';
+import { toolDefinitions as v4ToolDefinitions,instructions as v4Instructions } from '../contracts/v4/tools';
+import { requestMeta } from '../contracts/common';
+import { v4Service } from './v4-service';
+import { pruneCatalogEvidence } from '../core/catalog-retention';
+import type { StoredCatalogProduct } from '../core/catalog';
+import type { Product } from '../core/model';
 
 export interface Env { DB:D1Database; SESSION_SECRET:string; SERPAPI_API_KEY?:string; OPENAI_APPS_CHALLENGE?:string; AMAZON_ASSOCIATES_TAG?:string;
  OAUTH_KV:KVNamespace; OAUTH_PROVIDER?:OAuthHelpers;
@@ -45,6 +52,26 @@ const application = {
    if(url.pathname==='/.well-known/openai-apps-challenge'&&request.method==='GET') {
     if(!env.OPENAI_APPS_CHALLENGE)return new Response('Challenge token not configured.',{status:503,headers:{...SECURITY,'Content-Type':'text/plain; charset=utf-8'}});
     return new Response(env.OPENAI_APPS_CHALLENGE,{headers:{...SECURITY,'Content-Type':'text/plain; charset=utf-8'}});
+   }
+   if(url.pathname==='/mcp/v4') {
+    const auth=ctx as OAuthResourceContext<{subject:string}>;
+    if(!auth.auth?.scope.includes(WORKSPACE_SCOPE)||typeof auth.props?.subject!=='string')return json({message:'Workspace authorization required.'},401);
+    const handler=createMcpHandler(()=>{
+     const server=new Server({name:'AisleMarker',version:'4.0.0'},{capabilities:{tools:{}},instructions:v4Instructions});
+     const tools=v4ToolDefinitions() as Tool[];
+     server.setRequestHandler('tools/list',async()=>({tools}));
+     server.setRequestHandler('tools/call',async(req,context)=>{
+      if(!Object.hasOwn(v4Contracts,req.params.name))return{content:[{type:'text' as const,text:'Unknown tool.'}],isError:true};
+      const supplied=context.mcpReq._meta??{},parsedMeta=requestMeta.safeParse(supplied);
+      const {service,association,access}=await v4Service(env,auth.props.subject,parsedMeta.success?parsedMeta.data['openai/session']:undefined,request.headers.get('cf-connecting-ip')??'local');
+      await access.throttle(request.headers.get('cf-connecting-ip')??'local');
+      const meta=parsedMeta.success?{...parsedMeta.data,'openai/session':association.forwardedSession}:supplied;
+      const result=await service.call(req.params.name as V4ToolName,req.params.arguments,meta);
+      return server.projectCallToolResult(result,tools.find(t=>t.name===req.params.name)?.outputSchema);
+     });
+     return server;
+    },{route:'/mcp/v4',responseMode:'json',corsOptions:false,allowedHostnames:[url.hostname],allowedOriginHostnames:[url.hostname]});
+    return handler(request,env,ctx);
    }
    if(url.pathname==='/mcp') {
     const auth=ctx as OAuthResourceContext<{subject:string}>;
@@ -127,7 +154,8 @@ const application = {
  },
  async scheduled(_controller:ScheduledController,env:Env,_ctx:ExecutionContext) {
   const now=Date.now();
-  await new CoreStore(env.DB).sweep(now);
+  await new CoreStore<Product|StoredCatalogProduct>(env.DB).sweep(now,product=>
+   'data' in product && 'observations' in product && Array.isArray(product.observations) ? pruneCatalogEvidence(product,now) : product);
   await env.DB.batch([
    env.DB.prepare('DELETE FROM runtime_admission WHERE expires_at<=?').bind(now),
    env.DB.prepare('DELETE FROM runtime_access WHERE expires_at<=?').bind(now),
@@ -144,7 +172,7 @@ export default {
    if(!['aislemarker.xyz','localhost','127.0.0.1','example.com'].includes(url.hostname)&&!url.hostname.endsWith('.workers.dev'))return json({message:'Host rejected'},403);
    if(request.headers.get('origin')&&request.headers.get('origin')!==url.origin)return json({message:'Origin rejected'},403);
    if(request.method==='POST')request=await bounded(request);
-   if(url.pathname==='/authorize'||url.pathname.startsWith('/oauth/')||url.pathname==='/mcp')await adapter(env).access.throttle(request.headers.get('cf-connecting-ip')??'local');
+   if(url.pathname==='/authorize'||url.pathname.startsWith('/oauth/')||url.pathname==='/mcp'||url.pathname==='/mcp/v4')await adapter(env).access.throttle(request.headers.get('cf-connecting-ip')??'local');
    const response=await oauth.fetch(request,env,ctx);
    const headers=new Headers(response.headers);
    for(const [key,value]of Object.entries(SECURITY))if(!headers.has(key))headers.set(key,value);

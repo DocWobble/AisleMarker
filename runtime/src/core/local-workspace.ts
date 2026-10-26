@@ -116,11 +116,12 @@ export class LocalWorkspaceOperations {
       ? row.state.label || null : null;
     const batches = row.state.batches as SavedBatch[];
     const latest = [...batches].sort((a, b) => b.createdAt - a.createdAt || compareKey(b.id, a.id))[0];
+    const imported = (row.state as unknown as {legacyImport?:{dropped?:unknown[]}}).legacyImport;
     return workspace.parse({
       workspace_id: workspaceId, created_at: new Date(window.createdAt).toISOString(),
       expires_at: new Date(window.expiresAt).toISOString(), draft_version: row.version,
       draft_product_refs: draft, label, latest_search_batch_id: latest?.id ?? null,
-      active_list_id: row.state.activeList, replacement_warning: draft.length < row.state.draft.length ? replacementWarning : null,
+      active_list_id: row.state.activeList, replacement_warning: draft.length < row.state.draft.length ? replacementWarning : Array.isArray(imported?.dropped) && imported.dropped.length ? 'Some saved products could not be imported with verified source facts. Run a new search to replace omitted items.' : null,
     });
   }
 

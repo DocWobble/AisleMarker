@@ -126,6 +126,15 @@ export class Access {
   if(!this.trustedSession && row.workspace_id!==fresh.workspace_id)throw new WireFault('capability_required');
   return {row:row!,...(!session || !this.trustedSession ? {privateMeta:{'aislemarker/access':{workspace_id:row!.workspace_id,capability:await this.keyed(`capability:${row!.workspace_id}:${requestId}`),expires_at:new Date(fresh.expires_at).toISOString()}}}: {})};
  }
+ async replayRotation(row:AccessRow,requestId:string) {
+  if(!this.scope)throw new WireFault('internal_error');
+  const prefix=await this.ownerPrefix(),actual=await this.core.store.db.prepare('SELECT * FROM runtime_access WHERE workspace_id=?').bind(row.workspace_id).first<AccessRow>();
+  if(!actual)throw new WireFault('capability_invalid');this.checkScope(actual,prefix);
+  const capability=await this.capability(actual.workspace_id,requestId,prefix,true);
+  await this.verifyCapability(actual,capability);
+  if(actual.expires_at<=this.core.clock())throw new WireFault('workspace_expired');
+  return this.privateMeta(actual,capability);
+ }
  async rotate(row:AccessRow, requestId:string) {
   if(this.scope){
    const prefix=await this.ownerPrefix(),actual=await this.core.store.db.prepare('SELECT * FROM runtime_access WHERE workspace_id=?').bind(row.workspace_id).first<AccessRow>();
