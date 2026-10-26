@@ -191,6 +191,47 @@ describe('provider-neutral engine search with actual local D1',()=>{
   expect(persisted?.n).toBe(2);
  });
 
+ it('passes an ordinary private JSON continuation through two separately metered adapter pages',async()=>{
+  const host='catalog-fixture-continuation.example.test',registration=fixtureProvider({id:'fixture_continuation',host,
+   merchantId:'continuation_shop',merchantHost:'continuation-shop.example.test'});
+  const cursors:Array<string|null>=[];
+  registration.adapter={...registration.adapter,async searchPage(queryValue,page,cursor,context){
+   cursors.push(cursor);
+   const response=await context.request({operation:'catalog',method:'GET',
+    url:`https://${host}/search?q=${encodeURIComponent(queryValue.query)}&page=${page}`});
+   const payload=response.payload as {items?:unknown;next_page_token?:unknown};
+   expect(response.headers['x-page']).toBe(String(page));
+   return {items:Array.isArray(payload.items)?payload.items as Array<{merchantId:string;record:NativeCatalogItem}>:[],
+    nextCursor:typeof payload.next_page_token==='string'?payload.next_page_token:null,exhausted:payload.next_page_token===null};
+  }};
+  const h=adverseHarness([registration],url=>Response.json({items:[],next_page_token:url.searchParams.get('page')==='1'?'opaque-continuation':null},
+   {headers:{'x-page':url.searchParams.get('page')!}}));
+  const workspace=await h.engine.createWorkspace();
+  const result=await h.engine.search(workspace.id,batchInput([query('TEST fixture continuation',{pages:2})],0,2),h.clock()+7_200_000,'TEST_quota_owner');
+  expect(result.results[0]!.pages_completed).toBe(2);expect(result.usage.attempted).toBe(2);
+  expect(cursors).toEqual([null,'opaque-continuation']);
+  expect(h.calls.map(url=>url.searchParams.get('page'))).toEqual(['1','2']);
+  expect(JSON.stringify(result)).not.toContain('opaque-continuation');
+  expect((await db.prepare('SELECT count(*) AS n FROM runtime_provider_requests').first<{n:number}>())?.n).toBe(2);
+ });
+
+ it('rejects a configured secret continuation before saving it in the private page cache',async()=>{
+  const host='catalog-fixture-secretcursor.example.test',secret='TEST_FIXTURE_CURSOR_CREDENTIAL';
+  const registration=fixtureProvider({id:'fixture_secretcursor',host,merchantId:'secret_shop',merchantHost:'secret-shop.example.test'});
+  registration.secrets=[...registration.secrets,secret];
+  registration.adapter={...registration.adapter,async searchPage(_query,_page,_cursor,context){
+   await context.request({operation:'catalog',method:'GET',url:`https://${host}/search?q=TEST`});
+   return {items:[],nextCursor:secret,exhausted:false};
+  }};
+  const h=adverseHarness([registration],()=>Response.json({items:[]}));
+  const workspace=await h.engine.createWorkspace();
+  const result=await h.engine.search(workspace.id,batchInput([query('TEST fixture secret cursor')],0,1),h.clock()+7_200_000,'TEST_quota_owner');
+  expect(result.status).toBe('error');expect(result.results[0]!.sources[0]!.error?.code).toBe('provider_unavailable');
+  expect(result.usage.attempted).toBe(1);
+  const cache=await db.prepare('SELECT payload_json FROM runtime_cache').all<{payload_json:string}>();
+  expect(JSON.stringify(cache.results)).not.toContain(secret);
+ });
+
  it('coalesces an identical page fetch across concurrent workspaces without sharing product refs',async()=>{
   const host='catalog-fixture-coalesce.example.test';
   const registration=fixtureProvider({id:'fixture_coalesce',host,merchantId:'coalesce_shop',merchantHost:'coalesce-shop.example.test'});

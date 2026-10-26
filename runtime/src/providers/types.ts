@@ -28,12 +28,15 @@ export interface ProviderDescriptor {
 }
 export interface ProviderRequest {
   operation: 'catalog' | 'auth';
+  /** Private adapter protocol selector. Defaults to JSON for compatibility. */
+  responseFormat?: 'json' | 'text';
   url: string;
   method: 'GET' | 'POST';
   headers?: Readonly<Record<string, string>>;
   body?: string;
 }
-export interface ProviderReply { status: number; payload: unknown; }
+/** Private transport data for trusted installed adapters; never publish or persist directly. */
+export interface ProviderReply { status: number; headers: Readonly<Record<string, string>>; payload: unknown; }
 export interface ProviderContext {
   /** The only permitted network path: every auth/catalog attempt is reserved and metered. */
   request: (request: ProviderRequest) => Promise<ProviderReply>;

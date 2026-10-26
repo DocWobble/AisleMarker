@@ -79,6 +79,8 @@ export class CatalogEngine {
    if(!result||!Array.isArray(result.items)||result.items.length>descriptor.maxPageSize||typeof result.exhausted!=='boolean'||
     !(result.nextCursor===null||typeof result.nextCursor==='string'&&result.nextCursor.length<=1024)||
     result.exhausted&&result.nextCursor!==null)throw new EngineFault('provider_unavailable');
+   if(result.nextCursor!==null&&this.broker.clean(result.nextCursor)!==result.nextCursor)
+    throw new EngineFault('provider_unavailable');
    const now=this.clock(),observations:NormalizedObservation[]=[];let rejectedCount=0;
    for(const item of result.items){
     const merchant=selection.merchants.find(m=>m.id===item.merchantId);

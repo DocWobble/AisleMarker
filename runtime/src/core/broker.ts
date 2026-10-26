@@ -131,8 +131,9 @@ export class ProviderBroker {
     let headers: Headers;
     try {
       for (const secret of registration.secrets) this.remember(secret);
-      if (!request || Object.keys(request).some(key => !['operation', 'url', 'method', 'headers', 'body'].includes(key)) ||
-        !['catalog', 'auth'].includes(request.operation) || !['GET', 'POST'].includes(request.method)) throw unavailable();
+      if (!request || Object.keys(request).some(key => !['operation', 'responseFormat', 'url', 'method', 'headers', 'body'].includes(key)) ||
+        !['catalog', 'auth'].includes(request.operation) || !['GET', 'POST'].includes(request.method) ||
+        request.responseFormat !== undefined && !['json', 'text'].includes(request.responseFormat)) throw unavailable();
       const approved = approvedUrl(request.url, registration.adapter.descriptor.apiPolicy);
       if (!approved) throw unavailable();
       url = approved;
@@ -204,8 +205,25 @@ export class ProviderBroker {
       for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
       const body = new TextDecoder().decode(bytes);
       let payload: unknown;
-      try { payload = body === '' && response.status >= 300 ? null : JSON.parse(body); }
-      catch { throw unavailable(); }
+      if (request.responseFormat === 'text') payload = body;
+      else {
+        try { payload = body === '' && response.status >= 300 ? null : JSON.parse(body); }
+        catch { throw unavailable(); }
+      }
+      const responseHeaders: Record<string, string> = {};
+      let responseHeaderBytes = 0;
+      for (const [name, value] of response.headers) {
+        if (/^set-cookie2?$/i.test(name)) continue;
+        if (Object.keys(responseHeaders).length >= 32) throw unavailable();
+        responseHeaderBytes += name.length + value.length;
+        if (responseHeaderBytes > 16384) throw unavailable();
+        responseHeaders[name] = value;
+        if (request.operation === 'auth' && credentialKey.test(name)) {
+          this.remember(value);
+          this.remember(value.replace(/^(?:Bearer|Basic)\s+/i, ''));
+        }
+      }
+      if (request.operation === 'auth') this.collect(payload);
       const now = this.clock();
       const expiresAt = now + Math.min(this.config.ttlMs, registration.adapter.descriptor.ttlMs, 86400000);
       const endpoint = new URL(url);
@@ -224,7 +242,7 @@ export class ProviderBroker {
       settled = true;
       if (successful) budget.usage.confirmed = (budget.usage.confirmed ?? 0) + 1;
       else budget.usage.possible = (budget.usage.possible ?? 0) + 1;
-      return { status: response.status, payload: request.operation === 'auth' ? payload : this.clean(payload) };
+      return { status: response.status, headers: responseHeaders, payload };
     } catch {
       if (!settled) {
         budget.usage.possible = (budget.usage.possible ?? 0) + 1;

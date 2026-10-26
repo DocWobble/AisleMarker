@@ -21,7 +21,7 @@ function contextFor(registration: ProviderRegistration,
 }
 
 async function requestPage(registration: ProviderRegistration, payload: unknown, status = 200) {
-  const request = vi.fn(async () => ({ status, payload }));
+  const request = vi.fn(async () => ({ status, headers: {}, payload }));
   const page = await registration.adapter.searchPage(query, 1, null, contextFor(registration, request));
   return { page, request };
 }
@@ -60,7 +60,7 @@ describe('provider SDK mapping example (TEST FIXTURE only)', () => {
         expect(target.pathname).toBe('/search');
         expect(target.searchParams.get('q')).toBe(query.query);
         expect(nativeRequest.url).toBe(`https://${target.hostname}/search?q=${encodeURIComponent(query.query)}`);
-        return { status: 200, payload: payloads[target.hostname] };
+        return { status: 200, headers: {}, payload: payloads[target.hostname] };
       });
 
       const normalized = [];
@@ -124,14 +124,14 @@ describe('provider SDK mapping example (TEST FIXTURE only)', () => {
       })) } },
     ];
     for (const { registration, malformed } of cases) {
-      const request = vi.fn(async () => ({ status: 200, payload: malformed }));
+      const request = vi.fn(async () => ({ status: 200, headers: {}, payload: malformed }));
       await expect(registration.adapter.searchPage(query, 1, null, contextFor(registration, request)))
         .rejects.toThrowError(new Error('PROVIDER_UNAVAILABLE'));
       expect(request).toHaveBeenCalledTimes(1);
     }
 
     for (const registration of [exampleOrganicProvider(organicSecret), exampleInventoryProvider(inventorySecret)]) {
-      const request = vi.fn(async () => ({ status: 200, payload: {} }));
+      const request = vi.fn(async () => ({ status: 200, headers: {}, payload: {} }));
       await expect(registration.adapter.searchPage(query, 1, null, contextFor(registration, request)))
         .rejects.toThrowError(new Error('PROVIDER_UNAVAILABLE'));
       expect(request).toHaveBeenCalledTimes(1);
@@ -143,7 +143,7 @@ describe('provider SDK mapping example (TEST FIXTURE only)', () => {
     }
 
     const serverFailure = exampleOrganicProvider(organicSecret);
-    const failedRequest = vi.fn(async () => ({ status: 503, payload: { error: 'TEST raw provider body' } }));
+    const failedRequest = vi.fn(async () => ({ status: 503, headers: {}, payload: { error: 'TEST raw provider body' } }));
     await expect(serverFailure.adapter.searchPage(query, 1, null, contextFor(serverFailure, failedRequest)))
       .rejects.toThrowError(new Error('PROVIDER_UNAVAILABLE'));
     expect(failedRequest).toHaveBeenCalledTimes(1);
@@ -161,7 +161,7 @@ describe('provider SDK mapping example (TEST FIXTURE only)', () => {
       expect(registration.adapter.descriptor.merchants[0].affiliateRequired).toBe(false);
     }
 
-    const request = vi.fn(async () => ({ status: 200, payload: organicPayload }));
+    const request = vi.fn(async () => ({ status: 200, headers: {}, payload: organicPayload }));
     const disabled = new ProviderRegistry([{ ...organic, enabled: false }]);
     expect(disabled.select(query)).toEqual([]);
     for (const selection of disabled.select(query)) {

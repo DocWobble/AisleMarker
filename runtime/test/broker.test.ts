@@ -248,20 +248,48 @@ describe('ProviderBroker — synthetic transport fixtures only', () => {
       .toBe('https://shop-a.example.test/item/x?tag=safe%value');
   });
 
-  it('redacts an echoed native destination URI from the actual reply and D1 snapshot', async () => {
+  it('keeps raw catalog transport private while redacting an echoed destination from D1 snapshot', async () => {
     const secret = 's"ecret/+é';
     const nativeDestination = `https://shop-a.example.test/item/x?tag=${encodeURIComponent(secret)}`;
     const h = createHarness({ fetcher: async () => Response.json({ destination: nativeDestination }) });
     const base = organic();
     const registration = { ...base, secrets: [...base.secrets, secret] };
     const reply = await h.broker.request(registration, request(), budget());
-    expect(reply.payload).toEqual({ destination: '[redacted]' });
+    expect(reply.payload).toEqual({ destination: nativeDestination });
     const snapshots = await db.prepare('SELECT parameters_json,payload_json FROM runtime_snapshots')
       .all<{ parameters_json: string; payload_json: string }>();
     expect(snapshots.results).toHaveLength(1);
     expect(JSON.parse(snapshots.results[0]!.payload_json)).toEqual({ destination: '[redacted]' });
     expect(JSON.stringify(snapshots.results)).not.toContain(secret);
     expect(JSON.stringify(snapshots.results)).not.toContain(encodeURIComponent(secret));
+  });
+
+  it('returns bounded response headers and raw payload privately, and supports text protocol replies', async () => {
+    const body = '<page>TEST_FIXTURE_CONFIG_SECRET opaque-page-two</page>';
+    const h = createHarness({ fetcher: async () => new Response(body, { headers: {
+      'Content-Type': 'application/xml', Link: '</search?page=2>; rel="next"', 'Set-Cookie': 'private=ignored',
+    } }) });
+    const reply = await h.broker.request(organic(), request({ responseFormat: 'text' }), budget());
+    expect(reply.payload).toBe(body);
+    expect(reply.headers).toEqual({ 'content-type': 'application/xml', link: '</search?page=2>; rel="next"' });
+    expect(JSON.stringify(reply.headers)).not.toContain('private=ignored');
+    const snapshot = await db.prepare('SELECT payload_json,parameters_json FROM runtime_snapshots').first<{payload_json:string;parameters_json:string}>();
+    expect(snapshot?.payload_json).toBe('"[redacted]"');
+    expect(snapshot?.parameters_json).not.toContain('link');
+  });
+
+  it('rejects invalid response format before reservation and charges oversized response headers once', async () => {
+    const h = createHarness({ fetcher: async () => new Response('ok', { headers: { 'x-large': 'x'.repeat(16_400) } }) });
+    const invalid = budget();
+    await expect(h.broker.request(organic(), request({ responseFormat: 'xml' as 'json' }), invalid))
+      .rejects.toMatchObject({ code: 'PROVIDER_UNAVAILABLE' });
+    expect(invalid.usage.attempted).toBe(0);
+    const charged = budget();
+    await expect(h.broker.request(organic(), request({ responseFormat: 'text' }), charged))
+      .rejects.toMatchObject({ code: 'PROVIDER_UNAVAILABLE' });
+    expect(charged.usage).toMatchObject({ attempted: 1, possible: 1 });
+    expect(h.calls).toHaveLength(1);
+    expect((await requestRows()).results).toHaveLength(1);
   });
 
   it('does not persist URL-encoded or JSON-escaped dynamic credentials', async () => {
@@ -287,12 +315,14 @@ describe('ProviderBroker — synthetic transport fixtures only', () => {
   });
 
   it('keeps raw auth payload private but redacts dynamic request secrets from catalog, snapshots, and clean output', async () => {
+    const authResponseToken = 'TEST_FIXTURE_AUTH_RESPONSE_TOKEN';
     const echoed = {
       title: `TEST FIXTURE ordinary text ${BEARER_SECRET} ${HEADER_SECRET} ${ORGANIC_SECRET}`,
+      access_token: authResponseToken,
       echoedAuthorization: `Bearer ${BEARER_SECRET}`,
       echoedHeader: HEADER_SECRET,
     };
-    const h = createHarness({ fetcher: async () => Response.json(echoed) });
+    const h = createHarness({ fetcher: async () => Response.json(echoed, { headers: { 'X-Access-Token': authResponseToken } }) });
     const registration = organic();
     const authenticated = request({
       operation: 'auth', method: 'POST',
@@ -300,13 +330,16 @@ describe('ProviderBroker — synthetic transport fixtures only', () => {
     });
     const rawAuth = await h.broker.request(registration, authenticated, budget());
     expect(rawAuth.payload).toEqual(echoed);
+    expect(rawAuth.headers['x-access-token']).toBe(authResponseToken);
 
     const catalogReply = await h.broker.request(registration, request({
       headers: { Authorization: `Bearer ${BEARER_SECRET}`, 'X-Client-Secret': HEADER_SECRET },
     }), budget());
-    expect(JSON.stringify(catalogReply.payload)).not.toContain(BEARER_SECRET);
-    expect(JSON.stringify(catalogReply.payload)).not.toContain(HEADER_SECRET);
-    expect(JSON.stringify(catalogReply.payload)).not.toContain(ORGANIC_SECRET);
+    expect(catalogReply.payload).toEqual(echoed);
+    expect(JSON.stringify(h.broker.clean(catalogReply.payload))).not.toContain(BEARER_SECRET);
+    expect(JSON.stringify(h.broker.clean(catalogReply.payload))).not.toContain(HEADER_SECRET);
+    expect(JSON.stringify(h.broker.clean(catalogReply.payload))).not.toContain(ORGANIC_SECRET);
+    expect(JSON.stringify(h.broker.clean(catalogReply.payload))).not.toContain(authResponseToken);
     const cleaned = h.broker.clean(echoed);
     expect(JSON.stringify(cleaned)).not.toContain(BEARER_SECRET);
     expect(JSON.stringify(cleaned)).not.toContain(HEADER_SECRET);
@@ -320,6 +353,7 @@ describe('ProviderBroker — synthetic transport fixtures only', () => {
       expect(serialized).not.toContain(BEARER_SECRET);
       expect(serialized).not.toContain(HEADER_SECRET);
       expect(serialized).not.toContain(ORGANIC_SECRET);
+      expect(serialized).not.toContain(authResponseToken);
     }
     const rows = await requestRows();
     expect(rows.results).toHaveLength(2);
