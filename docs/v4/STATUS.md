@@ -75,10 +75,10 @@ Every task links a verifier report containing author and independent verifier/mo
 | T04d local evidence filters | Accepted | `2d69524`; [review](evidence/T04d-verification.md) | Query input unchanged; safe dotted-key warning repaired |
 | T02g revised output shapes and exchange | Integrated accepted | `bc37dbf`; [review](evidence/T02g-integrated-verification.md) | Existing five-tool contract remains provisional until T09 freeze |
 | T04e neutral search engine | Accepted | `404dc60`; [review](evidence/T04e-verification.md) | Frozen destination metadata capture in local-operation candidate requires review |
-| T04f local read/edit/publication | Rejected candidate; four-fix batch in progress with T04g | `479527d`; [review](evidence/T04f-verification.md) | Repair pagination/history/immutable policy, then one combined re-review |
-| T04g scoped admission primitive | Rejected candidate; repair in progress | `479527d`; [review](evidence/T04g-verification.md) | Final current-clock checks before v4 admission returns |
-| T04h pure legacy conversion | Interrupted WIP resumed | [card](tasks/T04h.md), [inventory](evidence/T04h-import-inventory.md) | Finish existing converter/tests; independent acceptance before bridge |
-| T03p private response protocol | Authoring bounded repair | [card](tasks/T03p.md), [probe](evidence/T03-protocol-preflight.md) | Preserve private pagination metadata with safe durable boundaries |
+| T04f local read/edit/publication | Accepted after repair | `905af10`; [review](evidence/T04f-verification.md) | Worker composition pending |
+| T04g scoped admission primitive | Accepted after repair | `905af10`; [review](evidence/T04g-verification.md) | Import bridge and actual OAuth transport pending |
+| T04h pure legacy conversion | Accepted; admission bridge pending | [review](evidence/T04h-verification.md) | Root bridge must prove exact old owner/session and fixed dates |
+| T03p private response protocol | Accepted | `7708110`; [review](evidence/T03p-verification.md) | Raw transport remains private, snapshots/native facts cleaned |
 
 
 These substeps do not increment the 16-checkpoint tally until their parent T02/T03 criteria are fully accepted. Full typecheck can temporarily observe another writer's intentional RED test; do not repair the other writer's files or mistake their WIP for a regression in an accepted dependency.
@@ -160,3 +160,5 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - Combined independent review of `479527d` REJECT: three local-operation defects (mixed-case pagination order, loss of original historical match mappings, mutable callback validation policy) and isolated admission expiry crossing async lookup. Reports [T04f](evidence/T04f-verification.md)/[T04g](evidence/T04g-verification.md). Fresh31 local+engine/10access/40affectedcontract tests and types/drift otherwise pass. Luna repairs all four with regression RED/GREEN in one batch; no dependent Worker/import bridge uses rejected primitives. Read-only import inventory and protocol gap probe checkpointed; pure conversion uses already accepted helpers only. Tally4/16 unchanged.
 
 - 2026-10-26 restart: both Luna authors hit quota before the four-fix repair changed source and during pure-converter WIP. Existing files recovered without recreation; authors resumed from first unfinished step. Independent Sol approved bounded private protocol policy with auth-header secret collection; separate Luna assigned disjoint broker/SDK/engine files. No accepted gate repeated. HEAD48aae66 matched private remote before new author edits; active WIP is not yet mirrored.
+
+- Independent Sol ACCEPT T04f/T04g repair `905af10`:14local/12access and8fresh D1 assertions close allfour original blockers. Independent Sol ACCEPT T03p `7708110`:35broker/engine+3SDKtests, all3types,19D1protocol/security assertions. Root independently reviewed and ran6pure-converter tests; T04h conversion accepted after bounded provenance/region/secret-ID fixes. Admission bridge and private evidence cleanup remain pending; fullT04 and tally4/16 unchanged.

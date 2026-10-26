@@ -25,3 +25,17 @@ Original imported-window patch is correct on final bytes: INSERT binds fresh.cre
 Source SHA256 access.ts `978d839f941b1b96623487565b22519eba68e4688d1b53698f30c716ee4c6f3c`; v4-access.test.ts `254ef84572c764d567391ffb043bcbd9ffc9e861bc621d696e8aa22413d8d729`.
 
 Only report files edited. No implementation/test/config/ledger/audit changes, commits, external calls or deployment. Actual import owner proof, once-only mapping and source data preservation remain later separate gates.
+
+
+## Repair addendum — 905af10
+
+Current bounded verdict: **ACCEPT** candidate 905af106a5c2e882f4999b880e035be7f8ba1001 for isolated optional-v4 access. Original rejection retained above. Actual Worker routing/principal extraction/legacy import and full T04 remain separate gates.
+
+Stage1/2: current-clock expiry guard is v4-only and executes immediately before existing-row return, fresh-row metadata return and raced-row authorization return after awaited work. Owner/namespace/capability logic and legacy-default behavior unchanged.
+
+- `sh scripts/runtime-npm.sh run test:worker -- v4-access`: exit0, **1 file / 12 tests passed**, including existing/new admission HMAC-boundary expiry, original-window and owner/isolation regressions.
+- Independent standalone Node24/esbuild-in-memory/Miniflare actual-D1 combined harness: exit0, **8 combined assertions** (local details in T04f report). Wrap actual prepared statement first(), delegate SELECT to D1, then advance injected clock to exact original expires_at before returning result. Capability recovery now rejects workspace_expired; now===expires_at asserted. This repeats original DB-boundary failure independently of authored HMAC tests.
+- Actual provider-request rows0. Exact candidate scoped source/test diff empty; `git diff --check` exit0.
+- Prior type/contract evidence retained; no fresh typecheck claimed. Unrelated converter/protocol WIP excluded.
+
+SHA256 access.ts: 100014302e42e1e5d3603a3710d2eb04cc0dc2434fd76a0b098668e89e959049. Only assigned reports edited; no source/test/config/ledger/audit edits or commits.

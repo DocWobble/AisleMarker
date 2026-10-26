@@ -29,3 +29,24 @@ Focused local tests independently check searchPage count0 and provider ledger0 f
 SHA256 local-workspace.ts `c9438d399f1a24a9bd925c85e6809b370645c8d5d97370ef51856c736d5c672e`; accounting.ts `a3600761c0e2563e32818cc368f7eb53dd469e2e36b714dd10c245c3b23cd78b`; local-workspace.test.ts `f6d57aa3a8be12cb8e29bbff46aec0b5452181e1e055b26f6a251dc00ab8432c`; common.ts `f6563702ae07745dcba58e8c6ea70d209d539a365040f678703cc6c80f02f6ee`; engine admitted-map addition `691f879a5fc8f13ada95e3c3246d409af632586ded09b0cf8b6341d4ca0ca4b7`.
 
 Only this report and T04g report edited. No source/test/config/ledger/audit writes, commits, installs, paid/real provider calls or deployment. Actual D1 fixtures disposed in finally.
+
+
+## Repair addendum — 905af10
+
+Current bounded verdict: **ACCEPT** candidate 905af106a5c2e882f4999b880e035be7f8ba1001 for T04f local operations. Original rejection retained above; routing/bridge/import and full T04 remain separate gates.
+
+Stage1: codepoint comparison now consistently orders products, batches and mixed entities, matching cursor >; publication SQL explicitly uses BINARY comparison/order. Historical query matches retain original product/offer refs while missing current facts mark evidence_current false. Stage2: builder receives JSON-isolated merchant and observation values; destination approval uses the untouched admitted merchant policy.
+
+Independent fresh evidence:
+
+- `sh scripts/runtime-npm.sh run test:core -- local-workspace`: exit0, 1 file / **14 tests passed**.
+- `sh scripts/runtime-npm.sh run test:worker -- v4-access`: exit0, 1 file / **12 tests passed** (separate access verdict).
+- Standalone Node24 CommonJS stdin harness in runtime cwd, installed esbuild write:false plus actual Miniflare D1 and existing SQL migrations: exit0, **8 assertions across all four blockers**. Fixture constructors/normalization helpers extracted in memory from submitted local test; assertions and asynchronous DB wrapper independently authored. No source/test file written.
+- Mixed-case refs at page_size1 returned exactly product_B_0001 then product_a_0001.
+- Original missing-OFFER case: two-offer product remains live, remove first public offer and persist; read retains exact original historical mapping, evidence_current false. This separately covers offer disappearance rather than only the new missing-product regression.
+- Mutate BOTH callback merchant host policy and observation destination to evil.example.test: publication rejects internal_error, actual runtime_lists count0.
+- Actual runtime_provider_requests count0; no provider or URL requests.
+- `git diff 905af10 -- runtime/src/core/local-workspace.ts runtime/src/worker/access.ts runtime/test/local-workspace.test.ts runtime/worker-tests/v4-access.test.ts`: empty. `git diff --check`: exit0.
+- Prior accepted type/contract evidence retained; no fresh typecheck claimed. Disjoint converter/config WIP not reviewed or changed.
+
+SHA256 local-workspace.ts: 6a9d27defac35647e74acca442bd0d2a3a23dd0a0f1a7996ce14024a608bacf8. Only assigned reports edited; no implementation/commits/network/install/deployment.
