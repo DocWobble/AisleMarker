@@ -3,12 +3,14 @@ import { applyD1Migrations } from 'cloudflare:test';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { CatalogEngine } from '../src/core/catalog-engine';
 import { CoreStore } from '../src/core/store';
-import { id, settings } from '../src/core/model';
+import { fingerprint, id, settings } from '../src/core/model';
 import type { StoredCatalogProduct } from '../src/core/catalog';
 import { ProviderRegistry } from '../src/providers/registry';
 import { searchInput, queryOutcome } from '../src/contracts/v4/operations';
 import { product } from '../src/contracts/v4/common';
 import { exampleOrganicProvider, exampleInventoryProvider } from './provider-sdk-example';
+import type { NativeCatalogItem } from '../src/providers/observation';
+import type { CatalogProvider, CatalogQuery, ProviderDescriptor, ProviderRegistration } from '../src/providers/types';
 const db=Reflect.get(env,'DB') as D1Database;
 const store=new CoreStore<StoredCatalogProduct>(db);
 const tables=['runtime_revisions','runtime_lists','runtime_operations','runtime_snapshots','runtime_cache','runtime_leases','runtime_provider_requests','runtime_workspaces'];
@@ -29,6 +31,54 @@ function harness() {
 function input(version=0,maximum=2,query='TEST fixture coffee',requestId=id(),queryId=id()) {
  return searchInput.parse({contract_version:'4.0.0',client_request_id:requestId,expected_draft_version:version,max_upstream_calls:maximum,
   queries:[{query_id:queryId,query}]});
+}
+function query(queryText:string,patch:Record<string,unknown>={}) {return {query_id:id(),query:queryText,...patch};}
+function batchInput(queries:Record<string,unknown>[],version=0,maximum=4,requestId=id()) {
+ return searchInput.parse({contract_version:'4.0.0',client_request_id:requestId,expected_draft_version:version,max_upstream_calls:maximum,queries});
+}
+function fixtureProvider(options:{id:string;host:string;merchantId:string;merchantHost:string;ttlMs?:number;maxPageSize?:number;
+ constraints?:ProviderDescriptor['constraints'];exhausted?:(page:number)=>boolean}):ProviderRegistration {
+ const borrowed=exampleOrganicProvider(`TEST_FIXTURE_${options.id.toUpperCase()}_SECRET`).adapter.descriptor;
+ const originalMerchant=borrowed.merchants[0]!;
+ const descriptor:ProviderDescriptor={...borrowed,id:options.id,version:'1',
+  merchants:[{...originalMerchant,id:options.merchantId,label:`TEST FIXTURE ${options.merchantId}`,
+   destinationPolicy:{hosts:[options.merchantHost],pathPrefixes:['/item/'],queryKeys:[]}}],
+  apiPolicy:{hosts:[options.host],pathPrefixes:['/search'],queryKeys:['q','page']},
+  constraints:options.constraints??{'eligibility.snap':['eq']},nativeSorts:['relevance'],
+  maxPageSize:options.maxPageSize??20,ttlMs:options.ttlMs??3_600_000};
+ const adapter:CatalogProvider={descriptor,async searchPage(queryValue,page,cursor,context){
+  if(cursor!==null)throw new Error('PROVIDER_UNAVAILABLE');
+  const response=await context.request({operation:'catalog',method:'GET',
+   url:`https://${options.host}/search?q=${encodeURIComponent(queryValue.query)}&page=${page}`,
+   headers:{Authorization:`Bearer TEST_FIXTURE_${options.id.toUpperCase()}_SECRET`}});
+  const payload=response.payload;
+  if(response.status<200||response.status>=300||!payload||typeof payload!=='object'||Array.isArray(payload)||
+   !Array.isArray((payload as {items?:unknown}).items))throw new Error('PROVIDER_UNAVAILABLE');
+  const items=(payload as {items:unknown[]}).items;
+  if(items.length>descriptor.maxPageSize)throw new Error('PROVIDER_UNAVAILABLE');
+  return {items:items.map(record=>({merchantId:options.merchantId,record:record as NativeCatalogItem})),
+   nextCursor:null,exhausted:options.exhausted?.(page)??true};
+ }};
+ return {adapter,enabled:true,secrets:[`TEST_FIXTURE_${options.id.toUpperCase()}_SECRET`]};
+}
+function nativeItem(merchantHost:string,nativeId:string,patch:Partial<NativeCatalogItem>={}):NativeCatalogItem {
+ return {nativeId,identity:{gtin:'036000291452'},title:'TEST fixture catalog item',description:'TEST fixture description',
+  attributes:{feature:'present'},price:10,currency:'USD',available:true,sponsored:false,rating:4,reviewCount:12,
+  signals:{'eligibility.snap':true},destination:`https://${merchantHost}/item/${encodeURIComponent(nativeId)}`,...patch};
+}
+function adverseHarness(registrations:ProviderRegistration[],respond:(url:URL)=>Promise<Response>|Response=()=>Response.json({items:[]}),
+ options:{dailyCap?:number;workspaceCap?:number;ttlMs?:number;monthlyCap?:number;lifetimeCap?:number}={}) {
+ let now=Date.UTC(2026,9,25,12);const calls:URL[]=[];const registry=new ProviderRegistry(registrations);
+ const engine=new CatalogEngine(store,registry,settings({liveRequests:true,dailyCap:options.dailyCap??50,
+  monthlyCap:options.monthlyCap??100,lifetimeCap:options.lifetimeCap??100,workspaceCap:options.workspaceCap??20,
+  ttlMs:options.ttlMs??3_600_000,timeoutMs:1000}),()=>now,async url=>{const parsed=new URL(url);calls.push(parsed);return respond(parsed);});
+ return {engine,registry,calls,clock:()=>now,advance:(ms:number)=>{now+=ms;}};
+}
+async function pageCacheKey(registry:ProviderRegistry,queryValue:CatalogQuery):Promise<string> {
+ const selection=registry.select(queryValue)[0]!;
+ const {query_id:ignored,...criteria}=queryValue;void ignored;
+ return fingerprint({namespace:'v4-page',descriptor:selection.registration.adapter.descriptor,criteria,page:1,cursor:null,
+  merchants:selection.merchants,secrets:await fingerprint(selection.registration.secrets)});
 }
 describe('provider-neutral engine search with actual local D1',()=>{
  it('merges proven physical identity while keeping merchant offers and original deadlines',async()=>{
@@ -85,6 +135,180 @@ describe('provider-neutral engine search with actual local D1',()=>{
   expect(replay.searchBatchId).toBe(first.searchBatchId);expect(replay.usage.attempted).toBe(0);expect(replay.usage.replayed).toBe(true);
   const changed={...command,max_upstream_calls:1};
   await expect(h.engine.search(row.id,changed,deadline,'TEST_owner')).rejects.toMatchObject({code:'idempotency_mismatch'});
+ });
+
+ it('combines two merchants by GTIN but matches each query to only qualifying offers',async()=>{
+  const hostA='catalog-fixture-a.example.test',hostB='catalog-fixture-b.example.test';
+  const providerA=fixtureProvider({id:'fixture_a',host:hostA,merchantId:'merchant_a',merchantHost:'shop-a.example.test'});
+  const providerB=fixtureProvider({id:'fixture_b',host:hostB,merchantId:'merchant_b',merchantHost:'shop-b.example.test'});
+  const rows=new Map([[hostA,[nativeItem('shop-a.example.test','merchant-a-coffee',{rating:5,sponsored:false})]],
+   [hostB,[nativeItem('shop-b.example.test','merchant-b-coffee',{rating:2,sponsored:true})]]]);
+  const h=adverseHarness([providerA,providerB],url=>Response.json({items:rows.get(url.hostname)??[]}));
+  const workspace=await h.engine.createWorkspace(),deadline=h.clock()+7_200_000;
+  const request=batchInput([
+   query('TEST fixture coffee',{min_rating:4}),
+   query('TEST fixture coffee',{exclude_sponsored:false}),
+  ],0,4);
+  const result=await h.engine.search(workspace.id,request,deadline,'TEST_quota_owner');
+  expect(result.status).toBe('success');expect(result.products).toHaveLength(1);
+  expect(result.products[0]!.offers).toHaveLength(2);
+  expect(result.products[0]!.offers.map(offer=>offer.facts.rating).sort()).toEqual([2,5]);
+  expect(result.results[0]!.matches).toHaveLength(1);expect(result.results[0]!.matches[0]!.offer_refs).toHaveLength(1);
+  expect(result.results[1]!.matches).toHaveLength(1);expect(result.results[1]!.matches[0]!.offer_refs).toHaveLength(2);
+  expect(new Set(result.products[0]!.offers.map(offer=>offer.merchant_id))).toEqual(new Set(['merchant_a','merchant_b']));
+  expect(h.calls).toHaveLength(4);
+ });
+
+ it('selects the newest same-merchant native observation before applying rating filters',async()=>{
+  const oldHost='catalog-fixture-old.example.test',newHost='catalog-fixture-new.example.test';
+  const oldProvider=fixtureProvider({id:'source_old',host:oldHost,merchantId:'shared_shop',merchantHost:'shared-shop.example.test'});
+  const newProvider=fixtureProvider({id:'source_new',host:newHost,merchantId:'shared_shop',merchantHost:'shared-shop.example.test'});
+  const old=nativeItem('shared-shop.example.test','same-native',{rating:5,retrievedAt:Date.UTC(2026,9,25,11,58)});
+  const fresh=nativeItem('shared-shop.example.test','same-native',{rating:2,retrievedAt:Date.UTC(2026,9,25,11,59)});
+  const rows=new Map([[oldHost,[old]],[newHost,[fresh]]]);
+  const h=adverseHarness([oldProvider,newProvider],url=>Response.json({items:rows.get(url.hostname)??[]}));
+  const workspace=await h.engine.createWorkspace();
+  const result=await h.engine.search(workspace.id,batchInput([query('TEST fixture coffee',{min_rating:4})]),h.clock()+7_200_000,'TEST_quota_owner');
+  expect(result.products).toEqual([]);expect(result.results[0]!.matches).toEqual([]);
+  expect(result.results[0]!.sources.map(source=>source.status)).toEqual(['success','success']);
   expect(h.calls).toHaveLength(2);
+ });
+
+ it('retains page one as partial after page two fails and does not request page three',async()=>{
+  const host='catalog-fixture-pages.example.test';
+  const registration=fixtureProvider({id:'fixture_pages',host,merchantId:'page_shop',merchantHost:'page-shop.example.test',exhausted:page=>page===3});
+  const h=adverseHarness([registration],url=>url.searchParams.get('page')==='2'
+   ? Response.json({error:'TEST FIXTURE page failure'},{status:500})
+   : Response.json({items:[nativeItem('page-shop.example.test','page-one-item')]}));
+  const workspace=await h.engine.createWorkspace();
+  const result=await h.engine.search(workspace.id,batchInput([query('TEST fixture pages',{pages:3})],0,5),h.clock()+7_200_000,'TEST_quota_owner');
+  expect(result.status).toBe('partial');expect(result.products).toHaveLength(1);
+  expect(result.results[0]!.pages_requested).toBe(3);expect(result.results[0]!.pages_completed).toBe(1);
+  expect(result.results[0]!.sources[0]!.status).toBe('partial');
+  expect(result.usage.attempted).toBe(2);expect(h.calls.map(url=>url.searchParams.get('page'))).toEqual(['1','2']);
+  const persisted=await db.prepare('SELECT count(*) AS n FROM runtime_provider_requests').first<{n:number}>();
+  expect(persisted?.n).toBe(2);
+ });
+
+ it('coalesces an identical page fetch across concurrent workspaces without sharing product refs',async()=>{
+  const host='catalog-fixture-coalesce.example.test';
+  const registration=fixtureProvider({id:'fixture_coalesce',host,merchantId:'coalesce_shop',merchantHost:'coalesce-shop.example.test'});
+  const h=adverseHarness([registration],async()=>{
+   await new Promise(resolve=>setTimeout(resolve,20));
+   return Response.json({items:[nativeItem('coalesce-shop.example.test','one-native-item')]});
+  });
+  const first=await h.engine.createWorkspace(),second=await h.engine.createWorkspace(),deadline=h.clock()+7_200_000;
+  const left=h.engine.search(first.id,batchInput([query('TEST fixture shared query')],0,1),deadline,'TEST_owner_left');
+  const right=h.engine.search(second.id,batchInput([query('TEST fixture shared query')],0,1),deadline,'TEST_owner_right');
+  const [a,b]=await Promise.all([left,right]);
+  expect(h.calls).toHaveLength(1);expect(a.products).toHaveLength(1);expect(b.products).toHaveLength(1);
+  expect(a.products[0]!.product_ref).not.toBe(b.products[0]!.product_ref);
+  const persisted=await db.prepare('SELECT count(*) AS n FROM runtime_provider_requests').first<{n:number}>();
+  expect(persisted?.n).toBe(1);
+ });
+
+ it('does not steal an expired abandoned page lease or dispatch a replacement call',async()=>{
+  const host='catalog-fixture-lease.example.test';
+  const registration=fixtureProvider({id:'fixture_lease',host,merchantId:'lease_shop',merchantHost:'lease-shop.example.test'});
+  const h=adverseHarness([registration],()=>Response.json({items:[nativeItem('lease-shop.example.test','lease-item')]}));
+  const row=await h.engine.createWorkspace(),queryValue=batchInput([query('TEST fixture leased query')]).queries[0]!;
+  const key=await pageCacheKey(h.registry,queryValue);
+  await db.prepare('INSERT INTO runtime_leases(key,token,expires_at) VALUES (?,?,?)')
+   .bind(key,'TEST_FIXTURE_ABANDONED_LEASE',h.clock()-1).run();
+  const result=await h.engine.search(row.id,batchInput([query('TEST fixture leased query')],0,1),h.clock()+7_200_000,'TEST_quota_owner');
+  expect(result.status).toBe('error');expect(result.usage.attempted).toBe(0);expect(h.calls).toHaveLength(0);
+  expect(result.results[0]!.sources[0]!.error?.code).toBe('outcome_unknown');
+  const lease=await db.prepare('SELECT token,expires_at FROM runtime_leases WHERE key=?').bind(key).first<{token:string;expires_at:number}>();
+  expect(lease).toEqual({token:'TEST_FIXTURE_ABANDONED_LEASE',expires_at:h.clock()-1});
+ });
+
+ it('shares the trusted-owner cap across workspaces while retaining the global cap for other owners',async()=>{
+  const host='catalog-fixture-budget.example.test';
+  const registration=fixtureProvider({id:'fixture_budget',host,merchantId:'budget_shop',merchantHost:'budget-shop.example.test'});
+  const h=adverseHarness([registration],()=>Response.json({items:[nativeItem('budget-shop.example.test','budget-item')]}),
+   {dailyCap:2,monthlyCap:10,lifetimeCap:10,workspaceCap:1});
+  const workspaces=await Promise.all(Array.from({length:4},()=>h.engine.createWorkspace()));
+  const deadline=h.clock()+7_200_000;
+  const first=await h.engine.search(workspaces[0]!.id,batchInput([query('TEST owner shared one')],0,1),deadline,'trusted_owner_shared');
+  const sameOwner=await h.engine.search(workspaces[1]!.id,batchInput([query('TEST owner shared two')],0,1),deadline,'trusted_owner_shared');
+  const differentOwner=await h.engine.search(workspaces[2]!.id,batchInput([query('TEST owner independent')],0,1),deadline,'trusted_owner_other');
+  const globalLimit=await h.engine.search(workspaces[3]!.id,batchInput([query('TEST owner global cap')],0,1),deadline,'trusted_owner_third');
+  expect(first.status).toBe('success');expect(sameOwner.status).toBe('error');
+  expect(sameOwner.results[0]!.sources[0]!.error?.code).toBe('quota_exhausted');
+  expect(differentOwner.status).toBe('success');expect(globalLimit.status).toBe('error');
+  expect(globalLimit.results[0]!.sources[0]!.error?.code).toBe('quota_exhausted');
+  expect(h.calls).toHaveLength(2);
+  const rows=await db.prepare('SELECT workspace_id,state FROM runtime_provider_requests ORDER BY rowid').all<{workspace_id:string;state:string}>();
+  expect(rows.results.map(value=>value.workspace_id)).toEqual(['trusted_owner_shared','trusted_owner_other']);
+ });
+
+ it('does not renew an expired source cache or return its content when refresh has zero call budget',async()=>{
+  const host='catalog-fixture-expiry.example.test';
+  const registration=fixtureProvider({id:'fixture_expiry',host,merchantId:'expiry_shop',merchantHost:'expiry-shop.example.test',ttlMs:1000});
+  const h=adverseHarness([registration],()=>Response.json({items:[nativeItem('expiry-shop.example.test','expires-soon')]}),{ttlMs:60_000});
+  const workspace=await h.engine.createWorkspace(),deadline=h.clock()+7_200_000;
+  const first=await h.engine.search(workspace.id,batchInput([query('TEST fixture expiring item')],0,1),deadline,'TEST_quota_owner');
+  expect(first.products).toHaveLength(1);
+  const originalProduct=first.products[0]!;
+  const originalStored=(await store.workspace(workspace.id)).state.products[originalProduct.product_ref]!;
+  const originalObservationExpiry=originalStored.observations[0]!.expiresAt;
+  h.advance(2000);
+  const refreshed=await h.engine.search(workspace.id,batchInput([query('TEST fixture expiring item')],1,0),deadline,'TEST_quota_owner');
+  expect(refreshed.products).toEqual([]);expect(refreshed.expiresAt).toBeNull();expect(refreshed.usage.attempted).toBe(0);
+  expect(h.calls).toHaveLength(1);
+  const after=(await store.workspace(workspace.id)).state.products[originalProduct.product_ref]!;
+  expect(after.expiresAt).toBe(originalStored.expiresAt);expect(after.observations[0]!.expiresAt).toBe(originalObservationExpiry);
+  expect(after.observations[0]!.retrievedAt).toBe(originalStored.observations[0]!.retrievedAt);
+ });
+
+ it('rejects registered fixture secrets in raw and URI-encoded query text before ledger, fetch, or history echo',async()=>{
+  const host='catalog-fixture-secret-guard.example.test';
+  const registration=fixtureProvider({id:'secret_guard',host,merchantId:'secret_shop',merchantHost:'secret-shop.example.test'});
+  const secret='TEST_FIXTURE_SECRET_GUARD_SECRET';
+  const h=adverseHarness([registration]);
+  const observations=[];
+  for(const [index,queryText] of [secret,secret.replaceAll('_','%5F')].entries()){
+   const workspace=await h.engine.createWorkspace(),request=batchInput([query(queryText)],0,1),beforeCalls=h.calls.length;
+   const beforeRequests=Number(await db.prepare('SELECT count(*) AS n FROM runtime_provider_requests').first('n'));
+   let rejectedCode:string|null=null;
+   try{await h.engine.search(workspace.id,request,h.clock()+7_200_000,`TEST_quota_owner_${index}`);}
+   catch(error){rejectedCode=(error as {code?:string}).code??null;}
+   const persisted=JSON.stringify({workspace:await store.workspace(workspace.id),operations:await db.prepare('SELECT * FROM runtime_operations').all(),
+    snapshots:await db.prepare('SELECT * FROM runtime_snapshots').all()});
+   observations.push({rejectedCode,calls:h.calls.length-beforeCalls,
+    requests:Number(await db.prepare('SELECT count(*) AS n FROM runtime_provider_requests').first('n'))-beforeRequests,
+    echoesSecret:persisted.includes(secret)||persisted.includes(secret.replaceAll('_','%5F'))});
+  }
+  expect(observations).toEqual(Array.from({length:2},()=>({rejectedCode:'invalid_input',calls:0,requests:0,echoesSecret:false})));
+ });
+
+ it('reports the seventeenth same-merchant listing omitted by the sixteen-offer consolidation bound',async()=>{
+  const host='catalog-fixture-offer-cap.example.test';
+  const registration=fixtureProvider({id:'fixture_offer_cap',host,merchantId:'offer_cap_shop',merchantHost:'offer-cap-shop.example.test',maxPageSize:20});
+  const items=Array.from({length:17},(_,index)=>nativeItem('offer-cap-shop.example.test',`native-${index+1}`));
+  const h=adverseHarness([registration],()=>Response.json({items}));
+  const workspace=await h.engine.createWorkspace();
+  const result=await h.engine.search(workspace.id,batchInput([query('TEST fixture same physical item')],0,1),h.clock()+7_200_000,'TEST_quota_owner');
+  expect(result.products).toHaveLength(1);expect(result.products[0]!.offers).toHaveLength(16);
+  const coverage=result.results[0]!.sources[0]!.coverage.find(row=>row.criterion==='offer_limit');
+  expect(coverage).toMatchObject({enforcement:'local',unknown_count:0,excluded_count:1});
+  expect(coverage!.note.toLowerCase()).toContain('omitted');expect(coverage!.note).toContain('1');
+ });
+
+ it('preserves the prior private batch fingerprints and expiry during a cache-backed explicit refresh',async()=>{
+  const host='catalog-fixture-batch.example.test';
+  const registration=fixtureProvider({id:'fixture_batch',host,merchantId:'batch_shop',merchantHost:'batch-shop.example.test'});
+  const h=adverseHarness([registration],()=>Response.json({items:[nativeItem('batch-shop.example.test','batch-item')]}));
+  const workspace=await h.engine.createWorkspace(),deadline=h.clock()+7_200_000;
+  const first=await h.engine.search(workspace.id,batchInput([query('TEST fixture batch refresh')],0,1),deadline,'TEST_quota_owner');
+  const before=(await store.workspace(workspace.id)).state.batches[0] as unknown as {expiresAt:number;queryMatches:Array<{fingerprints:Record<string,string>}>};
+  const priorJson=JSON.stringify(before),priorDeadline=before.expiresAt;
+  expect(Object.keys(before.queryMatches[0]!.fingerprints).length).toBeGreaterThan(0);
+  h.advance(30_000);
+  const refresh=await h.engine.search(workspace.id,batchInput([query('TEST fixture batch refresh')],1,0),deadline,'TEST_quota_owner');
+  const after=(await store.workspace(workspace.id)).state.batches[0] as unknown as {expiresAt:number;queryMatches:Array<{fingerprints:Record<string,string>}>};
+  expect(refresh.usage.attempted).toBe(0);expect(refresh.usage.cacheHits).toBe(1);expect(h.calls).toHaveLength(1);
+  expect(JSON.stringify(after)).toBe(priorJson);expect(after.expiresAt).toBe(priorDeadline);
+  expect(refresh.products[0]!.product_ref).toBe(first.products[0]!.product_ref);
  });
 });

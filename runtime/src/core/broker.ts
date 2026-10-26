@@ -10,6 +10,52 @@ const credentialKey = /api.?key|token|secret|authorization|password/i;
 const forbiddenHeader = /^(?:host|connection|transfer-encoding|content-length|cookie|set-cookie|proxy-authorization|proxy-connection|upgrade|trailer|te)$/i;
 const headerName = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
 const unavailable = () => new RuntimeFault('PROVIDER_UNAVAILABLE');
+const maxRedactionTextLength = 2_000_000;
+
+function decodeValidPercentRuns(value: string): string {
+  return value.replace(/(?:%[0-9a-f]{2})+/gi, run => {
+    try { return decodeURIComponent(run); }
+    catch { return run; }
+  });
+}
+
+function decodeJsonEscapes(value: string): string {
+  const output: string[] = [];
+  for (let index = 0; index < value.length;) {
+    if (value[index] !== '\\' || index + 1 >= value.length) {
+      output.push(value[index]!);
+      index++;
+      continue;
+    }
+    const escape = value[index + 1]!;
+    if (escape === 'u' && /^[0-9a-f]{4}$/i.test(value.slice(index + 2, index + 6))) {
+      const first = Number.parseInt(value.slice(index + 2, index + 6), 16);
+      if (first >= 0xd800 && first <= 0xdbff && value.slice(index + 6, index + 8) === '\\u' &&
+        /^[0-9a-f]{4}$/i.test(value.slice(index + 8, index + 12))) {
+        const second = Number.parseInt(value.slice(index + 8, index + 12), 16);
+        if (second >= 0xdc00 && second <= 0xdfff) {
+          output.push(String.fromCodePoint(0x10000 + ((first - 0xd800) << 10) + (second - 0xdc00)));
+          index += 12;
+          continue;
+        }
+      }
+      output.push(String.fromCharCode(first));
+      index += 6;
+      continue;
+    }
+    const decoded: Record<string, string> = {
+      '"': '"', '\\': '\\', '/': '/', b: '\b', f: '\f', n: '\n', r: '\r', t: '\t',
+    };
+    if (Object.hasOwn(decoded, escape)) {
+      output.push(decoded[escape]!);
+      index += 2;
+      continue;
+    }
+    output.push('\\');
+    index++;
+  }
+  return output.join('');
+}
 
 /** Broker-owned transport. Installed adapters are trusted code, not a network sandbox. */
 export class ProviderBroker {
@@ -29,7 +75,25 @@ export class ProviderBroker {
     let nodes = 0;
     const text = (s: string) => {
       // Replace the whole affected field: never repeatedly substitute into a redaction marker.
-      for (const secret of this.#secrets) if (s.includes(secret)) return '[redacted]';
+      if (s.length > maxRedactionTextLength) return '[omitted]';
+      const containsSecret = (candidate: string) => {
+        for (const secret of this.#secrets) if (candidate.includes(secret)) return true;
+        return false;
+      };
+      if (containsSecret(s)) return '[redacted]';
+      let decoded = s;
+      for (let pass = 0; pass < 3; pass++) {
+        const percentDecoded = decodeValidPercentRuns(decoded);
+        if (containsSecret(percentDecoded)) return '[redacted]';
+        const jsonDecoded = decodeJsonEscapes(percentDecoded);
+        if (containsSecret(jsonDecoded)) return '[redacted]';
+        const formDecoded = percentDecoded.replace(/\+/g, ' ');
+        if (containsSecret(formDecoded)) return '[redacted]';
+        const formJsonDecoded = decodeJsonEscapes(formDecoded);
+        if (containsSecret(formJsonDecoded)) return '[redacted]';
+        if (formJsonDecoded === decoded) break;
+        decoded = formJsonDecoded;
+      }
       return s;
     };
     const walk = (v: unknown, depth: number): Json => {

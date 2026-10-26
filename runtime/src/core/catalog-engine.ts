@@ -132,6 +132,8 @@ export class CatalogEngine {
   const parsed=searchInput.safeParse(inputValue);
   if(!parsed.success||parsed.data.workspace_id!==undefined&&parsed.data.workspace_id!==workspaceId)throw new EngineFault('invalid_input');
   const input=parsed.data,now=this.clock();
+  const encodedInput=JSON.stringify(input);
+  if(this.broker.clean(encodedInput)!==encodedInput)throw new EngineFault('invalid_input');
   if(!Number.isFinite(workspaceExpiresAt)||workspaceExpiresAt<=now)throw new EngineFault('workspace_expired');
   await this.store.workspace(workspaceId);
   const budget:BrokerBudget={maximum:input.max_upstream_calls,owner:trustedBudgetOwner,usage:usage()};
@@ -181,6 +183,17 @@ export class CatalogEngine {
     const key=observation.identity.canonical_id,group=pooled.get(key)??[];
     if(!group.some(o=>listing(o)===listing(observation))&&group.length<16)group.push(observation);
     pooled.set(key,group);
+   }
+   for(const item of selected)for(const source of item.sources){
+    const omitted=item.observations.filter(o=>o.sourceId===source.selection.registration.adapter.descriptor.id&&
+      !pooled.get(o.identity.canonical_id)?.some(selected=>listing(selected)===listing(o))).length;
+    if(!omitted)continue;
+    const coverage=[...source.outcome.coverage];
+    // Reserve a slot for the explicit omission reason even at the 30-row coverage bound.
+    if(coverage.length>=30){const index=coverage.findIndex(row=>row.criterion==='query');coverage.splice(index>=0?index:coverage.length-1,1);}
+    coverage.push({criterion:'offer_limit',enforcement:'local',unknown_count:0,excluded_count:omitted,
+      note:`${omitted} additional matching listings were omitted by the 16-offer response limit; results cover only the requested retrieved subset.`});
+    source.outcome={...source.outcome,coverage};
    }
    const existing=new Map(Object.values(row.state.products).map(p=>[p.data.identity.canonical_id,p]));
    const products:StoredCatalogProduct['data'][]=[];

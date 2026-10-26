@@ -42,6 +42,7 @@ function createHarness(options: {
   dailyCap?: number;
   ttlMs?: number;
   timeoutMs?: number;
+  configuredSecrets?: readonly string[];
   fetcher?: (url: string, init: RequestInit) => Promise<Response>;
 } = {}) {
   const calls: Array<{ url: string; init: RequestInit }> = [];
@@ -58,7 +59,7 @@ function createHarness(options: {
     baseUrl: 'https://aislemarker.example.test',
   });
   return {
-    broker: new ProviderBroker(store, config, clock, countedFetcher),
+    broker: new ProviderBroker(store, config, clock, countedFetcher, options.configuredSecrets),
     calls, clock,
   };
 }
@@ -223,6 +224,44 @@ describe('ProviderBroker — synthetic transport fixtures only', () => {
     await expect(h.broker.request(organic(), request(), use)).rejects.toMatchObject({ code: 'PROVIDER_UNAVAILABLE' });
     expect(dispatches).toBe(1);
     expect(use.usage).toMatchObject({ attempted: 1, possible: 1 });
+  });
+
+  it('redacts secrets from reversible URI and JSON string encodings while preserving safe URI text', () => {
+    const secret = 's"ecret/+é';
+    const spacedSecret = 'token with spaces';
+    const h = createHarness({ configuredSecrets: [secret, spacedSecret] });
+    const fullyPercentEncoded = [...new TextEncoder().encode(secret)]
+      .map(byte => `%${byte.toString(16).padStart(2, '0')}`).join('');
+    const jsonEscaped = 's\\"ecret\\/+\\u00e9';
+    const values = [
+      `https://shop-a.example.test/item/x?tag=${encodeURIComponent(secret)}`,
+      `https://shop-a.example.test/item/x?tag=${fullyPercentEncoded}`,
+      `https://shop-a.example.test/item/x?tag=${encodeURIComponent(encodeURIComponent(secret))}`,
+      `https://shop-a.example.test/item/x?tag=${jsonEscaped}`,
+      `broken%prefix https://shop-a.example.test/item/x?tag=${encodeURIComponent(secret)}`,
+      'https://shop-a.example.test/item/x?tag=token+with+spaces',
+    ];
+    for (const value of values) expect(h.broker.clean(value)).toBe('[redacted]');
+    const safeUri = 'https://shop-a.example.test/item/x?tag=safe-value';
+    expect(h.broker.clean(safeUri)).toBe(safeUri);
+    expect(h.broker.clean('https://shop-a.example.test/item/x?tag=safe%value'))
+      .toBe('https://shop-a.example.test/item/x?tag=safe%value');
+  });
+
+  it('redacts an echoed native destination URI from the actual reply and D1 snapshot', async () => {
+    const secret = 's"ecret/+é';
+    const nativeDestination = `https://shop-a.example.test/item/x?tag=${encodeURIComponent(secret)}`;
+    const h = createHarness({ fetcher: async () => Response.json({ destination: nativeDestination }) });
+    const base = organic();
+    const registration = { ...base, secrets: [...base.secrets, secret] };
+    const reply = await h.broker.request(registration, request(), budget());
+    expect(reply.payload).toEqual({ destination: '[redacted]' });
+    const snapshots = await db.prepare('SELECT parameters_json,payload_json FROM runtime_snapshots')
+      .all<{ parameters_json: string; payload_json: string }>();
+    expect(snapshots.results).toHaveLength(1);
+    expect(JSON.parse(snapshots.results[0]!.payload_json)).toEqual({ destination: '[redacted]' });
+    expect(JSON.stringify(snapshots.results)).not.toContain(secret);
+    expect(JSON.stringify(snapshots.results)).not.toContain(encodeURIComponent(secret));
   });
 
   it('does not persist URL-encoded or JSON-escaped dynamic credentials', async () => {
