@@ -40,8 +40,8 @@ export class V4ToolAdapter {
   let requestId=id(),row:AccessRow|undefined,wire:string|undefined,pending=false,committed=false,usage=zero();
   try{
    const request=parseInput(name,raw);
-   if('client_request_id' in request)requestId=request.client_request_id;
    const encoded=JSON.stringify(request);if(this.engine.broker.clean(encoded)!==encoded)throw new WireFault('invalid_input');
+   if('client_request_id' in request)requestId=request.client_request_id;
    const resolved=await this.access.resolve(meta,request.workspace_id,name==='search_products'||name==='open_workspace'&&'action' in request&&request.action==='create',requestId);
    row=resolved.row;let privateMeta=resolved.privateMeta;
    if(name==='open_workspace'||name==='search_products'){
