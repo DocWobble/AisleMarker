@@ -1,8 +1,8 @@
 # `edit_list`
 
-Uses cached workspace state and makes zero provider requests. Expired source data is unavailable. Replaces the private draft with the complete ordered selection of previously retrieved products. An empty selection clears it. Previously retrieved products remain available for restoration or recombination. An omitted label preserves it; null resets the automatic label. Public snapshots are unchanged.
+Replaces the complete ordered private draft using saved product references and makes zero provider calls. An empty selection clears the draft; expected_draft_version is required.
 
-Annotations:
+## Annotations
 
 ```json
 {
@@ -13,7 +13,7 @@ Annotations:
 }
 ```
 
-OAuth security schemes:
+## OAuth security schemes
 
 ```json
 [
@@ -26,7 +26,9 @@ OAuth security schemes:
 ]
 ```
 
-## Input JSON Schema
+## Complete input JSON Schema
+
+Defaults, supported values, and numeric or text bounds are copied from the executable v4 input contract.
 
 ```json
 {
@@ -35,7 +37,7 @@ OAuth security schemes:
   "properties": {
     "contract_version": {
       "type": "string",
-      "const": "3.0.0"
+      "const": "4.0.0"
     },
     "workspace_id": {
       "type": "string",
@@ -51,12 +53,18 @@ OAuth security schemes:
       "maximum": 9007199254740991
     },
     "product_refs": {
+      "minItems": 0,
       "maxItems": 100,
       "type": "array",
       "items": {
         "type": "string",
         "pattern": "^[A-Za-z0-9_-]{12,80}$"
-      }
+      },
+      "uniqueItems": true,
+      "x-aislemarker-runtime-rules": [
+        "v4.edit.unique-product-refs"
+      ],
+      "description": "Runtime Zod requires distinct product_refs; an empty array clears draft membership."
     },
     "label": {
       "anyOf": [
@@ -69,9 +77,16 @@ OAuth security schemes:
               "pattern": "\\S"
             },
             {
-              "pattern": "^(?!.*(?:https?:|www\\.|amazon\\.[a-z.]+\\/|amzn\\.(?:to|eu)\\/|[\\u0000-\\u001f])).*$"
+              "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]*$"
+            },
+            {
+              "pattern": "^(?![\\s\\S]*(?:[Hh][Tt][Tt][Pp][Ss]?:\\/\\/|[Ww][Ww][Ww]\\.|\\.(?:[A-Za-z]{2,}|[Xx][Nn]--[A-Za-z0-9-]{2,})(?![A-Za-z0-9-])))[\\s\\S]*$"
             }
-          ]
+          ],
+          "x-aislemarker-runtime-rules": [
+            "v4.text.nonblank-no-control-no-url"
+          ],
+          "description": "Safe scalar text: nonblank, bounded, control-free, and excludes HTTP(S), WWW, and bare-domain URL text."
         },
         {
           "type": "null"
@@ -89,23 +104,65 @@ OAuth security schemes:
 }
 ```
 
-## Validated example input
+## Validated synthetic example input
 
-This example is parsed by the executable `parseInput` contract during generation.
+TEST FIXTURES — all examples are synthetic illustrations only. They represent no actual provider calls or products, contain no usable merchant links, and show no host acceptance or production behavior.
 
 ```json
 {
-  "contract_version": "3.0.0",
-  "workspace_id": "fixture_workspace_01",
-  "client_request_id": "fixture_request_01",
+  "contract_version": "4.0.0",
+  "workspace_id": "workspace_fixture_0001",
+  "client_request_id": "request_fixture_edit_0001",
   "expected_draft_version": 1,
   "product_refs": [
-    "fixture_product_01"
+    "product_fixture_0002",
+    "product_fixture_0001"
   ],
-  "label": "TEST FIXTURE pump shortlist"
+  "label": "TEST fixture combined list"
+}
+```
+
+## Validated synthetic example output
+
+This is the first successful source example for this tool and passes v4 `validateExchange`.
+
+```json
+{
+  "contract_version": "4.0.0",
+  "request_id": "request_fixture_edit_0001",
+  "data_mode": "fixture",
+  "accounting": {
+    "reserved_calls": 0,
+    "dispatched_calls": 0,
+    "confirmed_consumed_calls": 0,
+    "possibly_consumed_calls": 0,
+    "confirmed_free_calls": 0,
+    "cache_hits": 0,
+    "coalesced_calls": 0,
+    "quota_remaining": {
+      "workspace_remaining": 5,
+      "global_remaining": 50,
+      "resets_at": "2026-10-25T12:00:00Z"
+    }
+  },
+  "status": "success",
+  "workspace": {
+    "workspace_id": "workspace_fixture_0001",
+    "created_at": "2026-10-24T12:00:00Z",
+    "expires_at": "2026-10-25T12:00:00Z",
+    "draft_version": 2,
+    "draft_product_refs": [
+      "product_fixture_0002",
+      "product_fixture_0001"
+    ],
+    "label": "TEST fixture combined list",
+    "latest_search_batch_id": "batch_fixture_0001",
+    "active_list_id": null,
+    "replacement_warning": null
+  }
 }
 ```
 
 ## Output JSON Schema
 
-Open the complete [edit_list output schema](edit_list.output.schema.json) when decoding this tool's response.
+Open the complete [edit_list output schema](edit_list.output.schema.json) when decoding a response.

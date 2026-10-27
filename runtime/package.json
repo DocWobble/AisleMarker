@@ -34,6 +34,9 @@
     "typecheck:worker": "tsc --noEmit -p tsconfig.worker.json",
     "test:worker": "vitest run --config vitest.worker.config.ts",
     "v4:contracts:export": "node scripts/export-v4-contracts.ts",
-    "v4:contracts:check": "node scripts/export-v4-contracts.ts --check"
+    "v4:contracts:check": "node scripts/export-v4-contracts.ts --check",
+    "v4:commands:export": "node scripts/export-v4-command-reference.ts",
+    "v4:commands:check": "node scripts/export-v4-command-reference.ts --check",
+    "v4:freeze:check": "node scripts/freeze-v4-client.ts --check"
   }
 }

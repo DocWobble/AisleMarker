@@ -140,3 +140,51 @@ def test_public_preflight_accepts_category_and_root_relative_icons_but_still_req
     with pytest.raises(SystemExit) as exc:
         module.main()
     assert str(exc.value) == 'Archive not ready: review.demo_recording_url must be a public HTTPS URL'
+
+
+@pytest.mark.parametrize('resource, expected', [
+    ('https://aislemarker.xyz/mcp', True),
+    ('https://aislemarker.xyz/mcp/v4', True),
+    ('https://aislemarker.xyz/mcp/v40', False),
+    ('https://other.example/mcp', False),
+    ('https://aislemarker.xyz/mcp?private=1', False),
+])
+def test_v4_mcp_uses_initialize_and_accepts_only_covering_oauth_resource(resource, expected):
+    resource_path = httpx.URL(resource).path
+    metadata_path = '/.well-known/oauth-protected-resource' + resource_path
+
+    def handler(request):
+        if request.url.path == '/mcp/v4':
+            assert request.method == 'POST'
+            assert json.loads(request.content)['method'] == 'initialize'
+            return httpx.Response(401, headers={
+                'WWW-Authenticate': f'Bearer resource_metadata="https://aislemarker.xyz{metadata_path}"',
+            })
+        if request.url.path == metadata_path:
+            return httpx.Response(200, json={
+                'resource': resource, 'authorization_servers': ['https://auth.aislemarker.xyz'],
+            })
+        return _oauth_metadata_handler()(request)
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        assert module.verify_public_url(client, 'https://aislemarker.xyz/mcp/v4') is expected
+
+
+def test_offline_development_archive_is_explicit_and_deterministic(tmp_path, monkeypatch, capsys):
+    source = Path(__file__).parents[1] / 'submission/aislemarker'
+    output = tmp_path / 'private-v4.zip'
+    monkeypatch.setattr(module, 'verify_public_url', lambda *_: pytest.fail('offline must not contact URLs'))
+    monkeypatch.setattr('sys.argv', ['package_plugin', '--development', '--offline', '--source', str(source), '--output', str(output)])
+    module.main()
+    original = output.read_bytes()
+    module.main()
+    assert output.read_bytes() == original
+    assert 'UNVERIFIED' in capsys.readouterr().out
+
+
+def test_offline_cannot_bypass_public_package_verification(tmp_path, monkeypatch):
+    output = tmp_path / 'public.zip'
+    monkeypatch.setattr('sys.argv', ['package_plugin', '--offline', '--output', str(output)])
+    with pytest.raises(SystemExit, match='offline requires --development'):
+        module.main()
+    assert not output.exists()

@@ -12,7 +12,7 @@ import httpx
 
 def verify_public_url(client: httpx.Client, url: str) -> bool:
     """Verify web pages, public MCP initialization, or OAuth-protected MCP discovery."""
-    if url.rstrip("/").endswith("/mcp"):
+    if urlsplit(url).path.rstrip("/") in ("/mcp", "/mcp/v4"):
         response = client.post(
             url,
             headers={
@@ -106,19 +106,31 @@ def verify_oauth_protected_resource(client: httpx.Client, url: str, response: ht
     challenge = response.headers.get("www-authenticate", "")
     if not re.match(r"^\s*Bearer(?:\s|$)", challenge, re.IGNORECASE):
         return False
-    match = re.search(r'(?:^|,)\s*resource_metadata\s*=\s*(?:"([^"]+)"|([^,\s]+))', challenge, re.IGNORECASE)
+    parameters = re.sub(r"^\s*Bearer\s+", "", challenge, flags=re.IGNORECASE)
+    match = re.search(r'(?:^|,)\s*resource_metadata\s*=\s*(?:"([^"]+)"|([^,\s]+))', parameters, re.IGNORECASE)
     metadata_url = (match.group(1) or match.group(2)) if match else None
-    expected_metadata_path = f"/.well-known/oauth-protected-resource{parsed_resource.path.rstrip('/')}"
+    parts = parsed_resource.path.rstrip("/").split("/")[1:]
+    allowed_metadata_paths = {
+        "/.well-known/oauth-protected-resource/" + "/".join(parts[:length])
+        for length in range(1, len(parts) + 1)
+    }
     if not metadata_url:
         return False
     parsed_metadata = urlsplit(metadata_url)
     if (parsed_metadata.scheme != "https" or _https_origin(metadata_url) != origin
-            or parsed_metadata.path != expected_metadata_path or parsed_metadata.query or parsed_metadata.fragment):
+            or parsed_metadata.path not in allowed_metadata_paths or parsed_metadata.query or parsed_metadata.fragment):
         return False
 
     resource_metadata = _get_metadata(client, metadata_url, origin)
     resource_value = resource_metadata.get("resource") if resource_metadata else None
-    if not isinstance(resource_value, str) or resource_value.rstrip("/") != expected_resource:
+    if not isinstance(resource_value, str) or _https_origin(resource_value) != origin:
+        return False
+    declared = urlsplit(resource_value)
+    declared_path = declared.path.rstrip("/")
+    if (declared.query or declared.fragment or not declared_path
+            or parsed_metadata.path != "/.well-known/oauth-protected-resource" + declared_path
+            or not (expected_resource == resource_value.rstrip("/")
+                    or parsed_resource.path.startswith(declared_path + "/"))):
         return False
     authorization_servers = resource_metadata.get("authorization_servers")
     if not isinstance(authorization_servers, list) or not authorization_servers:
@@ -151,7 +163,10 @@ def main():
     parser.add_argument("--source", type=Path, default=Path("submission/aislemarker"))
     parser.add_argument("--output", type=Path)
     parser.add_argument("--development", action="store_true", help="Build for private account testing without public listing requirements")
+    parser.add_argument("--offline", action="store_true", help="Unverified offline development archive only; never public verification")
     args = parser.parse_args()
+    if args.offline and not args.development:
+        raise SystemExit("offline requires --development; public verification cannot be bypassed")
     if args.output is None:
         args.output = Path("dist/aislemarker-development.zip" if args.development else "dist/aislemarker-0.1.0.zip")
     root = args.source.resolve()
@@ -184,6 +199,8 @@ def main():
         if not url or not url.startswith("https://"):
             gaps.append(label + " must be a public HTTPS URL")
             continue
+        if args.offline:
+            continue
         try:
             with httpx.Client(timeout=10, follow_redirects=True) as client:
                 if not verify_public_url(client, url):
@@ -195,6 +212,8 @@ def main():
         gaps.append("five positive and three negative cases")
     if gaps:
         raise SystemExit("Archive not ready: " + "; ".join(gaps))
+    if args.offline:
+        print("UNVERIFIED offline development archive: no live endpoint, installed-host or public-review acceptance.")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(args.output, "w", compression=ZIP_DEFLATED) as archive:
         for path in sorted(root.rglob("*")):
