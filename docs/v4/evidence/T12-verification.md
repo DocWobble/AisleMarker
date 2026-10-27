@@ -50,3 +50,30 @@ Ran exactly one combined regression through `sh scripts/runtime-npm.sh run TASK`
 Bounded explicit-Node24 CLI probes observed exit1 for missing arguments, missing report path, unknown configuration and unknown option; none created the independent report. Source parsing rejects these before temporary directory creation or Worker effects. Selected runs explicitly retain actual_complete=false; no selected matrix was rerun by this verifier.
 
 Full independent matrix and scoped final verdict are still pending in this section. Author reports and focused runs do not substitute for that execution. A11 deployed/A12/external B visits remain UNPROVEN; the read-only production-preflight preparation records zero v4 operations/fact workspaces/cache/revisions and ten existing provider rows, and must be repeated at T13.
+
+
+## Final independent scoped verdict — ACCEPT T12 offline
+
+**ACCEPT the T12 compiled offline matrix on reviewed harness candidate4175ff5, executed at documentation/report-only successor `b080c565047dbea435e61728a9ab536c7cee3c49`.** No blocking findings remain within this offline scope. Prior pending reviews above are preserved as history; this verdict supersedes their pending status for these exact bytes.
+
+After author full-pass evidence was committed, independently executed exactly once, without a configuration selector:
+
+`/home/director/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node runtime/scripts/v4-adverse-oracle.ts --report docs/v4/evidence/T12-independent-gates.json`
+
+Command exited0. [Independent raw report](T12-independent-gates.json) SHA256: `e9b8bb571a47fa8de8834640f97470235b08c9fed484495867c0d9330b145997`; actual_complete=true, selected_configuration=null, real_provider_requests=0. Its generated independent_sol_acceptance=PENDING is the harness default; this signed-off Markdown section records the independent verdict without rewriting raw observations. [Author report](gates.json) SHA256: `8103ad74dbade72fb412a56889a7039584fa39c2d7f3f370c46154ae925d34a7`, source4175ff5, actual_complete=true.
+
+| Configuration | Independent intercepted attempts / D1 rows | Cases | Exact private-expiry outcome |
+| --- | --- | --- | --- |
+| baseline_serpapi | 13 / 13 | 14 | workspace_expired |
+| replacement_creators | 23 / 23 | 15 | workspace_expired |
+| federation | 34 / 34 | 15 | live_filtered_projection,4 guaranteed survivors |
+| newcomer_serpapi_tidal | 33 / 33 | 15 | live_filtered_projection,5 guaranteed survivors |
+| failed_removed | 33 / 33 | 15 | live_filtered_projection,5 guaranteed survivors |
+
+Inspected actual per-mode cases, input/expected/observed records, source facts, traffic and D1 totals. Every mode records all A01–A10/A11offline PASS. All five concurrent waves independently reached exact owner2 + attacker2 = global4 additional attempts, matching consumed rows and zero global room; owner scopes remain distinct and per-request auth/catalog accounting is reconciled as described above. Every mode detected all six distinct negative controls. Every six-fault wave retained exact target/surviving-source attribution, normal charged source-operation counts, unchanged drafts and saved page bytes; measured timeouts were15197–15259ms, all below20000ms. CAS and post-snapshot finishing failures produced no false success or duplicate snapshot on replay.
+
+Actual victim-targeted read/edit/fresh publish/exact replay yielded capability_invalid; attacker-owned foreign refs and stolen owner cursor yielded unknown_reference, with victim state/publications/provider totals unchanged. Actual D1 selection and rendered HTML reference order match. Rendered image origins are explicitly allowed by img-src (Amazon, plus fixture retailer in federation); script-src is exactly self. Publication minimum is asserted against original workspace/product/source/fact/image deadlines. Every mode observed GET/HEAD200 immediately before and410 exactly at expiry, empty expired HEAD, no expired public text/images/destinations, expired metric410 and zero metric increments. The mixed-source modes retained nonempty guaranteed CURRENT surviving products with unchanged source/native/fact bytes while omitting currently expired products. No within-product offer resurrection was assumed. Baseline/replacement independently observed workspace_expired; no HTTP401 fallback was needed in this independent execution. The original grant deadline and refreshed Worker-clock TTL checks nevertheless ran.
+
+Removal/restart preserved saved HTML and ledger. Federation's surviving search observed only Creators auth+catalog; newcomer/failed_removed observed only SerpApi catalog; removed-source operations were zero. Repeated freeze55 and original105-baseline/allowlisted-engine checks passed before/after every configuration. Common production bundle SHA256 is `ef54bfc866618b2b2eff06fd440e7abe0b8904a9257c55e472cd1249f658a621`; independently hashed root-prepared dist/runtime/v4/worker-t12.mjs matches that value. Federation's test-only temporary configured-module alias bundle is `c3435d3547d29a2473e3cee300d60ac5f9090cf5280b36dcdd05382b76fac25b`; it is not the production artifact (its per-run temporary alias path can change the test bundle hash).
+
+This accepts offline T12 only. A11 deployed HTTPS, A12 and external B01/B02/B03 remain UNPROVEN in both reports. No deployment, real provider request, merchant navigation or external visitor completion was performed. The identity repair covers newly ingested records, and T13 must repeat the real read-only zero-prior-v4-data preflight immediately before initial deployment. No application, harness, client, test, plan or STATUS changes were made by this verifier; only this preserved-history evidence and the independent raw report were written. Root retains commit/push and private-mirror verification ownership.

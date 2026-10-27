@@ -1,0 +1,27 @@
+{
+  "source_revision": "b080c565047dbea435e61728a9ab536c7cee3c49",
+  "application_revision": "39be917",
+  "matrix_candidate": "4175ff5",
+  "path": "dist/runtime/v4/worker-t12.mjs",
+  "sha256": "ef54bfc866618b2b2eff06fd440e7abe0b8904a9257c55e472cd1249f658a621",
+  "bytes": 1936563,
+  "matches_author_matrix_common_production_bundle": true,
+  "build_command": "./node_modules/.bin/esbuild src/worker/index.ts --bundle --format=esm --platform=browser --target=es2023 '--external:cloudflare:*' '--external:node:*' --outfile=../dist/runtime/v4/worker-t12.mjs",
+  "build_cwd": "runtime",
+  "source_difference_from_application_revision": false,
+  "forbidden_strings_absent": [
+    "/__fixture/clock",
+    "fixture_retailer",
+    "TEST_SERPAPI_KEY",
+    "TEST_TIDAL_SECRET",
+    "TEST_CREATOR_SECRET"
+  ],
+  "initial_launcher_attempt": "Invoking native esbuild ELF through Node failed before artifact creation; direct native executable then exited0. No dependency installation or source edits.",
+  "deployment_performed": false,
+  "scope": "Reproduced exact offline T12 independently accepted production artifact. Not deployed. T13 must preserve matching bytes/tested compatibility configuration/bindings/ledger and repeat initial-v4-state preflight.",
+  "parent_acceptance": {
+    "candidate": "b080c56",
+    "evidence": "T12-verification.md",
+    "independent_report_sha256": "e9b8bb571a47fa8de8834640f97470235b08c9fed484495867c0d9330b145997"
+  }
+}

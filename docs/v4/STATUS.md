@@ -5,7 +5,7 @@ Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
 Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
-Tally: **12 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
+Tally: **13 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
 Production remains v3; no v4 deployment or live provider calls have been performed by this execution.
 
 ## Restart procedure — read before changing code
@@ -30,7 +30,7 @@ The [quota-efficient protocol](../plans/2026-10-24-v4-provider-neutral-implement
 | T09 | 4 (Luna references; Sol review; Luna parser repair; Sol repair review) | 1 (parser + generated-example replay) | Root generator dependency check; package RED/GREEN/drift controls; separate compiled examples replay required by review | None observed | ACCEPT43ad9c1 after two blockers repaired;31focusedtests,5actualcompiledexamples/5invalid,2fake/0real |
 | T10 | 7 (Creators+literal resume; retailer+category clarification+repair; Sol slice review; Sol parent review) | 1 submitted retailer repair | One combined core140/Worker144 regression; reviewer ran parent oracle plus two temporary assertion supplements for CSP/exact minimum expiry | Reviewer quota termination observed after completed ACCEPT report | ACCEPT9029875; replacement5/federation10 intercepted calls per run, matching D1,0real |
 | T11 | 5 (fresh Sol protocol + path correction + harness preparation + candidate evaluation; fresh Luna integration) | 0 application repairs | Two evaluator harness corrections (cap bounds, stale version); final11groups/20fake=20D1; focused3tests/types/freeze only, no whole suites | None observed | ACCEPTebbfb30 bounded offline, external visits UNPROVEN |
-| T12 | 9 so far (matrix author + preparation resume; identity repair; Sol diagnosis + repair revalidation + clock review + preliminary parent review; Node test layout; fresh predicate-repair Luna) | Source identity1; local clock1; test layout1; independent assertion batch pending | Harness-only revision/input/throttle/clock/OAuth/merchant-assertion repairs recorded; focused remaining-mode runs avoid repeating completed baseline/replacement timeout waves | Luna t12_matrix quota after completed focused runs; recovered without replaying them | Parent UNPROVEN; accepted engine39be917/clockadc2096, seven predicate gaps assignedfreshcontext |
+| T12 | 12 (initial9 + predicate author two full-run turns + fresh final Sol) | Source identity1; local clock1; test layout1; seven-gap batch plus two concrete follow-up predicates | All attempts/reasons retained; focused debugging reuses completed modes; final author and independent fullmatrix once each afterfinalsource; combined suites once | Luna t12_matrix quota; source/reports recovered; fresh bounded author/verifier contexts | ACCEPTb080c56;311contracts/142core/144Worker,5configs136intercepted=136D1/0real; no dollar/quota savings baseline |
 
 Active recovery positions (slice acceptance does not accept parent T07):
 
@@ -57,7 +57,7 @@ Active recovery positions (slice acceptance does not accept parent T07):
 | T10 provider swap/addition | Accepted offline | `9029875` | [Independent parent acceptance](evidence/T10-verification.md); core140/Worker144, replacement5/federation10fake, exact expiry/CSP supplement,0real |
 | T11 withheld provider | Bounded offline exercise revalidated after identity repair | `39be917` (adapterebbfb30) | [Independent evaluation](evidence/unknown-provider.md), [repair/revalidation](evidence/T12-identity-verification.md);11groups/20fake/20D1/0real, explicit reviewed engine transition; external-human/installed-host UNPROVEN |
 | T12 adverse matrix | In progress / repair accepted, matrix resumed | — | tasks/T12-matrix.md; A01–A11 across providers |
-| T13 deployment | Pending T12 | — | Exact tested build and rollback |
+| T13 deployment | In progress / coordinator | — | Exact tested bundleef54bfc..., repeat real zero-v4-data preflight, preservebindings/ledger, HTTPSreadback |
 | T14 genuine host handoff | Pending T13 | — | Finite live budget required |
 | T15 release sign-off | Pending T14 | — | All visits/gates evidenced |
 
@@ -253,3 +253,9 @@ Luna t12_matrix hit quota after sourcef765e43: all five configurations have indi
 - Fresh Luna t12_predicates completed seven-gap repair batch and focused newcomer33/33D1/15cases; actual_completefalse/unexecutedconfigsUNPROVEN. Root reviewed diff and tightened original KV grant-cap capture before refresh plus unchanged-after/expired-at-boundary assertions; syntaxtransformpass, final full run pending. No application source change since39be917; final candidate must be pinned before authorfullrun and independent combined regression/fullmatrix. Earlier completed configurations are not rerun during repair exploration.
 
 - Predicate candidate focused federation passed34/34D1/15cases after independent-review follow-up: valid current victim versions, exact original replay body, explicitcapability_invalid denials, own-reference/cursorunknown_reference; exact surviving Creators auth+catalog2 and zero retailer traffic;4guaranteedliveCreatorrefs at sourceexpiry. Author full b021671 run had stopped on a contradictory federation expected-set literal; baseline13/13 and replacement23/23 remained recorded. Original seven-gap batch plus these concrete follow-ups closed in source, final full runs pending. Final verifier will use a fresh compact Sol context with durable prior reports to limit accumulated context; no prior acceptance/rerun of finished source development lost.
+
+## T12 accepted / T13 active
+
+Final fresh Sol independently ACCEPT offlineT12 in evidence/T12-verification.md against harness4175ff5 executedatb080c56:311contracts/142core/144Worker,3types/drifts/freeze55, full5mode counts13/23/34/33/33 matchD1 (136total),6controlspermode, exactbefore/at expiry, ownership/currentrefs/traffic/caps/failures. Rawindependent reportsha e9b8bb571a47fa8de8834640f97470235b08c9fed484495867c0d9330b145997 remainsimmutable observations; generatedPENDINGfield supersededbyfinalMarkdownverdict. Tally13/16. External/deployedgates remainUNPROVEN.
+
+Root reproduced dist/runtime/v4/worker-t12.mjs SHAef54bfc866618b2b2eff06fd440e7abe0b8904a9257c55e472cd1249f658a621 (1936563bytes); independentSolhashmatchedexacttestedproductionbytes. Historicalartifacts/assets/frozenarchiveunchanged. Generated SSE whitespace preserved as tested; don't normalizebundle. T13coordinator must deploythismatchingartifact with2026-10-18 testedcompatibilitydate/flags, repeatzerov4dataSQLandlivebindings/ledgerreadback, preserveprivateSESSION_SECRET/credentials+existingcaps, andverifyHTTPSzero-call flows/rollback. ExistingdeployCLIunconditionallyrebuildsallassets: fixverified-artifactdeploymentpathbeforeupload; no deploymentyet. T14newlivebudgetanswerpending.
