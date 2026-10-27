@@ -1,0 +1,757 @@
+{
+  "action": "deploy",
+  "bundle_sha256": "ef54bfc866618b2b2eff06fd440e7abe0b8904a9257c55e472cd1249f658a621",
+  "report_sha256": "e9b8bb571a47fa8de8834640f97470235b08c9fed484495867c0d9330b145997",
+  "source_revision": "b080c565047dbea435e61728a9ab536c7cee3c49",
+  "before_version": "09a01d2a-67bd-48dd-aab3-d4a7ca516b84",
+  "before": {
+    "settings": {
+      "placement": {},
+      "compatibility_date": "2026-10-16",
+      "compatibility_flags": [
+        "nodejs_compat",
+        "global_fetch_strictly_public"
+      ],
+      "usage_model": "standard",
+      "tags": [],
+      "tail_consumers": [],
+      "logpush": false,
+      "annotations": {
+        "workers/triggered_by": "upload"
+      },
+      "bindings": [
+        {
+          "name": "AMAZON_ASSOCIATES_TAG",
+          "text": "aislemarker-20",
+          "type": "plain_text"
+        },
+        {
+          "name": "DAILY_CAP",
+          "text": "20",
+          "type": "plain_text"
+        },
+        {
+          "database_id": "519e1548-59a5-412c-9ed2-3178e7de3456",
+          "id": "519e1548-59a5-412c-9ed2-3178e7de3456",
+          "name": "DB",
+          "type": "d1"
+        },
+        {
+          "name": "LIFETIME_CAP",
+          "text": "20",
+          "type": "plain_text"
+        },
+        {
+          "name": "LIVE_REQUESTS",
+          "text": "true",
+          "type": "plain_text"
+        },
+        {
+          "name": "MONTHLY_CAP",
+          "text": "20",
+          "type": "plain_text"
+        },
+        {
+          "name": "OAUTH_KV",
+          "namespace_id": "cd50b851dabf4366acd053dbf3b44ef7",
+          "type": "kv_namespace"
+        },
+        {
+          "type": "secret_text",
+          "name": "SERPAPI_API_KEY"
+        },
+        {
+          "type": "secret_text",
+          "name": "SESSION_SECRET"
+        },
+        {
+          "name": "WORKSPACE_CAP",
+          "text": "10",
+          "type": "plain_text"
+        }
+      ]
+    },
+    "counts": {
+      "v4_operations": 0,
+      "v4_fact_workspaces": 0,
+      "v4_page_cache": 0,
+      "v4_revisions": 0,
+      "all_provider_rows": 10
+    },
+    "deployments": {
+      "deployments": [
+        {
+          "id": "ef6912aa-e536-45ad-9452-5887f4e3a74a",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "09a01d2a-67bd-48dd-aab3-d4a7ca516b84",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T17:06:40.133818Z"
+        },
+        {
+          "id": "1e45ec65-5846-4653-87c9-61a7199172f4",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "acf01364-45f7-44d8-9b67-77987faf3c82",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T16:01:00.493583Z"
+        },
+        {
+          "id": "dd5634de-5d65-4c50-b0f2-559c1b28d5ee",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "1af532f7-8b48-495d-bf94-3d4d9171e68b",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T15:57:14.941345Z"
+        },
+        {
+          "id": "e8f8067c-402f-45df-915d-2da689019331",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "15698039-529d-40b3-bc88-7b5c7229d058",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T15:49:36.25327Z"
+        },
+        {
+          "id": "158a34fc-5c8d-4135-992d-0eb70c50b552",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "77b2627e-017c-4c86-87d5-576d046dfc70",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T15:45:13.205351Z"
+        },
+        {
+          "id": "665f5796-2855-43d4-a276-13cae6a142db",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "11b6ff6f-50d9-4f9f-b80a-479b088d3820",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T15:38:32.98329Z"
+        },
+        {
+          "id": "1363a7cf-560e-4479-8baf-3e716f1c6586",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "6cd47d49-56af-4690-826b-de748996ddc5",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T11:12:05.237085Z"
+        },
+        {
+          "id": "5dad521a-ef9d-494e-a911-6638e37e14a7",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "172129e3-3e5b-4741-8412-5cd2f2e63387",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T11:08:55.724492Z"
+        },
+        {
+          "id": "0c6eae58-f36c-4451-8086-f9c225fe76a2",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "d50eb84f-2edd-4af9-9638-56dc253a7769",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T11:05:52.104385Z"
+        },
+        {
+          "id": "a83db1d6-5765-424a-8c1d-adf089439db0",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "596fcb6a-1517-40db-a3a1-57c4e856ffec",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T10:56:45.844329Z"
+        }
+      ]
+    },
+    "module": {
+      "module": "worker.mjs",
+      "bytes": 1689339,
+      "parts": 1,
+      "sha256": "5b4a2b9d1258818d360360f983c9d3861b51234168ce67732c73f736ab6c0356"
+    }
+  },
+  "checkpoint": {
+    "inputs_sha256": "5a786ee1b184098072cbebdcd268853ce378b24997ca1e652df9e9a48565940b",
+    "archive": "dist/runtime/releases/5a786ee1b184098072cbebdcd268853ce378b24997ca1e652df9e9a48565940b.zip",
+    "archive_sha256": "28c7e94a98a07f265fa3be25bd98271a769420f35e18706dc53eb319a753c18b",
+    "files": {
+      "deploy/runtime/config.json": "151abdcb40ea9dddefd03d4227405782f464b40548db97e87d44ae097635fc66",
+      "dist/runtime/assets.json": "734e5b3dde6cb28cba966258bae01df5384b1b0a502cc264fea06b1ac0917de2",
+      "dist/runtime/v4/worker-t12.mjs": "ef54bfc866618b2b2eff06fd440e7abe0b8904a9257c55e472cd1249f658a621",
+      "docs/runtime-contracts/edit_list.input.schema.json": "5aa8a2e3e104bb24d5b06e156a46d5617c38dc9955de42e55027b9ec8b0b71eb",
+      "docs/runtime-contracts/edit_list.output.schema.json": "d7b295a58a7c22866b1ce54a5c4aacce176f53da2f882700e17bfff053a651bd",
+      "docs/runtime-contracts/error.schema.json": "548931e8c7ab0a9edc1bd4003b394ebc38114422e266f11bf04fb4e3eb905ae7",
+      "docs/runtime-contracts/examples.json": "6e850e126cc335f2592e39988a83b86db7737a9fbec7f775a9335aabf8242185",
+      "docs/runtime-contracts/get_list_state.input.schema.json": "905e8b27270c11d585d6052bd9f24f0500e043568c1ac77e162a6c3a59d905c3",
+      "docs/runtime-contracts/get_list_state.output.schema.json": "cb17e277ed90896ac5745d2159a98ec755c827232eff91f624fe50efdfa6730d",
+      "docs/runtime-contracts/get_product_details.input.schema.json": "732d12b3f100619f0a41ec0f9310e728afff0fb58ecf7f10485af95fdd90a161",
+      "docs/runtime-contracts/get_product_details.output.schema.json": "a385f0898cab1457fa1c881d159c093b31bc9ad0594ac34008832d81d18949cb",
+      "docs/runtime-contracts/open_workspace.input.schema.json": "de7f529c18e7d49c71fb1f42d31a6422ccd7eab803498ebe0b750445a21f78eb",
+      "docs/runtime-contracts/open_workspace.output.schema.json": "c7d20147ad6c756a43e9a5ae2dce6441bdc8489afa375b6c002c90c3e00ffe6a",
+      "docs/runtime-contracts/private-result-meta.schema.json": "53e02eb6ab316cf72959a761533b2487ca4b4b546cfd693b941280b7fe694558",
+      "docs/runtime-contracts/product.schema.json": "b9d0692dbdb0f901828d62a1fdd546a321eaa7f5ba665c898d73817f04f2a164",
+      "docs/runtime-contracts/publication.schema.json": "0da6d86fd007e4c89fe7811b48f7725ba78ce09e12fa05d02a1c567c184c4962",
+      "docs/runtime-contracts/publish_list.input.schema.json": "b63ff9a858c6399afc6c0b7f8bd735e45675ad0b883b9b3876df39d1f0b77a40",
+      "docs/runtime-contracts/publish_list.output.schema.json": "5b933cc9707759e2bb375fd7acd3368dbd3e63f3dcef638ec9a64ef37afa0671",
+      "docs/runtime-contracts/request-meta.schema.json": "b3b0ede78aea929bcac20f79b2379fac7d49bb06addef7d9bff6cdeb31744f45",
+      "docs/runtime-contracts/search_amazon_products.tool.json": "e585a8237cf44d0dbc4a9acd68a2517240fb7864c65d966d06c8c73f2324e6df",
+      "docs/runtime-contracts/search_products.input.schema.json": "f8af49995bc181ffe2f24ff5ab574b6d0f9e26359ef9cc9660a9b26ca959ee4b",
+      "docs/runtime-contracts/search_products.output.schema.json": "bc314f0fcf69429938758d85aee8bac7501111c81c10391f66c665efbeeb76e8",
+      "docs/runtime-contracts/tools.json": "ff3c66b836b6a2cc0107d5f1abf97fa5e91394e162318e2850c269e8ca9cb844",
+      "pyproject.toml": "7d695c60286ece5c70eef6f129190fc9e0d965c21e6368ad9a7acd0709ea3deb",
+      "runtime/contracts-tests/catalog-consolidation.test.ts": "80753cf5d14d34795a75500268dbebc30907a51cd46e677731f75cfbf82aaf14",
+      "runtime/contracts-tests/catalog-filter.test.ts": "fc031a54c227623552a1aad3b62abe3c108ddb4c6cef424e4778cc0f9199682a",
+      "runtime/contracts-tests/contracts.test.ts": "410a0fb302e75d5b6ca71051b5a4445ff333b7c652a6bf8f7b30f33691770662",
+      "runtime/contracts-tests/provider-identity.test.ts": "eb02e591379f427704e20d7ac9b8d44d4b3e1dd821054a92b548a6ad8e6103c7",
+      "runtime/contracts-tests/provider-observation.test.ts": "633849126b6f9b606841ecbf72f413126486909740cfe88466f5694fbd439791",
+      "runtime/contracts-tests/provider-registry.test.ts": "3c69bc03e3c015af5f6682ad122924642fd0a7d0e2fd1106e4f6f2eccad07634",
+      "runtime/contracts-tests/provider-sdk-example.test.ts": "f37d1f411666673c447568f9dc8338cfbbd25ec2ac95a5e598be50b3f69df5ff",
+      "runtime/contracts-tests/provider-urls.test.ts": "a68ac748212d81c72736d521d0c16af339e5c1147cd1e0f27054a4cb9fa7bf77",
+      "runtime/contracts-tests/v4-clock.test.ts": "3ea1ff7b5891374caba746909e5a324f62ff4397f33eb691d50421b69f69bfc1",
+      "runtime/contracts-tests/v4-common.test.ts": "45380c5a1324b75edb1e3001d0bc39322b1636fc18989c7783fe855bb5792ae0",
+      "runtime/contracts-tests/v4-examples.test.ts": "745cf39543026d82652bf850981aef91e8374e0ace04d78bbb196371d08a9b5d",
+      "runtime/contracts-tests/v4-exchange.test.ts": "7a186dfa0804bc7058806f4212e1767eb31a328f3cac46d38223a01bc2a887ee",
+      "runtime/contracts-tests/v4-export.test.ts": "8346dbb9f421629ffc540c6a3eeed7426c9d50ad33173c06d0be29ec71f6c595",
+      "runtime/contracts-tests/v4-offer-matches.test.ts": "a01f69ad1632bd4ea3316da383fc0f44b300f35f277a3f3f351dc236adffbf7a",
+      "runtime/contracts-tests/v4-operations.test.ts": "3fb172fb1a4e57730773629c0a48c26bc30514dfab2833d83b67d915afd74577",
+      "runtime/contracts-tests/v4-tools.test.ts": "2015dbd4b286bf2b927c2172f3c3e80b253bb4785702317e4317668320da9877",
+      "runtime/contracts-tests/vitest.config.ts": "faed3a30272c9670f16fe72840ef38fdbd5e7f197a41892f53291658a366b551",
+      "runtime/migrations/0001_runtime_core.sql": "86902995d35fe59aad7d19a8956f07c23f5b9b3de40398fd632dfe97760af857",
+      "runtime/migrations/0002_worker_adapter.sql": "153c67c245bca37ecee85f4341a75f5f14d1894aebc89ff13fdfc8305ad8c7ca",
+      "runtime/migrations/0003_workspace_budget.sql": "4223842376e7b7857df08f4e677354b9490eff358b0544f4b14e5be2884d3a53",
+      "runtime/migrations/0004_site_metrics.sql": "47b68bea99159929d0432b8b0f78e4b35d8db23618f8e2332d20f2e264723322",
+      "runtime/migrations/0005_catalog_click_metrics.sql": "50022afec9ab85daa2866d2e986de935efc05edc1dc9f72cee5547f8b46f9c2a",
+      "runtime/node-tests/tidal-folio.test.ts": "f76bb17047f46d3df99ab9beb4f38ed356566e2fcc89a875de4a23ef8208e542",
+      "runtime/package-lock.json": "6c8f0fcb037f96d89ea12784bbc4c85215f44eb969ea556ab88739425053b7d9",
+      "runtime/package.json": "73ec98ec13d6af1c87fa2b8fbb7c28b186613a411c9f9a80e05d734533d55fb2",
+      "runtime/scripts/bundle-options.ts": "23da7ebd3f21d9aeb291751cbc66e92d191c23c515919d89e13ae8fa8047cafd",
+      "runtime/scripts/export-command-reference.ts": "eac09a8027162f12d8e27eab475f6bf2ce0712b5dc3a3e0fde86bdf06e4daacb",
+      "runtime/scripts/export-contracts.ts": "0e5a0fd155840b077604ba9045a17c3c27b835acf94f8bce074c2634da29be20",
+      "runtime/scripts/export-v4-command-reference.ts": "7550b52dd41720e91904960d69694ad103afb6f804657a2cd32e9cb4a81fd16c",
+      "runtime/scripts/export-v4-contracts.ts": "96d88762b5adb05aab1e9bceac067295a1346c6bb9a9b15d1a2996c35e92889b",
+      "runtime/scripts/fixtures/t11/auth.json": "f742670d54849cd12b4483e1304c16e254b22f16fbcfe2f4ff31fe05f368d1f8",
+      "runtime/scripts/fixtures/t11/baseline-sha256.json": "fe6d0d08248441ff32cd40bdcd70b3650f03c0e2aa0a9c1c66521a85af4cbad5",
+      "runtime/scripts/fixtures/t11/errors.json": "b7706a2aada1c0e466b2f737c63ef9cf380e467df74c1aa4ecb64379b68b8ba1",
+      "runtime/scripts/fixtures/t11/expected.json": "238ee397caf7c6284b3729df26c3951194b5f078980f85aab347f42335ea9e52",
+      "runtime/scripts/fixtures/t11/page-1.json": "f28be50b850c6ddd9ea422ca2037eeb611e8589330a4d979db9b09177cf126bd",
+      "runtime/scripts/fixtures/t11/page-2.json": "7082b293c860a237ac0ec45ad68972a9e789a2193b3318a6742d4c2289dbe1a2",
+      "runtime/scripts/freeze-v4-client.ts": "45951c4d2a11bcf552c78353bde8efca0c2bb1a38364f2b46d8a25d2639816ec",
+      "runtime/scripts/oracle-browser.ts": "978892b5e0e0ffdb3938b124652ea0b4b496c8420285ed482aa5278d0f7263a1",
+      "runtime/scripts/release-bundle-oracle.ts": "0ef9bd17980c63030945c9ae6632e5f4bf9ffeb8c4ae2ea232f75ebede39ae98",
+      "runtime/scripts/v4-adverse-oracle.ts": "784d56da1fe2ff0a6ead868048de9ba3277729f0bafe5dce7da92e48d5105a06",
+      "runtime/scripts/v4-challenge-oracle.ts": "8a9ce68e22ce7d584b46db6d54441332372a3f0f072f9cd94e53fd99006365b4",
+      "runtime/scripts/v4-core-recovery.ts": "87e32aef1478c30c3e5aecf807fe93608058167b54f0e9adbdfd99338dc5e325",
+      "runtime/scripts/v4-provider-oracle.ts": "3f6f8413934c2be73aad95d3bb2b5a88373f8cdca496df7b687b589d468d7f09",
+      "runtime/scripts/v4-release-bundle-oracle.ts": "671b7fb62f193485aaae617929f7b2e0cac9989b1762b619a4e505482c521db6",
+      "runtime/scripts/v4-worker-bridge.ts": "d447f26c43e855fc39c87666ba13eed1328bf8c8cd31f96efec99f4d75729266",
+      "runtime/src/catalog-options.ts": "1bd73b9cdaf36281e91af086855c1f73bcf7ccc6e11b28dabd4885d6a5dfe1b3",
+      "runtime/src/contracts/common.ts": "a06409838d6454e7201003f342a84146ce4899834d52d75f3751a273492e199f",
+      "runtime/src/contracts/examples.ts": "c1cae3a414ac33b1e556a429b193644575dd67225dbbbfe51edf78c81aefd506",
+      "runtime/src/contracts/exchange.ts": "94ba8c1ef34c36a94acba4b221c10658aaeaec930db16cf9ad76587c8de0b6e2",
+      "runtime/src/contracts/index.ts": "777dbfdba78413c5bc78d18d8989a02e077b51edaa5790fa136274f34626694d",
+      "runtime/src/contracts/operations.ts": "c3a9e8d5a3671db79f370f02342c7706930c5f66f68f5b2b7eeb513262976dd6",
+      "runtime/src/contracts/tools.ts": "6d913ae91855e6e6dfff6b4b1443a018b505ba6285bba14b1df498a4a690cfed",
+      "runtime/src/contracts/v4/common.ts": "f6563702ae07745dcba58e8c6ea70d209d539a365040f678703cc6c80f02f6ee",
+      "runtime/src/contracts/v4/examples.ts": "02a682f9b602bc2a889d34ff8b772018c43147d4ddada5f7b7ec1294f0f4a2cb",
+      "runtime/src/contracts/v4/exchange.ts": "2c7e4b8f78b71bf6210a7b47e7c888d0b4981768fc63d0b0fdcc0264a135fd9e",
+      "runtime/src/contracts/v4/index.ts": "33c033b64ada60997ad1d233bd3f6a94ef9232dcbb221a502ebe5c1e231a4f6e",
+      "runtime/src/contracts/v4/operations.ts": "911021018599ffa2215089e4382c74f16e73693609c68271ee9f7f3006c80628",
+      "runtime/src/contracts/v4/tools.ts": "bf64847ba18fee75c891eadc349219a058573e6d9243b5300eafc6d8f469ec20",
+      "runtime/src/core/accounting.ts": "a3600761c0e2563e32818cc368f7eb53dd469e2e36b714dd10c245c3b23cd78b",
+      "runtime/src/core/affiliate.ts": "00ec63c90a9eb1006857c547e6c183aa9a64ff2f3c4093e073b83358f6a13c4f",
+      "runtime/src/core/broker.ts": "1e588e6f1a95b663a78e94ff9d3a014369c02ae2d816b7282722c45786128fde",
+      "runtime/src/core/catalog-engine.ts": "f9770eecc55ed1d2319588767dfb8282755f8be328b25fb9ad6ceb4ae3051477",
+      "runtime/src/core/catalog-filter.ts": "ce90cf25389cc176eb29eb30fd83ed7c12eb8a06ac95a739b8738771d4d8cbd2",
+      "runtime/src/core/catalog-retention.ts": "8a7baf37001aadad9455167544a9dd950f299f7ca4be335e9c31593ed9a04ad1",
+      "runtime/src/core/catalog.ts": "64064b026b989c8d0e1afc30dc0ffc8c42313841d7fd560ec9353c386b420cfa",
+      "runtime/src/core/legacy-workspace.ts": "c4d029d963277dcdb5bb45701867adda4a4e9cc99764876b1f117673becb6a0c",
+      "runtime/src/core/local-workspace.ts": "4535b0e9d7cf1844f8d81a3d1a3b3a958085e9e8cbfd5c39f55dc048c40bc8b9",
+      "runtime/src/core/model.ts": "fa2f73c5cc708148fc9c21b59829031505d18bccfea3db0f7638bf93eea9fd99",
+      "runtime/src/core/serpapi.ts": "9a3e5ae1962aa4e7713736d622b9159768ad71d44c52ff7a89766c0d282f516a",
+      "runtime/src/core/service.ts": "96cea30d464c5161b641753c9683f90acdd8ecd4a40c06c29ba3992c821eabe6",
+      "runtime/src/core/store.ts": "f43fa11c6d973f9a78d4df12ae861ccc165304703d234bd5c602b094b24bedef",
+      "runtime/src/providers/challenge/tidal-folio.ts": "2e6fb4e20822a99ec1c89d971ca8b51c184fc66711f165675be8d0d4c501d80e",
+      "runtime/src/providers/configured.ts": "b6835afd1b959b5472522741dcd24cd8b9d49dacb54bdfd75cbaedb075cf52e6",
+      "runtime/src/providers/creators-amazon.ts": "5c3cabce8ba11f148e2b5e422841b89d88520b063200137d6930429947126927",
+      "runtime/src/providers/identity.ts": "fe990be18283eb8e44f9512e29f300c1c2ea98fc7134f30b0e15389e9f7fb782",
+      "runtime/src/providers/observation.ts": "8e1f63181449ceb3c13b34764156bbe83b0621343df1402af7dd0673cf542710",
+      "runtime/src/providers/registry.ts": "169da53e7e8e27bdb8a570ed7d96b9eeb1d5612601d0b48906fcdd74f97baa99",
+      "runtime/src/providers/retailer-fixture.ts": "b9a4fabcc971fe35d7cd129e9717a9cd89ab7e0e9c228baa780a5ca15f429837",
+      "runtime/src/providers/serpapi-amazon.ts": "bcb0cd3fcc8d5c35f290905929267d551258dc173b56fa1a78cd79235cba78e6",
+      "runtime/src/providers/types.ts": "a95623a53a22ac8888bac3dd6c0f48bbef53b1a3ffa64248909e499fe7d6ed65",
+      "runtime/src/providers/urls.ts": "98109b9a1edc1e5e75bd97fe38370fe3208f1d50a2ee82b05ef6be919e791e8c",
+      "runtime/src/worker/access.ts": "e9ef0de2aebe9f0722663674e1deea4ead64352f96f424fab8918d2cb9033d85",
+      "runtime/src/worker/catalog-pages.ts": "b9512232173936bf4ed31ea6b0a508bb3a3508a1f07d97f292f268f3632a4358",
+      "runtime/src/worker/catalog-render.ts": "0705d838e7b81c4adeb41deb32c635942599999a9f5a6cde230cc2bde8bcb5a1",
+      "runtime/src/worker/index.ts": "a9066dda7c55340b491c4dc5316d4fd9e444eae55dc0a84104c0c8439b7788ca",
+      "runtime/src/worker/legacy-admission.ts": "1e181773dd8999fa88187e7d5cd9c65b3636be7e278cb9ab318a541b6003832d",
+      "runtime/src/worker/oauth.ts": "e0272293293d41db2dfbb71df5b47abb0dee7dee62800c32603a7788d62d8f5f",
+      "runtime/src/worker/privacy.generated.json": "710bc1f4be6c9e8c4b6dec6c1c1ce8b4779a6ceb4cd6ff690b23fbd48d8dbe45",
+      "runtime/src/worker/projection.ts": "98f93c89fa6ab57850c4ff78ce4707c603e002c79bbced53ae85973eb2fa2954",
+      "runtime/src/worker/render.ts": "e943946757d180a28551719dedc15224d38636c6f010b950a2c9f21645820383",
+      "runtime/src/worker/tools.ts": "10cc536fa433886ad7371e26835de5e305e6ac32abc58b552b1ef6ffa0350ac9",
+      "runtime/src/worker/v4-service.ts": "fe9bc65b7c881b43e66df1168da7f8d060644286f752869d62fda27d97705b6b",
+      "runtime/src/worker/v4-tools.ts": "3131f95cdff713d04063491ace6d95737541495b0e9b0dca5a17f81c3403596a",
+      "runtime/test/broker.test.ts": "6ccdca8a98dfdd7ac95afbccc065b46b8efc7df8b48188a0d743c93bf84d0649",
+      "runtime/test/bundle-options.test.ts": "95b71efb6f342575bb00129c8fb4c50cd625f5aa94d985cf4be0607945108d76",
+      "runtime/test/catalog-engine.test.ts": "b794341f67a0c5d097d182a368cde1ab5739c2d71b4561473e03c969c52aac66",
+      "runtime/test/catalog-render.test.ts": "c88593b534106f293795188402074c29d4bf1e6d843859d2723602fb2a8e3377",
+      "runtime/test/catalog-retention.test.ts": "8c6928673a5970818aa0c9af9743c638236fe568ab3cbcdfcc076455bf0ce6a9",
+      "runtime/test/core.test.ts": "f16b8e1a204b6f27732fe67fdd4cf8bf52ca3688cf3667d7a2e9ec629095fbe5",
+      "runtime/test/legacy-workspace.test.ts": "24e62371925e08ec873575a7ed5994a353deba14fea0cd290eedfda4d7c4fc9f",
+      "runtime/test/local-worker.ts": "f77762b4f1a730e9ddf38f8e8a34d7becdbca3eb4ccc5f41ad6d081bf8a15c04",
+      "runtime/test/local-workspace.test.ts": "fdb6a934375d9be5c92c351e333192550d7d73b20f4f5aa618839754f78b6fae",
+      "runtime/test/provider-sdk-example.ts": "08afff7fd127ff2a332c4779852456e50cb076951c6fff2f8bf0435bba252854",
+      "runtime/test/providers/creators-amazon.test.ts": "f06c88d6af08e6b2e5c8ffb5e35732335f8f6f724623d7805e7d43fe84ff6303",
+      "runtime/test/providers/serpapi-amazon.test.ts": "434c3b73addcf596f6732c70e9e680ce041cbbb4e316b0a627add0b4f62fa11f",
+      "runtime/tsconfig.contracts.json": "cf21ffa5a00c3baf94312ed1ad17b8540ef91c58c23e4f4920b2f0d973a00d36",
+      "runtime/tsconfig.core.json": "5719edae550c2ff96b61647f72ca34d2640fa0dbc53897234d6e9c73f02d16ff",
+      "runtime/tsconfig.worker.json": "8b41b5b832f3f66931d98f81e92aa89a299eaad378417d742b62b13fddc7ad37",
+      "runtime/vitest.core.config.ts": "58b67360dfa4bab95415725bb4188b9ab747d7e72fd3f905b53056379e73047a",
+      "runtime/vitest.worker.config.ts": "840c140ccbd1d21d0b0d4da72eb150436b4bcb76796b9b5eb283b11d9e367373",
+      "runtime/worker-tests/admission-saturation-oracle.test.ts": "2dd28a980d680d663f191de1a2f3b089491a5a20e90933b068a8c68440e85aa0",
+      "runtime/worker-tests/budget-failure-oracle.test.ts": "3a0a4f3b0c37f8365f9a45103e7a850369f010818f030a54d07aa3f89ed33ca7",
+      "runtime/worker-tests/catalog-pages.test.ts": "1c3b1172fa28b1ad27aac3a3e1e61006ac4b39c5b9b74a7384b313e2b402691c",
+      "runtime/worker-tests/integration.test.ts": "0f2ab5e2374526612b509d48ba99aa6b0e849cb8f9522341f39de2aa59c12547",
+      "runtime/worker-tests/legacy-admission.test.ts": "8501b5b72e96216a5cf0f11a5d45071c0188042f10e7d5b4c5223a09d06b91f6",
+      "runtime/worker-tests/mixed-saturation-oracle.test.ts": "b447cab604e2372dcf19fa31e429a4afd7e96e16fdaf7fbba0bfee29ac00b71b",
+      "runtime/worker-tests/oauth-fixture.ts": "d447f3971037df2ae531d0582120e2c050f8288148ae133add26b6b9dd852442",
+      "runtime/worker-tests/oauth-oracle.test.ts": "39acae7003d4535836f1d8e5d963cf00a835a9a791b043acfac0e7bce6139f23",
+      "runtime/worker-tests/options.test.ts": "cdd20a7189132e05bfb732b6f74bc84afdf28d065f825c702ceefb0acc52c9eb",
+      "runtime/worker-tests/provider-configuration.test.ts": "f941174540ca91802e4db239cb15c373ba7068f8202f2d7621d66ce8b54c9e57",
+      "runtime/worker-tests/publication-oracle.test.ts": "85cb3a44cf75d45802477b7d5f65c6a843928aa0636196284977d1e06a501808",
+      "runtime/worker-tests/retailer-adapter.test.ts": "d7cad7d9153bcea1d44c5fd34b9fb9eca8e7f835cdf4504b072131bfe6501ccc",
+      "runtime/worker-tests/security-oracle.test.ts": "955319626641d18b1e984d5cffaca0525d677b287020ebf2845ac86734e554ab",
+      "runtime/worker-tests/sponsorship-oracle.test.ts": "9d6ecf361cd5e1a4af4eaae4e94738b6e87a342d58a1cfb6f477b943bb20401d",
+      "runtime/worker-tests/v4-access.test.ts": "a01c39181df5038b5eb0b24abbdf101ea1335d9d7faefdf33a44e7f5a5195c9e",
+      "runtime/worker-tests/v4-mcp.test.ts": "89994b266c6a2bb0fba0ddb69748759da9d6117716830e00843e3820425ab15a",
+      "runtime/worker-tests/v4-tools.test.ts": "7bb007f41f2e631ca89b34dbcab9688e77b9cb9ca1a477f2df6b3dfb5f4ba24e",
+      "scripts/build_frontend_alpha.py": "57a63944a378c373b70cf878cff159d6fbc3894297fd6825bd6e2c6d0a128183",
+      "scripts/build_worker_assets.py": "8cfad8919a3d18c90b7ad8cbd9b40f482dfc780fb16f652498666a080df78e05",
+      "scripts/cloudflare_runtime.py": "298823042582f50a5ffe744a05d4b2de82a3190ecfd730153760caccd2bc8220",
+      "scripts/deploy_initial_v4.py": "a3b2d8c470f39cc42dc812b496063d279d8910420158077e0f1d1c516b4da0a9",
+      "scripts/export_legacy_plugin_contract.py": "bb80d0c271302e935ec027d937593b593f0a810967af0dd6143d797e5941a550",
+      "scripts/export_listing_icons.py": "844f5d8d5a8b1cbd688d6a3b7218586b4d360734a605ca617f41b16f5088d374",
+      "scripts/package_plugin.py": "88ff784c30ddd2756170c44334ceeff23a50b3b9c455d14275029d764b517d62",
+      "scripts/release_checkpoint.py": "2913961a72877fe6a023bc19d81969b8beb1799a07c6685ae76316ffeae11d1e",
+      "scripts/retention_24h.py": "fd7a6c38023f20c406ded02a78178baffd8c8e8e4705f315198197fc22ad6519",
+      "scripts/runtime-npm.sh": "998321ab7d0a556e036c49245d8912f80a5887d898405065538cff5c4f002431",
+      "scripts/start.sh": "0a935b06c68b8901a932b429a08f93552c9439a610c62d34a40d7faa3e51a4de",
+      "scripts/verify_agent_ux.py": "b8a5b073e8611e4bfd46bdeb6a1c6078de3c3e2433cd1dcf4bc7fdec3ab68bdd",
+      "scripts/verify_container_restart.py": "62d2d5a74b2eaf171e1e540fd4bb40d853c41859731d61434bde7df89628ca3a",
+      "scripts/verify_github_sync.py": "5325a478d26cd57d64c99162ba58881ff8e64c8a35e14ae2e1124c2825c148e6",
+      "scripts/verify_operator_integration.py": "49700bd0c157be6ec8a4ec88e5ab0c5823a40ebd4712507323b0f898376cf5de",
+      "scripts/verify_public.py": "d3a43f8bd3a1197ce47269bc722fb0e89a9181da9e802d0b5d24bd46f3021f3f",
+      "scripts/verify_worker.py": "75ca7ac6f36d2e63c38ca685cc80a2102abdd59e8bc5658391db20c36e15e30a",
+      "src/aislemarker/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/aislemarker/affiliate.py": "8953f3f804b61cbcc0726ed367088ba51290889e0d268454eb511e28a2b51dca",
+      "src/aislemarker/cli.py": "84c882e2431279f29ecdac057d2aa11226f36809c86f73d9660bcecc157b725b",
+      "src/aislemarker/config.py": "9524e03f33ce252587e35631c0b81419917cc96f954196ef5a4184a3101c75bd",
+      "src/aislemarker/main.py": "bd0c87d4e4f58e82116817c21e5578ded92a65a7deb4bb934e5fb80b3b648734",
+      "src/aislemarker/mcp_server.py": "f9e6701ddea7da77a3308e99d7fb51bb3dffe939ba4ecd1786288e86c70b5ea0",
+      "src/aislemarker/persistence.py": "b9090c2afdbb511ce03947fc7f41eddafd980575d61183e91075d325e9a6a706",
+      "src/aislemarker/providers/__init__.py": "fadf691796158c122c0a55a485342621cef6a4837426c492fab9bb774fd4ad69",
+      "src/aislemarker/providers/amazon_creators.py": "ac76cd12976d0ac733396a4008cb0fe934b1360ec2daaffdd87d268d451b8e8e",
+      "src/aislemarker/providers/base.py": "2c682146ff19ef9b83312c4c0dca67626885336aecb3ef20dab05945ab077222",
+      "src/aislemarker/providers/display.py": "8fd9357b5051aac9b784131d5a72d4d72a0713aa0ecd9b3c3e434351e4c4e85c",
+      "src/aislemarker/providers/fixture.py": "2b91a4cb5e0913363cfa0716c93cab22ce48d149d60b49cfc1e54777f9619f8a",
+      "src/aislemarker/providers/serpapi.py": "4cbbbd2bce457b278d7acd8d90c3b5ea6d1243c749d524d37c8e34c297462408",
+      "src/aislemarker/providers/snapshot.py": "7744decaee7449ce89df76c7be528f5fb084ed7face1c5c62d470eb198a262dc",
+      "src/aislemarker/ranking.py": "b345abdeac22ea7b959d0a9e5e46137d4e84794641aa6405ac7d9364be625d50",
+      "src/aislemarker/schemas.py": "22ecf9b4992399e1e297cce485ce07440b61cce208a3d55d925c01e49772d418",
+      "src/aislemarker/search_service.py": "17111878c2db955389cf9f2cf99fafb83cfedc8d3628f6a24af9b428befefb1f",
+      "src/aislemarker/telemetry.py": "1bec147dd0a4299a8e533fe86b152857b57c22ffdbaa909dfc5186645ff2329d",
+      "src/aislemarker/web/routes.py": "f8462867ec8427f2f8a1a8437716a2cdb610ac8f5f9c333b29dc1a59482d0cfa",
+      "src/aislemarker/web/static/app.js": "1ef3a1c854c2714e93d5a44f5086ca4846fd6bf13da9785760c606267edc7068",
+      "src/aislemarker/web/static/base.css": "3042e58e988688e39a537fa25715eb41257dd70897d55cfa7d2368182762c5f6",
+      "src/aislemarker/web/static/fonts/OFL.txt": "dbe66a2dc62978c1e004fed0e586844e45ba1f5e8cb827420946e05b3dd3969d",
+      "src/aislemarker/web/static/fonts/ShareTechMono-Regular.ttf": "9ceab1f87414829af259c0f537573ae03ef7dd3147c0b27a36a1a0beb6732677",
+      "src/aislemarker/web/static/horizon.svg": "4b94668e3281da80c784b6f7c6c464421b6bab8e55084b4c98abc8ce6f7ecf5b",
+      "src/aislemarker/web/static/icons.svg": "7bcadf45eeed6be17229e0b2bad0f487f3168625f73b8f87000e0a61b558a8b3",
+      "src/aislemarker/web/static/wordmark.svg": "c9364a5234fb6154321aae8fe74ec3cd5eb01a157e3819c483ba69b611dcaf20",
+      "src/aislemarker/web/templates/base.html": "b844537d73755a5a7ca7007732c39f1745d650617d203c84ab43ef85e76ec9cd",
+      "src/aislemarker/web/templates/home.html": "1e87b526b20eee66df021a0f3eb423038b455e135c407de9c4aafe5353f91a76",
+      "src/aislemarker/web/templates/policy.html": "ef29aa3456d0b057ecf4932a63c4d29de65701d6ef935d4f60d7767cadb2265f",
+      "src/aislemarker/web/templates/rating.html": "c955877ef70efedcf59d65ef4c124212c9c9bb873c84a39391929b4755bc146b",
+      "src/aislemarker/web/templates/results.html": "8c04e70c3ec01fa6d9f6c28c8d9a540274b51164c1f4052717e86fdbe7ba6780",
+      "src/aislemarker/web/templates/search.html": "983eaf3f731695a642d517b6e8852f3822684cbac947f869a46a6466ecfdd398",
+      "submission/aislemarker/README.md": "31d87b6374c165f87b7bc2a5452caa9fbced70b75ac1b5b00b4824bcd40710cf",
+      "submission/aislemarker/assets/composer.png": "643253f8ab2f50a62ace202f081417bc2f76fb5a4ebbbbdea8ab53e271d681d4",
+      "submission/aislemarker/assets/logo.png": "046b99326b4d8c237c4e5be1670e7b4bc48c74e166afc416ee5f47a0f2e912a1",
+      "submission/aislemarker/assets/logo.svg": "af6ed90b163aeee8e12d3fa849773a1e0542d28ff52131868af95327cbcc52f3",
+      "submission/aislemarker/mcp.json": "bb345bd6af63153e8a1e0c2e9a1c8821e3db22de5abba8b85f4c51067eeaf239",
+      "submission/aislemarker/plugin.json": "c3860e0381e63b201cc7dcf388f348f829678fae3b0899007de099062f2c2f18",
+      "submission/aislemarker/skills/aislemarker-shopping/SKILL.md": "090cdac649d1e46e7ce4bf5a7eed6aeb6077a7b4e566ec6e479ebf6061cc27c2",
+      "submission/aislemarker/skills/aislemarker-shopping/references/commands/edit_list.md": "7f4644faa786ed22fb87d10d8d835551c03a5519e3826159154d359572a0cbd4",
+      "submission/aislemarker/skills/aislemarker-shopping/references/commands/edit_list.output.schema.json": "23ec20d9674ab68ab5cde50dd4801e771b69a5dad4859ad44f95282c4ce3a214",
+      "submission/aislemarker/skills/aislemarker-shopping/references/commands/get_list_state.md": "9a27312fa3a2ead728152f3b172d75e493ffc9c4bdc4e4aaed66c0fc16e10386",
+      "submission/aislemarker/skills/aislemarker-shopping/references/commands/get_list_state.output.schema.json": "7f3e542741fa1997d2aa27d99ac411744a37b806f5040dfc304ba5b50a2fbe23",
+      "submission/aislemarker/skills/aislemarker-shopping/references/commands/open_workspace.md": "b185698236e697f8fedaa157e281a32780bd00dcdb2820663189420555669c34",
+      "submission/aislemarker/skills/aislemarker-shopping/references/commands/open_workspace.output.schema.json": "6029a3747e5d0137a62d24326b148b40af2a28ecc29521fbd3142748cdf8ce98",
+      "submission/aislemarker/skills/aislemarker-shopping/references/commands/publish_list.md": "f7fba151ca0c1605ffe15fa34f155d64eab4644217b1839954e9d535730f6506",
+      "submission/aislemarker/skills/aislemarker-shopping/references/commands/publish_list.output.schema.json": "0f625afbc2be98e0f9787634594b45a8dc7be3f0831aef075ae31cbe57d0e947",
+      "submission/aislemarker/skills/aislemarker-shopping/references/commands/search_products.md": "d4c38788acde054564230743d79d0b315918faae8e6bc3a02f8267513792fd17",
+      "submission/aislemarker/skills/aislemarker-shopping/references/commands/search_products.output.schema.json": "381eb04e52de4173be7ed100d9c3248ef1990b1fc0c1763aea6c69fec79947ee",
+      "submission/aislemarker/skills/aislemarker-shopping/references/commands.md": "ed37fa7b866099ac2e5822795de541f2a739561f6627ff843936d4f5776d1bc2",
+      "uv.lock": "02948858b5f4dabbf1558166cf34c4fbde670f697aceeb8399546544adaa09e5"
+    }
+  },
+  "migration_sha256": "50022afec9ab85daa2866d2e986de935efc05edc1dc9f72cee5547f8b46f9c2a",
+  "migration": {
+    "success": true,
+    "status": 200
+  },
+  "upload": {
+    "success": true,
+    "status": 200,
+    "id": "aislemarker-alpha",
+    "etag": "4137c742695c424297ed4d3d57576b40fdde29b5ff73b2707a7a8e0d80e660fb",
+    "deployment_id": "32f0c0daebab45be9bd4dc036dfcff86"
+  },
+  "after": {
+    "settings": {
+      "placement": {},
+      "compatibility_date": "2026-10-18",
+      "compatibility_flags": [
+        "nodejs_compat",
+        "global_fetch_strictly_public"
+      ],
+      "usage_model": "standard",
+      "tags": [],
+      "tail_consumers": [],
+      "logpush": false,
+      "annotations": {
+        "workers/triggered_by": "upload"
+      },
+      "bindings": [
+        {
+          "name": "AMAZON_ASSOCIATES_TAG",
+          "text": "aislemarker-20",
+          "type": "plain_text"
+        },
+        {
+          "name": "DAILY_CAP",
+          "text": "20",
+          "type": "plain_text"
+        },
+        {
+          "database_id": "519e1548-59a5-412c-9ed2-3178e7de3456",
+          "id": "519e1548-59a5-412c-9ed2-3178e7de3456",
+          "name": "DB",
+          "type": "d1"
+        },
+        {
+          "name": "LIFETIME_CAP",
+          "text": "20",
+          "type": "plain_text"
+        },
+        {
+          "name": "LIVE_REQUESTS",
+          "text": "true",
+          "type": "plain_text"
+        },
+        {
+          "name": "MONTHLY_CAP",
+          "text": "20",
+          "type": "plain_text"
+        },
+        {
+          "name": "OAUTH_KV",
+          "namespace_id": "cd50b851dabf4366acd053dbf3b44ef7",
+          "type": "kv_namespace"
+        },
+        {
+          "type": "secret_text",
+          "name": "SERPAPI_API_KEY"
+        },
+        {
+          "type": "secret_text",
+          "name": "SESSION_SECRET"
+        },
+        {
+          "name": "WORKSPACE_CAP",
+          "text": "10",
+          "type": "plain_text"
+        }
+      ]
+    },
+    "counts": {
+      "v4_operations": 0,
+      "v4_fact_workspaces": 0,
+      "v4_page_cache": 0,
+      "v4_revisions": 0,
+      "all_provider_rows": 10
+    },
+    "deployments": {
+      "deployments": [
+        {
+          "id": "54397768-4e13-407f-b291-8cae597f793a",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "32f0c0da-ebab-45be-9bd4-dc036dfcff86",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-27T19:00:21.047504Z"
+        },
+        {
+          "id": "ef6912aa-e536-45ad-9452-5887f4e3a74a",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "09a01d2a-67bd-48dd-aab3-d4a7ca516b84",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T17:06:40.133818Z"
+        },
+        {
+          "id": "1e45ec65-5846-4653-87c9-61a7199172f4",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "acf01364-45f7-44d8-9b67-77987faf3c82",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T16:01:00.493583Z"
+        },
+        {
+          "id": "dd5634de-5d65-4c50-b0f2-559c1b28d5ee",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "1af532f7-8b48-495d-bf94-3d4d9171e68b",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T15:57:14.941345Z"
+        },
+        {
+          "id": "e8f8067c-402f-45df-915d-2da689019331",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "15698039-529d-40b3-bc88-7b5c7229d058",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T15:49:36.25327Z"
+        },
+        {
+          "id": "158a34fc-5c8d-4135-992d-0eb70c50b552",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "77b2627e-017c-4c86-87d5-576d046dfc70",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T15:45:13.205351Z"
+        },
+        {
+          "id": "665f5796-2855-43d4-a276-13cae6a142db",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "11b6ff6f-50d9-4f9f-b80a-479b088d3820",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T15:38:32.98329Z"
+        },
+        {
+          "id": "1363a7cf-560e-4479-8baf-3e716f1c6586",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "6cd47d49-56af-4690-826b-de748996ddc5",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T11:12:05.237085Z"
+        },
+        {
+          "id": "5dad521a-ef9d-494e-a911-6638e37e14a7",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "172129e3-3e5b-4741-8412-5cd2f2e63387",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T11:08:55.724492Z"
+        },
+        {
+          "id": "0c6eae58-f36c-4451-8086-f9c225fe76a2",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "d50eb84f-2edd-4af9-9638-56dc253a7769",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T11:05:52.104385Z"
+        }
+      ]
+    },
+    "module": {
+      "module": "worker.mjs",
+      "bytes": 1936563,
+      "parts": 1,
+      "sha256": "ef54bfc866618b2b2eff06fd440e7abe0b8904a9257c55e472cd1249f658a621"
+    }
+  },
+  "after_version": "32f0c0da-ebab-45be-9bd4-dc036dfcff86",
+  "phase": "uploaded_and_download_hash_verified"
+}

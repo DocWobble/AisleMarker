@@ -6,7 +6,7 @@ Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-impleme
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
 Tally: **13 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
-Production remains v3; no v4 deployment or live provider calls have been performed by this execution.
+Production v4 uploaded: version32f0c0da-ebab-45be-9bd4-dc036dfcff86 at100%, tested moduleef54bfc... downloaded/hash-verified; T13 HTTPS acceptance pending. No live provider calls by this execution.
 
 ## Restart procedure — read before changing code
 
@@ -263,3 +263,5 @@ Root reproduced dist/runtime/v4/worker-t12.mjs SHAef54bfc866618b2b2eff06fd440e7a
 - T13 checkpoint helper9f95162 plus import-format fix independently ACCEPT in evidence/T13-checkpoint-verification.md (7focusedtests/Ruff). Root initial parent-alias fakeprivatepath repro was rejected after bounded repair; no realcredentials archived. Root prepared deploy_initial_v4.py/tests/operator doc:17combinedfocusedtests/Ruffpass, exactartifact/reportverify passes, configONLYcompatibilitydate16->18. Oldtransport gains import-context support only. Newtool has not authenticated/preflighted/migrated/uploaded yet; independent Python/security/deployment review next before any write. LiveCFread additionally verified currentretainedmodule1,689,339bytes/SHA5b4a2b9d... matches historicalartifact, bindings/caps unchanged; multipartdownloadhashing was exercised againstrealAPI without printingmodulebody.
 
 - T13 deployment-tool fd25b27 independently ACCEPT (toolonly) in evidence/T13-deploy-tool-verification.md:17focusedtests/Ruff/offlineverify, artifact/report/legacyhashes confirmed, exactinput/source/initialstate/bindings/quota checks and sourcehash/activeversionpostconditions reviewed. Root may now runauthenticatedreadonlypreflight, inspectreceipt, thenconditionalauthorizedinitialupload. This is not T13actualdeployment acceptance; no paidqueryallowanceassumed.
+
+- Actualinitialv4deployment succeeded2026-10-27T19:00:21Z: version32f0c0da-ebab-45be-9bd4-dc036dfcff86, deployment54397768-4e13-407f-b291-8cae597f793a,100% traffic. Freshpreflight0v4facts/cache/operations/revisions, existingproviderrows10. ExacttestedadditivemetricDDL applied; rawuploadedmodule downloadedbytehash verifiedef54bfc..., compatibility18/flags/currentbindings/limits verified. Allproviderrows10before/10after; no marketplacecatalog/authquery. ReceiptsT13-preflight.json/T13-deployment.json and deterministicselectedv4releaseZIP mirroractualobservations. Tallyremains13/16 pending HTTPS/OAuth/zero-call verification; T14budgetanswerpending, no genuinehost/humanvisit claimed.

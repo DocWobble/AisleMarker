@@ -1,6 +1,6 @@
 # Initial v4 deployment procedure
 
-State: preparation only. T12 independently accepted; no v4 upload is recorded yet. The deployment receipt and HTTPS verification, rather than this document, establish T13 acceptance.
+State: initial v4 uploaded at2026-10-27T19:00:21Z, version32f0c0da-ebab-45be-9bd4-dc036dfcff86 at100%. Downloaded module matches the tested SHA and provider ledger stayed10. See evidence/T13-deployment.json. HTTPS/OAuth/zero-call acceptance remains pending; this upload alone does not pass T13.
 
 ## Exact inputs and preserved state
 

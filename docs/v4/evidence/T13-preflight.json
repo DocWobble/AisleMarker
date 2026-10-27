@@ -1,0 +1,262 @@
+{
+  "action": "deploy",
+  "bundle_sha256": "ef54bfc866618b2b2eff06fd440e7abe0b8904a9257c55e472cd1249f658a621",
+  "report_sha256": "e9b8bb571a47fa8de8834640f97470235b08c9fed484495867c0d9330b145997",
+  "source_revision": "b080c565047dbea435e61728a9ab536c7cee3c49",
+  "before_version": "09a01d2a-67bd-48dd-aab3-d4a7ca516b84",
+  "before": {
+    "settings": {
+      "placement": {},
+      "compatibility_date": "2026-10-16",
+      "compatibility_flags": [
+        "nodejs_compat",
+        "global_fetch_strictly_public"
+      ],
+      "usage_model": "standard",
+      "tags": [],
+      "tail_consumers": [],
+      "logpush": false,
+      "annotations": {
+        "workers/triggered_by": "upload"
+      },
+      "bindings": [
+        {
+          "name": "AMAZON_ASSOCIATES_TAG",
+          "text": "aislemarker-20",
+          "type": "plain_text"
+        },
+        {
+          "name": "DAILY_CAP",
+          "text": "20",
+          "type": "plain_text"
+        },
+        {
+          "database_id": "519e1548-59a5-412c-9ed2-3178e7de3456",
+          "id": "519e1548-59a5-412c-9ed2-3178e7de3456",
+          "name": "DB",
+          "type": "d1"
+        },
+        {
+          "name": "LIFETIME_CAP",
+          "text": "20",
+          "type": "plain_text"
+        },
+        {
+          "name": "LIVE_REQUESTS",
+          "text": "true",
+          "type": "plain_text"
+        },
+        {
+          "name": "MONTHLY_CAP",
+          "text": "20",
+          "type": "plain_text"
+        },
+        {
+          "name": "OAUTH_KV",
+          "namespace_id": "cd50b851dabf4366acd053dbf3b44ef7",
+          "type": "kv_namespace"
+        },
+        {
+          "type": "secret_text",
+          "name": "SERPAPI_API_KEY"
+        },
+        {
+          "type": "secret_text",
+          "name": "SESSION_SECRET"
+        },
+        {
+          "name": "WORKSPACE_CAP",
+          "text": "10",
+          "type": "plain_text"
+        }
+      ]
+    },
+    "counts": {
+      "v4_operations": 0,
+      "v4_fact_workspaces": 0,
+      "v4_page_cache": 0,
+      "v4_revisions": 0,
+      "all_provider_rows": 10
+    },
+    "deployments": {
+      "deployments": [
+        {
+          "id": "ef6912aa-e536-45ad-9452-5887f4e3a74a",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "09a01d2a-67bd-48dd-aab3-d4a7ca516b84",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T17:06:40.133818Z"
+        },
+        {
+          "id": "1e45ec65-5846-4653-87c9-61a7199172f4",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "acf01364-45f7-44d8-9b67-77987faf3c82",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T16:01:00.493583Z"
+        },
+        {
+          "id": "dd5634de-5d65-4c50-b0f2-559c1b28d5ee",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "1af532f7-8b48-495d-bf94-3d4d9171e68b",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T15:57:14.941345Z"
+        },
+        {
+          "id": "e8f8067c-402f-45df-915d-2da689019331",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "15698039-529d-40b3-bc88-7b5c7229d058",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T15:49:36.25327Z"
+        },
+        {
+          "id": "158a34fc-5c8d-4135-992d-0eb70c50b552",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "77b2627e-017c-4c86-87d5-576d046dfc70",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T15:45:13.205351Z"
+        },
+        {
+          "id": "665f5796-2855-43d4-a276-13cae6a142db",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "11b6ff6f-50d9-4f9f-b80a-479b088d3820",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T15:38:32.98329Z"
+        },
+        {
+          "id": "1363a7cf-560e-4479-8baf-3e716f1c6586",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "6cd47d49-56af-4690-826b-de748996ddc5",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T11:12:05.237085Z"
+        },
+        {
+          "id": "5dad521a-ef9d-494e-a911-6638e37e14a7",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "172129e3-3e5b-4741-8412-5cd2f2e63387",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T11:08:55.724492Z"
+        },
+        {
+          "id": "0c6eae58-f36c-4451-8086-f9c225fe76a2",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "d50eb84f-2edd-4af9-9638-56dc253a7769",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T11:05:52.104385Z"
+        },
+        {
+          "id": "a83db1d6-5765-424a-8c1d-adf089439db0",
+          "source": "api",
+          "strategy": "percentage",
+          "author_email": "will@intelluric.org",
+          "annotations": {
+            "workers/message": "Automatic deployment on upload.",
+            "workers/triggered_by": "upload"
+          },
+          "versions": [
+            {
+              "version_id": "596fcb6a-1517-40db-a3a1-57c4e856ffec",
+              "percentage": 100
+            }
+          ],
+          "created_on": "2026-10-18T10:56:45.844329Z"
+        }
+      ]
+    },
+    "module": {
+      "module": "worker.mjs",
+      "bytes": 1689339,
+      "parts": 1,
+      "sha256": "5b4a2b9d1258818d360360f983c9d3861b51234168ce67732c73f736ab6c0356"
+    }
+  }
+}
