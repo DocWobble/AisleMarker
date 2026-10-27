@@ -1,4 +1,5 @@
 """Compile the approved Jinja chrome and assets for the single Worker service."""
+import argparse
 import base64
 import json
 import mimetypes
@@ -13,7 +14,7 @@ from aislemarker.web.routes import TEMPLATES
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def build():
+def build(privacy_output=None):
     settings = Settings(
         _env_file=None, app_env="production", catalog_provider="serpapi",
         app_base_url="https://aislemarker.xyz", amazon_associates_tag="aislemarker-20",
@@ -22,8 +23,20 @@ def build():
     )
     app = create_app(settings)
     app.state.store.trends = lambda *a, **k: []
-    assets = {}
     client = TestClient(app)
+    if privacy_output is not None:
+        response = client.get("/privacy")
+        response.raise_for_status()
+        output = Path(privacy_output)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps({
+            "type": "text/html; charset=utf-8",
+            "body": base64.b64encode(response.content).decode(),
+        }, separators=(",", ":")))
+        print(f"Compiled current privacy response to {output}")
+        return
+
+    assets = {}
     for route in ["/", "/about", "/privacy", "/terms", "/support"]:
         response = client.get(route)
         response.raise_for_status()
@@ -46,4 +59,9 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--privacy-output", metavar="PATH",
+        help="write only the current /privacy response as a Worker asset JSON object",
+    )
+    build(privacy_output=parser.parse_args().privacy_output)
