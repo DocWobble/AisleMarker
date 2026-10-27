@@ -1,5 +1,5 @@
 {
-  "source_revision": "dd700f66a0f5d78e72922464cc66b717f426d256",
+  "source_revision": "b021671a024d825a69972db199acf82aa0820e3d",
   "accepted_engine_sha256": "f9770eecc55ed1d2319588767dfb8282755f8be328b25fb9ad6ceb4ae3051477",
   "identity_hashes": {
     "deploy/personal-plugin/.app.json": "93e724a654801dd8e6443d5b941dc64564431dcc074724b5ebb9659d6bdcc513",
@@ -110,11 +110,11 @@
   },
   "compiled_modes": [
     {
-      "mode": "newcomer_serpapi_tidal",
-      "configured_backend": "serpapi-tidal",
-      "runtime_backend_after_removal": "serpapi",
+      "mode": "federation",
+      "configured_backend": "creators",
+      "runtime_backend_after_removal": "creators",
       "normal_uncached_source_count": 3,
-      "configuration_sha256": "c456d3d42602b46bb309a4dc660a8fc7538dbf26b4105708900135976918093a",
+      "configuration_sha256": "4b390bd7208659844f2208d10d9900ae65bc0d1282e3ae16ee6165b55d62ead1",
       "query_inputs": [
         "TEST FIRST",
         "TEST SECOND",
@@ -126,7 +126,7 @@
         "TEST FAIL_interrupt",
         "TEST FAIL_timeout"
       ],
-      "compiled_sha256": "ef54bfc866618b2b2eff06fd440e7abe0b8904a9257c55e472cd1249f658a621",
+      "compiled_sha256": "ed68bfe90c69dcce442b61fcdb0a333d60c4a3ef5311d93efa201053f05e24e0",
       "migration_hashes": {
         "0001_runtime_core.sql": "86902995d35fe59aad7d19a8956f07c23f5b9b3de40398fd632dfe97760af857",
         "0002_worker_adapter.sql": "153c67c245bca37ecee85f4341a75f5f14d1894aebc89ff13fdfc8305ad8c7ca",
@@ -138,205 +138,201 @@
       "instructions_sha256": "e96e7fe5221cf0b106c700056b5ece1113a6f3f954ef8aa01d2f06246ae5166a",
       "dispatch_log": [
         {
-          "source": "serpapi",
+          "source": "creators",
+          "op": "auth",
+          "status": 200
+        },
+        {
+          "source": "retailer",
           "op": "catalog",
           "q": "TEST FIRST",
           "status": 200
         },
         {
-          "source": "tidal-folio",
-          "op": "auth",
-          "status": 200
-        },
-        {
-          "source": "tidal-folio",
+          "source": "creators",
           "op": "catalog",
           "q": "TEST FIRST",
-          "after": null,
           "status": 200
         },
         {
-          "source": "serpapi",
+          "source": "creators",
+          "op": "auth",
+          "status": 200
+        },
+        {
+          "source": "retailer",
           "op": "catalog",
           "q": "TEST SECOND",
           "status": 200
         },
         {
-          "source": "tidal-folio",
-          "op": "auth",
-          "status": 200
-        },
-        {
-          "source": "tidal-folio",
+          "source": "creators",
           "op": "catalog",
           "q": "TEST SECOND",
-          "after": null,
           "status": 200
         },
         {
-          "source": "tidal-folio",
+          "source": "creators",
           "op": "auth",
           "status": 200
         },
         {
-          "source": "serpapi",
+          "source": "creators",
+          "op": "auth",
+          "status": 200
+        },
+        {
+          "source": "retailer",
           "op": "catalog",
           "q": "TEST CACHE IDENTICAL",
           "status": 200
         },
         {
-          "source": "tidal-folio",
-          "op": "auth",
-          "status": 200
-        },
-        {
-          "source": "tidal-folio",
+          "source": "creators",
           "op": "catalog",
           "q": "TEST CACHE IDENTICAL",
-          "after": null,
           "status": 200
         },
         {
-          "source": "serpapi",
-          "op": "catalog",
-          "q": "TEST FAIL_429",
-          "status": 200
-        },
-        {
-          "source": "tidal-folio",
+          "source": "creators",
           "op": "auth",
           "status": 200
         },
         {
-          "source": "tidal-folio",
+          "source": "retailer",
           "op": "catalog",
           "q": "TEST FAIL_429",
-          "after": null,
           "status": 429
         },
         {
-          "source": "serpapi",
+          "source": "creators",
           "op": "catalog",
-          "q": "TEST FAIL_500",
+          "q": "TEST FAIL_429",
           "status": 200
         },
         {
-          "source": "tidal-folio",
+          "source": "creators",
           "op": "auth",
           "status": 200
         },
         {
-          "source": "tidal-folio",
+          "source": "retailer",
           "op": "catalog",
           "q": "TEST FAIL_500",
-          "after": null,
           "status": 500
         },
         {
-          "source": "serpapi",
+          "source": "creators",
+          "op": "catalog",
+          "q": "TEST FAIL_500",
+          "status": 200
+        },
+        {
+          "source": "creators",
+          "op": "auth",
+          "status": 200
+        },
+        {
+          "source": "retailer",
           "op": "catalog",
           "q": "TEST FAIL_malformed",
           "status": 200
         },
         {
-          "source": "tidal-folio",
-          "op": "auth",
-          "status": 200
-        },
-        {
-          "source": "tidal-folio",
+          "source": "creators",
           "op": "catalog",
           "q": "TEST FAIL_malformed",
-          "after": null,
           "status": 200
         },
         {
-          "source": "serpapi",
+          "source": "creators",
+          "op": "auth",
+          "status": 200
+        },
+        {
+          "source": "retailer",
           "op": "catalog",
           "q": "TEST FAIL_oversized",
           "status": 200
         },
         {
-          "source": "tidal-folio",
-          "op": "auth",
-          "status": 200
-        },
-        {
-          "source": "tidal-folio",
+          "source": "creators",
           "op": "catalog",
           "q": "TEST FAIL_oversized",
-          "after": null,
           "status": 200
         },
         {
-          "source": "serpapi",
+          "source": "creators",
+          "op": "auth",
+          "status": 200
+        },
+        {
+          "source": "retailer",
           "op": "catalog",
           "q": "TEST FAIL_interrupt",
           "status": 200
         },
         {
-          "source": "tidal-folio",
-          "op": "auth",
-          "status": 200
-        },
-        {
-          "source": "tidal-folio",
+          "source": "creators",
           "op": "catalog",
           "q": "TEST FAIL_interrupt",
-          "after": null,
           "status": 200
         },
         {
-          "source": "serpapi",
-          "op": "catalog",
-          "q": "TEST FAIL_timeout",
-          "status": 200
-        },
-        {
-          "source": "tidal-folio",
+          "source": "creators",
           "op": "auth",
           "status": 200
         },
         {
-          "source": "tidal-folio",
+          "source": "retailer",
           "op": "catalog",
           "q": "TEST FAIL_timeout",
-          "after": null,
           "status": 200
         },
         {
-          "source": "serpapi",
+          "source": "creators",
+          "op": "catalog",
+          "q": "TEST FAIL_timeout",
+          "status": 200
+        },
+        {
+          "source": "creators",
+          "op": "auth",
+          "status": 200
+        },
+        {
+          "source": "creators",
           "op": "catalog",
           "q": "TEST SURVIVING_SOURCE",
           "status": 200
         },
         {
-          "source": "serpapi",
-          "op": "catalog",
-          "q": "TEST OWNER CAP 2",
-          "status": 200
-        },
-        {
-          "source": "tidal-folio",
+          "source": "creators",
           "op": "auth",
           "status": 200
         },
         {
-          "source": "serpapi",
+          "source": "retailer",
+          "op": "catalog",
+          "q": "TEST OWNER CAP 4",
+          "status": 200
+        },
+        {
+          "source": "creators",
+          "op": "auth",
+          "status": 200
+        },
+        {
+          "source": "retailer",
           "op": "catalog",
           "q": "TEST ATTACKER CAP 0",
           "status": 200
-        },
-        {
-          "source": "tidal-folio",
-          "op": "auth",
-          "status": 200
         }
       ],
-      "ledger_rows": 33,
+      "ledger_rows": 34,
       "products": [
         3,
-        3
+        2
       ],
       "zero_max_dispatch_delta": 0,
       "attacker_read": "error",
@@ -367,47 +363,55 @@
           "case": "A03-A04-two-distinct-normal-searches",
           "normal_source_ceiling": 3,
           "first_products": [
-            "p_e3dd4193461a4ad1b6f169613678b4b1",
-            "p_abde75459d784c99a6da819848a86ad1",
-            "p_1425a0dc45d046be97daf5085daee72e"
+            "p_2fb55d915b5c4a5fbe9df2cc4f97e6a9",
+            "p_ce128a106cde435a9a306f2c6ba5ea93",
+            "p_862e4328d9624e77afbf42218c1b1d3f"
           ],
           "second_products": [
-            "p_381c5bc832b544488a5b2850707f3137",
-            "p_a9dd8a399c9745afac92eeb69568a521",
-            "p_67284ac7bef8496ca237d597e4f6652c"
+            "p_d4549d7eecc84a7996cc12548085f912",
+            "p_b02df635c2b04469b8eca9116816c6af"
           ],
           "refs_disjoint": true,
           "first_source_ids": [
-            "serpapi",
-            "tidal-folio"
+            "creators_amazon",
+            "fixture_retailer"
           ],
           "first_offer_facts": [
             {
-              "source_id": "serpapi",
+              "source_id": "creators_amazon",
+              "merchant_id": "amazon_us",
+              "native_id": "B000000002",
+              "price": 20,
+              "currency": "USD",
+              "available": true,
+              "sponsored": null
+            },
+            {
+              "source_id": "creators_amazon",
               "merchant_id": "amazon_us",
               "native_id": "B000000001",
               "price": 0,
               "currency": "USD",
-              "available": null,
+              "available": true,
+              "sponsored": null
+            },
+            {
+              "source_id": "fixture_retailer",
+              "merchant_id": "fixture_retailer_shop",
+              "native_id": "TEST-SKU-A",
+              "price": 12.5,
+              "currency": "USD",
+              "available": true,
               "sponsored": false
             },
             {
-              "source_id": "tidal-folio",
-              "merchant_id": "tidal-cove",
-              "native_id": "75726e3a746964616c3a666f6c696f2f746573742d66697273742d31",
-              "price": 18.99,
+              "source_id": "fixture_retailer",
+              "merchant_id": "fixture_retailer_shop",
+              "native_id": "TEST-SKU-C",
+              "price": 25,
               "currency": "USD",
               "available": true,
-              "sponsored": true
-            },
-            {
-              "source_id": "tidal-folio",
-              "merchant_id": "tidal-quay",
-              "native_id": "75726e3a746964616c3a666f6c696f2f746573742d66697273742d30",
-              "price": 12.99,
-              "currency": "USD",
-              "available": null,
-              "sponsored": null
+              "sponsored": false
             }
           ],
           "intercepted_attempts": 6,
@@ -426,7 +430,7 @@
         },
         {
           "case": "cold-auth-only-shares-upstream-ceiling",
-          "merchant": "tidal-quay",
+          "merchant": "amazon_us",
           "expected": {
             "status": "error",
             "attempts": 1,
@@ -461,15 +465,22 @@
         {
           "case": "same-host-metadata-unrelated-oauth-grants",
           "foreign_read": "error",
+          "foreign_read_code": "capability_invalid",
           "foreign_edit": "error",
-          "forged_ref": "unknown_reference",
+          "foreign_edit_code": "capability_invalid",
+          "forged_ref": "error",
+          "forged_ref_code": "capability_invalid",
+          "fresh_publish": "error",
+          "fresh_publish_code": "capability_invalid",
           "foreign_publish": "error",
           "foreign_replay": "error",
+          "foreign_replay_code": "capability_invalid",
           "owner_cursor_attacker_outcome": "unknown_reference",
-          "attacker_workspace_id": "671c14a6b97b463ab07d8a143cbe000d",
+          "attacker_workspace_id": "ab568cbd28c44b72ad6e81f230754ab2",
           "attacker_draft_version_before": 0,
           "attacker_draft_version_after": 0,
           "attacker_workspace_unchanged": true,
+          "victim_workspace_version": 6,
           "victim_workspace_unchanged": true,
           "revision_delta": 0,
           "publication_delta": 0,
@@ -483,27 +494,28 @@
         {
           "case": "ordered-publication-replay-csp-minimum-deadline",
           "refs": [
-            "p_381c5bc832b544488a5b2850707f3137",
-            "p_a9dd8a399c9745afac92eeb69568a521",
-            "p_67284ac7bef8496ca237d597e4f6652c",
-            "p_e3dd4193461a4ad1b6f169613678b4b1",
-            "p_abde75459d784c99a6da819848a86ad1",
-            "p_1425a0dc45d046be97daf5085daee72e"
+            "p_d4549d7eecc84a7996cc12548085f912",
+            "p_b02df635c2b04469b8eca9116816c6af",
+            "p_2fb55d915b5c4a5fbe9df2cc4f97e6a9",
+            "p_ce128a106cde435a9a306f2c6ba5ea93",
+            "p_862e4328d9624e77afbf42218c1b1d3f"
           ],
-          "publication_url": "/list/387cdf0570ffc3a1f9d9fac724a16b96",
-          "minimum": 1793125161850,
-          "html_sha256": "ddcd6460f03c7de0360a9b83baff3eb847f20369f6acb99a5d8061dccbcd7590",
-          "snapshot_sha256": "a3c98641a89c89aa9fb00201f441f4f046df3204c171453f59dbf97d8acc2c15",
+          "publication_url": "/list/414c999ecb3d66f845baa1e6a3084b8d",
+          "minimum": 1793128681294,
+          "html_sha256": "c9a23945534d5ea6bd651d167f6b2ee581f8839c59829a5750df0703773935ed",
+          "snapshot_sha256": "e70160f472e9b5e43f8350304f946ed025ca650725a11341ed846521393c0c44",
           "cache_control": "no-store",
           "csp": {
             "script_self": true,
             "unsafe_inline": false,
             "image_origins_checked": [
+              "https://images-retailer.example.test",
               "https://m.media-amazon.com"
             ],
             "img_src_tokens": [
               "'self'",
-              "https://m.media-amazon.com"
+              "https://m.media-amazon.com",
+              "https://images-retailer.example.test"
             ],
             "script_src_tokens": [
               "'self'"
@@ -522,123 +534,120 @@
         },
         {
           "case": "bounded-source-failure-wave",
-          "target": "tidal",
+          "target": "retailer",
           "observations": [
             {
               "fault": "429",
-              "started_at": "2026-10-27T18:12:25.344Z",
-              "elapsed_ms": 259,
+              "started_at": "2026-10-27T18:18:04.540Z",
+              "elapsed_ms": 255,
               "status": "partial",
               "expected_status": "partial",
-              "target_source_id": "tidal-folio",
+              "target_source_id": "fixture_retailer",
               "source_statuses": [
                 {
-                  "source_id": "serpapi",
+                  "source_id": "creators_amazon",
                   "status": "success"
                 },
                 {
-                  "source_id": "tidal-folio",
+                  "source_id": "fixture_retailer",
                   "status": "error"
                 }
               ],
               "delta": 3,
               "attempts": [
                 {
-                  "source": "serpapi",
-                  "op": "catalog",
-                  "q": "TEST FAIL_429",
-                  "status": 200
-                },
-                {
-                  "source": "tidal-folio",
+                  "source": "creators",
                   "op": "auth",
                   "status": 200
                 },
                 {
-                  "source": "tidal-folio",
+                  "source": "retailer",
                   "op": "catalog",
                   "q": "TEST FAIL_429",
-                  "after": null,
                   "status": 429
+                },
+                {
+                  "source": "creators",
+                  "op": "catalog",
+                  "q": "TEST FAIL_429",
+                  "status": 200
                 }
               ],
               "draft_refs_unchanged": true
             },
             {
               "fault": "500",
-              "started_at": "2026-10-27T18:12:25.839Z",
-              "elapsed_ms": 261,
+              "started_at": "2026-10-27T18:18:05.021Z",
+              "elapsed_ms": 257,
               "status": "partial",
               "expected_status": "partial",
-              "target_source_id": "tidal-folio",
+              "target_source_id": "fixture_retailer",
               "source_statuses": [
                 {
-                  "source_id": "serpapi",
+                  "source_id": "creators_amazon",
                   "status": "success"
                 },
                 {
-                  "source_id": "tidal-folio",
+                  "source_id": "fixture_retailer",
                   "status": "error"
                 }
               ],
               "delta": 3,
               "attempts": [
                 {
-                  "source": "serpapi",
-                  "op": "catalog",
-                  "q": "TEST FAIL_500",
-                  "status": 200
-                },
-                {
-                  "source": "tidal-folio",
+                  "source": "creators",
                   "op": "auth",
                   "status": 200
                 },
                 {
-                  "source": "tidal-folio",
+                  "source": "retailer",
                   "op": "catalog",
                   "q": "TEST FAIL_500",
-                  "after": null,
                   "status": 500
+                },
+                {
+                  "source": "creators",
+                  "op": "catalog",
+                  "q": "TEST FAIL_500",
+                  "status": 200
                 }
               ],
               "draft_refs_unchanged": true
             },
             {
               "fault": "malformed",
-              "started_at": "2026-10-27T18:12:26.338Z",
-              "elapsed_ms": 263,
+              "started_at": "2026-10-27T18:18:05.555Z",
+              "elapsed_ms": 245,
               "status": "partial",
               "expected_status": "partial",
-              "target_source_id": "tidal-folio",
+              "target_source_id": "fixture_retailer",
               "source_statuses": [
                 {
-                  "source_id": "serpapi",
+                  "source_id": "creators_amazon",
                   "status": "success"
                 },
                 {
-                  "source_id": "tidal-folio",
+                  "source_id": "fixture_retailer",
                   "status": "error"
                 }
               ],
               "delta": 3,
               "attempts": [
                 {
-                  "source": "serpapi",
-                  "op": "catalog",
-                  "q": "TEST FAIL_malformed",
-                  "status": 200
-                },
-                {
-                  "source": "tidal-folio",
+                  "source": "creators",
                   "op": "auth",
                   "status": 200
                 },
                 {
-                  "source": "tidal-folio",
+                  "source": "retailer",
                   "op": "catalog",
                   "q": "TEST FAIL_malformed",
-                  "after": null,
+                  "status": 200
+                },
+                {
+                  "source": "creators",
+                  "op": "catalog",
+                  "q": "TEST FAIL_malformed",
                   "status": 200
                 }
               ],
@@ -646,39 +655,38 @@
             },
             {
               "fault": "oversized",
-              "started_at": "2026-10-27T18:12:26.838Z",
-              "elapsed_ms": 287,
+              "started_at": "2026-10-27T18:18:06.037Z",
+              "elapsed_ms": 250,
               "status": "partial",
               "expected_status": "partial",
-              "target_source_id": "tidal-folio",
+              "target_source_id": "fixture_retailer",
               "source_statuses": [
                 {
-                  "source_id": "serpapi",
+                  "source_id": "creators_amazon",
                   "status": "success"
                 },
                 {
-                  "source_id": "tidal-folio",
+                  "source_id": "fixture_retailer",
                   "status": "error"
                 }
               ],
               "delta": 3,
               "attempts": [
                 {
-                  "source": "serpapi",
-                  "op": "catalog",
-                  "q": "TEST FAIL_oversized",
-                  "status": 200
-                },
-                {
-                  "source": "tidal-folio",
+                  "source": "creators",
                   "op": "auth",
                   "status": 200
                 },
                 {
-                  "source": "tidal-folio",
+                  "source": "retailer",
                   "op": "catalog",
                   "q": "TEST FAIL_oversized",
-                  "after": null,
+                  "status": 200
+                },
+                {
+                  "source": "creators",
+                  "op": "catalog",
+                  "q": "TEST FAIL_oversized",
                   "status": 200
                 }
               ],
@@ -686,39 +694,38 @@
             },
             {
               "fault": "interrupt",
-              "started_at": "2026-10-27T18:12:27.368Z",
-              "elapsed_ms": 260,
+              "started_at": "2026-10-27T18:18:06.517Z",
+              "elapsed_ms": 248,
               "status": "partial",
               "expected_status": "partial",
-              "target_source_id": "tidal-folio",
+              "target_source_id": "fixture_retailer",
               "source_statuses": [
                 {
-                  "source_id": "serpapi",
+                  "source_id": "creators_amazon",
                   "status": "success"
                 },
                 {
-                  "source_id": "tidal-folio",
+                  "source_id": "fixture_retailer",
                   "status": "error"
                 }
               ],
               "delta": 3,
               "attempts": [
                 {
-                  "source": "serpapi",
-                  "op": "catalog",
-                  "q": "TEST FAIL_interrupt",
-                  "status": 200
-                },
-                {
-                  "source": "tidal-folio",
+                  "source": "creators",
                   "op": "auth",
                   "status": 200
                 },
                 {
-                  "source": "tidal-folio",
+                  "source": "retailer",
                   "op": "catalog",
                   "q": "TEST FAIL_interrupt",
-                  "after": null,
+                  "status": 200
+                },
+                {
+                  "source": "creators",
+                  "op": "catalog",
+                  "q": "TEST FAIL_interrupt",
                   "status": 200
                 }
               ],
@@ -726,39 +733,38 @@
             },
             {
               "fault": "timeout",
-              "started_at": "2026-10-27T18:12:27.860Z",
-              "elapsed_ms": 15268,
+              "started_at": "2026-10-27T18:18:06.991Z",
+              "elapsed_ms": 15219,
               "status": "partial",
               "expected_status": "partial",
-              "target_source_id": "tidal-folio",
+              "target_source_id": "fixture_retailer",
               "source_statuses": [
                 {
-                  "source_id": "serpapi",
+                  "source_id": "creators_amazon",
                   "status": "success"
                 },
                 {
-                  "source_id": "tidal-folio",
+                  "source_id": "fixture_retailer",
                   "status": "error"
                 }
               ],
               "delta": 3,
               "attempts": [
                 {
-                  "source": "serpapi",
-                  "op": "catalog",
-                  "q": "TEST FAIL_timeout",
-                  "status": 200
-                },
-                {
-                  "source": "tidal-folio",
+                  "source": "creators",
                   "op": "auth",
                   "status": 200
                 },
                 {
-                  "source": "tidal-folio",
+                  "source": "retailer",
                   "op": "catalog",
                   "q": "TEST FAIL_timeout",
-                  "after": null,
+                  "status": 200
+                },
+                {
+                  "source": "creators",
+                  "op": "catalog",
+                  "q": "TEST FAIL_timeout",
                   "status": 200
                 }
               ],
@@ -768,17 +774,22 @@
         },
         {
           "case": "removed-source-restart-preserves-page-ledger",
-          "removed": "tidal-folio",
+          "removed": "fixture retailer",
           "saved_page_same": true,
           "ledger_before": 28,
-          "ledger_after": 29,
-          "surviving_source_calls": 1,
+          "ledger_after": 30,
+          "surviving_source_calls": 2,
           "survivor_source_ids": [
-            "serpapi"
+            "creators_amazon"
           ],
           "post_removal_traffic": [
             {
-              "source": "serpapi",
+              "source": "creators",
+              "op": "auth",
+              "status": 200
+            },
+            {
+              "source": "creators",
               "op": "catalog",
               "q": "TEST SURVIVING_SOURCE",
               "status": 200
@@ -788,17 +799,17 @@
         },
         {
           "case": "finite-owner-global-concurrent-caps",
-          "daily_cap": 33,
+          "daily_cap": 34,
           "monthly_cap": 200,
           "lifetime_cap": 200,
-          "owner_oauth_cap": 31,
-          "owner_oauth_scope": "IhHoey5XAirqjTedrc0YZ0fqLp6jjvHkC9MjHZTyD7Y",
+          "owner_oauth_cap": 32,
+          "owner_oauth_scope": "ud42aUrp9VXXvEJDTe15zdAjSeAIJA2onjQAO5yly2Y",
           "owner_attempts": 2,
           "owner_scope_delta": 2,
           "attacker_attempts": 2,
           "attacker_scopes": [
             {
-              "workspace_id": "7W07yt1_fzFh_TqF90RNm3oot1n-fKkB4XR-XDsdAMA",
+              "workspace_id": "FKg_QpxMkAKk-3pEcuOU02qVJwrscgijakwKDkXkCdQ",
               "n": 2
             }
           ],
@@ -823,11 +834,11 @@
             },
             {
               "label": "TEST OWNER CAP 2",
-              "independently_observed_catalog_rows": 1,
-              "accounting_reported_attempts": 2,
-              "uncatalogued_attempts_inferred_from_accounting": 1,
-              "reserved": 2,
-              "status": "partial"
+              "independently_observed_catalog_rows": 0,
+              "accounting_reported_attempts": 0,
+              "uncatalogued_attempts_inferred_from_accounting": 0,
+              "reserved": 0,
+              "status": "error"
             },
             {
               "label": "TEST OWNER CAP 3",
@@ -839,11 +850,11 @@
             },
             {
               "label": "TEST OWNER CAP 4",
-              "independently_observed_catalog_rows": 0,
-              "accounting_reported_attempts": 0,
-              "uncatalogued_attempts_inferred_from_accounting": 0,
-              "reserved": 0,
-              "status": "error"
+              "independently_observed_catalog_rows": 1,
+              "accounting_reported_attempts": 2,
+              "uncatalogued_attempts_inferred_from_accounting": 1,
+              "reserved": 2,
+              "status": "partial"
             }
           ],
           "attacker_per_query": [
@@ -897,29 +908,27 @@
           "at_status": 410,
           "head_at_status": 410,
           "head_body_bytes": 0,
-          "private_workspace_expires_at": "2026-10-28T18:12:21.162Z",
+          "private_workspace_expires_at": "2026-10-28T18:18:00.395Z",
           "private_access_outcome": "live_filtered_projection",
-          "refreshed_access_expires_at": 1793125941000,
-          "original_grant_expires_at": 1793211140000,
-          "workspace_expires_at": "2026-10-28T18:12:21.162Z",
-          "private_product_count": 5,
+          "refreshed_access_expires_at": 1793129461000,
+          "original_grant_expires_at": 1793211480000,
+          "workspace_expires_at": "2026-10-28T18:18:00.395Z",
+          "private_product_count": 4,
           "pre_jump_current_product_refs": [
-            "p_1425a0dc45d046be97daf5085daee72e",
-            "p_381c5bc832b544488a5b2850707f3137",
-            "p_67284ac7bef8496ca237d597e4f6652c",
-            "p_a9dd8a399c9745afac92eeb69568a521",
-            "p_abde75459d784c99a6da819848a86ad1",
-            "p_e3dd4193461a4ad1b6f169613678b4b1"
+            "p_2fb55d915b5c4a5fbe9df2cc4f97e6a9",
+            "p_862e4328d9624e77afbf42218c1b1d3f",
+            "p_b02df635c2b04469b8eca9116816c6af",
+            "p_ce128a106cde435a9a306f2c6ba5ea93",
+            "p_d4549d7eecc84a7996cc12548085f912"
           ],
           "guaranteed_surviving_refs": [
-            "p_1425a0dc45d046be97daf5085daee72e",
-            "p_381c5bc832b544488a5b2850707f3137",
-            "p_67284ac7bef8496ca237d597e4f6652c",
-            "p_a9dd8a399c9745afac92eeb69568a521",
-            "p_e3dd4193461a4ad1b6f169613678b4b1"
+            "p_2fb55d915b5c4a5fbe9df2cc4f97e6a9",
+            "p_862e4328d9624e77afbf42218c1b1d3f",
+            "p_ce128a106cde435a9a306f2c6ba5ea93",
+            "p_d4549d7eecc84a7996cc12548085f912"
           ],
           "private_current_expired_refs": [
-            "p_abde75459d784c99a6da819848a86ad1"
+            "p_b02df635c2b04469b8eca9116816c6af"
           ],
           "private_current_expired_refs_omitted": true,
           "expired_metric_status": 410,
@@ -930,10 +939,10 @@
       "source_facts": {
         "first": [
           {
-            "product_ref": "p_e3dd4193461a4ad1b6f169613678b4b1",
-            "title": "TEST ZERO <script>bad()</script>",
+            "product_ref": "p_2fb55d915b5c4a5fbe9df2cc4f97e6a9",
+            "title": "TEST SAME TITLE <script>bad()</script>",
             "identity": {
-              "canonical_id": "scoped:4072b5edc14d1913fb9b44f18b1f1c5fca9a3440f487ad002712e010d8f63166",
+              "canonical_id": "scoped:d9ff0e83a7d876bfbef76387ded6338f9e2d62dc9b1d7cc9bdbcf473fa6fb942",
               "manufacturer": null,
               "model": null,
               "variant": null,
@@ -942,115 +951,237 @@
             },
             "offers": [
               {
-                "offer_ref": "offer_fcd7c41b8f1763e34bdaa5c7b249e81ccc840cbb",
+                "offer_ref": "offer_6b102f03aeea80ba8d66a26a943e08c0a3616972",
                 "merchant_id": "amazon_us",
-                "native_id": "B000000001",
-                "price": 0,
+                "native_id": "B000000002",
+                "price": 20,
                 "currency": "USD",
-                "available": null,
-                "sponsored": false,
-                "signals": [],
+                "available": true,
+                "sponsored": null,
+                "signals": [
+                  {
+                    "key": "prime",
+                    "value": null
+                  },
+                  {
+                    "key": "snap_ebt_eligible",
+                    "value": null
+                  },
+                  {
+                    "key": "amazon_fresh",
+                    "value": null
+                  },
+                  {
+                    "key": "whole_foods_market",
+                    "value": null
+                  },
+                  {
+                    "key": "amazon_brand",
+                    "value": null
+                  },
+                  {
+                    "key": "top_rated",
+                    "value": null
+                  },
+                  {
+                    "key": "no_featured_offers_available",
+                    "value": null
+                  },
+                  {
+                    "key": "climate_pledge_friendly",
+                    "value": null
+                  },
+                  {
+                    "key": "small_business",
+                    "value": null
+                  },
+                  {
+                    "key": "works_with_alexa",
+                    "value": null
+                  }
+                ],
                 "source": {
-                  "source_id": "serpapi",
-                  "retrieved_at": "2026-10-27T18:12:21.806Z",
-                  "expires_at": "2026-10-28T18:12:21.806Z"
+                  "source_id": "creators_amazon",
+                  "retrieved_at": "2026-10-27T18:18:01.107Z",
+                  "expires_at": "2026-10-28T18:18:01.107Z"
                 },
                 "facts": {
-                  "title": "TEST ZERO <script>bad()</script>",
-                  "description": null,
-                  "attributes": [],
-                  "rating": 4.5,
-                  "review_count": 2,
+                  "title": "TEST SAME TITLE <script>bad()</script>",
+                  "description": "TEST factual feature",
+                  "attributes": [
+                    {
+                      "name": "Feature 1",
+                      "value": "TEST factual feature"
+                    },
+                    {
+                      "name": "Availability type",
+                      "value": "IN_STOCK"
+                    }
+                  ],
+                  "rating": null,
+                  "review_count": null,
                   "reviews": [],
                   "thumbnail": {
-                    "url": "https://m.media-amazon.com/images/I/test.jpg",
-                    "alt": "TEST ZERO <script>bad()</script>",
-                    "expires_at": "2026-10-28T18:12:21.806Z"
+                    "url": "https://m.media-amazon.com/images/I/fixture.jpg",
+                    "alt": "TEST SAME TITLE <script>bad()</script>",
+                    "expires_at": "2026-10-28T18:18:01.107Z"
                   }
                 }
               }
             ]
           },
           {
-            "product_ref": "p_abde75459d784c99a6da819848a86ad1",
-            "title": "TEST TEST FIRST Tidal 1",
+            "product_ref": "p_ce128a106cde435a9a306f2c6ba5ea93",
+            "title": "TEST SAME TITLE <script>bad()</script>",
             "identity": {
-              "canonical_id": "scoped:ec1bb876ce0c6396b15a411f391e8785765e43a9281ca21b4d288cf9ceab300e",
+              "canonical_id": "gtin:04006381333931",
               "manufacturer": null,
               "model": null,
               "variant": null,
-              "gtin": null,
-              "basis": "provider_scoped"
+              "gtin": "04006381333931",
+              "basis": "gtin"
             },
             "offers": [
               {
-                "offer_ref": "offer_9efc28e362dd5180da66c449c1044cc87ed7ed07",
-                "merchant_id": "tidal-cove",
-                "native_id": "75726e3a746964616c3a666f6c696f2f746573742d66697273742d31",
-                "price": 18.99,
+                "offer_ref": "offer_8993e9e468823ab820e58270343334cdad91fcc6",
+                "merchant_id": "amazon_us",
+                "native_id": "B000000001",
+                "price": 0,
                 "currency": "USD",
                 "available": true,
-                "sponsored": true,
+                "sponsored": null,
                 "signals": [
                   {
-                    "key": "refillable",
-                    "value": false
+                    "key": "prime",
+                    "value": null
+                  },
+                  {
+                    "key": "snap_ebt_eligible",
+                    "value": null
+                  },
+                  {
+                    "key": "amazon_fresh",
+                    "value": null
+                  },
+                  {
+                    "key": "whole_foods_market",
+                    "value": null
+                  },
+                  {
+                    "key": "amazon_brand",
+                    "value": null
+                  },
+                  {
+                    "key": "top_rated",
+                    "value": null
+                  },
+                  {
+                    "key": "no_featured_offers_available",
+                    "value": null
+                  },
+                  {
+                    "key": "climate_pledge_friendly",
+                    "value": null
+                  },
+                  {
+                    "key": "small_business",
+                    "value": null
+                  },
+                  {
+                    "key": "works_with_alexa",
+                    "value": null
                   }
                 ],
                 "source": {
-                  "source_id": "tidal-folio",
-                  "retrieved_at": "2026-10-27T18:12:21.850Z",
-                  "expires_at": "2026-10-27T18:19:21.850Z"
+                  "source_id": "creators_amazon",
+                  "retrieved_at": "2026-10-27T18:18:01.107Z",
+                  "expires_at": "2026-10-28T18:18:01.107Z"
                 },
                 "facts": {
-                  "title": "TEST TEST FIRST Tidal 1",
+                  "title": "TEST SAME TITLE <script>bad()</script>",
+                  "description": "TEST factual feature",
+                  "attributes": [
+                    {
+                      "name": "Feature 1",
+                      "value": "TEST factual feature"
+                    },
+                    {
+                      "name": "Availability type",
+                      "value": "IN_STOCK"
+                    }
+                  ],
+                  "rating": null,
+                  "review_count": null,
+                  "reviews": [],
+                  "thumbnail": {
+                    "url": "https://m.media-amazon.com/images/I/fixture.jpg",
+                    "alt": "TEST SAME TITLE <script>bad()</script>",
+                    "expires_at": "2026-10-28T18:18:01.107Z"
+                  }
+                }
+              },
+              {
+                "offer_ref": "offer_83049a1ac0028f90005e627ec1157fda0f527e63",
+                "merchant_id": "fixture_retailer_shop",
+                "native_id": "TEST-SKU-A",
+                "price": 12.5,
+                "currency": "USD",
+                "available": true,
+                "sponsored": false,
+                "signals": [],
+                "source": {
+                  "source_id": "fixture_retailer",
+                  "retrieved_at": "2026-10-27T18:18:01.037Z",
+                  "expires_at": "2026-10-27T19:18:01.037Z"
+                },
+                "facts": {
+                  "title": "TEST SAME TITLE",
                   "description": null,
                   "attributes": [],
                   "rating": null,
                   "review_count": null,
                   "reviews": [],
-                  "thumbnail": null
+                  "thumbnail": {
+                    "url": "https://images-retailer.example.test/images/a.jpg",
+                    "alt": "TEST SAME TITLE",
+                    "expires_at": "2026-10-27T19:18:01.037Z"
+                  }
                 }
               }
             ]
           },
           {
-            "product_ref": "p_1425a0dc45d046be97daf5085daee72e",
-            "title": "TEST TEST FIRST Tidal 0",
+            "product_ref": "p_862e4328d9624e77afbf42218c1b1d3f",
+            "title": "TEST SAME TITLE",
             "identity": {
-              "canonical_id": "gtin:00012345678905",
+              "canonical_id": "gtin:05901234123457",
               "manufacturer": null,
               "model": null,
               "variant": null,
-              "gtin": "00012345678905",
+              "gtin": "05901234123457",
               "basis": "gtin"
             },
             "offers": [
               {
-                "offer_ref": "offer_353d4b7488b1554d92d033c7d5c5e3389333e9ff",
-                "merchant_id": "tidal-quay",
-                "native_id": "75726e3a746964616c3a666f6c696f2f746573742d66697273742d30",
-                "price": 12.99,
+                "offer_ref": "offer_b34e82ad3da0e767783190c6510778f57fd2e4af",
+                "merchant_id": "fixture_retailer_shop",
+                "native_id": "TEST-SKU-C",
+                "price": 25,
                 "currency": "USD",
-                "available": null,
-                "sponsored": null,
-                "signals": [
-                  {
-                    "key": "refillable",
-                    "value": true
-                  }
-                ],
+                "available": true,
+                "sponsored": false,
+                "signals": [],
                 "source": {
-                  "source_id": "tidal-folio",
-                  "retrieved_at": "2026-10-27T18:12:21.850Z",
-                  "expires_at": "2026-10-27T18:19:21.850Z"
+                  "source_id": "fixture_retailer",
+                  "retrieved_at": "2026-10-27T18:18:01.037Z",
+                  "expires_at": "2026-10-27T19:18:01.037Z"
                 },
                 "facts": {
-                  "title": "TEST TEST FIRST Tidal 0",
+                  "title": "TEST SAME TITLE",
                   "description": null,
                   "attributes": [],
-                  "rating": 4.5,
-                  "review_count": 12,
+                  "rating": null,
+                  "review_count": null,
                   "reviews": [],
                   "thumbnail": null
                 }
@@ -1060,10 +1191,10 @@
         ],
         "second": [
           {
-            "product_ref": "p_381c5bc832b544488a5b2850707f3137",
-            "title": "TEST SECOND",
+            "product_ref": "p_d4549d7eecc84a7996cc12548085f912",
+            "title": "TEST SECOND BATCH",
             "identity": {
-              "canonical_id": "scoped:c6f21633eb5f460529f1e88c969c48653f4fc073486c11438edf4c3c8895119a",
+              "canonical_id": "scoped:503f98ad0c738fdb7572642cf61d0726d2ba4b68f375b093426329ee3127a2a0",
               "manufacturer": null,
               "model": null,
               "variant": null,
@@ -1072,40 +1203,90 @@
             },
             "offers": [
               {
-                "offer_ref": "offer_e70281371901be55051f4cdad6298be180605a6b",
+                "offer_ref": "offer_a13bfb208c5e0f61ea7a4f58a94c5c25c6b1dc9d",
                 "merchant_id": "amazon_us",
-                "native_id": "B000000002",
-                "price": 0,
+                "native_id": "B000000003",
+                "price": 30,
                 "currency": "USD",
-                "available": null,
-                "sponsored": false,
-                "signals": [],
+                "available": true,
+                "sponsored": null,
+                "signals": [
+                  {
+                    "key": "prime",
+                    "value": null
+                  },
+                  {
+                    "key": "snap_ebt_eligible",
+                    "value": null
+                  },
+                  {
+                    "key": "amazon_fresh",
+                    "value": null
+                  },
+                  {
+                    "key": "whole_foods_market",
+                    "value": null
+                  },
+                  {
+                    "key": "amazon_brand",
+                    "value": null
+                  },
+                  {
+                    "key": "top_rated",
+                    "value": null
+                  },
+                  {
+                    "key": "no_featured_offers_available",
+                    "value": null
+                  },
+                  {
+                    "key": "climate_pledge_friendly",
+                    "value": null
+                  },
+                  {
+                    "key": "small_business",
+                    "value": null
+                  },
+                  {
+                    "key": "works_with_alexa",
+                    "value": null
+                  }
+                ],
                 "source": {
-                  "source_id": "serpapi",
-                  "retrieved_at": "2026-10-27T18:12:22.068Z",
-                  "expires_at": "2026-10-28T18:12:22.068Z"
+                  "source_id": "creators_amazon",
+                  "retrieved_at": "2026-10-27T18:18:01.358Z",
+                  "expires_at": "2026-10-28T18:18:01.358Z"
                 },
                 "facts": {
-                  "title": "TEST SECOND",
-                  "description": null,
-                  "attributes": [],
-                  "rating": 4.5,
-                  "review_count": 2,
+                  "title": "TEST SECOND BATCH",
+                  "description": "TEST factual feature",
+                  "attributes": [
+                    {
+                      "name": "Feature 1",
+                      "value": "TEST factual feature"
+                    },
+                    {
+                      "name": "Availability type",
+                      "value": "IN_STOCK"
+                    }
+                  ],
+                  "rating": null,
+                  "review_count": null,
                   "reviews": [],
                   "thumbnail": {
-                    "url": "https://m.media-amazon.com/images/I/test.jpg",
-                    "alt": "TEST SECOND",
-                    "expires_at": "2026-10-28T18:12:22.068Z"
+                    "url": "https://m.media-amazon.com/images/I/fixture.jpg",
+                    "alt": "TEST SECOND BATCH",
+                    "expires_at": "2026-10-28T18:18:01.358Z"
                   }
                 }
               }
             ]
           },
           {
-            "product_ref": "p_a9dd8a399c9745afac92eeb69568a521",
-            "title": "TEST TEST SECOND Tidal 1",
+            "product_ref": "p_b02df635c2b04469b8eca9116816c6af",
+            "title": "TEST SECOND BATCH",
             "identity": {
-              "canonical_id": "scoped:9f6bbd76a634499584f11b180077e95dc110e71b7436258c4224657e2f279df4",
+              "canonical_id": "scoped:51111cff9305853bca53938691d8c3d9268598b406836778101d01a509ad044d",
               "manufacturer": null,
               "model": null,
               "variant": null,
@@ -1114,26 +1295,21 @@
             },
             "offers": [
               {
-                "offer_ref": "offer_7e7601f9971ac824da327f0b00debfe268da1a88",
-                "merchant_id": "tidal-cove",
-                "native_id": "75726e3a746964616c3a666f6c696f2f746573742d7365636f6e642d31",
-                "price": 18.99,
+                "offer_ref": "offer_93ecbb361fa687b95a73e40ae37c3097cc3e362a",
+                "merchant_id": "fixture_retailer_shop",
+                "native_id": "TEST-SKU-D",
+                "price": 5,
                 "currency": "USD",
-                "available": true,
-                "sponsored": true,
-                "signals": [
-                  {
-                    "key": "refillable",
-                    "value": false
-                  }
-                ],
+                "available": false,
+                "sponsored": false,
+                "signals": [],
                 "source": {
-                  "source_id": "tidal-folio",
-                  "retrieved_at": "2026-10-27T18:12:22.110Z",
-                  "expires_at": "2026-10-27T18:19:22.110Z"
+                  "source_id": "fixture_retailer",
+                  "retrieved_at": "2026-10-27T18:18:01.294Z",
+                  "expires_at": "2026-10-27T19:18:01.294Z"
                 },
                 "facts": {
-                  "title": "TEST TEST SECOND Tidal 1",
+                  "title": "TEST SECOND BATCH",
                   "description": null,
                   "attributes": [],
                   "rating": null,
@@ -1143,65 +1319,21 @@
                 }
               }
             ]
-          },
-          {
-            "product_ref": "p_67284ac7bef8496ca237d597e4f6652c",
-            "title": "TEST TEST SECOND Tidal 0",
-            "identity": {
-              "canonical_id": "scoped:298ceb05faf23b086045ffdddfc15cd2f8aac588a3813e858a6158d062487a17",
-              "manufacturer": null,
-              "model": null,
-              "variant": null,
-              "gtin": null,
-              "basis": "provider_scoped"
-            },
-            "offers": [
-              {
-                "offer_ref": "offer_083a91db268ad213a11f89ac75d72aecb313f154",
-                "merchant_id": "tidal-quay",
-                "native_id": "75726e3a746964616c3a666f6c696f2f746573742d7365636f6e642d30",
-                "price": 12.99,
-                "currency": "USD",
-                "available": null,
-                "sponsored": null,
-                "signals": [
-                  {
-                    "key": "refillable",
-                    "value": true
-                  }
-                ],
-                "source": {
-                  "source_id": "tidal-folio",
-                  "retrieved_at": "2026-10-27T18:12:22.110Z",
-                  "expires_at": "2026-10-27T18:19:22.110Z"
-                },
-                "facts": {
-                  "title": "TEST TEST SECOND Tidal 0",
-                  "description": null,
-                  "attributes": [],
-                  "rating": 4.5,
-                  "review_count": 12,
-                  "reviews": [],
-                  "thumbnail": null
-                }
-              }
-            ]
           }
         ]
       },
       "publication": {
-        "url": "/list/387cdf0570ffc3a1f9d9fac724a16b96",
+        "url": "/list/414c999ecb3d66f845baa1e6a3084b8d",
         "refs": [
-          "p_381c5bc832b544488a5b2850707f3137",
-          "p_a9dd8a399c9745afac92eeb69568a521",
-          "p_67284ac7bef8496ca237d597e4f6652c",
-          "p_e3dd4193461a4ad1b6f169613678b4b1",
-          "p_abde75459d784c99a6da819848a86ad1",
-          "p_1425a0dc45d046be97daf5085daee72e"
+          "p_d4549d7eecc84a7996cc12548085f912",
+          "p_b02df635c2b04469b8eca9116816c6af",
+          "p_2fb55d915b5c4a5fbe9df2cc4f97e6a9",
+          "p_ce128a106cde435a9a306f2c6ba5ea93",
+          "p_862e4328d9624e77afbf42218c1b1d3f"
         ],
-        "deadline": 1793125161850,
-        "snapshot_sha256": "a3c98641a89c89aa9fb00201f441f4f046df3204c171453f59dbf97d8acc2c15",
-        "html_sha256": "ddcd6460f03c7de0360a9b83baff3eb847f20369f6acb99a5d8061dccbcd7590"
+        "deadline": 1793128681294,
+        "snapshot_sha256": "e70160f472e9b5e43f8350304f946ed025ca650725a11341ed846521393c0c44",
+        "html_sha256": "c9a23945534d5ea6bd651d167f6b2ee581f8839c59829a5750df0703773935ed"
       },
       "negative_controls": [
         "link leak",
@@ -1459,19 +1591,6 @@
         "A11_offline": "UNPROVEN"
       },
       "federation": {
-        "A01": "UNPROVEN",
-        "A02": "UNPROVEN",
-        "A03": "UNPROVEN",
-        "A04": "UNPROVEN",
-        "A05": "UNPROVEN",
-        "A06": "UNPROVEN",
-        "A07": "UNPROVEN",
-        "A08": "UNPROVEN",
-        "A09": "UNPROVEN",
-        "A10": "UNPROVEN",
-        "A11_offline": "UNPROVEN"
-      },
-      "newcomer_serpapi_tidal": {
         "A01": "PASS",
         "A02": "PASS",
         "A03": "PASS",
@@ -1483,6 +1602,19 @@
         "A09": "PASS",
         "A10": "PASS",
         "A11_offline": "PASS"
+      },
+      "newcomer_serpapi_tidal": {
+        "A01": "UNPROVEN",
+        "A02": "UNPROVEN",
+        "A03": "UNPROVEN",
+        "A04": "UNPROVEN",
+        "A05": "UNPROVEN",
+        "A06": "UNPROVEN",
+        "A07": "UNPROVEN",
+        "A08": "UNPROVEN",
+        "A09": "UNPROVEN",
+        "A10": "UNPROVEN",
+        "A11_offline": "UNPROVEN"
       },
       "failed_removed": {
         "A01": "UNPROVEN",
@@ -1505,7 +1637,7 @@
     "B03": "UNPROVEN"
   },
   "actual_complete": false,
-  "selected_configuration": "newcomer_serpapi_tidal",
+  "selected_configuration": "federation",
   "independent_sol_acceptance": "PENDING",
   "real_provider_requests": 0,
   "traffic": "All attempted network requests terminate in Miniflare outboundService; no merchant URL followed."

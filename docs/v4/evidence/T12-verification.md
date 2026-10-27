@@ -28,3 +28,14 @@ Frozen-clock calls are local bridge-only and use freeze:true for exact source-de
 The `d4b6c20` test-layout change moves the Node adapter fixture out of the NodeNext contract-only project, adds its directory to Node-environment test discovery/core type inputs, and adds Node ambient types. Review found no strictness or module-resolution weakening and no application source changes. Its integrated checks will be included in final combined validation; this preliminary review does not claim they passed.
 
 A11 deployed HTTPS/A12 and external B01/B02/B03 visits remain UNPROVEN. Historical T11 internal offline evidence is not an installed-host or external-human visit. The identity repair's initial-deployment preflight limitation remains applicable: prior tainted v4 cached/workspace facts are not migrated by this test matrix.
+
+## Delta review at b021671 — still pending
+
+Independently reviewed f765e43..b021671 without executing suites/matrix. The delta adds rendered-reference ordering and a negative control using that renderer-derived sequence; actual img src extraction with exact CSP directive membership; target/survivor failure-status assertions; exact post-removal source IDs/traffic; nonvacuous CURRENT whole-product private survivors; and Worker-clock-based refreshed access expiry with original KV grant deadline captured before refresh and asserted unchanged afterward. These address the substance of the seven preliminary gaps. The Node test-layout and accepted local clock helper remain separate prerequisites; application source did not change in this delta.
+
+Two concrete remaining defects were reported to the coordinator before final execution:
+
+- A02 now supplies the victim workspace ID, but targeted edits still use the stale pre-publication edited.workspace.draft_version. Use the current victimStateBefore version so conflict cannot mask an authorization failure. Initial owner publishArgs omits workspace_id while attacker replay adds it, so the replay body differs; use an explicit workspace_id in the original publication and replay its exact bytes, plus a fresh-request-ID targeted publish at the current victim version for separate authorization proof.
+- Federation removal contradicts its own zero-retailer-traffic assertion: the subsequent distinct-source expectation is `['creators','retailer']`. With the retailer removed, the correct expected dispatched source set is `['creators']`; both auth/catalog use that source label. The focused newcomer run cannot expose this federation-only harness error.
+
+The focused report is explicitly incomplete (newcomer33 intercepted attempts/33D1rows/15cases, source dd700f66, actual_complete=false). Its observations are author evidence, not independent full-matrix acceptance. No application counterexample is established by these harness gaps. Final candidate delta and actual combined validation remain pending.
