@@ -40,3 +40,59 @@ the T11 acceptance prerequisite under the project plan. The coordinator owns
 the repair and re-establishment of the prerequisite. No T12 gate is claimed as
 passed, and this author record does not accept or diagnose the application
 defect.
+
+## Revalidation execution attempt
+
+After the coordinator accepted and revalidated the identity repair, a full-run
+attempt against pinned WIP `bbe7709` exited 1 during identity preflight, before
+Worker compilation or any outbound request. The exact failure was `git show
+8fcf2ca:runtime/scripts/fixtures/t11/baseline-sha256.json`: that path did not
+exist at `8fcf2ca`. Read-only `git ls-tree` confirmed the original baseline
+fixture was introduced at accepted protocol revision `8af8cf4`. Corrected only
+the harness reference to `8af8cf4`; esbuild transform passed afterward. The
+first rerun then completed three intercepted successful SerpApi catalog requests
+(`TEST FIRST`, `TEST SECOND`, and `TEST CACHE IDENTICAL`) with three matching D1
+provider rows. The author harness stopped before publication because its
+`get_list_state` input supplied `page_size: 50`; `validateExchange` rejected
+that invalid input with `invalid_exchange`. This was a harness input-bound
+error, not a Worker or provider failure. Removed the unnecessary field; no
+configuration matrix is complete, and the corrected harness remains
+uncommitted pending the next run.
+
+The corrected run progressed through three intercepted successful baseline
+SerpApi catalog calls (`TEST FIRST`, `TEST SECOND`, and `TEST CACHE IDENTICAL`)
+with three D1 provider rows. It then stopped during the A02 unrelated-grant
+read: the `invoke()` HTTP assertion observed status 429 where it requires 200.
+This occurred before the foreign-read structured authorization assertion and
+before any additional provider dispatch. The failing call was
+`get_list_state` under the attacker OAuth grant with the same host-session
+metadata as the victim. The observed status does not establish whether the
+cause is application quota, request throttling, or harness setup. No mode is
+complete; all gates remain `UNPROVEN`, and the exact failure is retained in
+`gates.json` for coordinator triage.
+
+Coordinator triage identified this 429 as request-admission throttling: the
+baseline caps were 50 and only three provider rows existed. Updated the harness
+to clear only `runtime_admission` before sequential tool cases, retaining the
+provider ledger, cache, and workspace state. The concurrent CAS and five-session
+waves keep admission state intact throughout each wave. After the admission
+isolation fix, the harness source SHA-256 became
+`05c03b7949666b87f679eb81846b5de1b963816e43dc2b62711cdc0a2ef9637f`; this is
+an uncommitted harness-only delta from pinned WIP `bbe7709`. The transform
+passed. The next run stopped in baseline A08 after 13 intercepted requests and
+13 matching D1 rows. It requested bridge time `1793194607025` (one millisecond
+before the stored/publication deadline `1793194607026`), and the bridge reported
+that exact time, but the GET returned 410. This one-millisecond margin is
+shorter than request processing time with the bridge's moving clock. No mode is
+complete and all gates remain `UNPROVEN`; the current report preserves the
+observation. Matrix execution is paused pending a coordinator-reviewed frozen
+clock option in the local harness bridge.
+
+Prepared the A08 cases to request the candidate bridge's optional frozen mode
+at both `minimum-1` and the exact minimum, asserting that the bridge reports
+each requested instant before checking GET/HEAD results. Esbuild transform
+passes; this harness source SHA-256 is
+`ba0703f07512e2bd56dc478b9ec73b4004cd6c17bd8093a4408ec2523ec798a2`. The
+coordinator reports the local bridge candidate passed its focused regression;
+T12 execution remains paused pending its independent review. No matrix gate is
+claimed complete.
