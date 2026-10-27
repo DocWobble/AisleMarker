@@ -1,0 +1,50 @@
+{
+  "columns": [
+    "folio",
+    "stall",
+    "caption",
+    "cents",
+    "iso",
+    "barcode",
+    "refill",
+    "stock",
+    "placement",
+    "stars",
+    "votes",
+    "leaf",
+    "seal"
+  ],
+  "vectors": [
+    [
+      "urn:tidal:folio/α-17",
+      "quay",
+      "Tidal refill bottle",
+      1299,
+      "USD",
+      "00012345678905",
+      "Y",
+      "?",
+      "?",
+      4.5,
+      12,
+      "alpha",
+      "A"
+    ],
+    [
+      "urn:tidal:folio/b-18",
+      "cove",
+      "Tidal steel flask",
+      1899,
+      "USD",
+      null,
+      "N",
+      "in",
+      "paid",
+      null,
+      null,
+      "beta",
+      "B"
+    ]
+  ],
+  "continuation": "folio:second/β"
+}

@@ -1,0 +1,25 @@
+{
+  "page1": [
+    {
+      "nativeId": "75726e3a746964616c3a666f6c696f2fceb12d3137",
+      "merchantId": "tidal-quay",
+      "price": 12.99,
+      "available": null,
+      "sponsored": null,
+      "refillable": true,
+      "destination": "https://quay.tidal-shop.example/leaf/A?folio=alpha"
+    },
+    {
+      "nativeId": "75726e3a746964616c3a666f6c696f2f622d3138",
+      "merchantId": "tidal-cove",
+      "price": 18.99,
+      "available": true,
+      "sponsored": true,
+      "refillable": false,
+      "destination": "https://cove.tidal-shop.example/leaf/B?folio=beta"
+    }
+  ],
+  "ttlMs": 420000,
+  "calls_per_page": 2,
+  "no_live_requests": true
+}

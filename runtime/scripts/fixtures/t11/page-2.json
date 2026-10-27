@@ -1,0 +1,35 @@
+{
+  "columns": [
+    "folio",
+    "stall",
+    "caption",
+    "cents",
+    "iso",
+    "barcode",
+    "refill",
+    "stock",
+    "placement",
+    "stars",
+    "votes",
+    "leaf",
+    "seal"
+  ],
+  "vectors": [
+    [
+      "urn:tidal:folio/c-19",
+      "cove",
+      "Tidal refill jug",
+      2099,
+      "USD",
+      null,
+      "Y",
+      "out",
+      "organic",
+      4,
+      2,
+      "gamma",
+      "C"
+    ]
+  ],
+  "continuation": null
+}

@@ -1,0 +1,40 @@
+{
+  "auth_denied": {
+    "status": 401,
+    "payload": {
+      "fault": "seal_denied"
+    }
+  },
+  "catalog_unavailable": {
+    "status": 503,
+    "payload": {
+      "fault": "ebb"
+    }
+  },
+  "malformed": {
+    "status": 200,
+    "payload": {
+      "columns": [
+        "folio",
+        "stall",
+        "caption",
+        "cents",
+        "iso",
+        "barcode",
+        "refill",
+        "stock",
+        "placement",
+        "stars",
+        "votes",
+        "leaf",
+        "seal"
+      ],
+      "vectors": [
+        [
+          "short"
+        ]
+      ],
+      "continuation": null
+    }
+  }
+}
