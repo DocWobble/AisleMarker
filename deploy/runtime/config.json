@@ -3,7 +3,7 @@
   "worker_name": "aislemarker-alpha",
   "database_id": "519e1548-59a5-412c-9ed2-3178e7de3456",
   "database_name": "aislemarker-runtime",
-  "compatibility_date": "2026-10-16",
+  "compatibility_date": "2026-10-18",
   "compatibility_flags": [
     "nodejs_compat",
     "global_fetch_strictly_public"

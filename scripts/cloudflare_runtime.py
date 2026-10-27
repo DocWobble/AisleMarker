@@ -11,7 +11,11 @@ import sys
 from pathlib import Path
 
 from dotenv import dotenv_values
-from release_checkpoint import checkpoint
+
+if __package__:
+    from .release_checkpoint import checkpoint
+else:
+    from release_checkpoint import checkpoint
 
 ROOT = Path(__file__).resolve().parents[1]
 

@@ -7,7 +7,6 @@ import pytest
 
 from scripts.release_checkpoint import checkpoint
 
-
 FIXED_FILES = {
     "pyproject.toml": b"[project]\n",
     "uv.lock": b"version = 1\n",
