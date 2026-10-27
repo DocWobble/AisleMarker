@@ -207,3 +207,8 @@ Coordinator adopts the initial v4 client snapshot in freeze/manifest.json after 
 Creators920b70b and repaired retailer0d49dea were independently accepted before root integrated registration15ca412. Parent9029875 independently ACCEPT in [T10-verification.md](evidence/T10-verification.md). Report and regenerated JSON were recovered after reviewer quota termination; no completed checks were repeated. Production replacement excludes fictional retailer and clock controls. Frozen55 client files unchanged. Tally11/16.
 
 Next unverified step: T11 evaluator supplies a new protocol after SDK/client/engine revision freeze; fresh Luna integrates only through documented extension surface. Coordinator must not design or coach that protocol. Offline agent exercise does not establish the external human or installed ChatGPT visit.
+
+## T11 active recovery positions
+
+- Base accepted8fcf2ca. Fresh Sol evaluator `t11_evaluator` independently chooses protocol before reading concrete providers/fixtures. Owns docs/v4/tasks/T11-protocol.md and runtime/scripts/fixtures/t11/; protocol work is currently unaccepted WIP. Root must wait for evaluator readiness before committing those files or dispatching a fresh Luna.
+- After protocol commit: fresh Luna owns only declared runtime/src/providers/challenge/ adapter/test/report; shared SDK/engine/client remain frozen. Sol evaluator independently consumes candidate in compiled Worker; no coordinator mapping/coaching. External human and installed-host conditions remain UNPROVEN regardless of offline success.
