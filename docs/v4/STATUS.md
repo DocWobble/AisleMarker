@@ -53,7 +53,7 @@ Active recovery positions (slice acceptance does not accept parent T07):
 | T08 compiled Worker acceptance | Accepted | `3ea76f5` | [Independent compiled proof](evidence/T08-verification.md);9groups/6controls/11fake/0real |
 | T09 client freeze | Accepted / initial freeze adopted | `43ad9c1` | [Independent repaired acceptance](evidence/T09-verification.md), [manifest](freeze/manifest.json);55files frozen,31focusedtests and5compiledexamples |
 | T10 provider swap/addition | Accepted offline | `9029875` | [Independent parent acceptance](evidence/T10-verification.md); core140/Worker144, replacement5/federation10fake, exact expiry/CSP supplement,0real |
-| T11 withheld provider | Ready / fresh evaluator preparation | — | Independent SDK challenge; installed-host/external-human visit remains unproven |
+| T11 withheld provider | In progress / sealed protocol8af8cf4 | — | Fresh Luna integrator plus independent Sol compiled evaluation; external-human/installed-host still unproven |
 | T12 adverse matrix | Pending T11 | — | A01–A11 across providers |
 | T13 deployment | Pending T12 | — | Exact tested build and rollback |
 | T14 genuine host handoff | Pending T13 | — | Finite live budget required |
@@ -210,5 +210,7 @@ Next unverified step: T11 evaluator supplies a new protocol after SDK/client/eng
 
 ## T11 active recovery positions
 
-- Base accepted8fcf2ca. Fresh Sol evaluator `t11_evaluator` independently chooses protocol before reading concrete providers/fixtures. Owns docs/v4/tasks/T11-protocol.md and runtime/scripts/fixtures/t11/; protocol work is currently unaccepted WIP. Root must wait for evaluator readiness before committing those files or dispatching a fresh Luna.
-- After protocol commit: fresh Luna owns only declared runtime/src/providers/challenge/ adapter/test/report; shared SDK/engine/client remain frozen. Sol evaluator independently consumes candidate in compiled Worker; no coordinator mapping/coaching. External human and installed-host conditions remain UNPROVEN regardless of offline success.
+- Base accepted8fcf2ca. Fresh Sol evaluator `t11_evaluator` independently chooses protocol before reading concrete providers/fixtures. Owns docs/v4/tasks/T11-protocol.md and runtime/scripts/fixtures/t11/; protocol work is currently unaccepted WIP. Protocol subsequently sealed/committed8af8cf4 after evaluator readiness; fresh Luna t11_integrator dispatched.
+- Fresh Luna t11_integrator owns only declared runtime/src/providers/challenge/ adapter, focused contracts test/report, configured.ts private registration and one index.ts Env declaration per exact sealed card; shared SDK/engine/client remain frozen. Sol evaluator independently consumes candidate in compiled Worker; no coordinator mapping/coaching. Sol owns separate v4-challenge-oracle.ts/evaluation evidence and waits for candidate commit before executing it. External human and installed-host conditions remain UNPROVEN regardless of offline success.
+
+- T12 fixed adverse matrix queued in tasks/T12-matrix.md (efcd8e5), not yet executed. Retain T10 CSP/exact-minimum assertions permanently there.
