@@ -12,4 +12,10 @@ Verification performed:
 
 The exact-request assertion verifies the final URL also passes the accepted `approvedUrl` policy with only `term`, `country`, `currency`, and `page` query keys.
 
-The Worker adapter test covers exact request URL and authorization including category folded into `term`, US/USD and DE/EUR mapping, zero and unknown money, checksum GTIN and safe SKU, hostile/sparse field projection, pagination, malformed payload and foreign-currency failures, zero-effect preflight rejection, approved unmonetized destination normalization, and no global-fetch use. No live retailer, provider, network, or paid request was used.
+An independent card review identified two adapter conformance cases; regressions were first run red, then fixed. An omitted `next_page` now yields a null cursor and uses `total` only to decide whether exhaustion is proven, while malformed supplied cursors still fail. SKU validation now rejects any URI scheme and scheme-relative prefix before destination construction.
+
+- Final `sh scripts/runtime-npm.sh run test:worker -- retailer-adapter.test.ts` — exit 0; 1 file, 8 tests passed.
+- Final `sh scripts/runtime-npm.sh run typecheck:worker` — exit 0.
+- Final `sh scripts/runtime-npm.sh run v4:freeze:check` — exit 0; 55 frozen files, archive, actual discovery and instructions verified.
+
+The Worker adapter test covers exact request URL and authorization including category folded into `term`, US/USD and DE/EUR mapping, zero and unknown money, checksum GTIN and safe SKU, URI-scheme and scheme-relative SKU rejection, hostile/sparse field projection, pagination including unknown continuation, malformed payload and foreign-currency failures, zero-effect preflight rejection, approved unmonetized destination normalization, and no global-fetch use. No live retailer, provider, network, or paid request was used.

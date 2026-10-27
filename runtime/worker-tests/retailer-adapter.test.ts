@@ -41,7 +41,7 @@ it('supports EUR with missing or invalid money as unknown while retaining reques
   expect(result.items.map(item => [item.record.price, item.record.currency])).toEqual([[null, 'EUR'], [null, 'EUR']]);
 });
 
-it('uses page cursors and requires a valid next page or a proof of completion', async () => {
+it('uses page cursors, preserves unknown continuation as null and requires valid supplied cursors', async () => {
   const registration = retailerFixtureProvider('K');
   const first = ctx(page([], { total: 50, next_page: 2 }));
   expect(await registration.adapter.searchPage(query(), 1, null, first.context)).toMatchObject({ nextCursor: '2', exhausted: false });
@@ -50,7 +50,9 @@ it('uses page cursors and requires a valid next page or a proof of completion', 
   const malformed = ctx(page([], { total: 50, next_page: 4 }));
   await expect(registration.adapter.searchPage(query(), 3, '3', malformed.context)).rejects.toThrow('PROVIDER_UNAVAILABLE');
   const unknownEnd = ctx({ inventory: { records: [], total: 50 } });
-  await expect(registration.adapter.searchPage(query(), 1, null, unknownEnd.context)).rejects.toThrow('PROVIDER_UNAVAILABLE');
+  expect(await registration.adapter.searchPage(query(), 1, null, unknownEnd.context)).toMatchObject({ nextCursor: null, exhausted: false });
+  const provenEnd = ctx({ inventory: { records: [], total: 10 } });
+  expect(await registration.adapter.searchPage(query(), 1, null, provenEnd.context)).toMatchObject({ nextCursor: null, exhausted: true });
 });
 
 it('rejects malformed outer payloads, foreign currencies and malformed page structures', async () => {
@@ -60,6 +62,13 @@ it('rejects malformed outer payloads, foreign currencies and malformed page stru
     const h = ctx(payload);
     await expect(registration.adapter.searchPage(query(), 1, null, h.context)).rejects.toThrow('PROVIDER_UNAVAILABLE');
   }
+});
+
+it('drops URL-scheme and scheme-relative SKUs before creating destination URLs', async () => {
+  const h = ctx(page([baseRow({ sku: 'ftp://localhost/item' }), baseRow({ sku: 'custom://localhost/item' }),
+    baseRow({ sku: '//shop-retailer.example.test/item' }), baseRow({ sku: 'SAFE-SKU' })]));
+  const result = await retailerFixtureProvider('K').adapter.searchPage(query(), 1, null, h.context);
+  expect(result.items.map(item => item.record.nativeId)).toEqual(['SAFE-SKU']);
 });
 
 it('preflights missing key, delivery ZIP, unsupported country, required constraints, sort, page, and cursor without effects', async () => {

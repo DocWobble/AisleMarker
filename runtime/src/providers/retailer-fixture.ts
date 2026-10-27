@@ -20,6 +20,7 @@ function unavailable(): never { throw new Error('PROVIDER_UNAVAILABLE'); }
 function safeSku(value: unknown): value is string {
   return typeof value === 'string' && value.length > 0 && value.length <= 120 &&
     !/[\s\u0000-\u001f\u007f-\u009f]/u.test(value) &&
+    !/^[a-z][a-z0-9+.-]*:/iu.test(value) && !value.startsWith('//') &&
     !/(?:https?:\/\/|www\.|(?:[a-z0-9-]+\.)+[a-z]{2,}(?:[/?#]|$))/iu.test(value);
 }
 function attributes(value: unknown): Record<string, string | number> {
@@ -68,7 +69,7 @@ export function retailerFixtureProvider(apiKey: string): ProviderRegistration {
         let exhausted: boolean;
         if (nextPage === null) { nextCursor = null; exhausted = true; }
         else if (nextPage === page + 1 && nextPage <= 3) { nextCursor = String(nextPage); exhausted = false; }
-        else if (nextPage === undefined && page * 20 >= total) { nextCursor = null; exhausted = true; }
+        else if (nextPage === undefined) { nextCursor = null; exhausted = page * 20 >= total; }
         else unavailable();
 
         const items = rows.flatMap(value => {
