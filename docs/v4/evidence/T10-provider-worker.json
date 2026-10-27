@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "source_revision": "15ca412f68fa6fce3d680cd118042437b6585beb",
+  "source_revision": "9029875c2fc21e82409a79131603c2a7cd227e17",
   "shared_engine_sdk_hashes": {
     "runtime/src/contracts/common.ts": "a06409838d6454e7201003f342a84146ce4899834d52d75f3751a273492e199f",
     "runtime/src/contracts/examples.ts": "c1cae3a414ac33b1e556a429b193644575dd67225dbbbfe51edf78c81aefd506",
@@ -50,10 +50,10 @@
       "first_products": 2,
       "shared_offers": 1,
       "ordered_selection": [
-        "p_c663338477c44ce68ca089096a9c8ed8",
-        "p_4d9af1525b91495a9a945fd79b947f22"
+        "p_916843b7eaee44cebbb34adcd5fa191d",
+        "p_ead0f0aa60934bdfb55e5fba63d63be4"
       ],
-      "published_expiry": "2026-10-28T02:37:19.190Z",
+      "published_expiry": "2026-10-28T02:42:02.179Z",
       "dispatch_log": [
         {
           "host": "api.amazon.com",
@@ -92,16 +92,16 @@
     {
       "mode": "federation",
       "registration": "Temporary declared backend registration module alias only",
-      "bundle_sha256": "85ef2deb322e8e76c2cfda7c17b5a87a593d59e964a0894feb69061b4e840a41",
+      "bundle_sha256": "34f238f52ebd0e8d1a32f26de0af3917a552f0e0ee9eacb9213af389a81ebd9f",
       "discovery_sha256": "6d62b1e990b1c00530c7a06a867353da4b18750379ef7977a59bf35f8f5e7342",
       "instructions_sha256": "e96e7fe5221cf0b106c700056b5ece1113a6f3f954ef8aa01d2f06246ae5166a",
       "first_products": 3,
       "shared_offers": 2,
       "ordered_selection": [
-        "p_c97abebd09ce41ab93d41880878f0f92",
-        "p_b88ac20218f94d2d92a83efdac622cef"
+        "p_2508d681dc8841e19a58989f2b7e15ed",
+        "p_ec16e8f350194c1784757e3e53872001"
       ],
-      "published_expiry": "2026-10-27T03:37:22.337Z",
+      "published_expiry": "2026-10-27T03:42:05.276Z",
       "dispatch_log": [
         {
           "host": "api.amazon.com",

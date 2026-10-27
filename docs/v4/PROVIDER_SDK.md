@@ -1,7 +1,7 @@
-# Provider extension contract (provisional T03)
+# Provider extension contract
 
-Status: contract for review before registry/transport integration; no production SDK acceptance yet. [Design](DESIGN.md), [acceptance](ACCEPTANCE.md), [checkpoint ledger](STATUS.md).
-Type authority: `runtime/src/providers/types.ts`. Its dependencies are the accepted neutral query contract and independently verified identity, URL and observation helpers. Full T03 acceptance still requires T02 completion and executable SDK conformance.
+Status: accepted extension surface through offline T10 at9029875; production deployment and genuine installed-client visits remain pending. [Design](DESIGN.md), [acceptance](ACCEPTANCE.md), [checkpoint ledger](STATUS.md).
+Type authority: `runtime/src/providers/types.ts`. Its dependencies are the accepted neutral query contract and independently verified identity, URL and observation helpers. T03 and shared transport integration are accepted; use the checkpoint ledger and independent reports for exact evidence.
 
 ## One catalog role, unchanged client
 

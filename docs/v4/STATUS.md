@@ -5,7 +5,7 @@ Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
 Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
-Tally: **10 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
+Tally: **11 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
 Production remains v3; no v4 deployment or live provider calls have been performed by this execution.
 
 ## Restart procedure — read before changing code
@@ -28,7 +28,7 @@ The [quota-efficient protocol](../plans/2026-10-24-v4-provider-neutral-implement
 | T07 | Prior count unknown; new 4 (Sol slice review, Luna privacy, privacy resume, Sol parent review) | Prior count unknown; new 0 | Independent slice checks; MIME regression, route wiring, currency assertion correction and privacy overlay checks | None observed since adoption | ACCEPT4b627db; core120/Worker134/privacy1 + independent HTTP/D1 probes |
 | T08 | 2 (Luna options; Sol parent review) | 1 coverage repair | Root initial run; Sol candidate run; Sol final repeat required for permanent header/expired-image/HEAD/click assertions. No unchanged full-suite repeat | None observed | ACCEPT3ea76f5;9groups/6controls/11fake/0real |
 | T09 | 4 (Luna references; Sol review; Luna parser repair; Sol repair review) | 1 (parser + generated-example replay) | Root generator dependency check; package RED/GREEN/drift controls; separate compiled examples replay required by review | None observed | ACCEPT43ad9c1 after two blockers repaired;31focusedtests,5actualcompiledexamples/5invalid,2fake/0real |
-| T10 | 6 so far (Creators+literal resume; retailer+category clarification+repair; Sol slice review) | 1 submitted retailer repair | Root backend configuration2tests intentionally RED; source registration waits adapter acceptance | None observed | Creators920b70b and repaired retailer0d49dea accepted; parent pending |
+| T10 | 7 (Creators+literal resume; retailer+category clarification+repair; Sol slice review; Sol parent review) | 1 submitted retailer repair | One combined core140/Worker144 regression; reviewer ran parent oracle plus two temporary assertion supplements for CSP/exact minimum expiry | Reviewer quota termination observed after completed ACCEPT report | ACCEPT9029875; replacement5/federation10 intercepted calls per run, matching D1,0real |
 
 Active recovery positions (slice acceptance does not accept parent T07):
 
@@ -52,8 +52,8 @@ Active recovery positions (slice acceptance does not accept parent T07):
 | T07 multi-merchant publication | Accepted | `4b627db` | [Independent HTTP/security review](evidence/T07-verification.md); core120/Worker134/privacy1, legacy/expiry/zero-call probes |
 | T08 compiled Worker acceptance | Accepted | `3ea76f5` | [Independent compiled proof](evidence/T08-verification.md);9groups/6controls/11fake/0real |
 | T09 client freeze | Accepted / initial freeze adopted | `43ad9c1` | [Independent repaired acceptance](evidence/T09-verification.md), [manifest](freeze/manifest.json);55files frozen,31focusedtests and5compiledexamples |
-| T10 provider swap/addition | Candidate / compiled parent review | `15ca412` plus harness candidate | [Parent author proof](evidence/T10-parent-author.md); replacement5/federation10fake,0real; Sol pending |
-| T11 withheld provider | Pending T10 | — | Independent SDK challenge |
+| T10 provider swap/addition | Accepted offline | `9029875` | [Independent parent acceptance](evidence/T10-verification.md); core140/Worker144, replacement5/federation10fake, exact expiry/CSP supplement,0real |
+| T11 withheld provider | Ready / fresh evaluator preparation | — | Independent SDK challenge; installed-host/external-human visit remains unproven |
 | T12 adverse matrix | Pending T11 | — | A01–A11 across providers |
 | T13 deployment | Pending T12 | — | Exact tested build and rollback |
 | T14 genuine host handoff | Pending T13 | — | Finite live budget required |
@@ -202,13 +202,8 @@ Observed since adoption: T07 used four dispatches (including privacy environment
 
 Coordinator adopts the initial v4 client snapshot in freeze/manifest.json after independent acceptance43ad9c1. Exact tools SHA2566d62b1e990b1c00530c7a06a867353da4b18750379ef7977a59bf35f8f5e7342; instructions SHA256e96e7fe5221cf0b106c700056b5ece1113a6f3f954ef8aa01d2f06246ae5166a. Later provider work must pass v4:freeze:check without replacing this snapshot. Repository source adoption is not installed-host migration or platform approval.
 
-## T10 active recovery positions
+## T10 completed recovery positions
 
-- Creators: Luna t07_privacy owns adapter/test/core-config include/report per tasks/T10-creators.md at4ff85e9. Initial dispatch stopped before edits for three missing literal mappings; root supplied sortBy/availability/x-marketplace exactly and resumed. Source remains unaccepted until independent review.
-- Fictional retailer: Luna t10_retailer owns retailer-fixture.ts, worker-tests/retailer-adapter.test.ts and author report per tasks/T10-retailer.md atc2d1a35. No production registry installation is planned for this fictional source; isolated acceptance-build registration alias only.
-- Root owns worker-tests/provider-configuration.test.ts: two observed failing tests demonstrate missing replacement/invalid-mode handling. This is intentional WIP, not an accepted regression. Do not repeat until accepted Creators dependency is wired.
-- Next: independently review each submitted adapter before registry/Worker integration; root config keeps SerpApi default and adds explicit creators mode with complete private credentials. No engine, client or frozen artifact changes allowed.
+Creators920b70b and repaired retailer0d49dea were independently accepted before root integrated registration15ca412. Parent9029875 independently ACCEPT in [T10-verification.md](evidence/T10-verification.md). Report and regenerated JSON were recovered after reviewer quota termination; no completed checks were repeated. Production replacement excludes fictional retailer and clock controls. Frozen55 client files unchanged. Tally11/16.
 
-- T10 source dependency gate: independent Sol accepted Creators920b70b and repaired retailer0d49dea in evidence/T10-slices-verification.md. Root may now consume them per tasks/T10-integration.md; parent T10 remains unaccepted and tally10/16.
-
-- T10 parent recovery: root registry/Env15ca412 passed configuration2tests, Worker types and freeze55. v4-provider-oracle.ts author run passed replacement5/federation10fake with matchingD1/0real; source/tree/behavior hashes unchanged except allowed registration/Env/newadapters. Distinct production build worker-t10.mjs retained, federation registration alias temporary only. Independent parent review required beforeT11.
+Next unverified step: T11 evaluator supplies a new protocol after SDK/client/engine revision freeze; fresh Luna integrates only through documented extension surface. Coordinator must not design or coach that protocol. Offline agent exercise does not establish the external human or installed ChatGPT visit.
