@@ -220,3 +220,9 @@ Next unverified step: T11 evaluator supplies a new protocol after SDK/client/eng
 - Owner clarification2026-10-27: permanent hosted demo URL set at final packaging step (T15); reviewer inventory records this, product-list original source expiry unchanged.
 
 - T11 independently ACCEPT bounded offline exercise at ebbfb30 (observed docs-only HEADc7c1639). New wire protocol integrated without shared SDK/business/client edits; actual compiled Worker11groups/20intercepted=20D1/0real,103unchanged baseline hashes and permitted Env-only check. Two disclosed evaluator-only harness corrections, no application defect/repair. Tally12/16 measures offline implementation; external engineer/installed ChatGPT visitor conditions remain UNPROVEN for release. T12 offline matrix now unlocked.
+
+## T12 active recovery positions
+
+Luna t12_matrix owns only runtime/scripts/v4-adverse-oracle.ts, evidence/T12-author.md and evidence/gates.json per tasks/T12-compiled-matrix.md atcbdc547. Prerequisite T11 independently accepted3ef91dd. Root resolves concrete policy/implementation findings; Sol evaluates submitted candidate independently. No application changes authorized to matrix author. T12 remains unaccepted until actual per-config observations and final independent combined regression. The external visitor/reviewer/deployed conditions remain separately unproven.
+
+Read-only submission preparation report is committed58242bb, not T15 acceptance. Permanent reviewer recording URL is final packaging input per owner clarificationc7c1639.
