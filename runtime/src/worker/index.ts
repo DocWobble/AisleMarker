@@ -22,6 +22,7 @@ import type { Product } from '../core/model';
 
 export interface Env { DB:D1Database; SESSION_SECRET:string; SERPAPI_API_KEY?:string; OPENAI_APPS_CHALLENGE?:string; AMAZON_ASSOCIATES_TAG?:string;
  OAUTH_KV:KVNamespace; OAUTH_PROVIDER?:OAuthHelpers;
+ CATALOG_BACKEND?:string; CREATORS_CLIENT_ID?:string; CREATORS_CLIENT_SECRET?:string;
  LIVE_REQUESTS?:string; DAILY_CAP?:string; MONTHLY_CAP?:string; LIFETIME_CAP?:string; WORKSPACE_CAP?:string; }
 const SECURITY={
  'Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://m.media-amazon.com https://*.ssl-images-amazon.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
