@@ -26,7 +26,7 @@ The [quota-efficient protocol](../plans/2026-10-24-v4-provider-neutral-implement
 | Checkpoint | Assignments | Repair rounds | Repeated verification / reason | Interruptions | Outcome |
 | --- | --- | --- | --- | --- | --- |
 | T07 | Prior count unknown; new 4 (Sol slice review, Luna privacy, privacy resume, Sol parent review) | Prior count unknown; new 0 | Independent slice checks; MIME regression, route wiring, currency assertion correction and privacy overlay checks | None observed since adoption | ACCEPT4b627db; core120/Worker134/privacy1 + independent HTTP/D1 probes |
-| T08 | Not started | Not started | Not started | Not started | Pending T07; reassess efficiency after acceptance |
+| T08 | 2 (Luna options; Sol parent review) | 0 | Root focused11 for dependency review; Sol final compiled rerun required after three added assertions and cleanup repair | None observed | Initial compiled9 groups/6controls pass; final candidate pending |
 
 Active recovery positions (slice acceptance does not accept parent T07):
 
@@ -48,7 +48,7 @@ Active recovery positions (slice acceptance does not accept parent T07):
 | T05 SerpApi adapter | Accepted after bounded repair | `ff850c0` | [Independent review](evidence/T05-verification.md); existing options preserved, unknown department evidence explicit |
 | T06 MCP integration | Accepted | `d3e93a1` | [Independent verification](evidence/T06-verification.md); actual source HTTP/OAuth/D1 flow; production bundle proof T08 |
 | T07 multi-merchant publication | Accepted | `4b627db` | [Independent HTTP/security review](evidence/T07-verification.md); core120/Worker134/privacy1, legacy/expiry/zero-call probes |
-| T08 compiled Worker acceptance | Ready / harness implementation | — | [Bounded harness card](tasks/T08.md); independent ledger and adverse controls |
+| T08 compiled Worker acceptance | Candidate / independent review | See latest harness candidate | [Harness card](tasks/T08.md), [author observations](evidence/T08-author.md); final compiled run pending |
 | T09 client freeze | Pending T08 | — | Coordinator freeze decision |
 | T10 provider swap/addition | Pending T09 | — | Same frozen client |
 | T11 withheld provider | Pending T10 | — | Independent SDK challenge |

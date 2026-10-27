@@ -1,12 +1,14 @@
 // Black-box checks of the exact deployed bundle. All outbound traffic is intercepted.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtemp, rm, readFile, readdir, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { mkdir, mkdtemp, rm, readFile, readdir, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
+import { parseBundleOptions } from './bundle-options.ts';
 
 const root = resolve(import.meta.dirname, '../..');
-const bundle = resolve(root, 'dist/runtime/worker.mjs');
+const { bundlePath: bundle, reportPath: report } = parseBundleOptions(process.argv.slice(2), root);
+await mkdir(dirname(report), { recursive: true });
 let calls = 0;
 const checks: string[] = [];
 const persistence = await mkdtemp('/tmp/aislemarker-bundle-oracle-');
@@ -203,8 +205,8 @@ try {
   const expired = await request(oldPath); assert.equal(expired.status, 410);
   assert.ok(!(await expired.text()).includes('TEST FIXTURE product'));
   checks.push('Expired public snapshot returns HTTP 410 without product content');
-  const report = { observed_at: new Date().toISOString(), bundle_sha256: createHash('sha256').update(await readFile(bundle)).digest('hex'),
+  const result = { observed_at: new Date().toISOString(), bundle_sha256: createHash('sha256').update(await readFile(bundle)).digest('hex'),
     checks, fixture_notes: ['Entry shim preserves production URL and Host across the local transport; release bundle is unmodified.', 'Local admission windows are reset between waves. Budget-phase reservations survive concurrency and restart; only the independent failure matrix starts with an explicitly cleared fixture ledger.'], fake_provider_dispatches: calls, budget_phase_ledger_rows: 4, failure_phase_ledger_rows: await ledger(), failure_durations_ms: failures, real_provider_requests: 0, passed: true };
-  await writeFile(resolve(root, 'docs/release-oracle/release-bundle-blackbox.json'), JSON.stringify(report, null, 2) + '\n');
-  console.log(JSON.stringify(report, null, 2));
+  await writeFile(report, JSON.stringify(result, null, 2) + '\n');
+  console.log(JSON.stringify(result, null, 2));
 } finally { await mf.dispose(); await rm(persistence, {recursive: true, force: true}); }

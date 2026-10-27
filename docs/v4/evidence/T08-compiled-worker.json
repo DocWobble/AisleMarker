@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "observed_at": "2026-10-27T01:50:17.785Z",
+  "source_revision": "48aacb445667d938b26fad219e970127635adad7",
+  "bundle_path": "dist/runtime/v4/worker.mjs",
+  "bundle_sha256": "e0440a009a6893d50d2662032a689db6292032adc72f71fc8e7baea5e09ef68d",
+  "migrations": {
+    "0001_runtime_core.sql": "86902995d35fe59aad7d19a8956f07c23f5b9b3de40398fd632dfe97760af857",
+    "0002_worker_adapter.sql": "153c67c245bca37ecee85f4341a75f5f14d1894aebc89ff13fdfc8305ad8c7ca",
+    "0003_workspace_budget.sql": "4223842376e7b7857df08f4e677354b9490eff358b0544f4b14e5be2884d3a53",
+    "0004_site_metrics.sql": "47b68bea99159929d0432b8b0f78e4b35d8db23618f8e2332d20f2e264723322",
+    "0005_catalog_click_metrics.sql": "50022afec9ab85daa2866d2e986de935efc05edc1dc9f72cee5547f8b46f9c2a"
+  },
+  "checks": [
+    "Actual OAuth/PKCE, exact discovery/instructions, forbidden tool and grant isolation; zero dispatch",
+    "Zero-call miss, two distinct search batches, exact cross-search draft and real state pagination",
+    "Persisted snapshot order/URLs, anonymous escaped HTML/HEAD, replay/change-body rejection, immutable later publication",
+    "Successful and failed query produce truthful partial outcome and charge both attempts",
+    "Injected post-commit finish failure: no false success or duplicate retry snapshot",
+    "Concurrent owner/global budget limits at6/8 match independent dispatch log and persistent ledger",
+    "Actual workerd restart retains D1/KV bearer, workspace, immutable page and consumed quota",
+    "429/interruption/timeout: one charged attempt each, bounded completion, no automatic retry",
+    "Missing provider/affiliate credentials do not change saved pages; original deadline with cleanup disabled gives410 without catalog content or increments"
+  ],
+  "negative_controls": [
+    "agent purchase link",
+    "ledger overrun",
+    "altered selection",
+    "schema drift",
+    "expired content",
+    "hidden source failure"
+  ],
+  "fake_provider_dispatches": 11,
+  "dispatch_log": [
+    {
+      "query": "TEST COMPILED FIRST",
+      "status": 200
+    },
+    {
+      "query": "TEST COMPILED SECOND",
+      "status": 200
+    },
+    {
+      "query": "TEST COMPILED THIRD",
+      "status": 200
+    },
+    {
+      "query": "TEST COMPILED FAIL500",
+      "status": 500
+    },
+    {
+      "query": "TEST COMPILED MALFORMED OWNER 0",
+      "status": "malformed"
+    },
+    {
+      "query": "TEST COMPILED MALFORMED OWNER 1",
+      "status": "malformed"
+    },
+    {
+      "query": "TEST COMPILED MALFORMED GLOBAL 0",
+      "status": "malformed"
+    },
+    {
+      "query": "TEST COMPILED MALFORMED GLOBAL 1",
+      "status": "malformed"
+    },
+    {
+      "query": "TEST COMPILED RATE429",
+      "status": 429
+    },
+    {
+      "query": "TEST COMPILED INTERRUPT",
+      "status": "interrupted"
+    },
+    {
+      "query": "TEST COMPILED TIMEOUT",
+      "status": "timeout"
+    }
+  ],
+  "budget_phase_rows": 8,
+  "failure_phase_rows": 3,
+  "real_provider_requests": 0,
+  "fixture_notes": [
+    "Unmodified production bytes imported by local clock bridge; fixture controls absent from production bundle.",
+    "Admission counters reset between waves; only separate failure wave clears synthetic ledger after cap/restart proof.",
+    "No merchant destinations followed. No live credentials or deployment."
+  ]
+}
