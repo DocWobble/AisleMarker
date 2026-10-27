@@ -115,3 +115,22 @@ retains historical batch references. Esbuild transform passes; current script
 SHA-256 is
 `60a8f46ac2492774b266c7b23b146bce8eedf9b4da216ef07a6ee4f12ffd3449`. Execution
 is pending the coordinator's coherent pin.
+
+After pin `0b75e3c`, the full run completed baseline SerpApi (13 intercepted
+attempts, 13 D1 rows, 14 case observations) and replacement Creators (23
+attempts, 23 rows, 15 case observations). Federation then stopped in
+`A03-A04-search-source-mapping` after 6 intercepted attempts and 6 D1 rows:
+the harness expected merchant ID `fixture_retailer` but observed
+`fixture_retailer_shop`. The accepted T10 retailer author report specifies
+`fixture_retailer_shop`; corrected only this harness expectation. No complete
+T12 gate is claimed. Esbuild transform and next pinned execution are pending.
+
+Added a strict preflight `--configuration MODE` CLI option for isolated
+debugging of the five fixed configurations. Selected runs write
+`docs/v4/evidence/T12-focused.json`, set `actual_complete:false`, and leave all
+unexecuted configuration gates `UNPROVEN`; the no-option full matrix remains
+the acceptance run. Diagnostics reset at each selected configuration so stopped
+observations cannot inherit a previous mode's clock data; stopped reports
+retain their explicit configuration and case. CLI source transform passes;
+current script SHA-256 is
+`8a5c76e6f6d7b47c16835667edc630ead21c3f663525774dac615ebfaedc0893`.
