@@ -7,6 +7,9 @@ import { CoreStore } from '../core/store';
 import { DAY, id, type JsonObject } from '../core/model';
 import { ToolAdapter, fault } from './tools';
 import { assets, renderList } from './render';
+import { CatalogPages } from './catalog-pages';
+import { renderCatalogList,catalogListAssets } from './catalog-render';
+import privacyAsset from './privacy.generated.json';
 import type { OAuthHelpers, OAuthResourceContext } from '@cloudflare/workers-oauth-provider';
 import { createOAuth, WORKSPACE_SCOPE } from './oauth';
 import { contracts as v4Contracts,type ToolName as V4ToolName } from '../contracts/v4/operations';
@@ -122,6 +125,10 @@ const application = {
     if(credential&&data.status==='invalid_input')headers['Set-Cookie']='__Host-aislemarker=; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=0';
     return json(data,status,headers);
    }
+   if(url.pathname.startsWith('/list/'))return new CatalogPages(env.DB,env.SESSION_SECRET,renderCatalogList).page(request,url.pathname.slice(6));
+   if(url.pathname==='/api/catalog-events')return new CatalogPages(env.DB,env.SESSION_SECRET,renderCatalogList).event(request);
+   const catalogAsset=catalogListAssets[url.pathname];
+   if(catalogAsset&&['GET','HEAD'].includes(request.method))return new Response(request.method==='HEAD'?null:catalogAsset.body,{headers:{...SECURITY,'Content-Type':catalogAsset.type}});
    if(url.pathname==='/api/events'&&request.method==='POST') {
     if(!request.headers.get('content-type')?.includes('application/json'))return json({message:'JSON required.'},415);
     let body:unknown;try {body=await request.json();}catch{return json({message:'Invalid event.'},400);}
@@ -140,7 +147,7 @@ const application = {
     if(request.method==='GET'&&list.status==='active')await recordMetric(env,'list_view');
     return new Response(request.method==='HEAD'?null:renderList(list,slug,env.AMAZON_ASSOCIATES_TAG),{status:list.status==='expired'?410:200,headers:{...SECURITY,'Content-Type':'text/html; charset=utf-8'}});
    }
-   const asset=assets[url.pathname];
+   const asset=url.pathname==='/privacy'?privacyAsset:assets[url.pathname];
    if(asset&&['GET','HEAD'].includes(request.method)) {
     const bytes=Uint8Array.from(atob(asset.body),c=>c.charCodeAt(0));
     return new Response(request.method==='HEAD'?null:bytes,{headers:{...SECURITY,'Content-Type':asset.type,'Cache-Control':url.pathname.startsWith('/static/')?'public,max-age=300':'no-cache'}});
