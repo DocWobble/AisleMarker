@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 import { query as querySchema } from '../src/contracts/v4/operations.ts';
 import { ProviderRegistry } from '../src/providers/registry.ts';
@@ -12,7 +13,7 @@ const key = 'tidal-secret-private-key';
 const query = querySchema.parse({ query_id: 'query_tidal_0001', query: 'refill bottle', sort: 'rating_desc', constraints: [
   { key: 'refillable', operator: 'eq', value: true, required: true },
 ] });
-const fixture = (name: string) => JSON.parse(readFileSync(new URL(`../scripts/fixtures/t11/${name}`, import.meta.url), 'utf8')) as unknown;
+const fixture = (name: string) => JSON.parse(readFileSync(fileURLToPath(new URL(`../scripts/fixtures/t11/${name}`, import.meta.url).href), 'utf8')) as unknown;
 const authPayload = fixture('auth.json');
 const pageOne = fixture('page-1.json');
 const pageTwo = fixture('page-2.json');
@@ -32,7 +33,7 @@ describe('Tidal Folio provider challenge', () => {
     const registration = tidalFolioProvider(key);
     const p1 = pageOne as { columns: string[]; vectors: unknown[][]; continuation: string };
     const shuffled = { ...p1, columns: [...p1.columns].reverse(), vectors: p1.vectors.map(row => [...row].reverse()) };
-    const replyByOperation: ProviderContext['request'] = vi.fn(async request => request.operation === 'auth'
+    const replyByOperation = vi.fn<ProviderContext['request']>(async request => request.operation === 'auth'
       ? { status: 200, headers: {}, payload: authPayload }
       : catalogReply(shuffled));
     const page = await registration.adapter.searchPage(query, 1, null, contextFor(registration, replyByOperation));
@@ -63,32 +64,36 @@ describe('Tidal Folio provider challenge', () => {
       'https://quay.tidal-shop.example/leaf/A?folio=alpha', 'https://cove.tidal-shop.example/leaf/B?folio=beta',
     ]);
 
-    const laterRequest: ProviderContext['request'] = vi.fn(async request => request.operation === 'auth'
+    const laterRequest = vi.fn<ProviderContext['request']>(async request => request.operation === 'auth'
       ? { status: 200, headers: {}, payload: authPayload } : catalogReply(pageTwo));
     const later = await registration.adapter.searchPage(query, 2, page.nextCursor, contextFor(registration, laterRequest));
     expect(laterRequest).toHaveBeenCalledTimes(2);
-    expect(JSON.parse((laterRequest.mock.calls[1][0] as ProviderRequest).body!)).toMatchObject({ after: page.nextCursor });
+    expect(laterRequest.mock.calls).toHaveLength(2);
+    expect(JSON.parse((laterRequest.mock.calls[1]![0] as ProviderRequest).body!)).toMatchObject({ after: page.nextCursor });
     expect(later.nextCursor).toBeNull();
     expect(later.exhausted).toBe(true);
-    expect(later.items[0].record.signals).toEqual({ refillable: true });
-    expect(later.items[0].record.available).toBe(false);
-    expect(later.items[0].record.sponsored).toBe(false);
+    expect(later.items).toHaveLength(1);
+    expect(later.items[0]!.record.signals).toEqual({ refillable: true });
+    expect(later.items[0]!.record.available).toBe(false);
+    expect(later.items[0]!.record.sponsored).toBe(false);
   });
 
   it('uses selected merchant order and keeps the destination publication policy pure and unmonetized', async () => {
     const registration = tidalFolioProvider(key);
-    const request: ProviderContext['request'] = vi.fn(async req => req.operation === 'auth'
+    const request = vi.fn<ProviderContext['request']>(async req => req.operation === 'auth'
       ? { status: 200, headers: {}, payload: authPayload } : catalogReply(pageOne));
     const context = contextFor(registration, request, ['tidal-cove', 'tidal-quay']);
     await registration.adapter.searchPage(query, 1, null, context);
-    expect(JSON.parse((request.mock.calls[1][0] as ProviderRequest).body!)).toMatchObject({ stalls: ['cove', 'quay'] });
+    expect(request.mock.calls).toHaveLength(2);
+    expect(JSON.parse((request.mock.calls[1]![0] as ProviderRequest).body!)).toMatchObject({ stalls: ['cove', 'quay'] });
     const preference = querySchema.parse({ ...query, constraints: [
       { key: 'refillable', operator: 'eq', value: true, required: false },
     ] });
-    const preferenceRequest: ProviderContext['request'] = vi.fn(async req => req.operation === 'auth'
+    const preferenceRequest = vi.fn<ProviderContext['request']>(async req => req.operation === 'auth'
       ? { status: 200, headers: {}, payload: authPayload } : catalogReply(pageOne));
     await registration.adapter.searchPage(preference, 1, null, contextFor(registration, preferenceRequest));
-    expect(JSON.parse((preferenceRequest.mock.calls[1][0] as ProviderRequest).body!)).toMatchObject({ refill: null });
+    expect(preferenceRequest.mock.calls).toHaveLength(2);
+    expect(JSON.parse((preferenceRequest.mock.calls[1]![0] as ProviderRequest).body!)).toMatchObject({ refill: null });
     expect(registration.adapter.descriptor).toMatchObject({ id: 'tidal-folio', version: '1', ttlMs: 420_000, maxPageSize: 2,
       nativeSorts: ['relevance'], constraints: { refillable: ['eq'] } });
     expect(registration.adapter.descriptor.merchants.map(merchant => merchant.id)).toEqual(['tidal-quay', 'tidal-cove']);
@@ -101,16 +106,18 @@ describe('Tidal Folio provider challenge', () => {
     expect(registration.adapter.buildDestination).toBeUndefined();
     const onlyTidal = configuredProviders({ CATALOG_BACKEND: 'tidal-folio', TIDAL_FOLIO_KEY: key });
     expect(onlyTidal.registrations.map(item => item.adapter.descriptor.id)).toEqual(['tidal-folio']);
-    expect(onlyTidal.registrations[0].secrets).toEqual([key]);
+    expect(onlyTidal.registrations).toHaveLength(1);
+    expect(onlyTidal.registrations[0]!.secrets).toEqual([key]);
     const paired = configuredProviders({ CATALOG_BACKEND: 'serpapi-tidal', SERPAPI_API_KEY: 'serp-secret', TIDAL_FOLIO_KEY: key });
     expect(paired.registrations.map(item => item.adapter.descriptor.id)).toEqual(['serpapi', 'tidal-folio']);
-    expect(paired.registrations[1].secrets).toEqual([key]);
+    expect(paired.registrations).toHaveLength(2);
+    expect(paired.registrations[1]!.secrets).toEqual([key]);
   });
 
   it('fails closed before or after exactly the necessary dispatches for auth, catalog, cursor, scope and malformed data', async () => {
     const registration = tidalFolioProvider(key);
     const noKey = tidalFolioProvider('');
-    const untouched: ProviderContext['request'] = vi.fn(async () => catalogReply());
+    const untouched = vi.fn<ProviderContext['request']>(async () => catalogReply());
     await expect(noKey.adapter.searchPage(query, 1, null, contextFor(noKey, untouched))).rejects.toThrow();
     expect(untouched).not.toHaveBeenCalled();
     for (const [page, cursor] of [[1, 'bad'], [2, null], [2, ''], [2, 'x'.repeat(121)]] as Array<[number, string | null]>) {
@@ -122,22 +129,22 @@ describe('Tidal Folio provider challenge', () => {
       await expect(registration.adapter.searchPage(unsupported, 1, null, contextFor(registration, untouched))).rejects.toThrow();
     }
     const badSort = querySchema.parse({ ...query, sort: 'newest' });
-    const localSortReq: ProviderContext['request'] = vi.fn(async req => req.operation === 'auth'
+    const localSortReq = vi.fn<ProviderContext['request']>(async req => req.operation === 'auth'
       ? { status: 200, headers: {}, payload: authPayload } : catalogReply());
     await registration.adapter.searchPage(badSort, 1, null, contextFor(registration, localSortReq));
     expect(localSortReq).toHaveBeenCalledTimes(2);
 
-    const authDenied: ProviderContext['request'] = vi.fn(async () => ({ status: errors.auth_denied.status, headers: {}, payload: errors.auth_denied.payload }));
+    const authDenied = vi.fn<ProviderContext['request']>(async () => ({ status: errors.auth_denied!.status, headers: {}, payload: errors.auth_denied!.payload }));
     await expect(registration.adapter.searchPage(query, 1, null, contextFor(registration, authDenied))).rejects.toThrow();
     expect(authDenied).toHaveBeenCalledTimes(1);
-    const catalogUnavailable: ProviderContext['request'] = vi.fn(async req => req.operation === 'auth'
+    const catalogUnavailable = vi.fn<ProviderContext['request']>(async req => req.operation === 'auth'
       ? { status: 200, headers: {}, payload: authPayload }
-      : { status: errors.catalog_unavailable.status, headers: {}, payload: errors.catalog_unavailable.payload });
+      : { status: errors.catalog_unavailable!.status, headers: {}, payload: errors.catalog_unavailable!.payload });
     await expect(registration.adapter.searchPage(query, 1, null, contextFor(registration, catalogUnavailable))).rejects.toThrow();
     expect(catalogUnavailable).toHaveBeenCalledTimes(2);
 
-    const malformedRow = errors.malformed.payload;
-    const malformed: ProviderContext['request'] = vi.fn(async req => req.operation === 'auth'
+    const malformedRow = errors.malformed!.payload;
+    const malformed = vi.fn<ProviderContext['request']>(async req => req.operation === 'auth'
       ? { status: 200, headers: {}, payload: authPayload } : catalogReply(malformedRow));
     await expect(registration.adapter.searchPage(query, 1, null, contextFor(registration, malformed))).rejects.toThrow();
     expect(malformed).toHaveBeenCalledTimes(2);

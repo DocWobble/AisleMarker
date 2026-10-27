@@ -9,7 +9,7 @@
     "noEmit": true,
     "skipLibCheck": true,
     "lib": ["ES2023"],
-    "types": ["@cloudflare/workers-types", "@cloudflare/vitest-plugin/types"]
+    "types": ["@cloudflare/workers-types", "@cloudflare/vitest-plugin/types", "node"]
   },
-  "include": ["src/core/**/*.ts", "test/**/*.ts"]
+  "include": ["src/core/**/*.ts", "test/**/*.ts", "node-tests/**/*.ts"]
 }
