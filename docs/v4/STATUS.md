@@ -27,6 +27,7 @@ The [quota-efficient protocol](../plans/2026-10-24-v4-provider-neutral-implement
 | --- | --- | --- | --- | --- | --- |
 | T07 | Prior count unknown; new 4 (Sol slice review, Luna privacy, privacy resume, Sol parent review) | Prior count unknown; new 0 | Independent slice checks; MIME regression, route wiring, currency assertion correction and privacy overlay checks | None observed since adoption | ACCEPT4b627db; core120/Worker134/privacy1 + independent HTTP/D1 probes |
 | T08 | 2 (Luna options; Sol parent review) | 1 coverage repair | Root initial run; Sol candidate run; Sol final repeat required for permanent header/expired-image/HEAD/click assertions. No unchanged full-suite repeat | None observed | ACCEPT3ea76f5;9groups/6controls/11fake/0real |
+| T09 | 2 (Luna references; Sol parent review) | 0 | Root generator drift check for dependency verification; package RED/GREEN and isolated snapshot controls | None observed | Initial candidate snapshot; independent acceptance pending |
 
 Active recovery positions (slice acceptance does not accept parent T07):
 
@@ -49,7 +50,7 @@ Active recovery positions (slice acceptance does not accept parent T07):
 | T06 MCP integration | Accepted | `d3e93a1` | [Independent verification](evidence/T06-verification.md); actual source HTTP/OAuth/D1 flow; production bundle proof T08 |
 | T07 multi-merchant publication | Accepted | `4b627db` | [Independent HTTP/security review](evidence/T07-verification.md); core120/Worker134/privacy1, legacy/expiry/zero-call probes |
 | T08 compiled Worker acceptance | Accepted | `3ea76f5` | [Independent compiled proof](evidence/T08-verification.md);9groups/6controls/11fake/0real |
-| T09 client freeze | Ready / initial client migration | — | [Freeze card](tasks/T09.md); coordinator freeze decision |
+| T09 client freeze | Candidate / independent review | `fb18d36` plus snapshot commit | [Freeze card](tasks/T09.md), [author observations](evidence/T09-author.md); coordinator decision pending |
 | T10 provider swap/addition | Pending T09 | — | Same frozen client |
 | T11 withheld provider | Pending T10 | — | Independent SDK challenge |
 | T12 adverse matrix | Pending T11 | — | A01–A11 across providers |
