@@ -5,7 +5,7 @@ Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
 Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
-Tally: **11 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
+Tally: **12 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
 Production remains v3; no v4 deployment or live provider calls have been performed by this execution.
 
 ## Restart procedure — read before changing code
@@ -29,6 +29,7 @@ The [quota-efficient protocol](../plans/2026-10-24-v4-provider-neutral-implement
 | T08 | 2 (Luna options; Sol parent review) | 1 coverage repair | Root initial run; Sol candidate run; Sol final repeat required for permanent header/expired-image/HEAD/click assertions. No unchanged full-suite repeat | None observed | ACCEPT3ea76f5;9groups/6controls/11fake/0real |
 | T09 | 4 (Luna references; Sol review; Luna parser repair; Sol repair review) | 1 (parser + generated-example replay) | Root generator dependency check; package RED/GREEN/drift controls; separate compiled examples replay required by review | None observed | ACCEPT43ad9c1 after two blockers repaired;31focusedtests,5actualcompiledexamples/5invalid,2fake/0real |
 | T10 | 7 (Creators+literal resume; retailer+category clarification+repair; Sol slice review; Sol parent review) | 1 submitted retailer repair | One combined core140/Worker144 regression; reviewer ran parent oracle plus two temporary assertion supplements for CSP/exact minimum expiry | Reviewer quota termination observed after completed ACCEPT report | ACCEPT9029875; replacement5/federation10 intercepted calls per run, matching D1,0real |
+| T11 | 5 (fresh Sol protocol + path correction + harness preparation + candidate evaluation; fresh Luna integration) | 0 application repairs | Two evaluator harness corrections (cap bounds, stale version); final11groups/20fake=20D1; focused3tests/types/freeze only, no whole suites | None observed | ACCEPTebbfb30 bounded offline, external visits UNPROVEN |
 
 Active recovery positions (slice acceptance does not accept parent T07):
 
@@ -53,8 +54,8 @@ Active recovery positions (slice acceptance does not accept parent T07):
 | T08 compiled Worker acceptance | Accepted | `3ea76f5` | [Independent compiled proof](evidence/T08-verification.md);9groups/6controls/11fake/0real |
 | T09 client freeze | Accepted / initial freeze adopted | `43ad9c1` | [Independent repaired acceptance](evidence/T09-verification.md), [manifest](freeze/manifest.json);55files frozen,31focusedtests and5compiledexamples |
 | T10 provider swap/addition | Accepted offline | `9029875` | [Independent parent acceptance](evidence/T10-verification.md); core140/Worker144, replacement5/federation10fake, exact expiry/CSP supplement,0real |
-| T11 withheld provider | In progress / sealed protocol8af8cf4 | — | Fresh Luna integrator plus independent Sol compiled evaluation; external-human/installed-host still unproven |
-| T12 adverse matrix | Pending T11 | — | A01–A11 across providers |
+| T11 withheld provider | Accepted bounded offline SDK exercise | `ebbfb30` | [Independent evaluation](evidence/unknown-provider.md);11groups/20fake/20D1/0real,103unchanged hashes + Env-only check; external-human/installed-host UNPROVEN |
+| T12 adverse matrix | Ready / coordinator matrix design | — | tasks/T12-matrix.md; A01–A11 across providers |
 | T13 deployment | Pending T12 | — | Exact tested build and rollback |
 | T14 genuine host handoff | Pending T13 | — | Finite live budget required |
 | T15 release sign-off | Pending T14 | — | All visits/gates evidenced |
@@ -217,3 +218,5 @@ Next unverified step: T11 evaluator supplies a new protocol after SDK/client/eng
 
 - T11 candidate ebbfb30 committed/pushed: fresh Luna SDK-only adapter + private registration/Env, focused3tests/types/freeze authorpass, independent evaluator harness staged after static readiness. Sol t11_evaluator is independently executing candidate now; no acceptance claimed.
 - Owner clarification2026-10-27: permanent hosted demo URL set at final packaging step (T15); reviewer inventory records this, product-list original source expiry unchanged.
+
+- T11 independently ACCEPT bounded offline exercise at ebbfb30 (observed docs-only HEADc7c1639). New wire protocol integrated without shared SDK/business/client edits; actual compiled Worker11groups/20intercepted=20D1/0real,103unchanged baseline hashes and permitted Env-only check. Two disclosed evaluator-only harness corrections, no application defect/repair. Tally12/16 measures offline implementation; external engineer/installed ChatGPT visitor conditions remain UNPROVEN for release. T12 offline matrix now unlocked.

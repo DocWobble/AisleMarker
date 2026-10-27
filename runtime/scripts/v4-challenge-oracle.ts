@@ -70,7 +70,7 @@ try{
  const modules=await v4WorkerModules(bundle);
  const options=()=>convertV4MiniflareOptions({resourcePersistencePath:resolve(temp,'db'),workers:[{
   name:'entry',modules:true,compatibilityDate:'2026-10-18',script:`export default{fetch(request,env){const url=new URL(request.url);url.protocol='https:';url.host='aislemarker.xyz';const headers=new Headers(request.headers);headers.set('host','aislemarker.xyz');return env.COMPILED.fetch(new Request(url,{method:request.method,headers,body:request.body,redirect:'manual'}));}}`,serviceBindings:{COMPILED:'production'},
- },{name:'production',modules,compatibilityDate:'2026-10-18',compatibilityFlags:['nodejs_compat','global_fetch_strictly_public'],d1Databases:{DB:'challenge-db'},kvNamespaces:{OAUTH_KV:'challenge-kv'},bindings:{SESSION_SECRET:'TEST_TIDAL_CHALLENGE_SESSION_SECRET_32',SERPAPI_API_KEY:'TEST_SERPAPI_CHALLENGE_KEY',TIDAL_FOLIO_KEY:fixtureKey,AMAZON_ASSOCIATES_TAG:'testfixture-20',CATALOG_BACKEND:backend,LIVE_REQUESTS:'true',DAILY_CAP:'100',MONTHLY_CAP:'100',LIFETIME_CAP:'100',WORKSPACE_CAP:'100'},
+ },{name:'production',modules,compatibilityDate:'2026-10-18',compatibilityFlags:['nodejs_compat','global_fetch_strictly_public'],d1Databases:{DB:'challenge-db'},kvNamespaces:{OAUTH_KV:'challenge-kv'},bindings:{SESSION_SECRET:'TEST_TIDAL_CHALLENGE_SESSION_SECRET_32',SERPAPI_API_KEY:'TEST_SERPAPI_CHALLENGE_KEY',TIDAL_FOLIO_KEY:fixtureKey,AMAZON_ASSOCIATES_TAG:'testfixture-20',CATALOG_BACKEND:backend,LIVE_REQUESTS:'true',DAILY_CAP:'50',MONTHLY_CAP:'100',LIFETIME_CAP:'100',WORKSPACE_CAP:'100'},
  outboundService:async(request)=>{
   const url=new URL(request.url);assert.ok(['serpapi.com','api.tidal-folio.example'].includes(url.hostname),'Unauthorized actual dispatch '+url.hostname);
   if(url.hostname==='serpapi.com'){
@@ -115,7 +115,7 @@ try{
  assert.equal(dispatches.length,3);assert.equal(await count(),3);checks.push('actual federation; both merchants; permuted columns; UTF8 hex vocabulary; null facts; exact TTL; 3 counted dispatches');
  const refs=[first.products.find((p:any)=>p.offers.some((o:any)=>o.merchant_id==='tidal-cove')).product_ref,first.products.find((p:any)=>p.offers.some((o:any)=>o.merchant_id==='amazon_us')).product_ref,first.products.find((p:any)=>p.offers.some((o:any)=>o.merchant_id==='tidal-quay')).product_ref];
  const localStart=dispatches.length;
- const edited=ok(await tool('edit_list',{...mutation(),expected_draft_version:0,product_refs:refs,label:'TEST T11 ordered federation'},owner));
+ const edited=ok(await tool('edit_list',{...mutation(),expected_draft_version:first.workspace.draft_version,product_refs:refs,label:'TEST T11 ordered federation'},owner));
  const state=ok(await tool('get_list_state',{contract_version:'4.0.0'},owner));assert.deepEqual(state.workspace.draft_product_refs,refs);
  const pubArgs={...mutation(),expected_draft_version:edited.workspace.draft_version,selection:{kind:'draft'},affiliate_mode:'allow_unmonetized'};
  const published=ok(await tool('publish_list',pubArgs,owner));assert.deepEqual(ok(await tool('publish_list',pubArgs,owner)),published);
@@ -123,8 +123,8 @@ try{
  for(const e of expected.page1)assert.ok(html.includes('href="'+e.destination.replaceAll('&','&amp;')+'"'));assert.equal((await request(publicPath,{method:'HEAD'})).status,200);
  const stored:any=await db.prepare('SELECT r.items_json,r.expires_at FROM runtime_revisions r JOIN runtime_lists l ON r.list_id=l.id WHERE l.slug=?').bind(publicPath.slice(6)).first();const saved=JSON.parse(stored.items_json);assert.deepEqual(saved.items.map((x:any)=>x.product.product_ref),refs);
  const deadline=Math.min(...offers.map((o:any)=>Date.parse(o.source.expires_at)));assert.equal(stored.expires_at,deadline);assert.equal(Date.parse(published.publication.expires_at),deadline);assert.equal(dispatches.length,localStart);checks.push('ordered mixed-source public HTML + exact saved URLs + D1 immutable source-min expiry; zero-call state/edit/publish/replay/GET/HEAD');
- const version=published.workspace.draft_version;
- const runQuery=async(label:string,extras:any={},max=3)=>{await resetAdmission();return tool('search_products',{...query(label,extras),expected_draft_version:version,max_upstream_calls:max},owner);};
+ let version=published.workspace.draft_version;
+ const runQuery=async(label:string,extras:any={},max=3)=>{await resetAdmission();const result=await tool('search_products',{...query(label,extras),expected_draft_version:version,max_upstream_calls:max},owner);if(result.workspace)version=result.workspace.draft_version;return result;};
  const pagesStart=dispatches.length;
  const pages=ok(await runQuery('TWO_PAGES',{merchant_filter:['tidal-quay','tidal-cove'],pages:2,exclude_sponsored:false},4));assert.equal(pages.products.length,3);assert.equal(pages.results[0].sources[0].pages_completed,2);assert.equal(pages.results[0].sources[0].exhausted,true);assert.equal(dispatches.length-pagesStart,4);assert.equal(dispatches.at(-1).after,page1.continuation);checks.push('two explicitly requested pages; exact opaque continuation; exhaustion; four auth/catalog dispatches');
  const unsupportedStart=dispatches.length;
