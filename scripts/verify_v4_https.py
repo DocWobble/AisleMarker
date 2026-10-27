@@ -43,6 +43,36 @@ def rpc(client, method, params, token=None, path='/mcp/v4'):
     return response_message(response, request_id)['result']
 
 
+def assert_zero_budget_result(result, expected_query_id):
+    require(isinstance(result, dict) and result.get('status') == 'error',
+            'Zero-budget search status was not error')
+    require(result.get('products') == [], 'Zero-budget search returned products')
+    accounting = result.get('accounting')
+    require(isinstance(accounting, dict) and accounting.get('reserved_calls') == 0
+            and accounting.get('dispatched_calls') == 0, 'Zero-budget accounting mismatch')
+    outcomes = result.get('results')
+    require(isinstance(outcomes, list) and len(outcomes) == 1,
+            'Zero-budget search did not return exactly one query outcome')
+    outcome = outcomes[0]
+    require(isinstance(outcome, dict) and outcome.get('query_id') == expected_query_id
+            and outcome.get('status') == 'error' and outcome.get('pages_completed') == 0,
+            'Zero-budget query outcome mismatch')
+    query_error = outcome.get('error')
+    require(isinstance(query_error, dict) and query_error.get('code') == 'call_limit_reached',
+            'Zero-budget query did not report call_limit_reached')
+    require(outcome.get('product_refs') == [] and outcome.get('matches') == [],
+            'Zero-budget query returned product matches')
+    sources = outcome.get('sources')
+    require(isinstance(sources, list) and len(sources) > 0,
+            'Zero-budget query returned no source outcomes')
+    require(all(isinstance(source, dict)
+                and source.get('status') == 'not_dispatched'
+                and source.get('pages_completed') == 0
+                and isinstance(source.get('error'), dict)
+                and source['error'].get('code') == 'call_limit_reached'
+                for source in sources), 'Zero-budget source outcomes mismatch')
+
+
 def verify():
     evidence = {'observed_at': datetime.now(UTC).isoformat(), 'provider_ceiling': 0,
                 'actual_host_visit': False, 'routes': [], 'assets': []}
@@ -123,19 +153,20 @@ def verify():
             state = call('get_list_state', {'contract_version': '4.0.0'})
             require(state['status'] == 'success' and state['workspace']['workspace_id'] == wid, 'Cross-request session persistence failed')
             require(not state['products'] and not state['publications'], 'Fresh QA workspace not empty')
+            zero_query_id = uuid4().hex
             zero = call('search_products', {'contract_version': '4.0.0', 'client_request_id': uuid4().hex,
                                            'expected_draft_version': state['workspace']['draft_version'], 'draft_mode': 'keep',
                                            'max_upstream_calls': 0,
-                                           'queries': [{'query_id': uuid4().hex, 'query': 'TEST zero-call release miss ' + uuid4().hex, 'max_results': 2}]})
-            require(zero['status'] == 'error' and zero['error']['code'] == 'call_limit_reached', 'Zero-budget miss did not reach strict budget guard')
-            require(zero['accounting']['reserved_calls'] == zero['accounting']['dispatched_calls'] == 0, 'Zero-call accounting mismatch')
+                                           'queries': [{'query_id': zero_query_id, 'query': 'TEST zero-call release miss ' + uuid4().hex, 'max_results': 2}]})
+            assert_zero_budget_result(zero, zero_query_id)
             second = oauth_grant(client, 'V4 unrelated grant QA - zero provider')
             denied = call('get_list_state', {'contract_version': '4.0.0', 'workspace_id': wid}, second)
             require(denied['status'] == 'error' and denied['error']['code'] == 'capability_invalid', 'Unrelated grant reached victim state')
             evidence['oauth_pkce'] = 'DCR/consent-cookie/PKCE/code/token succeeded; no redirect followed off-origin'
             evidence['session'] = {'workspace_sha256': digest(wid.encode()), 'persisted_across_requests': True,
                                    'unrelated_grant_error': denied['error']['code']}
-            evidence['zero_budget'] = {'status': zero['status'], 'error': zero['error']['code'],
+            evidence['zero_budget'] = {'status': zero['status'], 'error': zero['results'][0]['error']['code'],
+                                       'source_errors': [source['error']['code'] for source in zero['results'][0]['sources']],
                                        'reserved_calls': zero['accounting']['reserved_calls'], 'dispatched_calls': zero['accounting']['dispatched_calls']}
             evidence['unadvertised_detail'] = 'rejected'
             evidence['passed'] = True
