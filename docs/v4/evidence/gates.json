@@ -1,5 +1,5 @@
 {
-  "source_revision": "bbe770969d56475f971d1f4c8958737fc88b484b",
+  "source_revision": "714569ea282d043beabcd7224a6747da072b27ef",
   "accepted_engine_sha256": "f9770eecc55ed1d2319588767dfb8282755f8be328b25fb9ad6ceb4ae3051477",
   "compiled_modes": [],
   "gates": {
@@ -24,16 +24,20 @@
   "stopped_at": {
     "configuration": "baseline_serpapi",
     "case": "A08-exact-expiry-and-expired-metric",
-    "error": "AssertionError: Expected values to be strictly equal:\n\n410 !== 200\n",
+    "error": "AssertionError: Expected values to be strictly equal:\n\n401 !== 200\n",
     "observation": {
-      "minimum": 1793194607026,
-      "clock_target": 1793194607025,
+      "minimum": 1793194962975,
+      "clock_target": 1793194962974,
       "clock_response": {
-        "now": 1793194607025
+        "now": 1793194962974
       },
-      "before_expiry_status": 410,
-      "publication_expires_at": "2026-10-28T13:36:47.026Z",
-      "stored_expires_at": 1793194607026
+      "before_expiry_status": 200,
+      "publication_expires_at": "2026-10-28T13:42:42.975Z",
+      "stored_expires_at": 1793194962975,
+      "clock_at_response": {
+        "now": 1793194962975
+      },
+      "at_expiry_status": 410
     },
     "intercepted_attempts": 13,
     "d1_provider_rows": 13,
@@ -95,13 +99,13 @@
       {
         "source": "serpapi",
         "op": "catalog",
-        "q": "TEST OWNER CAP 1",
+        "q": "TEST OWNER CAP 3",
         "status": 200
       },
       {
         "source": "serpapi",
         "op": "catalog",
-        "q": "TEST OWNER CAP 2",
+        "q": "TEST OWNER CAP 4",
         "status": 200
       },
       {

@@ -85,14 +85,33 @@ before the stored/publication deadline `1793194607026`), and the bridge reported
 that exact time, but the GET returned 410. This one-millisecond margin is
 shorter than request processing time with the bridge's moving clock. No mode is
 complete and all gates remain `UNPROVEN`; the current report preserves the
-observation. Matrix execution is paused pending a coordinator-reviewed frozen
-clock option in the local harness bridge.
+observation. The coordinator later reported independent acceptance of the local
+bridge's optional frozen-clock mode; the harness was pinned and rerun against
+that revision.
 
 Prepared the A08 cases to request the candidate bridge's optional frozen mode
 at both `minimum-1` and the exact minimum, asserting that the bridge reports
 each requested instant before checking GET/HEAD results. Esbuild transform
 passes; this harness source SHA-256 is
-`ba0703f07512e2bd56dc478b9ec73b4004cd6c17bd8093a4408ec2523ec798a2`. The
-coordinator reports the local bridge candidate passed its focused regression;
-T12 execution remains paused pending its independent review. No matrix gate is
-claimed complete.
+`ba0703f07512e2bd56dc478b9ec73b4004cd6c17bd8093a4408ec2523ec798a2`. In the
+pinned rerun, frozen bridge responses exactly matched both requested instants:
+GET was 200 at `minimum-1` and 410 at the exact minimum. The next
+private-projection request failed at HTTP 401 because the original OAuth access
+token had expired after the clock advanced to the saved deadline. This stopped
+baseline A08 with 13 intercepted requests and 13 matching D1 rows; no further
+provider call occurred. All matrix gates remain `UNPROVEN`.
+
+Coordinator resolution accounted for OAuth SDK refresh-token TTL clamping to
+the original grant lifetime. The harness retains refresh credentials and token
+expiry only in memory, refreshes the original owner's grant at frozen
+`minimum-120000`, and verifies the same workspace remains accessible with no
+new provider rows or owner-scope ledger entries. At exact expiry, it accepts
+HTTP 401 only when the measured refreshed-token expiry and workspace deadline
+are both at or before the boundary, and then checks the denial body has no
+saved product refs, titles, or native IDs. With a still-valid token, it requires
+`workspace_expired` for an expired workspace or checks only live product,
+offer, freshness, and image facts plus omission of expired product refs. It
+retains historical batch references. Esbuild transform passes; current script
+SHA-256 is
+`60a8f46ac2492774b266c7b23b146bce8eedf9b4da216ef07a6ee4f12ffd3449`. Execution
+is pending the coordinator's coherent pin.
