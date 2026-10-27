@@ -5,7 +5,7 @@ Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
 Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
-Tally: **7 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
+Tally: **8 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
 Production remains v3; no v4 deployment or live provider calls have been performed by this execution.
 
 ## Restart procedure — read before changing code
@@ -25,7 +25,7 @@ The [quota-efficient protocol](../plans/2026-10-24-v4-provider-neutral-implement
 
 | Checkpoint | Assignments | Repair rounds | Repeated verification / reason | Interruptions | Outcome |
 | --- | --- | --- | --- | --- | --- |
-| T07 | Prior count unknown; new 3 (Sol slice review, Luna privacy, privacy resume) | Prior count unknown; new 0 | Focused slice checks rerun for independent acceptance | None observed since adoption | Slices accepted; HTTP integration pending |
+| T07 | Prior count unknown; new 4 (Sol slice review, Luna privacy, privacy resume, Sol parent review) | Prior count unknown; new 0 | Independent slice checks; MIME regression, route wiring, currency assertion correction and privacy overlay checks | None observed since adoption | ACCEPT4b627db; core120/Worker134/privacy1 + independent HTTP/D1 probes |
 | T08 | Not started | Not started | Not started | Not started | Pending T07; reassess efficiency after acceptance |
 
 Active recovery positions (slice acceptance does not accept parent T07):
@@ -34,7 +34,7 @@ Active recovery positions (slice acceptance does not accept parent T07):
 | --- | --- | --- | --- | --- |
 | T07 renderer/assets | Luna `v4_protocol` | `e9ddb20` | Sol ACCEPT: 5 renderer + 15 local tests, typechecks and independent probes; T07-slices-verification.md | Root may integrate HTTP |
 | T07 publication secret guard | Luna `v4_contract_repair` | `e9ddb20` | Sol ACCEPT; T07-slices-verification.md | Parent HTTP review reuses unchanged evidence |
-| T07 HTTP/metrics | Coordinator | Local uncommitted controller/migration/tests | Two controller tests previously observed passing; parent acceptance pending | Complete strict MIME regression, then integrate accepted renderer and actual Worker routes/privacy |
+| T07 HTTP/metrics | Coordinator | `4b627db` with privacy `4acb815` | Sol ACCEPT parent, 120 core /134 Worker /1 privacy + independent HTTP/D1 | Accepted; T08 unlocked |
 
 ## Task tally
 
@@ -47,8 +47,8 @@ Active recovery positions (slice acceptance does not accept parent T07):
 | T04 shared engine migration | Accepted | `e69b480` recovery; `0166223` final application bridge | [Parent independent verification](evidence/fullT04-parent-verification.md); shared engine/import/retention and restored DB restart/rollback accepted |
 | T05 SerpApi adapter | Accepted after bounded repair | `ff850c0` | [Independent review](evidence/T05-verification.md); existing options preserved, unknown department evidence explicit |
 | T06 MCP integration | Accepted | `d3e93a1` | [Independent verification](evidence/T06-verification.md); actual source HTTP/OAuth/D1 flow; production bundle proof T08 |
-| T07 multi-merchant publication | Ready / bounded renderer and root HTTP integration | — | [Exact renderer/HTTP card](tasks/T07.md); legacy routes and expiry preserved |
-| T08 compiled Worker acceptance | Pending T07 | — | Independent ledger, adverse controls |
+| T07 multi-merchant publication | Accepted | `4b627db` | [Independent HTTP/security review](evidence/T07-verification.md); core120/Worker134/privacy1, legacy/expiry/zero-call probes |
+| T08 compiled Worker acceptance | Ready / harness implementation | — | [Bounded harness card](tasks/T08.md); independent ledger and adverse controls |
 | T09 client freeze | Pending T08 | — | Coordinator freeze decision |
 | T10 provider swap/addition | Pending T09 | — | Same frozen client |
 | T11 withheld provider | Pending T10 | — | Independent SDK challenge |
