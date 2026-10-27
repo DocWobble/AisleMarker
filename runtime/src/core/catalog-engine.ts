@@ -85,7 +85,12 @@ export class CatalogEngine {
    for(const item of result.items){
     const merchant=selection.merchants.find(m=>m.id===item.merchantId);
     if(!merchant)throw new EngineFault('provider_unavailable');
-    const record=this.broker.clean(item.record) as unknown as NativeCatalogItem;
+    const rawRecord=item.record;
+    const record=this.broker.clean(rawRecord) as unknown as NativeCatalogItem;
+    const identityJson=(_key:string,value:unknown)=>value===undefined?null:value;
+    if(rawRecord?.nativeId!==record?.nativeId||JSON.stringify(rawRecord?.identity,identityJson)!==JSON.stringify(record?.identity,identityJson)){
+     rejectedCount++;continue;
+    }
     const normalized=await normalizeObservation(record,{providerId:descriptor.id,merchantId:merchant.id,currency:query.currency,
      now,ttlMs:Math.min(descriptor.ttlMs,this.config.ttlMs),imagePolicy:merchant.imagePolicy,destinationPolicy:merchant.destinationPolicy});
     if(normalized)observations.push(normalized);else rejectedCount++;
