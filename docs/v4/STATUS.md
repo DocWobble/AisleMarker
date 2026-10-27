@@ -28,7 +28,7 @@ The [quota-efficient protocol](../plans/2026-10-24-v4-provider-neutral-implement
 | T07 | Prior count unknown; new 4 (Sol slice review, Luna privacy, privacy resume, Sol parent review) | Prior count unknown; new 0 | Independent slice checks; MIME regression, route wiring, currency assertion correction and privacy overlay checks | None observed since adoption | ACCEPT4b627db; core120/Worker134/privacy1 + independent HTTP/D1 probes |
 | T08 | 2 (Luna options; Sol parent review) | 1 coverage repair | Root initial run; Sol candidate run; Sol final repeat required for permanent header/expired-image/HEAD/click assertions. No unchanged full-suite repeat | None observed | ACCEPT3ea76f5;9groups/6controls/11fake/0real |
 | T09 | 4 (Luna references; Sol review; Luna parser repair; Sol repair review) | 1 (parser + generated-example replay) | Root generator dependency check; package RED/GREEN/drift controls; separate compiled examples replay required by review | None observed | ACCEPT43ad9c1 after two blockers repaired;31focusedtests,5actualcompiledexamples/5invalid,2fake/0real |
-| T10 | 3 so far (Luna Creators, literal-mapping resume, Luna retailer) | 0 submitted repairs | Root backend configuration2tests intentionally RED; source registration waits adapter acceptance | None observed | Adapter authors active; no accepted T10 slice yet |
+| T10 | 6 so far (Creators+literal resume; retailer+category clarification+repair; Sol slice review) | 1 submitted retailer repair | Root backend configuration2tests intentionally RED; source registration waits adapter acceptance | None observed | Creators920b70b and repaired retailer0d49dea accepted; parent pending |
 
 Active recovery positions (slice acceptance does not accept parent T07):
 
@@ -208,3 +208,5 @@ Coordinator adopts the initial v4 client snapshot in freeze/manifest.json after 
 - Fictional retailer: Luna t10_retailer owns retailer-fixture.ts, worker-tests/retailer-adapter.test.ts and author report per tasks/T10-retailer.md atc2d1a35. No production registry installation is planned for this fictional source; isolated acceptance-build registration alias only.
 - Root owns worker-tests/provider-configuration.test.ts: two observed failing tests demonstrate missing replacement/invalid-mode handling. This is intentional WIP, not an accepted regression. Do not repeat until accepted Creators dependency is wired.
 - Next: independently review each submitted adapter before registry/Worker integration; root config keeps SerpApi default and adds explicit creators mode with complete private credentials. No engine, client or frozen artifact changes allowed.
+
+- T10 source dependency gate: independent Sol accepted Creators920b70b and repaired retailer0d49dea in evidence/T10-slices-verification.md. Root may now consume them per tasks/T10-integration.md; parent T10 remains unaccepted and tally10/16.
