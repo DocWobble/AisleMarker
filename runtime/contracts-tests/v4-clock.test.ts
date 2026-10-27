@@ -1,0 +1,22 @@
+import { afterEach, expect, it } from 'vitest';
+import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
+import { v4WorkerModules } from '../scripts/v4-worker-bridge.ts';
+let mf:Miniflare|undefined, temporary:string|undefined;
+afterEach(async()=>{await mf?.dispose();mf=undefined;if(temporary)await rm(temporary,{recursive:true,force:true});temporary=undefined;});
+it('can freeze the local Worker clock across HTTP latency and resume its original moving mode',async()=>{
+ temporary=await mkdtemp('/tmp/aislemarker-clock-probe-');
+ const bundle=temporary+'/production.mjs';
+ await writeFile(bundle,"export default {fetch(){return Response.json({now:Date.now()});}};");
+ mf=new Miniflare(convertV4MiniflareOptions({workers:[{name:'clock-probe',modules:await v4WorkerModules(bundle),compatibilityDate:'2026-10-18'}]}));
+ const worker=await mf.getWorker('clock-probe');
+ const set=(value:unknown)=>worker.fetch('https://clock.example/__fixture/clock',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(value)});
+ const now=async()=>Number((await(await worker.fetch('https://clock.example/time')).json() as {now:number}).now);
+ expect((await set({now:1000,freeze:true})).status).toBe(200);
+ await new Promise(resolve=>setTimeout(resolve,25));expect(await now()).toBe(1000);
+ expect((await set({now:1001,freeze:true})).status).toBe(200);expect(await now()).toBe(1001);
+ expect((await set({now:5000})).status).toBe(200);const moving=await now();await new Promise(resolve=>setTimeout(resolve,25));expect(await now()).toBeGreaterThan(moving);
+ expect((await set({now:0,freeze:true})).status).toBe(200);expect(await now()).toBe(0);
+ expect((await set({now:2000,freeze:'true'})).status).toBe(400);expect(await now()).toBe(0);
+ expect((await set({now:1.5,freeze:true})).status).toBe(400);expect(await now()).toBe(0);
+},10000);
