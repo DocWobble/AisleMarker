@@ -1,6 +1,6 @@
 # T12a compiled matrix author card
 
-Accepted prerequisites3ef91dd (T11 applicationebbfb30), T10/T08 reports. Sole author files runtime/scripts/v4-adverse-oracle.ts and docs/v4/evidence/T12-author.md; report path docs/v4/evidence/gates.json. No application/old harness/fixtures/contracts/client/package edits. Use cached Node24, accepted Miniflare and bridge. No network outside intercepted outboundService, no real requests, merchant navigation or deployment. Copy accepted OAuth/RPC/compile/D1 setup, rather than refactoring shared helpers. Read tasks/T12-matrix.md. Root resolves ambiguous policy; author stops if a concrete requirement cannot be expressed.
+Accepted prerequisites: T11 applicationebbfb30 revalidated on identity repair39be917; exact engine transition in evidence/T12-identity-verification.md, original105baseline immutable. T10/T08 reports remain historical shared-behavior evidence; final matrix uses repaired bytes. Sole author files runtime/scripts/v4-adverse-oracle.ts and docs/v4/evidence/T12-author.md; report path docs/v4/evidence/gates.json. No application/old harness/fixtures/contracts/client/package edits. Use cached Node24, accepted Miniflare and bridge. No network outside intercepted outboundService, no real requests, merchant navigation or deployment. Copy accepted OAuth/RPC/compile/D1 setup, rather than refactoring shared helpers. Read tasks/T12-matrix.md. Root resolves ambiguous policy; author stops if a concrete requirement cannot be expressed.
 
 ## Configuration and fixed protocol sources
 

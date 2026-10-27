@@ -5,7 +5,7 @@ Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
 Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
-Tally: **11 / 16 implementation checkpoints accepted; T11 requires shared-engine repair revalidation**. Planning P00 is complete and excluded from the denominator.
+Tally: **12 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
 Production remains v3; no v4 deployment or live provider calls have been performed by this execution.
 
 ## Restart procedure — read before changing code
@@ -54,8 +54,8 @@ Active recovery positions (slice acceptance does not accept parent T07):
 | T08 compiled Worker acceptance | Accepted | `3ea76f5` | [Independent compiled proof](evidence/T08-verification.md);9groups/6controls/11fake/0real |
 | T09 client freeze | Accepted / initial freeze adopted | `43ad9c1` | [Independent repaired acceptance](evidence/T09-verification.md), [manifest](freeze/manifest.json);55files frozen,31focusedtests and5compiledexamples |
 | T10 provider swap/addition | Accepted offline | `9029875` | [Independent parent acceptance](evidence/T10-verification.md); core140/Worker144, replacement5/federation10fake, exact expiry/CSP supplement,0real |
-| T11 withheld provider | Prior bounded exercise accepted; revalidation required after identity defect | `ebbfb30` | [Independent evaluation](evidence/unknown-provider.md);11groups/20fake/20D1/0real,103unchanged hashes + Env-only check; external-human/installed-host UNPROVEN |
-| T12 adverse matrix | Paused / concrete identity defect | — | tasks/T12-matrix.md; A01–A11 across providers |
+| T11 withheld provider | Bounded offline exercise revalidated after identity repair | `39be917` (adapterebbfb30) | [Independent evaluation](evidence/unknown-provider.md), [repair/revalidation](evidence/T12-identity-verification.md);11groups/20fake/20D1/0real, explicit reviewed engine transition; external-human/installed-host UNPROVEN |
+| T12 adverse matrix | In progress / repair accepted, matrix resumed | — | tasks/T12-matrix.md; A01–A11 across providers |
 | T13 deployment | Pending T12 | — | Exact tested build and rollback |
 | T14 genuine host handoff | Pending T13 | — | Finite live budget required |
 | T15 release sign-off | Pending T14 | — | All visits/gates evidenced |
@@ -228,3 +228,6 @@ Luna t12_matrix owns only runtime/scripts/v4-adverse-oracle.ts, evidence/T12-aut
 Read-only submission preparation report is committed58242bb, not T15 acceptance. Permanent reviewer recording URL is final packaging input per owner clarificationc7c1639.
 
 - T12 root probe reproduced actualD1 false merge: two secret-bearing native IDs become identical redaction markers before canonical identity computation (focused1failed22skipped). Expanded regression also probes redacted manufacturer identity evidence. No secret leakage claim: defect is invented equivalence. Root owns runtime/test/catalog-engine.test.ts and bounded engine repair; matrix author stopped, durable smoke-only evidence/all gatesUNPROVEN retained. T11 current acceptance withdrawn pending affected-source revalidation, tally11/16; previously observed reports remain historical facts. No SDK extension-interface change proposed.
+
+- Independent Sol ACCEPT identity repair39be917 and revalidated original sealed T11 protocol:24engine+9independentD1 probes, types and actualcompiled11groups/20fake=20D1/0real; frozen55 unchanged, original105baseline immutable with one exact reviewed engine hash transition. Native/MMV/encoded component secret rows rejected with cached normalization counts; benign native/MMV/optionalundefined and textscrubbing preserved. Tally12/16 restored. This is shared-ingestion enforcement, no extension-interface redesign, so coordinator retains original withheld protocol as regression rather than claiming new withholding. Reports preserve original challenge and rejection history.
+- Persistence limitation is mandatory T13 preflight: guard does not migrate identities already lost in pre-fix v4 cached/workspace data. Fail closed if real deployment DB contains prior v4 facts/operations/page-cache; inspect counts before initial deployment, preserve v3 state and all provider ledger rows. No production-state inspection claimed yet.

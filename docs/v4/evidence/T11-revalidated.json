@@ -1,0 +1,357 @@
+{
+  "passed": true,
+  "source_revision": "39be9176870b5769d165ef5d0a7a89e8765787c6",
+  "protocol_revision": "8af8cf4",
+  "bundle_sha256": "ef54bfc866618b2b2eff06fd440e7abe0b8904a9257c55e472cd1249f658a621",
+  "baseline_revision": "8fcf2ca",
+  "engine_transition": {
+    "path": "runtime/src/core/catalog-engine.ts",
+    "from": "e864bc83cfa8fdeba7c4a044ba8dd2e65e38cc77e4d26999cd3a735ff9262881",
+    "to": "f9770eecc55ed1d2319588767dfb8282755f8be328b25fb9ad6ceb4ae3051477",
+    "reason": "Coordinator-adjudicated shared ingestion identity hardening; sealed protocol and original105baseline preserved"
+  },
+  "verified_hashes": {
+    "deploy/personal-plugin/.app.json": "93e724a654801dd8e6443d5b941dc64564431dcc074724b5ebb9659d6bdcc513",
+    "deploy/personal-plugin/.codex-plugin/plugin.json": "3c69c9810663c13f67706987dbf9964b8d068d8d102cc79b5fb595d92bba92dd",
+    "deploy/personal-plugin/skills/aislemarker-shopping/SKILL.md": "090cdac649d1e46e7ce4bf5a7eed6aeb6077a7b4e566ec6e479ebf6061cc27c2",
+    "deploy/personal-plugin/skills/aislemarker-shopping/references/commands.md": "ed37fa7b866099ac2e5822795de541f2a739561f6627ff843936d4f5776d1bc2",
+    "deploy/personal-plugin/skills/aislemarker-shopping/references/commands/edit_list.md": "7f4644faa786ed22fb87d10d8d835551c03a5519e3826159154d359572a0cbd4",
+    "deploy/personal-plugin/skills/aislemarker-shopping/references/commands/edit_list.output.schema.json": "23ec20d9674ab68ab5cde50dd4801e771b69a5dad4859ad44f95282c4ce3a214",
+    "deploy/personal-plugin/skills/aislemarker-shopping/references/commands/get_list_state.md": "9a27312fa3a2ead728152f3b172d75e493ffc9c4bdc4e4aaed66c0fc16e10386",
+    "deploy/personal-plugin/skills/aislemarker-shopping/references/commands/get_list_state.output.schema.json": "7f3e542741fa1997d2aa27d99ac411744a37b806f5040dfc304ba5b50a2fbe23",
+    "deploy/personal-plugin/skills/aislemarker-shopping/references/commands/open_workspace.md": "b185698236e697f8fedaa157e281a32780bd00dcdb2820663189420555669c34",
+    "deploy/personal-plugin/skills/aislemarker-shopping/references/commands/open_workspace.output.schema.json": "6029a3747e5d0137a62d24326b148b40af2a28ecc29521fbd3142748cdf8ce98",
+    "deploy/personal-plugin/skills/aislemarker-shopping/references/commands/publish_list.md": "f7fba151ca0c1605ffe15fa34f155d64eab4644217b1839954e9d535730f6506",
+    "deploy/personal-plugin/skills/aislemarker-shopping/references/commands/publish_list.output.schema.json": "0f625afbc2be98e0f9787634594b45a8dc7be3f0831aef075ae31cbe57d0e947",
+    "deploy/personal-plugin/skills/aislemarker-shopping/references/commands/search_products.md": "d4c38788acde054564230743d79d0b315918faae8e6bc3a02f8267513792fd17",
+    "deploy/personal-plugin/skills/aislemarker-shopping/references/commands/search_products.output.schema.json": "381eb04e52de4173be7ed100d9c3248ef1990b1fc0c1763aea6c69fec79947ee",
+    "dist/aislemarker-v4-development.zip": "22960ea87f450354b59baa52d93b5d478f07c0d828c961c13b49ee97484bf353",
+    "docs/v4/PROVIDER_SDK.md": "772daa6198d0bdb864ecc2f28871636ef8ea36d19a1d7b131787c45ec2e75d35",
+    "docs/v4/contracts/edit_list.input.schema.json": "1e3b377f5811f87931a425ba0384aeff8a0375d27fdeb54c2b9ce53ea699cf65",
+    "docs/v4/contracts/edit_list.output.schema.json": "23ec20d9674ab68ab5cde50dd4801e771b69a5dad4859ad44f95282c4ce3a214",
+    "docs/v4/contracts/error.schema.json": "9bd3da4ec7e4fcc9874f23052f49121113e15e7e3229ee20d1ac0d63be964c69",
+    "docs/v4/contracts/examples.json": "a29e630860d7ed8bc67b9d0dad0f174947adb9e82df03cba4fe834960ce54868",
+    "docs/v4/contracts/freshness.schema.json": "02e6b45efa99cc4ac365c6506828be8140507b68f4d122f4c0203fbd0552af42",
+    "docs/v4/contracts/get_list_state.input.schema.json": "077c45874474c71aa53d6c9fe96cc3b2cf15a5dd0e14323b4e85fa265a11eaa5",
+    "docs/v4/contracts/get_list_state.output.schema.json": "7f3e542741fa1997d2aa27d99ac411744a37b806f5040dfc304ba5b50a2fbe23",
+    "docs/v4/contracts/identity.schema.json": "1bfd71afaf403a5b3b419fa9750e0193cc615ec3fadd45dade970630b1ae0f3d",
+    "docs/v4/contracts/offer.schema.json": "35c561061cf18c67809f15de9f952543d5e81dc30632207ef75b4ff517f9bee4",
+    "docs/v4/contracts/open_workspace.input.schema.json": "b8ebc66d028a4ef52b4c0e28ac59ccc9ef62e56bd23366df0dabcee8903e1bd5",
+    "docs/v4/contracts/open_workspace.output.schema.json": "6029a3747e5d0137a62d24326b148b40af2a28ecc29521fbd3142748cdf8ce98",
+    "docs/v4/contracts/private-result-meta.schema.json": "53e02eb6ab316cf72959a761533b2487ca4b4b546cfd693b941280b7fe694558",
+    "docs/v4/contracts/product.schema.json": "15291c7aef25e8cca4b53a8ee82157c1aa0f7499ae3ccdc41ba7e3fa99e00d38",
+    "docs/v4/contracts/publication.schema.json": "e2d8bbc03954edae56277b4ab292261b55b5fb5337b941fb994e66c510eb3c6e",
+    "docs/v4/contracts/publish_list.input.schema.json": "6d2a5c8f12c445b7c2c19e979063fc2cf6ea4aa76a30ef1e061c453e6f35e3f3",
+    "docs/v4/contracts/publish_list.output.schema.json": "0f625afbc2be98e0f9787634594b45a8dc7be3f0831aef075ae31cbe57d0e947",
+    "docs/v4/contracts/request-meta.schema.json": "b3b0ede78aea929bcac20f79b2379fac7d49bb06addef7d9bff6cdeb31744f45",
+    "docs/v4/contracts/search_products.input.schema.json": "f6c0b2ecf65cc30aa1e2390f8c376a3c276c750dc784e8e2c55f977547c98ec5",
+    "docs/v4/contracts/search_products.output.schema.json": "381eb04e52de4173be7ed100d9c3248ef1990b1fc0c1763aea6c69fec79947ee",
+    "docs/v4/contracts/semantic-rules.json": "17899be017843e92c9522d057aa84b50621ab190417bc418eeb8f96457efd567",
+    "docs/v4/contracts/source.schema.json": "5111f08f495258cb777fa3ca490f223bfda0925552a8e62fef77e025f0f3e220",
+    "docs/v4/contracts/tools.json": "20d19a692dd96076c636868f3420a0e75e050be6bbf2d516e34d090273550a46",
+    "docs/v4/contracts/workspace.schema.json": "40b4606b359c630422dbbb37e32fdc619e02bc149d39ab186aa34a86d017991a",
+    "docs/v4/freeze/manifest.json": "f0ac27612ee552958ab55ffd1f2043b033c46a5df10520a3dd934a94421c1d1d",
+    "runtime/src/catalog-options.ts": "1bd73b9cdaf36281e91af086855c1f73bcf7ccc6e11b28dabd4885d6a5dfe1b3",
+    "runtime/src/contracts/common.ts": "a06409838d6454e7201003f342a84146ce4899834d52d75f3751a273492e199f",
+    "runtime/src/contracts/examples.ts": "c1cae3a414ac33b1e556a429b193644575dd67225dbbbfe51edf78c81aefd506",
+    "runtime/src/contracts/exchange.ts": "94ba8c1ef34c36a94acba4b221c10658aaeaec930db16cf9ad76587c8de0b6e2",
+    "runtime/src/contracts/index.ts": "777dbfdba78413c5bc78d18d8989a02e077b51edaa5790fa136274f34626694d",
+    "runtime/src/contracts/operations.ts": "c3a9e8d5a3671db79f370f02342c7706930c5f66f68f5b2b7eeb513262976dd6",
+    "runtime/src/contracts/tools.ts": "6d913ae91855e6e6dfff6b4b1443a018b505ba6285bba14b1df498a4a690cfed",
+    "runtime/src/contracts/v4/common.ts": "f6563702ae07745dcba58e8c6ea70d209d539a365040f678703cc6c80f02f6ee",
+    "runtime/src/contracts/v4/examples.ts": "02a682f9b602bc2a889d34ff8b772018c43147d4ddada5f7b7ec1294f0f4a2cb",
+    "runtime/src/contracts/v4/exchange.ts": "2c7e4b8f78b71bf6210a7b47e7c888d0b4981768fc63d0b0fdcc0264a135fd9e",
+    "runtime/src/contracts/v4/index.ts": "33c033b64ada60997ad1d233bd3f6a94ef9232dcbb221a502ebe5c1e231a4f6e",
+    "runtime/src/contracts/v4/operations.ts": "911021018599ffa2215089e4382c74f16e73693609c68271ee9f7f3006c80628",
+    "runtime/src/contracts/v4/tools.ts": "bf64847ba18fee75c891eadc349219a058573e6d9243b5300eafc6d8f469ec20",
+    "runtime/src/core/accounting.ts": "a3600761c0e2563e32818cc368f7eb53dd469e2e36b714dd10c245c3b23cd78b",
+    "runtime/src/core/affiliate.ts": "00ec63c90a9eb1006857c547e6c183aa9a64ff2f3c4093e073b83358f6a13c4f",
+    "runtime/src/core/broker.ts": "1e588e6f1a95b663a78e94ff9d3a014369c02ae2d816b7282722c45786128fde",
+    "runtime/src/core/catalog-engine.ts": "f9770eecc55ed1d2319588767dfb8282755f8be328b25fb9ad6ceb4ae3051477",
+    "runtime/src/core/catalog-filter.ts": "ce90cf25389cc176eb29eb30fd83ed7c12eb8a06ac95a739b8738771d4d8cbd2",
+    "runtime/src/core/catalog-retention.ts": "8a7baf37001aadad9455167544a9dd950f299f7ca4be335e9c31593ed9a04ad1",
+    "runtime/src/core/catalog.ts": "64064b026b989c8d0e1afc30dc0ffc8c42313841d7fd560ec9353c386b420cfa",
+    "runtime/src/core/legacy-workspace.ts": "c4d029d963277dcdb5bb45701867adda4a4e9cc99764876b1f117673becb6a0c",
+    "runtime/src/core/local-workspace.ts": "4535b0e9d7cf1844f8d81a3d1a3b3a958085e9e8cbfd5c39f55dc048c40bc8b9",
+    "runtime/src/core/model.ts": "fa2f73c5cc708148fc9c21b59829031505d18bccfea3db0f7638bf93eea9fd99",
+    "runtime/src/core/serpapi.ts": "9a3e5ae1962aa4e7713736d622b9159768ad71d44c52ff7a89766c0d282f516a",
+    "runtime/src/core/service.ts": "96cea30d464c5161b641753c9683f90acdd8ecd4a40c06c29ba3992c821eabe6",
+    "runtime/src/core/store.ts": "f43fa11c6d973f9a78d4df12ae861ccc165304703d234bd5c602b094b24bedef",
+    "runtime/src/providers/creators-amazon.ts": "5c3cabce8ba11f148e2b5e422841b89d88520b063200137d6930429947126927",
+    "runtime/src/providers/identity.ts": "fe990be18283eb8e44f9512e29f300c1c2ea98fc7134f30b0e15389e9f7fb782",
+    "runtime/src/providers/observation.ts": "8e1f63181449ceb3c13b34764156bbe83b0621343df1402af7dd0673cf542710",
+    "runtime/src/providers/registry.ts": "169da53e7e8e27bdb8a570ed7d96b9eeb1d5612601d0b48906fcdd74f97baa99",
+    "runtime/src/providers/retailer-fixture.ts": "b9a4fabcc971fe35d7cd129e9717a9cd89ab7e0e9c228baa780a5ca15f429837",
+    "runtime/src/providers/serpapi-amazon.ts": "bcb0cd3fcc8d5c35f290905929267d551258dc173b56fa1a78cd79235cba78e6",
+    "runtime/src/providers/types.ts": "a95623a53a22ac8888bac3dd6c0f48bbef53b1a3ffa64248909e499fe7d6ed65",
+    "runtime/src/providers/urls.ts": "98109b9a1edc1e5e75bd97fe38370fe3208f1d50a2ee82b05ef6be919e791e8c",
+    "runtime/src/worker/access.ts": "e9ef0de2aebe9f0722663674e1deea4ead64352f96f424fab8918d2cb9033d85",
+    "runtime/src/worker/catalog-pages.ts": "b9512232173936bf4ed31ea6b0a508bb3a3508a1f07d97f292f268f3632a4358",
+    "runtime/src/worker/catalog-render.ts": "0705d838e7b81c4adeb41deb32c635942599999a9f5a6cde230cc2bde8bcb5a1",
+    "runtime/src/worker/legacy-admission.ts": "1e181773dd8999fa88187e7d5cd9c65b3636be7e278cb9ab318a541b6003832d",
+    "runtime/src/worker/oauth.ts": "e0272293293d41db2dfbb71df5b47abb0dee7dee62800c32603a7788d62d8f5f",
+    "runtime/src/worker/privacy.generated.json": "710bc1f4be6c9e8c4b6dec6c1c1ce8b4779a6ceb4cd6ff690b23fbd48d8dbe45",
+    "runtime/src/worker/projection.ts": "98f93c89fa6ab57850c4ff78ce4707c603e002c79bbced53ae85973eb2fa2954",
+    "runtime/src/worker/render.ts": "e943946757d180a28551719dedc15224d38636c6f010b950a2c9f21645820383",
+    "runtime/src/worker/tools.ts": "10cc536fa433886ad7371e26835de5e305e6ac32abc58b552b1ef6ffa0350ac9",
+    "runtime/src/worker/v4-service.ts": "fe9bc65b7c881b43e66df1168da7f8d060644286f752869d62fda27d97705b6b",
+    "runtime/src/worker/v4-tools.ts": "3131f95cdff713d04063491ace6d95737541495b0e9b0dca5a17f81c3403596a",
+    "submission/aislemarker/README.md": "31d87b6374c165f87b7bc2a5452caa9fbced70b75ac1b5b00b4824bcd40710cf",
+    "submission/aislemarker/assets/composer.png": "643253f8ab2f50a62ace202f081417bc2f76fb5a4ebbbbdea8ab53e271d681d4",
+    "submission/aislemarker/assets/logo.png": "046b99326b4d8c237c4e5be1670e7b4bc48c74e166afc416ee5f47a0f2e912a1",
+    "submission/aislemarker/assets/logo.svg": "af6ed90b163aeee8e12d3fa849773a1e0542d28ff52131868af95327cbcc52f3",
+    "submission/aislemarker/mcp.json": "bb345bd6af63153e8a1e0c2e9a1c8821e3db22de5abba8b85f4c51067eeaf239",
+    "submission/aislemarker/plugin.json": "c3860e0381e63b201cc7dcf388f348f829678fae3b0899007de099062f2c2f18",
+    "submission/aislemarker/skills/aislemarker-shopping/SKILL.md": "090cdac649d1e46e7ce4bf5a7eed6aeb6077a7b4e566ec6e479ebf6061cc27c2",
+    "submission/aislemarker/skills/aislemarker-shopping/references/commands.md": "ed37fa7b866099ac2e5822795de541f2a739561f6627ff843936d4f5776d1bc2",
+    "submission/aislemarker/skills/aislemarker-shopping/references/commands/edit_list.md": "7f4644faa786ed22fb87d10d8d835551c03a5519e3826159154d359572a0cbd4",
+    "submission/aislemarker/skills/aislemarker-shopping/references/commands/edit_list.output.schema.json": "23ec20d9674ab68ab5cde50dd4801e771b69a5dad4859ad44f95282c4ce3a214",
+    "submission/aislemarker/skills/aislemarker-shopping/references/commands/get_list_state.md": "9a27312fa3a2ead728152f3b172d75e493ffc9c4bdc4e4aaed66c0fc16e10386",
+    "submission/aislemarker/skills/aislemarker-shopping/references/commands/get_list_state.output.schema.json": "7f3e542741fa1997d2aa27d99ac411744a37b806f5040dfc304ba5b50a2fbe23",
+    "submission/aislemarker/skills/aislemarker-shopping/references/commands/open_workspace.md": "b185698236e697f8fedaa157e281a32780bd00dcdb2820663189420555669c34",
+    "submission/aislemarker/skills/aislemarker-shopping/references/commands/open_workspace.output.schema.json": "6029a3747e5d0137a62d24326b148b40af2a28ecc29521fbd3142748cdf8ce98",
+    "submission/aislemarker/skills/aislemarker-shopping/references/commands/publish_list.md": "f7fba151ca0c1605ffe15fa34f155d64eab4644217b1839954e9d535730f6506",
+    "submission/aislemarker/skills/aislemarker-shopping/references/commands/publish_list.output.schema.json": "0f625afbc2be98e0f9787634594b45a8dc7be3f0831aef075ae31cbe57d0e947",
+    "submission/aislemarker/skills/aislemarker-shopping/references/commands/search_products.md": "d4c38788acde054564230743d79d0b315918faae8e6bc3a02f8267513792fd17",
+    "submission/aislemarker/skills/aislemarker-shopping/references/commands/search_products.output.schema.json": "381eb04e52de4173be7ed100d9c3248ef1990b1fc0c1763aea6c69fec79947ee"
+  },
+  "freeze_before": "Verified 55 frozen files, archive, actual discovery and instructions.",
+  "freeze_after": "Verified 55 frozen files, archive, actual discovery and instructions.",
+  "discovery_sha256": "6d62b1e990b1c00530c7a06a867353da4b18750379ef7977a59bf35f8f5e7342",
+  "instructions_sha256": "e96e7fe5221cf0b106c700056b5ece1113a6f3f954ef8aa01d2f06246ae5166a",
+  "checks": [
+    "actual OAuth + authenticated frozen discovery/instructions",
+    "actual federation; both merchants; permuted columns; UTF8 hex vocabulary; null facts; exact TTL; 3 counted dispatches",
+    "ordered mixed-source public HTML + exact saved URLs + D1 immutable source-min expiry; zero-call state/edit/publish/replay/GET/HEAD",
+    "two explicitly requested pages; exact opaque continuation; exhaustion; four auth/catalog dispatches",
+    "unsupported required prime reported without dispatch",
+    "optional unsupported truth and independently native required refillable capability",
+    "one-call aggregate ceiling consumed by auth; catalog never dispatched",
+    "401/503/malformed source failures preserve baseline source and exact published bytes",
+    "private auth/catalog secrets absent from D1 snapshots and public MCP",
+    "process restart with Tidal removed from production registry preserves persisted mixed-source page",
+    "saved exact minimum source deadline expires with410 after removal, no source/purchase facts and zero dispatch"
+  ],
+  "actual_dispatches": [
+    {
+      "source": "serpapi",
+      "operation": "catalog",
+      "status": 200,
+      "query": "TEST T11 MIXED"
+    },
+    {
+      "source": "tidal-folio",
+      "operation": "auth",
+      "status": 200
+    },
+    {
+      "source": "tidal-folio",
+      "operation": "catalog",
+      "status": 200,
+      "query": "TEST T11 MIXED",
+      "after": null,
+      "stalls": [
+        "quay",
+        "cove"
+      ],
+      "refill": null
+    },
+    {
+      "source": "tidal-folio",
+      "operation": "auth",
+      "status": 200
+    },
+    {
+      "source": "tidal-folio",
+      "operation": "catalog",
+      "status": 200,
+      "query": "TEST T11 TWO_PAGES",
+      "after": null,
+      "stalls": [
+        "quay",
+        "cove"
+      ],
+      "refill": null
+    },
+    {
+      "source": "tidal-folio",
+      "operation": "auth",
+      "status": 200
+    },
+    {
+      "source": "tidal-folio",
+      "operation": "catalog",
+      "status": 200,
+      "query": "TEST T11 TWO_PAGES",
+      "after": "folio:second/\u03b2",
+      "stalls": [
+        "quay",
+        "cove"
+      ],
+      "refill": null
+    },
+    {
+      "source": "tidal-folio",
+      "operation": "auth",
+      "status": 200
+    },
+    {
+      "source": "tidal-folio",
+      "operation": "catalog",
+      "status": 200,
+      "query": "TEST T11 OPTIONAL_UNKNOWN",
+      "after": null,
+      "stalls": [
+        "quay"
+      ],
+      "refill": null
+    },
+    {
+      "source": "tidal-folio",
+      "operation": "auth",
+      "status": 200
+    },
+    {
+      "source": "tidal-folio",
+      "operation": "catalog",
+      "status": 200,
+      "query": "TEST T11 REFILL_REQUIRED",
+      "after": null,
+      "stalls": [
+        "quay",
+        "cove"
+      ],
+      "refill": true
+    },
+    {
+      "source": "tidal-folio",
+      "operation": "auth",
+      "status": 200
+    },
+    {
+      "source": "serpapi",
+      "operation": "catalog",
+      "status": 200,
+      "query": "TEST T11 FAIL_auth"
+    },
+    {
+      "source": "tidal-folio",
+      "operation": "auth",
+      "status": 401
+    },
+    {
+      "source": "serpapi",
+      "operation": "catalog",
+      "status": 200,
+      "query": "TEST T11 FAIL_catalog"
+    },
+    {
+      "source": "tidal-folio",
+      "operation": "auth",
+      "status": 200
+    },
+    {
+      "source": "tidal-folio",
+      "operation": "catalog",
+      "status": 503,
+      "query": "TEST T11 FAIL_catalog",
+      "after": null,
+      "stalls": [
+        "quay",
+        "cove"
+      ],
+      "refill": null
+    },
+    {
+      "source": "serpapi",
+      "operation": "catalog",
+      "status": 200,
+      "query": "TEST T11 FAIL_malformed"
+    },
+    {
+      "source": "tidal-folio",
+      "operation": "auth",
+      "status": 200
+    },
+    {
+      "source": "tidal-folio",
+      "operation": "catalog",
+      "status": 200,
+      "query": "TEST T11 FAIL_malformed",
+      "after": null,
+      "stalls": [
+        "quay",
+        "cove"
+      ],
+      "refill": null
+    }
+  ],
+  "ledger": [
+    {
+      "provider": "serpapi",
+      "operation": "catalog",
+      "state": "completed",
+      "n": 4
+    },
+    {
+      "provider": "tidal-folio",
+      "operation": "auth",
+      "state": "completed",
+      "n": 8
+    },
+    {
+      "provider": "tidal-folio",
+      "operation": "auth",
+      "state": "possibly_consumed",
+      "n": 1
+    },
+    {
+      "provider": "tidal-folio",
+      "operation": "catalog",
+      "state": "completed",
+      "n": 6
+    },
+    {
+      "provider": "tidal-folio",
+      "operation": "catalog",
+      "state": "possibly_consumed",
+      "n": 1
+    }
+  ],
+  "ledger_rows": 20,
+  "publication": {
+    "path": "/list/5e42270e493002509a7a375709956ade",
+    "ordered_product_refs": [
+      "p_290ae75980c54bf387e43e5a72f45518",
+      "p_121af15e5d8e487a975927e632afb380",
+      "p_bed05e627da34e98b2f25722b22f0f0f"
+    ],
+    "source_min_deadline": 1793106749984,
+    "saved_snapshot_sha256": "57178284207a68ca8ff19ea2aac0be1cd80380330497ee53d526301c016198e2",
+    "html_sha256": "bed8969194e5733c793a3a5b00f2b5ea094b2998fd8ea9a9c1ad4f24b53d6811"
+  },
+  "real_provider_requests": 0,
+  "provenance": "Independent internal evaluator + fresh Luna adapter exercise, intercepted fictional APIs; external-human and installed-ChatGPT visits unproven.",
+  "application_candidate": "39be917",
+  "unchanged_original_baseline_files": 102,
+  "reviewed_registration_extension_points": [
+    "runtime/src/providers/configured.ts",
+    "runtime/src/worker/index.ts"
+  ],
+  "identity_verification": {
+    "engine_tests_passed": 24,
+    "independent_probes_passed": 9,
+    "worker_typecheck_exit": 0,
+    "core_typecheck_exit": 0,
+    "probe_source": "T12-identity-evaluator-probes.ts.txt",
+    "probe_source_sha256": "4cb10a56c73e3cdac00874854c8cec5abc2afc4d86d0bb79dce7b63fc5049846"
+  },
+  "harness_sha256": "8a9ce68e22ce7d584b46db6d54441332372a3f0f072f9cd94e53fd99006365b4",
+  "deployment_scope": "Initial v4 deployment only, conditional on fail-closed preflight proving no prior v4 cached/workspace/operation facts. Does not migrate pre-fix tainted persisted v4 data.",
+  "evaluator_attempts": [
+    "Initial targeted actualD1 run:24engine+9probe tests passed.",
+    "Initial core typecheck failed only on evaluator temporary fixture readonly .push; evaluator fixture corrected, core typecheck then passed. Worker typecheck passed first attempt.",
+    "A wrong working directory prevented planned temporary probe edit; resulting redundant9probe rerun passed unchanged. Corrected edit to inject actual adapter-boundary undefined; final9probe run passed.",
+    "Original compiled T11 rerun passed11groups/20dispatches on first execution after the reviewed exact engine hash transition."
+  ]
+}

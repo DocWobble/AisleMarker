@@ -1,0 +1,113 @@
+import { env } from 'cloudflare:workers';
+import { applyD1Migrations } from 'cloudflare:test';
+import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { CatalogEngine } from '../src/core/catalog-engine';
+import { CoreStore } from '../src/core/store';
+import { fingerprint, id, settings } from '../src/core/model';
+import type { StoredCatalogProduct } from '../src/core/catalog';
+import { ProviderRegistry } from '../src/providers/registry';
+import { searchInput, queryOutcome } from '../src/contracts/v4/operations';
+import { product } from '../src/contracts/v4/common';
+import { exampleOrganicProvider, exampleInventoryProvider } from './provider-sdk-example';
+import type { NativeCatalogItem } from '../src/providers/observation';
+import type { CatalogProvider, CatalogQuery, ProviderDescriptor, ProviderRegistration } from '../src/providers/types';
+const db=Reflect.get(env,'DB') as D1Database;
+const store=new CoreStore<StoredCatalogProduct>(db);
+const tables=['runtime_revisions','runtime_lists','runtime_operations','runtime_snapshots','runtime_cache','runtime_leases','runtime_provider_requests','runtime_workspaces'];
+beforeAll(async()=>{await applyD1Migrations(db,Reflect.get(env,'TEST_MIGRATIONS') as Parameters<typeof applyD1Migrations>[1]);});
+beforeEach(async()=>{await db.batch(tables.map(t=>db.prepare(`DELETE FROM ${t}`)));});
+function harness() {
+ let now=Date.UTC(2026,9,25),failure:'none'|'inventory'|'all'='none';
+ const calls:string[]=[];
+ const registry=new ProviderRegistry([exampleOrganicProvider('TEST_ORGANIC_SECRET'),exampleInventoryProvider('TEST_INVENTORY_SECRET')]);
+ const engine=new CatalogEngine(store,registry,settings({liveRequests:true,dailyCap:50,monthlyCap:100,lifetimeCap:100,workspaceCap:20}),()=>now,async(url:string)=>{
+  calls.push(url);const inventory=new URL(url).hostname==='catalog-b.example.test';
+  if(failure==='all'||failure==='inventory'&&inventory)return Response.json({error:'TEST fixture failure'},{status:500});
+  return Response.json(inventory?{inventory:{entries:[{sku:'inventory-1',display_name:'TEST fixture item B',money:{amount:9,currency:'USD'},barcode:'036000291452'}]}}:
+   {organic_results:[{id:'organic-1',title:'TEST fixture item A',price:10,currency:'USD',gtin:'036000291452'}]});
+ });
+ return {engine,calls,clock:()=>now,advance:(ms:number)=>{now+=ms;},fail:(value:typeof failure)=>{failure=value;}};
+}
+function input(version=0,maximum=2,query='TEST fixture coffee',requestId=id(),queryId=id()) {
+ return searchInput.parse({contract_version:'4.0.0',client_request_id:requestId,expected_draft_version:version,max_upstream_calls:maximum,
+  queries:[{query_id:queryId,query}]});
+}
+function query(queryText:string,patch:Record<string,unknown>={}) {return {query_id:id(),query:queryText,...patch};}
+function batchInput(queries:Record<string,unknown>[],version=0,maximum=4,requestId=id()) {
+ return searchInput.parse({contract_version:'4.0.0',client_request_id:requestId,expected_draft_version:version,max_upstream_calls:maximum,queries});
+}
+function fixtureProvider(options:{id:string;host:string;merchantId:string;merchantHost:string;ttlMs?:number;maxPageSize?:number;
+ constraints?:ProviderDescriptor['constraints'];exhausted?:(page:number)=>boolean}):ProviderRegistration {
+ const borrowed=exampleOrganicProvider(`TEST_FIXTURE_${options.id.toUpperCase()}_SECRET`).adapter.descriptor;
+ const originalMerchant=borrowed.merchants[0]!;
+ const descriptor:ProviderDescriptor={...borrowed,id:options.id,version:'1',
+  merchants:[{...originalMerchant,id:options.merchantId,label:`TEST FIXTURE ${options.merchantId}`,
+   destinationPolicy:{hosts:[options.merchantHost],pathPrefixes:['/item/'],queryKeys:[]}}],
+  apiPolicy:{hosts:[options.host],pathPrefixes:['/search'],queryKeys:['q','page']},
+  constraints:options.constraints??{'eligibility.snap':['eq']},nativeSorts:['relevance'],
+  maxPageSize:options.maxPageSize??20,ttlMs:options.ttlMs??3_600_000};
+ const adapter:CatalogProvider={descriptor,async searchPage(queryValue,page,cursor,context){
+  if(cursor!==null)throw new Error('PROVIDER_UNAVAILABLE');
+  const response=await context.request({operation:'catalog',method:'GET',
+   url:`https://${options.host}/search?q=${encodeURIComponent(queryValue.query)}&page=${page}`,
+   headers:{Authorization:`Bearer TEST_FIXTURE_${options.id.toUpperCase()}_SECRET`}});
+  const payload=response.payload;
+  if(response.status<200||response.status>=300||!payload||typeof payload!=='object'||Array.isArray(payload)||
+   !Array.isArray((payload as {items?:unknown}).items))throw new Error('PROVIDER_UNAVAILABLE');
+  const items=(payload as {items:unknown[]}).items;
+  if(items.length>descriptor.maxPageSize)throw new Error('PROVIDER_UNAVAILABLE');
+  return {items:items.map(record=>({merchantId:options.merchantId,record:record as NativeCatalogItem})),
+   nextCursor:null,exhausted:options.exhausted?.(page)??true};
+ }};
+ return {adapter,enabled:true,secrets:[`TEST_FIXTURE_${options.id.toUpperCase()}_SECRET`]};
+}
+function nativeItem(merchantHost:string,nativeId:string,patch:Partial<NativeCatalogItem>={}):NativeCatalogItem {
+ return {nativeId,identity:{gtin:'036000291452'},title:'TEST fixture catalog item',description:'TEST fixture description',
+  attributes:{feature:'present'},price:10,currency:'USD',available:true,sponsored:false,rating:4,reviewCount:12,
+  signals:{'eligibility.snap':true},destination:`https://${merchantHost}/item/${encodeURIComponent(nativeId)}`,...patch};
+}
+function adverseHarness(registrations:ProviderRegistration[],respond:(url:URL)=>Promise<Response>|Response=()=>Response.json({items:[]}),
+ options:{dailyCap?:number;workspaceCap?:number;ttlMs?:number;monthlyCap?:number;lifetimeCap?:number}={}) {
+ let now=Date.UTC(2026,9,25,12);const calls:URL[]=[];const registry=new ProviderRegistry(registrations);
+ const engine=new CatalogEngine(store,registry,settings({liveRequests:true,dailyCap:options.dailyCap??50,
+  monthlyCap:options.monthlyCap??100,lifetimeCap:options.lifetimeCap??100,workspaceCap:options.workspaceCap??20,
+  ttlMs:options.ttlMs??3_600_000,timeoutMs:1000}),()=>now,async url=>{const parsed=new URL(url);calls.push(parsed);return respond(parsed);});
+ return {engine,registry,calls,clock:()=>now,advance:(ms:number)=>{now+=ms;}};
+}
+async function pageCacheKey(registry:ProviderRegistry,queryValue:CatalogQuery):Promise<string> {
+ const selection=registry.select(queryValue)[0]!;
+ const {query_id:ignored,...criteria}=queryValue;void ignored;
+ return fingerprint({namespace:'v4-page',descriptor:selection.registration.adapter.descriptor,criteria,page:1,cursor:null,
+  ttlMs:Math.min(3_600_000,selection.registration.adapter.descriptor.ttlMs),merchants:selection.merchants,secrets:await fingerprint(selection.registration.secrets)});
+}
+
+describe('independent T12 identity-ingestion probes',()=>{
+ it.each(['native-encoded','manufacturer-encoded','model-encoded','variant-encoded','authority-encoded','gtin-encoded'] as const)('rejects %s and retains cached omission count',async kind=>{
+  const registration=fixtureProvider({id:'eval_identity',host:'eval-identity.example.test',merchantId:'eval_shop',merchantHost:'eval-shop.example.test'});
+  const secrets=['TEST_EVAL_ALPHA_SECRET','TEST_EVAL_BETA_SECRET'];registration.secrets=[...registration.secrets,...secrets];
+  const encoded=(value:string)=>[...value].map(c=>'%'+c.charCodeAt(0).toString(16)).join('');
+  const h=adverseHarness([registration],()=>Response.json({items:secrets.map((secret,i)=>{
+   const identity={manufacturer:'Maker',model:'Model',variant:'Variant',authority:'Authority'};
+   if(kind!=='native-encoded')Reflect.set(identity,kind.replace('-encoded',''),encoded(secret));
+   return nativeItem('eval-shop.example.test',kind==='native-encoded'?encoded(secret):`safe-${i}`,{identity:kind==='native-encoded'?undefined:identity,destination:`https://eval-shop.example.test/item/safe-${i}`});
+  })}));
+  const row=await h.engine.createWorkspace();
+  const first=await h.engine.search(row.id,input(0,1,'TEST evaluator tainted identity'),h.clock()+7_200_000,'TEST_eval_owner');
+  expect(first.products).toHaveLength(0);expect(first.results[0]!.sources[0]!.coverage.find(c=>c.criterion==='normalization')?.excluded_count).toBe(2);
+  const cached=await h.engine.search(row.id,input(first.draftVersion,0,'TEST evaluator tainted identity'),h.clock()+7_200_000,'TEST_eval_owner');
+  expect(cached.products).toHaveLength(0);expect(cached.results[0]!.sources[0]!.coverage.find(c=>c.criterion==='normalization')?.excluded_count).toBe(2);expect(h.calls).toHaveLength(1);expect(cached.usage.cacheHits).toBe(1);
+  const persisted=JSON.stringify((await db.prepare('SELECT payload_json FROM runtime_snapshots').all()).results)+JSON.stringify((await store.workspace(row.id)).state);
+  for(const secret of secrets){expect(persisted).not.toContain(secret);expect(persisted).not.toContain(encoded(secret));}
+ });
+ it.each(['native','manufacturer-model','optional-undefined'] as const)('preserves distinct benign %s and scrubs title only',async kind=>{
+  const registration=fixtureProvider({id:'eval_benign',host:'eval-benign.example.test',merchantId:'eval_shop',merchantHost:'eval-shop.example.test'});
+  if(kind==='optional-undefined'){const original=registration.adapter.searchPage;registration.adapter.searchPage=async(...args)=>{const page=await original(...args);for(const item of page.items)if(item.record.identity)item.record.identity.authority=undefined;return page;};}
+  const secret='TEST_TITLE_ONLY_SECRET';registration.secrets=[...registration.secrets,secret];
+  const h=adverseHarness([registration],()=>Response.json({items:[0,1].map(i=>nativeItem('eval-shop.example.test',`native-${i}`,{identity:kind==='native'?undefined:{manufacturer:'Maker',model:`Model-${i}`,variant:'Variant',authority:kind==='optional-undefined'?undefined:'Authority'},title:`Catalog title ${secret}`,destination:`https://eval-shop.example.test/item/safe-${i}`}))}));
+  const row=await h.engine.createWorkspace();const result=await h.engine.search(row.id,input(0,1,'TEST benign evaluator'),h.clock()+7_200_000,'TEST_eval_owner');
+  expect(result.products).toHaveLength(2);expect(new Set(result.products.map(p=>p.identity.canonical_id)).size).toBe(2);expect(h.calls).toHaveLength(1);
+  expect(result.products.every(p=>p.title==='[redacted]')).toBe(true);expect(JSON.stringify(result)).not.toContain(secret);
+  if(kind==='manufacturer-model')expect(result.products.every(p=>p.identity.basis==='manufacturer_model_variant')).toBe(true);
+  if(kind==='optional-undefined')expect(result.products.every(p=>p.identity.basis==='provider_scoped')).toBe(true);
+ });
+});
