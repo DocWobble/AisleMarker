@@ -214,3 +214,6 @@ Next unverified step: T11 evaluator supplies a new protocol after SDK/client/eng
 - Fresh Luna t11_integrator owns only declared runtime/src/providers/challenge/ adapter, focused contracts test/report, configured.ts private registration and one index.ts Env declaration per exact sealed card; shared SDK/engine/client remain frozen. Sol evaluator independently consumes candidate in compiled Worker; no coordinator mapping/coaching. Sol owns separate v4-challenge-oracle.ts/evaluation evidence and waits for candidate commit before executing it. External human and installed-host conditions remain UNPROVEN regardless of offline success.
 
 - T12 fixed adverse matrix queued in tasks/T12-matrix.md (efcd8e5), not yet executed. Retain T10 CSP/exact-minimum assertions permanently there.
+
+- T11 candidate ebbfb30 committed/pushed: fresh Luna SDK-only adapter + private registration/Env, focused3tests/types/freeze authorpass, independent evaluator harness staged after static readiness. Sol t11_evaluator is independently executing candidate now; no acceptance claimed.
+- Owner clarification2026-10-27: permanent hosted demo URL set at final packaging step (T15); reviewer inventory records this, product-list original source expiry unchanged.

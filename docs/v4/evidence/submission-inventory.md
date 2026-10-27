@@ -30,3 +30,7 @@ The archive entry `dist/aislemarker-v4-development.zip` and its manifest hash
 are frozen snapshot provenance, not a public artifact. The file is explicitly
 described as deterministic offline development output with no production-v4,
 host, human-visit, publisher, portal-scan, or approval proof.
+
+## Owner clarification (2026-10-27)
+
+The hosted reviewer demo URL must be permanent, rather than an expiring product-list URL, and setting it belongs at the final packaging step. Record the resulting hosted HTTPS recording URL and public preflight observation when available. This clarification concerns reviewer demo hosting; source-derived product lists retain their original expiry policy. No URL or verified-hosting receipt has been supplied or created by this inventory.
