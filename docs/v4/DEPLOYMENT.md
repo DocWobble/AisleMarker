@@ -8,7 +8,7 @@ State: initial v4 uploaded at2026-10-27T19:00:21Z, version32f0c0da-ebab-45be-9bd
 - Source: application39be917, matrix harness4175ff5, independent full evidenceb080c56; see `evidence/T12-verification.md` and immutable `T12-independent-gates.json` (SHAe9b8bb571a47fa8de8834640f97470235b08c9fed484495867c0d9330b145997).
 - Compatibility:2026-10-18, nodejs_compat and global_fetch_strictly_public, as exercised by the compiled matrix. Only the compatibility date changes in the existing nonsecret deployment config; provider selection remains default SerpApi.
 - Preserve DB519e1548-59a5-412c-9ed2-3178e7de3456, OAuth KVcd50b851dabf4366acd053dbf3b44ef7, SESSION_SECRET and all existing secret bindings. No credentials are read/exported/replaced. Preserve current plaintext variables, including daily/monthly/lifetime20, owner10 and LIVE_REQUESTS=true. This does not authorize verification catalog calls.
-- Existing six-tool `/mcp` and `/amzn/` behavior remain; new frozen five-tool client uses `/mcp/v4`, public snapshots use `/list/`. Frozen55 client files/archive/discovery/instructions remain unchanged.
+- Existing `/mcp` definitions and `/amzn/` behavior remain; new frozen five-tool client uses `/mcp/v4`, public snapshots use `/list/`. Frozen55 client files/archive/discovery/instructions remain unchanged.
 
 ## Initial-state gate and upload
 
