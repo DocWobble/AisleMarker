@@ -5,7 +5,7 @@ Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
 Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
-Tally: **8 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
+Tally: **9 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
 Production remains v3; no v4 deployment or live provider calls have been performed by this execution.
 
 ## Restart procedure — read before changing code
@@ -26,7 +26,7 @@ The [quota-efficient protocol](../plans/2026-10-24-v4-provider-neutral-implement
 | Checkpoint | Assignments | Repair rounds | Repeated verification / reason | Interruptions | Outcome |
 | --- | --- | --- | --- | --- | --- |
 | T07 | Prior count unknown; new 4 (Sol slice review, Luna privacy, privacy resume, Sol parent review) | Prior count unknown; new 0 | Independent slice checks; MIME regression, route wiring, currency assertion correction and privacy overlay checks | None observed since adoption | ACCEPT4b627db; core120/Worker134/privacy1 + independent HTTP/D1 probes |
-| T08 | 2 (Luna options; Sol parent review) | 0 | Root focused11 for dependency review; Sol final compiled rerun required after three added assertions and cleanup repair | None observed | Initial compiled9 groups/6controls pass; final candidate pending |
+| T08 | 2 (Luna options; Sol parent review) | 1 coverage repair | Root initial run; Sol candidate run; Sol final repeat required for permanent header/expired-image/HEAD/click assertions. No unchanged full-suite repeat | None observed | ACCEPT3ea76f5;9groups/6controls/11fake/0real |
 
 Active recovery positions (slice acceptance does not accept parent T07):
 
@@ -48,8 +48,8 @@ Active recovery positions (slice acceptance does not accept parent T07):
 | T05 SerpApi adapter | Accepted after bounded repair | `ff850c0` | [Independent review](evidence/T05-verification.md); existing options preserved, unknown department evidence explicit |
 | T06 MCP integration | Accepted | `d3e93a1` | [Independent verification](evidence/T06-verification.md); actual source HTTP/OAuth/D1 flow; production bundle proof T08 |
 | T07 multi-merchant publication | Accepted | `4b627db` | [Independent HTTP/security review](evidence/T07-verification.md); core120/Worker134/privacy1, legacy/expiry/zero-call probes |
-| T08 compiled Worker acceptance | Candidate / independent review | See latest harness candidate | [Harness card](tasks/T08.md), [author observations](evidence/T08-author.md); final compiled run pending |
-| T09 client freeze | Pending T08 | — | Coordinator freeze decision |
+| T08 compiled Worker acceptance | Accepted | `3ea76f5` | [Independent compiled proof](evidence/T08-verification.md);9groups/6controls/11fake/0real |
+| T09 client freeze | Ready / initial client migration | — | [Freeze card](tasks/T09.md); coordinator freeze decision |
 | T10 provider swap/addition | Pending T09 | — | Same frozen client |
 | T11 withheld provider | Pending T10 | — | Independent SDK challenge |
 | T12 adverse matrix | Pending T11 | — | A01–A11 across providers |
@@ -191,3 +191,7 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 - T05 independently ACCEPT repaired `ff850c0`: originaloptionaloperator/contradictoryforeignclaimrejections retained andclosed, fresh7adaptertests pass; prior38options/all3types/15D1boundaryassertions retained. Tally6/16. Root neutralT06a wirecomposition observedmissingmoduleRED then2actualD1happy/isolationtests+Workertypespass usingonlyacceptedT04/SDKexamples; Luna addingboundedwireadverse tests. ActualSerpApi registry/HTTPintegration nowunlocked by T05acceptance, notimplemented yet.
 
 - T06 independently ACCEPT `d3e93a1`: fresh15focused+Workertypes,16independentD1assertions; rootfinal131Worker/13filespass retained. ActualOAuthHTTP two-search/edit/state/publication/replay, samegrantmigration/privatewarning, secret-identifierguard, chargedwirefailure/capabilityisolation/cron verified. Tally7/16. PublicconsumerstillT07; no functioningdeployedv4URL, productionbundleorrealhostclaim.
+
+## Efficiency reassessment after T08
+
+Observed since adoption: T07 used four dispatches (including privacy environment recovery and the two review phases); T08 used two dispatches and one bounded coverage repair. No new quota interruption was observed. T08 reused T07 production/core/Worker regression evidence, running only focused options checks and compiled boundary scenarios. Its final compiled repeat was required by missing permanent assertions, not an unchanged-suite rerun. Existing primary-checkout Python environment avoided a new dependency installation. The initial wrong npm-exec launcher fetched Node26 into npm cache before failing; subsequent executions used cached Node24 and project dependency files were unchanged. These observations do not establish percentage quota savings or causal speedup; token cost is unavailable. Retain this workflow for T09 onward and continue recording justified repeats.

@@ -1,7 +1,7 @@
 {
   "passed": true,
-  "observed_at": "2026-10-27T01:50:17.785Z",
-  "source_revision": "48aacb445667d938b26fad219e970127635adad7",
+  "observed_at": "2026-10-27T01:55:14.512Z",
+  "source_revision": "3ea76f588791d859be693aaaa51065816a8e4edc",
   "bundle_path": "dist/runtime/v4/worker.mjs",
   "bundle_sha256": "e0440a009a6893d50d2662032a689db6292032adc72f71fc8e7baea5e09ef68d",
   "migrations": {
@@ -11,6 +11,8 @@
     "0004_site_metrics.sql": "47b68bea99159929d0432b8b0f78e4b35d8db23618f8e2332d20f2e264723322",
     "0005_catalog_click_metrics.sql": "50022afec9ab85daa2866d2e986de935efc05edc1dc9f72cee5547f8b46f9c2a"
   },
+  "discovery_sha256": "6d62b1e990b1c00530c7a06a867353da4b18750379ef7977a59bf35f8f5e7342",
+  "instructions_sha256": "e96e7fe5221cf0b106c700056b5ece1113a6f3f954ef8aa01d2f06246ae5166a",
   "checks": [
     "Actual OAuth/PKCE, exact discovery/instructions, forbidden tool and grant isolation; zero dispatch",
     "Zero-call miss, two distinct search batches, exact cross-search draft and real state pagination",
@@ -53,7 +55,7 @@
       "status": "malformed"
     },
     {
-      "query": "TEST COMPILED MALFORMED OWNER 1",
+      "query": "TEST COMPILED MALFORMED OWNER 2",
       "status": "malformed"
     },
     {
