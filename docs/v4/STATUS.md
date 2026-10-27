@@ -52,7 +52,7 @@ Active recovery positions (slice acceptance does not accept parent T07):
 | T07 multi-merchant publication | Accepted | `4b627db` | [Independent HTTP/security review](evidence/T07-verification.md); core120/Worker134/privacy1, legacy/expiry/zero-call probes |
 | T08 compiled Worker acceptance | Accepted | `3ea76f5` | [Independent compiled proof](evidence/T08-verification.md);9groups/6controls/11fake/0real |
 | T09 client freeze | Accepted / initial freeze adopted | `43ad9c1` | [Independent repaired acceptance](evidence/T09-verification.md), [manifest](freeze/manifest.json);55files frozen,31focusedtests and5compiledexamples |
-| T10 provider swap/addition | Ready / bounded adapters | — | Same frozen client; official Creators mapping and fictional retailer fixture |
+| T10 provider swap/addition | Candidate / compiled parent review | `15ca412` plus harness candidate | [Parent author proof](evidence/T10-parent-author.md); replacement5/federation10fake,0real; Sol pending |
 | T11 withheld provider | Pending T10 | — | Independent SDK challenge |
 | T12 adverse matrix | Pending T11 | — | A01–A11 across providers |
 | T13 deployment | Pending T12 | — | Exact tested build and rollback |
@@ -210,3 +210,5 @@ Coordinator adopts the initial v4 client snapshot in freeze/manifest.json after 
 - Next: independently review each submitted adapter before registry/Worker integration; root config keeps SerpApi default and adds explicit creators mode with complete private credentials. No engine, client or frozen artifact changes allowed.
 
 - T10 source dependency gate: independent Sol accepted Creators920b70b and repaired retailer0d49dea in evidence/T10-slices-verification.md. Root may now consume them per tasks/T10-integration.md; parent T10 remains unaccepted and tally10/16.
+
+- T10 parent recovery: root registry/Env15ca412 passed configuration2tests, Worker types and freeze55. v4-provider-oracle.ts author run passed replacement5/federation10fake with matchingD1/0real; source/tree/behavior hashes unchanged except allowed registration/Env/newadapters. Distinct production build worker-t10.mjs retained, federation registration alias temporary only. Independent parent review required beforeT11.

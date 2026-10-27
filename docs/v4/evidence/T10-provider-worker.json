@@ -1,0 +1,177 @@
+{
+  "passed": true,
+  "source_revision": "15ca412f68fa6fce3d680cd118042437b6585beb",
+  "shared_engine_sdk_hashes": {
+    "runtime/src/contracts/common.ts": "a06409838d6454e7201003f342a84146ce4899834d52d75f3751a273492e199f",
+    "runtime/src/contracts/examples.ts": "c1cae3a414ac33b1e556a429b193644575dd67225dbbbfe51edf78c81aefd506",
+    "runtime/src/contracts/exchange.ts": "94ba8c1ef34c36a94acba4b221c10658aaeaec930db16cf9ad76587c8de0b6e2",
+    "runtime/src/contracts/index.ts": "777dbfdba78413c5bc78d18d8989a02e077b51edaa5790fa136274f34626694d",
+    "runtime/src/contracts/operations.ts": "c3a9e8d5a3671db79f370f02342c7706930c5f66f68f5b2b7eeb513262976dd6",
+    "runtime/src/contracts/tools.ts": "6d913ae91855e6e6dfff6b4b1443a018b505ba6285bba14b1df498a4a690cfed",
+    "runtime/src/contracts/v4/common.ts": "f6563702ae07745dcba58e8c6ea70d209d539a365040f678703cc6c80f02f6ee",
+    "runtime/src/contracts/v4/examples.ts": "02a682f9b602bc2a889d34ff8b772018c43147d4ddada5f7b7ec1294f0f4a2cb",
+    "runtime/src/contracts/v4/exchange.ts": "2c7e4b8f78b71bf6210a7b47e7c888d0b4981768fc63d0b0fdcc0264a135fd9e",
+    "runtime/src/contracts/v4/index.ts": "33c033b64ada60997ad1d233bd3f6a94ef9232dcbb221a502ebe5c1e231a4f6e",
+    "runtime/src/contracts/v4/operations.ts": "911021018599ffa2215089e4382c74f16e73693609c68271ee9f7f3006c80628",
+    "runtime/src/contracts/v4/tools.ts": "bf64847ba18fee75c891eadc349219a058573e6d9243b5300eafc6d8f469ec20",
+    "runtime/src/core/accounting.ts": "a3600761c0e2563e32818cc368f7eb53dd469e2e36b714dd10c245c3b23cd78b",
+    "runtime/src/core/affiliate.ts": "00ec63c90a9eb1006857c547e6c183aa9a64ff2f3c4093e073b83358f6a13c4f",
+    "runtime/src/core/broker.ts": "1e588e6f1a95b663a78e94ff9d3a014369c02ae2d816b7282722c45786128fde",
+    "runtime/src/core/catalog-engine.ts": "e864bc83cfa8fdeba7c4a044ba8dd2e65e38cc77e4d26999cd3a735ff9262881",
+    "runtime/src/core/catalog-filter.ts": "ce90cf25389cc176eb29eb30fd83ed7c12eb8a06ac95a739b8738771d4d8cbd2",
+    "runtime/src/core/catalog-retention.ts": "8a7baf37001aadad9455167544a9dd950f299f7ca4be335e9c31593ed9a04ad1",
+    "runtime/src/core/catalog.ts": "64064b026b989c8d0e1afc30dc0ffc8c42313841d7fd560ec9353c386b420cfa",
+    "runtime/src/core/legacy-workspace.ts": "c4d029d963277dcdb5bb45701867adda4a4e9cc99764876b1f117673becb6a0c",
+    "runtime/src/core/local-workspace.ts": "4535b0e9d7cf1844f8d81a3d1a3b3a958085e9e8cbfd5c39f55dc048c40bc8b9",
+    "runtime/src/core/model.ts": "fa2f73c5cc708148fc9c21b59829031505d18bccfea3db0f7638bf93eea9fd99",
+    "runtime/src/core/serpapi.ts": "9a3e5ae1962aa4e7713736d622b9159768ad71d44c52ff7a89766c0d282f516a",
+    "runtime/src/core/service.ts": "96cea30d464c5161b641753c9683f90acdd8ecd4a40c06c29ba3992c821eabe6",
+    "runtime/src/core/store.ts": "f43fa11c6d973f9a78d4df12ae861ccc165304703d234bd5c602b094b24bedef",
+    "runtime/src/providers/identity.ts": "fe990be18283eb8e44f9512e29f300c1c2ea98fc7134f30b0e15389e9f7fb782",
+    "runtime/src/providers/observation.ts": "8e1f63181449ceb3c13b34764156bbe83b0621343df1402af7dd0673cf542710",
+    "runtime/src/providers/registry.ts": "169da53e7e8e27bdb8a570ed7d96b9eeb1d5612601d0b48906fcdd74f97baa99",
+    "runtime/src/providers/types.ts": "a95623a53a22ac8888bac3dd6c0f48bbef53b1a3ffa64248909e499fe7d6ed65",
+    "runtime/src/providers/urls.ts": "98109b9a1edc1e5e75bd97fe38370fe3208f1d50a2ee82b05ef6be919e791e8c",
+    "runtime/src/worker/access.ts": "e9ef0de2aebe9f0722663674e1deea4ead64352f96f424fab8918d2cb9033d85",
+    "runtime/src/worker/catalog-pages.ts": "b9512232173936bf4ed31ea6b0a508bb3a3508a1f07d97f292f268f3632a4358",
+    "runtime/src/worker/catalog-render.ts": "0705d838e7b81c4adeb41deb32c635942599999a9f5a6cde230cc2bde8bcb5a1",
+    "runtime/src/worker/v4-service.ts": "fe9bc65b7c881b43e66df1168da7f8d060644286f752869d62fda27d97705b6b",
+    "runtime/src/worker/v4-tools.ts": "3131f95cdff713d04063491ace6d95737541495b0e9b0dca5a17f81c3403596a"
+  },
+  "freeze_before": "Verified 55 frozen files, archive, actual discovery and instructions.",
+  "freeze_after": "Verified 55 frozen files, archive, actual discovery and instructions.",
+  "configurations": [
+    {
+      "mode": "replacement",
+      "registration": "Actual production configuredProviders with CATALOG_BACKEND=creators",
+      "bundle_sha256": "0c66385a16e3f079971a0580c58a6fcdb273d3fafff04455b29d07b3dbbdd373",
+      "discovery_sha256": "6d62b1e990b1c00530c7a06a867353da4b18750379ef7977a59bf35f8f5e7342",
+      "instructions_sha256": "e96e7fe5221cf0b106c700056b5ece1113a6f3f954ef8aa01d2f06246ae5166a",
+      "first_products": 2,
+      "shared_offers": 1,
+      "ordered_selection": [
+        "p_c663338477c44ce68ca089096a9c8ed8",
+        "p_4d9af1525b91495a9a945fd79b947f22"
+      ],
+      "published_expiry": "2026-10-28T02:37:19.190Z",
+      "dispatch_log": [
+        {
+          "host": "api.amazon.com",
+          "operation": "auth",
+          "status": 200
+        },
+        {
+          "host": "creatorsapi.amazon",
+          "operation": "catalog",
+          "query": "TEST COMPILED FIRST",
+          "status": 200
+        },
+        {
+          "host": "api.amazon.com",
+          "operation": "auth",
+          "status": 200
+        },
+        {
+          "host": "creatorsapi.amazon",
+          "operation": "catalog",
+          "query": "TEST COMPILED SECOND",
+          "status": 200
+        },
+        {
+          "host": "api.amazon.com",
+          "operation": "auth",
+          "status": 200
+        }
+      ],
+      "fake_dispatches": 5,
+      "ledger_rows": 5,
+      "serpapi_dispatches": 0,
+      "restart_preserved": true,
+      "exact_expiry": true
+    },
+    {
+      "mode": "federation",
+      "registration": "Temporary declared backend registration module alias only",
+      "bundle_sha256": "85ef2deb322e8e76c2cfda7c17b5a87a593d59e964a0894feb69061b4e840a41",
+      "discovery_sha256": "6d62b1e990b1c00530c7a06a867353da4b18750379ef7977a59bf35f8f5e7342",
+      "instructions_sha256": "e96e7fe5221cf0b106c700056b5ece1113a6f3f954ef8aa01d2f06246ae5166a",
+      "first_products": 3,
+      "shared_offers": 2,
+      "ordered_selection": [
+        "p_c97abebd09ce41ab93d41880878f0f92",
+        "p_b88ac20218f94d2d92a83efdac622cef"
+      ],
+      "published_expiry": "2026-10-27T03:37:22.337Z",
+      "dispatch_log": [
+        {
+          "host": "api.amazon.com",
+          "operation": "auth",
+          "status": 200
+        },
+        {
+          "host": "catalog-retailer.example.test",
+          "operation": "catalog",
+          "query": "TEST COMPILED FIRST",
+          "status": 200
+        },
+        {
+          "host": "creatorsapi.amazon",
+          "operation": "catalog",
+          "query": "TEST COMPILED FIRST",
+          "status": 200
+        },
+        {
+          "host": "api.amazon.com",
+          "operation": "auth",
+          "status": 200
+        },
+        {
+          "host": "catalog-retailer.example.test",
+          "operation": "catalog",
+          "query": "TEST COMPILED SECOND",
+          "status": 200
+        },
+        {
+          "host": "creatorsapi.amazon",
+          "operation": "catalog",
+          "query": "TEST COMPILED SECOND",
+          "status": 200
+        },
+        {
+          "host": "api.amazon.com",
+          "operation": "auth",
+          "status": 200
+        },
+        {
+          "host": "catalog-retailer.example.test",
+          "operation": "catalog",
+          "query": "TEST COMPILED PARTIAL",
+          "status": 500
+        },
+        {
+          "host": "creatorsapi.amazon",
+          "operation": "catalog",
+          "query": "TEST COMPILED PARTIAL",
+          "status": 200
+        },
+        {
+          "host": "api.amazon.com",
+          "operation": "auth",
+          "status": 200
+        }
+      ],
+      "fake_dispatches": 10,
+      "ledger_rows": 10,
+      "serpapi_dispatches": 0,
+      "restart_preserved": true,
+      "exact_expiry": true
+    }
+  ],
+  "real_provider_requests": 0,
+  "notes": [
+    "Every catalog/auth request intercepted; all products are explicitly synthetic TEST fixtures.",
+    "Federation differs only in backend registration module; fictional retailer is absent production configuredProviders.",
+    "Shared engine/SDK/contract/Worker behavior hashes match accepted ca71595; only Env declarations and provider registration extend production configuration.",
+    "Client/schema/instructions/package hashes unchanged; no installed-host acceptance, real source eligibility, deployment or merchant click claimed."
+  ]
+}
