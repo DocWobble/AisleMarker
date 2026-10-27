@@ -81,6 +81,18 @@ async function pageCacheKey(registry:ProviderRegistry,queryValue:CatalogQuery):P
   ttlMs:Math.min(3_600_000,selection.registration.adapter.descriptor.ttlMs),merchants:selection.merchants,secrets:await fingerprint(selection.registration.secrets)});
 }
 describe('provider-neutral engine search with actual local D1',()=>{
+ it.each(['nativeId','identity'] as const)('rejects secret-bearing %s instead of merging distinct listings through redaction markers',async kind=>{
+  const registration=fixtureProvider({id:'fixture_secret_identity',host:'catalog-secret-identity.example.test',merchantId:'identity_shop',merchantHost:'identity-shop.example.test'});
+  const secrets=['TEST_NATIVE_PRIVATE_ALPHA','TEST_NATIVE_PRIVATE_BETA'];
+  registration.secrets=[...registration.secrets,...secrets];
+  const h=adverseHarness([registration],()=>Response.json({items:secrets.map((secret,index)=>nativeItem('identity-shop.example.test',kind==='nativeId'?secret:`safe-native-${index}`,{identity:kind==='nativeId'?undefined:{manufacturer:secret,model:'Fixed',variant:'Fixed',authority:'Same'},title:`TEST distinct physical model ${index}`,destination:`https://identity-shop.example.test/item/safe-${index}`}))}));
+  const row=await h.engine.createWorkspace();
+  const result=await h.engine.search(row.id,input(0,1,'TEST secret native identities'),h.clock()+7_200_000,'TEST_identity_owner');
+  expect(result.products).toHaveLength(0);
+  expect(result.results[0]!.sources[0]!.coverage.some(c=>c.criterion==='normalization'&&c.excluded_count===2)).toBe(true);
+  expect(h.calls).toHaveLength(1);
+  expect(JSON.stringify(result)).not.toMatch(/TEST_NATIVE_PRIVATE_ALPHA|TEST_NATIVE_PRIVATE_BETA/);
+ });
  it('merges proven physical identity while keeping merchant offers and original deadlines',async()=>{
   const h=harness(),row=await h.engine.createWorkspace(),deadline=h.clock()+1800000;
   const result=await h.engine.search(row.id,input(),deadline,'TEST_owner');

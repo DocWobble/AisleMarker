@@ -5,7 +5,7 @@ Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
 Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
-Tally: **12 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
+Tally: **11 / 16 implementation checkpoints accepted; T11 requires shared-engine repair revalidation**. Planning P00 is complete and excluded from the denominator.
 Production remains v3; no v4 deployment or live provider calls have been performed by this execution.
 
 ## Restart procedure — read before changing code
@@ -54,8 +54,8 @@ Active recovery positions (slice acceptance does not accept parent T07):
 | T08 compiled Worker acceptance | Accepted | `3ea76f5` | [Independent compiled proof](evidence/T08-verification.md);9groups/6controls/11fake/0real |
 | T09 client freeze | Accepted / initial freeze adopted | `43ad9c1` | [Independent repaired acceptance](evidence/T09-verification.md), [manifest](freeze/manifest.json);55files frozen,31focusedtests and5compiledexamples |
 | T10 provider swap/addition | Accepted offline | `9029875` | [Independent parent acceptance](evidence/T10-verification.md); core140/Worker144, replacement5/federation10fake, exact expiry/CSP supplement,0real |
-| T11 withheld provider | Accepted bounded offline SDK exercise | `ebbfb30` | [Independent evaluation](evidence/unknown-provider.md);11groups/20fake/20D1/0real,103unchanged hashes + Env-only check; external-human/installed-host UNPROVEN |
-| T12 adverse matrix | Ready / coordinator matrix design | — | tasks/T12-matrix.md; A01–A11 across providers |
+| T11 withheld provider | Prior bounded exercise accepted; revalidation required after identity defect | `ebbfb30` | [Independent evaluation](evidence/unknown-provider.md);11groups/20fake/20D1/0real,103unchanged hashes + Env-only check; external-human/installed-host UNPROVEN |
+| T12 adverse matrix | Paused / concrete identity defect | — | tasks/T12-matrix.md; A01–A11 across providers |
 | T13 deployment | Pending T12 | — | Exact tested build and rollback |
 | T14 genuine host handoff | Pending T13 | — | Finite live budget required |
 | T15 release sign-off | Pending T14 | — | All visits/gates evidenced |
@@ -226,3 +226,5 @@ Next unverified step: T11 evaluator supplies a new protocol after SDK/client/eng
 Luna t12_matrix owns only runtime/scripts/v4-adverse-oracle.ts, evidence/T12-author.md and evidence/gates.json per tasks/T12-compiled-matrix.md atcbdc547. Prerequisite T11 independently accepted3ef91dd. Root resolves concrete policy/implementation findings; Sol evaluates submitted candidate independently. No application changes authorized to matrix author. T12 remains unaccepted until actual per-config observations and final independent combined regression. The external visitor/reviewer/deployed conditions remain separately unproven.
 
 Read-only submission preparation report is committed58242bb, not T15 acceptance. Permanent reviewer recording URL is final packaging input per owner clarificationc7c1639.
+
+- T12 root probe reproduced actualD1 false merge: two secret-bearing native IDs become identical redaction markers before canonical identity computation (focused1failed22skipped). Expanded regression also probes redacted manufacturer identity evidence. No secret leakage claim: defect is invented equivalence. Root owns runtime/test/catalog-engine.test.ts and bounded engine repair; matrix author stopped, durable smoke-only evidence/all gatesUNPROVEN retained. T11 current acceptance withdrawn pending affected-source revalidation, tally11/16; previously observed reports remain historical facts. No SDK extension-interface change proposed.

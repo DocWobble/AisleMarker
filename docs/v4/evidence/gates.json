@@ -1,0 +1,241 @@
+{
+  "source_revision": "19bf3b925d74f252ae9f6e1e5403d0bd27fcc3b1",
+  "compiled_modes": [
+    {
+      "mode": "baseline_serpapi",
+      "configuration": "serpapi",
+      "removed_phase": false,
+      "compiled_sha256": "6c0f294acc0a974cff123ba06c5a42f78687e9a32943f450157d7b7dc0645397",
+      "discovery_sha256": "6d62b1e990b1c00530c7a06a867353da4b18750379ef7977a59bf35f8f5e7342",
+      "instructions_sha256": "e96e7fe5221cf0b106c700056b5ece1113a6f3f954ef8aa01d2f06246ae5166a",
+      "dispatch_log": [
+        {
+          "source": "serpapi",
+          "op": "catalog",
+          "q": "TEST FIRST",
+          "status": 200
+        },
+        {
+          "source": "serpapi",
+          "op": "catalog",
+          "q": "TEST SECOND",
+          "status": 200
+        }
+      ],
+      "ledger_rows": 2,
+      "products": [
+        1,
+        1
+      ],
+      "zero_max_dispatch_delta": 0,
+      "attacker_read": "error",
+      "forbidden_detail": "error",
+      "real_requests": 0,
+      "observed": "Two actual compiled native-source searches with isolated persistent D1/KV; all synthetic."
+    },
+    {
+      "mode": "replacement_creators",
+      "configuration": "creators",
+      "removed_phase": false,
+      "compiled_sha256": "6c0f294acc0a974cff123ba06c5a42f78687e9a32943f450157d7b7dc0645397",
+      "discovery_sha256": "6d62b1e990b1c00530c7a06a867353da4b18750379ef7977a59bf35f8f5e7342",
+      "instructions_sha256": "e96e7fe5221cf0b106c700056b5ece1113a6f3f954ef8aa01d2f06246ae5166a",
+      "dispatch_log": [
+        {
+          "source": "creators",
+          "op": "auth",
+          "status": 200
+        },
+        {
+          "source": "creators",
+          "op": "catalog",
+          "q": "TEST FIRST",
+          "status": 200
+        },
+        {
+          "source": "creators",
+          "op": "auth",
+          "status": 200
+        },
+        {
+          "source": "creators",
+          "op": "catalog",
+          "q": "TEST SECOND",
+          "status": 200
+        }
+      ],
+      "ledger_rows": 4,
+      "products": [
+        1,
+        1
+      ],
+      "zero_max_dispatch_delta": 0,
+      "attacker_read": "error",
+      "forbidden_detail": "error",
+      "real_requests": 0,
+      "observed": "Two actual compiled native-source searches with isolated persistent D1/KV; all synthetic."
+    },
+    {
+      "mode": "federation",
+      "configuration": "creators",
+      "removed_phase": false,
+      "compiled_sha256": "838dfa14ee67098a049ff782818748d16259f70f8a9c07153f25b30ce3f038bc",
+      "discovery_sha256": "6d62b1e990b1c00530c7a06a867353da4b18750379ef7977a59bf35f8f5e7342",
+      "instructions_sha256": "e96e7fe5221cf0b106c700056b5ece1113a6f3f954ef8aa01d2f06246ae5166a",
+      "dispatch_log": [
+        {
+          "source": "creators",
+          "op": "auth",
+          "status": 200
+        },
+        {
+          "source": "retailer",
+          "op": "catalog",
+          "q": "TEST FIRST",
+          "status": 200
+        },
+        {
+          "source": "creators",
+          "op": "catalog",
+          "q": "TEST FIRST",
+          "status": 200
+        },
+        {
+          "source": "creators",
+          "op": "auth",
+          "status": 200
+        },
+        {
+          "source": "retailer",
+          "op": "catalog",
+          "q": "TEST SECOND",
+          "status": 200
+        },
+        {
+          "source": "creators",
+          "op": "catalog",
+          "q": "TEST SECOND",
+          "status": 200
+        }
+      ],
+      "ledger_rows": 6,
+      "products": [
+        2,
+        1
+      ],
+      "zero_max_dispatch_delta": 0,
+      "attacker_read": "error",
+      "forbidden_detail": "error",
+      "real_requests": 0,
+      "observed": "Two actual compiled native-source searches with isolated persistent D1/KV; all synthetic."
+    },
+    {
+      "mode": "newcomer_serpapi_tidal",
+      "configuration": "serpapi-tidal",
+      "removed_phase": false,
+      "compiled_sha256": "6c0f294acc0a974cff123ba06c5a42f78687e9a32943f450157d7b7dc0645397",
+      "discovery_sha256": "6d62b1e990b1c00530c7a06a867353da4b18750379ef7977a59bf35f8f5e7342",
+      "instructions_sha256": "e96e7fe5221cf0b106c700056b5ece1113a6f3f954ef8aa01d2f06246ae5166a",
+      "dispatch_log": [
+        {
+          "source": "serpapi",
+          "op": "catalog",
+          "q": "TEST FIRST",
+          "status": 200
+        },
+        {
+          "source": "tidal-folio",
+          "op": "auth",
+          "status": 200
+        },
+        {
+          "source": "tidal-folio",
+          "op": "catalog",
+          "q": "TEST FIRST",
+          "after": null,
+          "status": 200
+        },
+        {
+          "source": "serpapi",
+          "op": "catalog",
+          "q": "TEST SECOND",
+          "status": 200
+        },
+        {
+          "source": "tidal-folio",
+          "op": "auth",
+          "status": 200
+        },
+        {
+          "source": "tidal-folio",
+          "op": "catalog",
+          "q": "TEST SECOND",
+          "after": null,
+          "status": 200
+        }
+      ],
+      "ledger_rows": 6,
+      "products": [
+        2,
+        2
+      ],
+      "zero_max_dispatch_delta": 0,
+      "attacker_read": "error",
+      "forbidden_detail": "error",
+      "real_requests": 0,
+      "observed": "Two actual compiled native-source searches with isolated persistent D1/KV; all synthetic."
+    },
+    {
+      "mode": "failed_removed",
+      "configuration": "serpapi-tidal",
+      "runtime_configuration_after_removal": "serpapi",
+      "removed_phase": true,
+      "compiled_sha256": "6c0f294acc0a974cff123ba06c5a42f78687e9a32943f450157d7b7dc0645397",
+      "discovery_sha256": "6d62b1e990b1c00530c7a06a867353da4b18750379ef7977a59bf35f8f5e7342",
+      "instructions_sha256": "e96e7fe5221cf0b106c700056b5ece1113a6f3f954ef8aa01d2f06246ae5166a",
+      "dispatch_log": [
+        {
+          "source": "serpapi",
+          "op": "catalog",
+          "q": "TEST FIRST",
+          "status": 200
+        },
+        {
+          "source": "serpapi",
+          "op": "catalog",
+          "q": "TEST SECOND",
+          "status": 200
+        }
+      ],
+      "ledger_rows": 2,
+      "products": [
+        1,
+        1
+      ],
+      "zero_max_dispatch_delta": 0,
+      "attacker_read": "error",
+      "forbidden_detail": "error",
+      "real_requests": 0,
+      "observed": "Two actual compiled native-source searches with isolated persistent D1/KV; all synthetic."
+    }
+  ],
+  "gate_status": {
+    "A01": "UNPROVEN",
+    "A02": "UNPROVEN",
+    "A03": "UNPROVEN",
+    "A04": "UNPROVEN",
+    "A05": "UNPROVEN",
+    "A06": "UNPROVEN",
+    "A07": "UNPROVEN",
+    "A08": "UNPROVEN",
+    "A09": "UNPROVEN",
+    "A10": "UNPROVEN",
+    "A11_offline": "UNPROVEN"
+  },
+  "actual_complete": false,
+  "unproven": [
+    "Full T12 adverse cases: publication immutability/CSP/minimum deadline, triggered finish rollback, CAS race, finite-cap concurrency, timeout/interruption/oversize/malformed waves, restart/removal exact-expiry per configuration, six corrupted negative controls. Failed/removed mode only exercises SerpApi after Tidal removal; persisted pre-removal state and expiry are not covered."
+  ],
+  "real_provider_requests": 0,
+  "traffic": "All attempted network requests terminate in Miniflare outboundService; no merchant URL followed."
+}
