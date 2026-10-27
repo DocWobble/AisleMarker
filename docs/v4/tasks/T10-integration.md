@@ -1,0 +1,21 @@
+# T10 parent — frozen-client replacement and addition proof
+
+Dependencies: independently accepted Creators and retailer slices before consumption; exact verdict/candidate commits recorded in T10-slices-verification.md and STATUS. Root owns production registration/Env and compiled provider harness, Sol accepts parent. No client/freeze recreation, shared engine changes, real calls, credentials, deployment or merchant visits.
+
+## Backend configuration
+
+Keep SerpApi as default when CATALOG_BACKEND omitted or serpapi. Explicit creators selects only creatorsAmazonProvider with private CREATORS_CLIENT_ID/CREATORS_CLIENT_SECRET and existing AMAZON_ASSOCIATES_TAG; missing credentials disables the source, unknown mode fails closed before network. Extend Env only with these optional configuration strings; v4Service already passes env to configuredProviders, so its logic stays unchanged. Existing intentional provider-configuration2tests must become GREEN. Do not put the fictional retailer in production configuredProviders: install it solely in a declared temporary registration module alias in the acceptance build, which is an allowed backend registration/configuration change. Actual production Worker entry, core, sessions, operations and renderer are otherwise unchanged.
+
+## Isolated compiled proof
+
+Use real compiled Worker/OAuth/D1/KV plus accepted local bridge/outbound interception, same HTTPS host and exact frozen tools/instructions. Preserve historical and T08 artifacts; new report docs/v4/evidence/T10-provider-worker.json. Execute two clean isolated configurations: Creators replacement-only and Creators+retailer through only the registration alias. Before/after run freeze check and tools/instructions parity, inspect provider ledger independently of output accounting. Snapshot shared core/SDK/contract/worker-behavior hashes and verify unchanged; allow only new adapter files, configuredProviders, Env declarations and acceptance harness files.
+
+Replacement: keep a configured SerpApi fixture key present but ensure zero SerpApi traffic. Auth POST and SearchItems POST intercepted separately and both counted. Two different user queries each allow2calls, select exact refs across batches in user order, read/edit/publish/replay make0extra. Check private ownership and immutable stored publication HTML/links without following destinations. A max1 cold search may consume auth only then error with0catalogrequests; count it honestly.
+
+Addition: each query allows3calls (Creators auth+catalog and retailerGET), same frozen five-command interface. First query returns Creators A(validEAN4006381333931) and B(noGTIN); retailer returns A(sameGTIN,otherSKU) and C(validGTIN5901234123457,similar title). Require exactly3physical products, Awith2distinct merchant/source offers, no title-only B/C merge and each offer's own price/evidence/URL. Second query supplies distinct products for cross-batch selection. Per-source stock/eligibility unknowns stay unknown; source capability gaps produce honest errors without client edits. Fixture source data is labeled TEST; no live provenance claimed.
+
+Inspect saved snapshot order and matching URLs, zero price, own currency/facts, escaped hostile strings/CSP and minimum original deadline (retailer1h vs Creators24h). Inject a retailer failure for another explicit search, verify partial source outcomes and all charged attempts with no retries; old page stays unchanged. Dispose/restart actual workerd with only Creators registration or missing credentials and same D1/KV; existing mixed page remains valid until original deadline. Advance bridge clock to that deadline with cleanup disabled; GET/HEAD410 with no facts/images/links and0provider increments. No production fixture/admin route is added.
+
+## Acceptance
+
+Sol independently reruns actual compiled configurations, checks frozen byte parity, source dispatch logs and D1 counts, false-merge controls, publisher/expiry/isolation and preserved old surface. Repeat broader tests only for changed integration dependencies; source-level adapter checks alone do not close parentT10. Record offline replacement/addition acceptance separately from genuine ChatGPT/live-source/independent-stranger visits.
