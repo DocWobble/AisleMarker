@@ -5,8 +5,8 @@ Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
 Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
-Tally: **13 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
-Production v4 uploaded: version32f0c0da-ebab-45be-9bd4-dc036dfcff86 at100%, tested moduleef54bfc... downloaded/hash-verified; T13 HTTPS acceptance pending. No live provider calls by this execution.
+Tally: **14 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
+Production v4 uploaded: version32f0c0da-ebab-45be-9bd4-dc036dfcff86 at100%, tested moduleef54bfc... downloaded/hash-verified; T13 deployment/HTTPS accepted; T14 awaits genuine installed-v4 host access. Four-request live allowance authorized,0used.
 
 ## Restart procedure — read before changing code
 
@@ -31,6 +31,8 @@ The [quota-efficient protocol](../plans/2026-10-24-v4-provider-neutral-implement
 | T10 | 7 (Creators+literal resume; retailer+category clarification+repair; Sol slice review; Sol parent review) | 1 submitted retailer repair | One combined core140/Worker144 regression; reviewer ran parent oracle plus two temporary assertion supplements for CSP/exact minimum expiry | Reviewer quota termination observed after completed ACCEPT report | ACCEPT9029875; replacement5/federation10 intercepted calls per run, matching D1,0real |
 | T11 | 5 (fresh Sol protocol + path correction + harness preparation + candidate evaluation; fresh Luna integration) | 0 application repairs | Two evaluator harness corrections (cap bounds, stale version); final11groups/20fake=20D1; focused3tests/types/freeze only, no whole suites | None observed | ACCEPTebbfb30 bounded offline, external visits UNPROVEN |
 | T12 | 12 (initial9 + predicate author two full-run turns + fresh final Sol) | Source identity1; local clock1; test layout1; seven-gap batch plus two concrete follow-up predicates | All attempts/reasons retained; focused debugging reuses completed modes; final author and independent fullmatrix once each afterfinalsource; combined suites once | Luna t12_matrix quota; source/reports recovered; fresh bounded author/verifier contexts | ACCEPTb080c56;311contracts/142core/144Worker,5configs136intercepted=136D1/0real; no dollar/quota savings baseline |
+
+| T13 | Earlier assignments not recounted; resumed2 (Luna shape repair, Sol independent review/HTTPS) | Verifier response-shape1; no runtime repair | One max0 HTTPS rerun after concrete assertion defect; recovered completed output after quota instead of repeating it | Sol quota after successful actual run; coordinator completed read-only postchecks | ACCEPT8c06d10/deployed ef54bfc;12assets/OAuth/session/isolation/max0; providerledger10→10 |
 
 Active recovery positions (slice acceptance does not accept parent T07):
 
@@ -57,8 +59,8 @@ Active recovery positions (slice acceptance does not accept parent T07):
 | T10 provider swap/addition | Accepted offline | `9029875` | [Independent parent acceptance](evidence/T10-verification.md); core140/Worker144, replacement5/federation10fake, exact expiry/CSP supplement,0real |
 | T11 withheld provider | Bounded offline exercise revalidated after identity repair | `39be917` (adapterebbfb30) | [Independent evaluation](evidence/unknown-provider.md), [repair/revalidation](evidence/T12-identity-verification.md);11groups/20fake/20D1/0real, explicit reviewed engine transition; external-human/installed-host UNPROVEN |
 | T12 adverse matrix | Accepted offline | `b080c56` (harness `4175ff5`) | [Independent final acceptance](evidence/T12-verification.md); five configurations /136 intercepted=136D1,0real |
-| T13 deployment | Uploaded / HTTPS verification incomplete | — | [Deployment receipt](evidence/T13-deployment.json); exact tested bundleef54bfc... at100%; [first HTTPS attempt](evidence/T13-live-verification.md) stopped on verifier KeyError, ledger10→10 |
-| T14 genuine host handoff | Pending T13 | — | Finite live budget required |
+| T13 deployment | Accepted | `8c06d10` verifier / deployed module `ef54bfc...` | [Final deployment/HTTPS acceptance](evidence/T13-live-verification.md);12assets/OAuth/frozen hashes/session/isolation/max0 PASS, ledger10→10 |
+| T14 genuine host handoff | In progress / host access pending | — | Owner authorized4real requests total,0used; install frozen v4 client and connect signed-in ChatGPT browser |
 | T15 release sign-off | Pending T14 | — | All visits/gates evidenced |
 
 ## Execution journal
@@ -269,3 +271,8 @@ Root reproduced dist/runtime/v4/worker-t12.mjs SHAef54bfc866618b2b2eff06fd440e7a
 - Root prepared scripts/verify_v4_https.py for actual own-origin publicassets/privacyoverlayhashes, securityheaders, OAuthmetadata/DCR/PKCE/consent, frozenv4discovery+instructions, unchangedlegacydefinitions, cross-requestsession/isolation and strictmax0uncachedguard. Unitnetwork-safety REDmissingmodule then2pass+Ruff provespaidceiling/foreignendpointblockedbeforeHTTP. No HTTPSprobe runyet bythisscript; pre-execution Sol safetyreview next. APIsecret/token/sessionstrings stayephemeral, reportkeepsonlyhashes/statuses/accounting. T13upload alreadymirrored1506d8d; taskacceptancestillpendingHTTPS+independentD1before/after.
 
 - Restart inspection confirmed current4c7a3a6 plus three uncommitted independent HTTPS observations. First actual attempt passed12assets/OAuthmetadata/frozenandlegacydiscovery, then KeyError; ledger10→10. Executable search contract uses per-query source errors; bounded verifier-only regression/repair assigned to Luna, then independent Sol review required before another strictmax0 run. Runtime/source/freeze unchanged; T13 remains incomplete.
+
+- T14 access check: connected AisleMarker Release tool metadata still declares contract_version3.0.0 and legacy Amazon/required-ZIP instructions; no connector tool was invoked. Frozen submission/aislemarker/mcp.json targets https://aislemarker.xyz/mcp/v4. This is confirmed cached legacy discovery, not v4 installed-client proof. Browser inventory again returned apps[]/browsers[]; genuine ChatGPT visit needs frozen v4 installation and available host surface. New finite provider allowance remains unanswered. No provider calls authorized by this check.
+
+- T13 accepted after quota recovery: Sol independently ACCEPT8c06d10 repair/9tests/Ruff and started one max0 rerun, then hitquota. Root recovered successful T13-https.json (12assets/OAuthPKCE/frozenhashes/session/isolation/max0), independently read providerrows10/v4ops6 and downloaded exact testedbundle/current100%version; evidence consistency PASS. First-attempt failures retained under explicit filenames; no redundant HTTP rerun, runtime upload or paid request. Tally14/16.
+- T14 owner answers received: four real provider auth/catalog requests maximum across the entire host acceptance, including recovery;0used. Owner selected a connected signed-in ChatGPT browser for agent operation. Current surface inventory is empty and connected release tools still expose3.0.0; user asked to enable browser connection. Resume by checking available surfaces, verifying frozen4.0.0 installation/provenance, and inspecting SerpApi operators before any paid query. Do not consume allowance on a legacy connector substitute. Permanent reviewer-demo URL remains the final T15 packaging step.

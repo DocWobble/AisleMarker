@@ -1,0 +1,117 @@
+{
+  "observed_at": "2026-10-27T19:14:25.629002+00:00",
+  "provider_ceiling": 0,
+  "actual_host_visit": false,
+  "routes": [
+    {
+      "path": "/list/00000000000000000000000000000000",
+      "status": 404
+    },
+    {
+      "path": "/amzn/nonexistent-list",
+      "status": 404
+    },
+    {
+      "path": "/__fixture/clock",
+      "status": 404
+    },
+    {
+      "path": "/__fixture/reset",
+      "status": 404
+    }
+  ],
+  "assets": [
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "1630fc8a5c0ac23381d1a180b439fa271e69471b12f723abf965726a804f21ff"
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "sha256": "a01487c36a023182e3dbd4a03e62e17e0ba91d0245bd18cd9e9c85f24879d8f9"
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "sha256": "ee97e4a07368416ff5c5806bb65ee76699e900bb748572c7be0b2cf849f0a16b"
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "sha256": "5cfd73cca949b4f4ea8cb2358f676ce1e44e6ad17c129d593f5fe065921f7414"
+    },
+    {
+      "path": "/support",
+      "status": 200,
+      "sha256": "3849f891e833c680bd1d575bf3aac77dfbbe20d3cd25dfacab012ddc07e28d28"
+    },
+    {
+      "path": "/static/base.css",
+      "status": 200,
+      "sha256": "3042e58e988688e39a537fa25715eb41257dd70897d55cfa7d2368182762c5f6"
+    },
+    {
+      "path": "/static/app.js",
+      "status": 200,
+      "sha256": "1ef3a1c854c2714e93d5a44f5086ca4846fd6bf13da9785760c606267edc7068"
+    },
+    {
+      "path": "/static/horizon.svg",
+      "status": 200,
+      "sha256": "4b94668e3281da80c784b6f7c6c464421b6bab8e55084b4c98abc8ce6f7ecf5b"
+    },
+    {
+      "path": "/static/wordmark.svg",
+      "status": 200,
+      "sha256": "c9364a5234fb6154321aae8fe74ec3cd5eb01a157e3819c483ba69b611dcaf20"
+    },
+    {
+      "path": "/static/icons.svg",
+      "status": 200,
+      "sha256": "7bcadf45eeed6be17229e0b2bad0f487f3168625f73b8f87000e0a61b558a8b3"
+    },
+    {
+      "path": "/static/fonts/ShareTechMono-Regular.ttf",
+      "status": 200,
+      "sha256": "9ceab1f87414829af259c0f537573ae03ef7dd3147c0b27a36a1a0beb6732677"
+    },
+    {
+      "path": "/static/fonts/OFL.txt",
+      "status": 200,
+      "sha256": "dbe66a2dc62978c1e004fed0e586844e45ba1f5e8cb827420946e05b3dd3969d"
+    }
+  ],
+  "health": {
+    "status": "ok",
+    "runtime": "worker-d1",
+    "catalog_configured": true,
+    "live_requests_enabled": true,
+    "affiliate_configured": true
+  },
+  "unauthenticated_v4": 401,
+  "oauth_discovery": {
+    "resource_metadata_url": "https://aislemarker.xyz/.well-known/oauth-protected-resource/mcp",
+    "resource": "https://aislemarker.xyz/mcp",
+    "issuer": "https://aislemarker.xyz",
+    "pkce_s256": true
+  },
+  "tools": [
+    "open_workspace",
+    "search_products",
+    "get_list_state",
+    "edit_list",
+    "publish_list"
+  ],
+  "discovery_sha256": "6d62b1e990b1c00530c7a06a867353da4b18750379ef7977a59bf35f8f5e7342",
+  "instructions_sha256": "e96e7fe5221cf0b106c700056b5ece1113a6f3f954ef8aa01d2f06246ae5166a",
+  "legacy_tools": [
+    "open_workspace",
+    "search_products",
+    "get_list_state",
+    "edit_list",
+    "publish_list"
+  ],
+  "passed": false,
+  "error_type": "KeyError"
+}

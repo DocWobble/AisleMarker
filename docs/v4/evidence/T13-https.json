@@ -1,5 +1,5 @@
 {
-  "observed_at": "2026-10-27T19:14:25.629002+00:00",
+  "observed_at": "2026-10-27T19:20:39.930481+00:00",
   "provider_ceiling": 0,
   "actual_host_visit": false,
   "routes": [
@@ -112,6 +112,21 @@
     "edit_list",
     "publish_list"
   ],
-  "passed": false,
-  "error_type": "KeyError"
+  "oauth_pkce": "DCR/consent-cookie/PKCE/code/token succeeded; no redirect followed off-origin",
+  "session": {
+    "workspace_sha256": "6104cbfa891882fa4a0cd9ae90a25e4a59b0fe25ec7098d0038c0d360b6d9875",
+    "persisted_across_requests": true,
+    "unrelated_grant_error": "capability_invalid"
+  },
+  "zero_budget": {
+    "status": "error",
+    "error": "call_limit_reached",
+    "source_errors": [
+      "call_limit_reached"
+    ],
+    "reserved_calls": 0,
+    "dispatched_calls": 0
+  },
+  "unadvertised_detail": "rejected",
+  "passed": true
 }

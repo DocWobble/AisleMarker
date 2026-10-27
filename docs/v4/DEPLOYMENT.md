@@ -1,6 +1,6 @@
 # Initial v4 deployment procedure
 
-State: initial v4 uploaded at2026-10-27T19:00:21Z, version32f0c0da-ebab-45be-9bd4-dc036dfcff86 at100%. Downloaded module matches the tested SHA and provider ledger stayed10. See evidence/T13-deployment.json. HTTPS/OAuth/zero-call acceptance remains pending; this upload alone does not pass T13.
+State: initial v4 uploaded at2026-10-27T19:00:21Z, version32f0c0da-ebab-45be-9bd4-dc036dfcff86 at100%. Downloaded module matches the tested SHA and provider ledger stayed10. See evidence/T13-deployment.json. T13 HTTPS/OAuth/session/isolation/zero-call acceptance is recorded in evidence/T13-live-verification.md after verifier repair; both attempts added zero provider requests. Genuine ChatGPT/human visits remain T14.
 
 ## Exact inputs and preserved state
 
