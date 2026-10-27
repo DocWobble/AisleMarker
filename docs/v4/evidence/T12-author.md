@@ -134,3 +134,43 @@ observations cannot inherit a previous mode's clock data; stopped reports
 retain their explicit configuration and case. CLI source transform passes;
 current script SHA-256 is
 `8a5c76e6f6d7b47c16835667edc630ead21c3f663525774dac615ebfaedc0893`.
+
+Focused federation run on pinned `f765e43` exited 0 and recorded 34 intercepted
+synthetic attempts with 34 D1 rows across 15 case observations. Two normal
+three-source searches made 6 calls; the selected identity merged Creators
+`amazon_us` with retailer `fixture_retailer_shop`, while the known nonmatching
+GTIN remained separate. The max-zero miss used 0 calls, cold auth-only used 1
+auth call/1 row/0 catalog calls, cache replay used 0 calls, and the unrelated
+grant's read/edit/forged-ref/publish/replay were errors with unchanged victim
+state and 0 provider delta. Publication replay/CSP, no-store, escaped content,
+ordered refs, finish-trigger rollback, CAS race, valid metric, restart/removal,
+exact expiry, and all six negative controls passed. Failure probes for
+429/500/malformed/oversized/interruption each used 3 attempts and returned
+partial in 244-267 ms; delayed response used 3 attempts and returned partial
+in 15,218 ms. Owner cap was 32, owner wave admitted 2, attacker wave admitted 2,
+and global cap 34 was reached exactly (4 aggregate calls; 0 remaining). After
+restart/removal, the page remained byte-identical and the surviving sources
+made 2 calls. Frozen pre-expiry GET was 200; exact-expiry GET/HEAD and metric
+were 410, expired click/view deltas were zero, refreshed access preserved the
+owner workspace with 0 provider calls, and private projection contained only
+live current facts. The full detailed report is in `T12-focused.json` until the
+next selected run overwrites it; it is an isolated observation and leaves
+unselected configurations and global gates `UNPROVEN`.
+
+Focused newcomer SerpApi+Tidal run on `f765e43` exited 0 with 33 intercepted
+attempts and 33 D1 rows across 15 case observations. Two normal three-source
+searches made 6 calls and preserved the expected SerpApi zero-price USD fact,
+Tidal unknown availability/sponsorship for `tidal-quay`, and positive facts for
+`tidal-cove`. The cold `tidal-quay` auth-only probe used 1 auth call and 1 row,
+with 0 catalog calls. Unrelated-grant, publication/CSP, rollback/CAS, metrics,
+restart, exact-deadline, and all six negative-control observations passed.
+Each 429/500/malformed/oversized/interruption probe used 3 calls and returned
+partial in 259-306 ms; delayed response used 3 calls and returned partial in
+15,258 ms. Concurrent waves admitted 2 owner and 2 attacker attempts at daily
+cap 33, reaching the global boundary exactly with 0 remaining. Removing Tidal
+and restarting preserved the published page and ledger; the surviving source
+made 1 call. At exact expiry the public GET/HEAD and metric were 410; expired
+view/click deltas were zero, refreshed-owner private projection retained only
+live facts, and no provider calls were added by the expiry phase. The detailed
+focused report has been overwritten by the next selected run; no global gates
+or unexecuted configurations were passed.
