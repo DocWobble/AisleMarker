@@ -4,7 +4,7 @@ Dependency: accepted SDK/contracts and T09 freezeca71595. This is an explicitly 
 
 Export retailerFixtureProvider(apiKey:string):ProviderRegistration. ID fixture_retailer/version1.0.0; enabled iff key nonempty, secrets[key]. Merchant fixture_retailer_shop, label TEST FIXTURE Retailer, countriesUS/DE, currenciesUSD/EUR, affiliateRequiredfalse; destination host shop-retailer.example.test prefix/products/ noquery; image host images-retailer.example.test prefix/images/ noquery. API host catalog-retailer.example.test prefix/v1/catalog querykeys term/country/currency/page. TTL3600000,maxPageSize20, constraints{}, nativeSorts relevance. Missing key, supplied delivery_zip, unsupported country/currency/requiredconstraint/sort/page/cursor reject BEFORE request. Page1..3, firstcursor null, latercursor String(page).
 
-Exactly one context.request catalog GET per page with Authorization Bearer key and URLSearchParams(term=query.query plus optionalcategory, country=query.country,currency=query.currency,page=String(page)). No globalfetch, auth, retry, enrichment or link construction request. Require status200, object inventory.records array<=20. Fixture response schema:
+Exactly one context.request catalog GET per page with Authorization Bearer key and URLSearchParams with term=[query.query,query.category].filter(Boolean).join(" "), country=query.country,currency=query.currency,page=String(page). Do not add a separate category query parameter. No globalfetch, auth, retry, enrichment or link construction request. Require status200, object inventory.records array<=20. Fixture response schema:
 
 `{inventory:{records:[{sku,label,amount_minor,currency,barcode,stock_state,sponsored,image_url,attributes}],next_page:null|integer,total:integer}}`.
 
