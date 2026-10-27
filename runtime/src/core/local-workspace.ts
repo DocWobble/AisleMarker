@@ -423,8 +423,13 @@ export class LocalWorkspaceOperations {
     if ((merchant.affiliateRequired || affiliateRequired) && (!candidate.affiliate || !candidate.disclosure)) {
       fail('affiliate_not_configured');
     }
-    return { offer_ref: offer.offer_ref, merchant_id: merchant.id, label: merchant.label,
+    const publicLink = { offer_ref: offer.offer_ref, merchant_id: merchant.id, label: merchant.label,
       url: approved, affiliate: candidate.affiliate, disclosure: candidate.disclosure as string | null } satisfies PublicLink;
+    const cleanPublicLink = new ProviderBroker(this.store, this.config, this.clock, async () => {
+      throw new Error('Local publisher does not dispatch');
+    }, secrets).clean(publicLink);
+    if (JSON.stringify(cleanPublicLink) !== JSON.stringify(publicLink)) fail('internal_error');
+    return publicLink;
   }
 
   private parseEnvelope(value: string): SnapshotEnvelope {

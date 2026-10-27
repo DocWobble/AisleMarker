@@ -619,6 +619,38 @@ describe('LocalWorkspaceOperations — seeded local data only', () => {
     expectZeroUsage(replay);
   });
 
+  it('rejects raw or encoded API secrets in publication disclosures before snapshot or workspace mutation', async () => {
+    const secret = 'TEST_FIXTURE_LOCAL_ORGANIC_SECRET';
+    const encoded = Array.from(new TextEncoder().encode(secret), byte => `%${byte.toString(16).padStart(2, '0')}`).join('');
+    for (const disclosure of [secret, encoded]) {
+      const h = harness({ builder: (_merchant, observation) => ({
+        url: observation.destination, affiliate: true, disclosure: `TEST affiliate disclosure ${disclosure}`,
+      }) });
+      const ref = productRef();
+      const { row } = await seedWorkspace(h, [{ ref, items: [{
+        sourceId: 'example_organic', item: nativeItem('example_organic', 'disclosure-secret'),
+      }] }]);
+      const input = publishInput(row.id, row.version, { selection: { kind: 'products', product_refs: [ref] } });
+      try {
+        await h.operations.publish(row.id, input, h.window);
+        throw new Error('Expected secret-bearing public disclosure to be rejected');
+      } catch (error) {
+        expect((error as { code?: string }).code).toBe('internal_error');
+        expect(String(error)).not.toContain(secret);
+        expect(String(error)).not.toContain(encoded);
+      }
+
+      expect((await h.store.workspace(row.id)).version).toBe(row.version);
+      expect(await db.prepare('SELECT COUNT(*) AS count FROM runtime_lists').first<{ count: number }>()).toMatchObject({ count: 0 });
+      expect(await db.prepare('SELECT COUNT(*) AS count FROM runtime_revisions').first<{ count: number }>()).toMatchObject({ count: 0 });
+      expect(await db.prepare('SELECT COUNT(*) AS count FROM runtime_snapshots').first<{ count: number }>()).toMatchObject({ count: 0 });
+      const operationRows = await db.prepare('SELECT result_json FROM runtime_operations').all<{ result_json: string | null }>();
+      expect(JSON.stringify(operationRows.results)).not.toContain(secret);
+      expect(JSON.stringify(operationRows.results)).not.toContain(encoded);
+      await expectNoProviderUse(h);
+    }
+  });
+
   it('fails closed on malicious builders and encoded secrets, and preserves only a single snapshot after finish failure', async () => {
     const secret = 'TEST_FIXTURE_PRIVATE_DESTINATION_SECRET';
     const h = harness({ builder: (_merchant, observation) => ({ url: observation.destination,
