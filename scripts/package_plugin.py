@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import re
 from pathlib import Path
 from urllib.parse import urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -95,6 +94,106 @@ def _authorization_server_metadata_url(issuer: str) -> str | None:
     return f"{origin}/.well-known/oauth-authorization-server{parsed.path.rstrip('/')}"
 
 
+def _is_auth_token_char(char: str) -> bool:
+    return char.isascii() and (char.isalnum() or char in "!#$%&'*+-.^_`|~")
+
+
+def _parse_bearer_auth_params(challenge: str) -> dict[str, str] | None:
+    """Parse a complete Bearer auth-param list without scanning quoted values as parameters."""
+    if not isinstance(challenge, str):
+        return None
+
+    length = len(challenge)
+    index = 0
+
+    def skip_ows(position: int) -> int:
+        while position < length and challenge[position] in " \t":
+            position += 1
+        return position
+
+    index = skip_ows(index)
+    scheme_start = index
+    while index < length and _is_auth_token_char(challenge[index]):
+        index += 1
+    if challenge[scheme_start:index].lower() != "bearer" or index == length or challenge[index] not in " \t":
+        return None
+    index = skip_ows(index)
+    if index == length:
+        return None
+
+    parameters: dict[str, str] = {}
+    while index < length:
+        name_start = index
+        while index < length and _is_auth_token_char(challenge[index]):
+            index += 1
+        if index == name_start:
+            return None
+        name = challenge[name_start:index].lower()
+        if name in parameters:
+            return None
+
+        index = skip_ows(index)
+        if index == length or challenge[index] != "=":
+            return None
+        index = skip_ows(index + 1)
+        if index == length:
+            return None
+
+        if challenge[index] == '"':
+            index += 1
+            value_chars: list[str] = []
+            closed = False
+            while index < length:
+                char = challenge[index]
+                if char == '"':
+                    index += 1
+                    closed = True
+                    break
+                if char == "\\":
+                    index += 1
+                    if index == length:
+                        return None
+                    char = challenge[index]
+                    codepoint = ord(char)
+                    if not (char == "\t" or 0x20 <= codepoint <= 0x7E or 0x80 <= codepoint <= 0xFF):
+                        return None
+                    value_chars.append(char)
+                    index += 1
+                    continue
+                codepoint = ord(char)
+                allowed = (
+                    char == "\t" or char == " " or char == "!"
+                    or 0x23 <= codepoint <= 0x5B or 0x5D <= codepoint <= 0x7E
+                    or 0x80 <= codepoint <= 0xFF
+                )
+                if not allowed:
+                    return None
+                value_chars.append(char)
+                index += 1
+            if not closed:
+                return None
+            value = "".join(value_chars)
+        else:
+            value_start = index
+            while index < length and _is_auth_token_char(challenge[index]):
+                index += 1
+            if index == value_start:
+                return None
+            value = challenge[value_start:index]
+
+        parameters[name] = value
+        index = skip_ows(index)
+        if index == length:
+            return parameters
+        if challenge[index] != ",":
+            return None
+        index = skip_ows(index + 1)
+        if index == length:
+            return None
+
+    return None
+
+
 def verify_oauth_protected_resource(client: httpx.Client, url: str, response: httpx.Response) -> bool:
     """Accept 401 only when its RFC 9728 and RFC 8414 OAuth discovery is coherent."""
     parsed_resource = urlsplit(url)
@@ -104,11 +203,8 @@ def verify_oauth_protected_resource(client: httpx.Client, url: str, response: ht
         return False
 
     challenge = response.headers.get("www-authenticate", "")
-    if not re.match(r"^\s*Bearer(?:\s|$)", challenge, re.IGNORECASE):
-        return False
-    parameters = re.sub(r"^\s*Bearer\s+", "", challenge, flags=re.IGNORECASE)
-    match = re.search(r'(?:^|,)\s*resource_metadata\s*=\s*(?:"([^"]+)"|([^,\s]+))', parameters, re.IGNORECASE)
-    metadata_url = (match.group(1) or match.group(2)) if match else None
+    auth_params = _parse_bearer_auth_params(challenge)
+    metadata_url = auth_params.get("resource_metadata") if auth_params else None
     parts = parsed_resource.path.rstrip("/").split("/")[1:]
     allowed_metadata_paths = {
         "/.well-known/oauth-protected-resource/" + "/".join(parts[:length])

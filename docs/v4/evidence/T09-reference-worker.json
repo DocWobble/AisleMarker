@@ -1,0 +1,1008 @@
+{
+  "passed": true,
+  "source_revision": "7f15a6997bbaf2ae8a9c645d13d8894523cb299c",
+  "bundle_sha256": "e0440a009a6893d50d2662032a689db6292032adc72f71fc8e7baea5e09ef68d",
+  "document_hashes": {
+    "submission/aislemarker/skills/aislemarker-shopping/references/commands/open_workspace.md": "b185698236e697f8fedaa157e281a32780bd00dcdb2820663189420555669c34",
+    "submission/aislemarker/skills/aislemarker-shopping/references/commands/search_products.md": "d4c38788acde054564230743d79d0b315918faae8e6bc3a02f8267513792fd17",
+    "submission/aislemarker/skills/aislemarker-shopping/references/commands/get_list_state.md": "9a27312fa3a2ead728152f3b172d75e493ffc9c4bdc4e4aaed66c0fc16e10386",
+    "submission/aislemarker/skills/aislemarker-shopping/references/commands/edit_list.md": "7f4644faa786ed22fb87d10d8d835551c03a5519e3826159154d359572a0cbd4",
+    "submission/aislemarker/skills/aislemarker-shopping/references/commands/publish_list.md": "f7fba151ca0c1605ffe15fa34f155d64eab4644217b1839954e9d535730f6506"
+  },
+  "substitutions": {
+    "workspace_id": "f99b98ef45ac4e0b8fbad3edc14ffa53",
+    "product_references": {
+      "product_fixture_0001": "p_36383bbc12db42368f9af8789dfc9eb5",
+      "product_fixture_0002": "p_282db0c647a5467cab87f70908a369dd"
+    },
+    "versions": "Current returned draft versions",
+    "client_request_ids": "Fresh per-action nonces"
+  },
+  "setup": {
+    "cache_warmup": {
+      "contract_version": "4.0.0",
+      "workspace_id": "f99b98ef45ac4e0b8fbad3edc14ffa53",
+      "client_request_id": "bb35ec94-8190-4970-b101-a1a92dfd20bd",
+      "expected_draft_version": 0,
+      "queries": [
+        {
+          "query_id": "8f8ec654-580f-4cb3-94fb-9f69139cb08f",
+          "query": "TEST fixture neutral pump",
+          "country": "US",
+          "currency": "USD",
+          "merchant_filter": [],
+          "rating_comparison": "gte",
+          "sort": "relevance",
+          "exclude_sponsored": true,
+          "unknown_sponsorship": "include_flagged",
+          "required_features": [],
+          "preferred_features": [],
+          "excluded_terms": [],
+          "constraints": [],
+          "pages": 1,
+          "max_results": 20
+        }
+      ],
+      "max_upstream_calls": 1,
+      "draft_mode": "keep"
+    },
+    "reason": "Preserve the documented one-call ceiling across two queries by explicitly prewarming the second query."
+  },
+  "exchanges": [
+    {
+      "tool": "open_workspace",
+      "input": {
+        "contract_version": "4.0.0",
+        "client_request_id": "f25fd5e9-ef9b-4b1c-a102-30a57480d501",
+        "action": "create"
+      },
+      "output": {
+        "contract_version": "4.0.0",
+        "request_id": "f25fd5e9-ef9b-4b1c-a102-30a57480d501",
+        "data_mode": "live",
+        "accounting": {
+          "reserved_calls": 0,
+          "dispatched_calls": 0,
+          "confirmed_consumed_calls": 0,
+          "possibly_consumed_calls": 0,
+          "confirmed_free_calls": 0,
+          "cache_hits": 0,
+          "coalesced_calls": 0,
+          "quota_remaining": {
+            "workspace_remaining": 6,
+            "global_remaining": 8,
+            "resets_at": "2026-10-28T00:00:00.000Z"
+          }
+        },
+        "status": "success",
+        "workspace": {
+          "workspace_id": "f99b98ef45ac4e0b8fbad3edc14ffa53",
+          "created_at": "2026-10-27T02:11:48.725Z",
+          "expires_at": "2026-10-28T02:11:48.725Z",
+          "draft_version": 0,
+          "draft_product_refs": [],
+          "label": null,
+          "latest_search_batch_id": null,
+          "active_list_id": null,
+          "replacement_warning": null
+        },
+        "access_delivery": "session_metadata"
+      }
+    },
+    {
+      "tool": "search_products",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "f99b98ef45ac4e0b8fbad3edc14ffa53",
+        "client_request_id": "673e6b7d-5130-4ce5-9ed8-5cbf7073ff91",
+        "expected_draft_version": 1,
+        "queries": [
+          {
+            "query_id": "query_fixture_strict_0001",
+            "query": "TEST fixture neutral pump, item one",
+            "country": "US",
+            "currency": "USD",
+            "merchant_filter": [],
+            "rating_comparison": "gte",
+            "sort": "relevance",
+            "exclude_sponsored": true,
+            "unknown_sponsorship": "include_flagged",
+            "required_features": [],
+            "preferred_features": [],
+            "excluded_terms": [],
+            "constraints": [],
+            "pages": 1,
+            "max_results": 20
+          },
+          {
+            "query_id": "query_fixture_0001",
+            "query": "TEST fixture neutral pump",
+            "country": "US",
+            "currency": "USD",
+            "merchant_filter": [],
+            "rating_comparison": "gte",
+            "sort": "relevance",
+            "exclude_sponsored": true,
+            "unknown_sponsorship": "include_flagged",
+            "required_features": [],
+            "preferred_features": [],
+            "excluded_terms": [],
+            "constraints": [],
+            "pages": 1,
+            "max_results": 20
+          }
+        ],
+        "max_upstream_calls": 1,
+        "draft_mode": "replace"
+      },
+      "output": {
+        "contract_version": "4.0.0",
+        "request_id": "673e6b7d-5130-4ce5-9ed8-5cbf7073ff91",
+        "data_mode": "live",
+        "accounting": {
+          "reserved_calls": 1,
+          "dispatched_calls": 1,
+          "confirmed_consumed_calls": 1,
+          "possibly_consumed_calls": 0,
+          "confirmed_free_calls": 0,
+          "cache_hits": 1,
+          "coalesced_calls": 0,
+          "quota_remaining": {
+            "workspace_remaining": 4,
+            "global_remaining": 6,
+            "resets_at": "2026-10-28T00:00:00.000Z"
+          }
+        },
+        "status": "success",
+        "workspace": {
+          "workspace_id": "f99b98ef45ac4e0b8fbad3edc14ffa53",
+          "created_at": "2026-10-27T02:11:48.725Z",
+          "expires_at": "2026-10-28T02:11:48.725Z",
+          "draft_version": 2,
+          "draft_product_refs": [
+            "p_36383bbc12db42368f9af8789dfc9eb5",
+            "p_282db0c647a5467cab87f70908a369dd"
+          ],
+          "label": null,
+          "latest_search_batch_id": "8214e317991e43c1bbb3d06cff0b6df4",
+          "active_list_id": null,
+          "replacement_warning": null
+        },
+        "search_batch_id": "8214e317991e43c1bbb3d06cff0b6df4",
+        "results": [
+          {
+            "query_id": "query_fixture_strict_0001",
+            "product_refs": [
+              "p_36383bbc12db42368f9af8789dfc9eb5"
+            ],
+            "matches": [
+              {
+                "product_ref": "p_36383bbc12db42368f9af8789dfc9eb5",
+                "offer_refs": [
+                  "offer_37d6337079c9bc5f339705b7598852ba7b02b4d7"
+                ]
+              }
+            ],
+            "pages_requested": 1,
+            "pages_completed": 1,
+            "sources": [
+              {
+                "source_id": "serpapi",
+                "merchant_ids": [
+                  "amazon_us"
+                ],
+                "exhausted": false,
+                "coverage": [
+                  {
+                    "criterion": "query",
+                    "enforcement": "provider",
+                    "unknown_count": 0,
+                    "excluded_count": 0,
+                    "note": "Only requested source pages are searched; no exhaustive inventory claim."
+                  },
+                  {
+                    "criterion": "sponsored",
+                    "enforcement": "local",
+                    "unknown_count": 0,
+                    "excluded_count": 0,
+                    "note": "Known sponsored rows follow the selected policy; unknown sponsorship follows the separate unknown policy. Rows in a currency other than USD are excluded."
+                  }
+                ],
+                "status": "success",
+                "pages_completed": 1,
+                "error": null
+              }
+            ],
+            "error": null,
+            "status": "success"
+          },
+          {
+            "query_id": "query_fixture_0001",
+            "product_refs": [
+              "p_282db0c647a5467cab87f70908a369dd"
+            ],
+            "matches": [
+              {
+                "product_ref": "p_282db0c647a5467cab87f70908a369dd",
+                "offer_refs": [
+                  "offer_43eaf804d54b962d32618ca0cf7c3814d7acabb9"
+                ]
+              }
+            ],
+            "pages_requested": 1,
+            "pages_completed": 1,
+            "sources": [
+              {
+                "source_id": "serpapi",
+                "merchant_ids": [
+                  "amazon_us"
+                ],
+                "exhausted": false,
+                "coverage": [
+                  {
+                    "criterion": "query",
+                    "enforcement": "provider",
+                    "unknown_count": 0,
+                    "excluded_count": 0,
+                    "note": "Only requested source pages are searched; no exhaustive inventory claim."
+                  },
+                  {
+                    "criterion": "sponsored",
+                    "enforcement": "local",
+                    "unknown_count": 0,
+                    "excluded_count": 0,
+                    "note": "Known sponsored rows follow the selected policy; unknown sponsorship follows the separate unknown policy. Rows in a currency other than USD are excluded."
+                  }
+                ],
+                "status": "success",
+                "pages_completed": 1,
+                "error": null
+              }
+            ],
+            "error": null,
+            "status": "success"
+          }
+        ],
+        "products": [
+          {
+            "product_ref": "p_36383bbc12db42368f9af8789dfc9eb5",
+            "identity": {
+              "canonical_id": "scoped:4072b5edc14d1913fb9b44f18b1f1c5fca9a3440f487ad002712e010d8f63166",
+              "manufacturer": null,
+              "model": null,
+              "variant": null,
+              "gtin": null,
+              "basis": "provider_scoped"
+            },
+            "title": "TEST COMPILED product 1 <script>bad()</script>",
+            "description": null,
+            "attributes": [],
+            "rating": 4.5,
+            "review_count": 7,
+            "reviews": [],
+            "thumbnail": {
+              "url": "https://m.media-amazon.com/images/I/fixture.jpg",
+              "alt": "TEST COMPILED product 1 <script>bad()</script>",
+              "expires_at": "2026-10-28T02:11:49.103Z"
+            },
+            "signals": [],
+            "offers": [
+              {
+                "offer_ref": "offer_37d6337079c9bc5f339705b7598852ba7b02b4d7",
+                "merchant_id": "amazon_us",
+                "native_id": "B000000001",
+                "price": 0,
+                "currency": "USD",
+                "available": null,
+                "sponsored": false,
+                "signals": [],
+                "source": {
+                  "source_id": "serpapi",
+                  "retrieved_at": "2026-10-27T02:11:49.103Z",
+                  "expires_at": "2026-10-28T02:11:49.103Z"
+                },
+                "facts": {
+                  "title": "TEST COMPILED product 1 <script>bad()</script>",
+                  "description": null,
+                  "attributes": [],
+                  "rating": 4.5,
+                  "review_count": 7,
+                  "reviews": [],
+                  "thumbnail": {
+                    "url": "https://m.media-amazon.com/images/I/fixture.jpg",
+                    "alt": "TEST COMPILED product 1 <script>bad()</script>",
+                    "expires_at": "2026-10-28T02:11:49.103Z"
+                  }
+                }
+              }
+            ],
+            "retrieved_at": "2026-10-27T02:11:49.103Z",
+            "expires_at": "2026-10-28T02:11:48.725Z",
+            "freshness": [
+              {
+                "field": "identity",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:49.103Z",
+                "expires_at": "2026-10-28T02:11:49.103Z"
+              },
+              {
+                "field": "title",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:49.103Z",
+                "expires_at": "2026-10-28T02:11:49.103Z"
+              },
+              {
+                "field": "description",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:49.103Z",
+                "expires_at": "2026-10-28T02:11:49.103Z"
+              },
+              {
+                "field": "attributes",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:49.103Z",
+                "expires_at": "2026-10-28T02:11:49.103Z"
+              },
+              {
+                "field": "rating",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:49.103Z",
+                "expires_at": "2026-10-28T02:11:49.103Z"
+              },
+              {
+                "field": "reviews",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:49.103Z",
+                "expires_at": "2026-10-28T02:11:49.103Z"
+              },
+              {
+                "field": "images",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:49.103Z",
+                "expires_at": "2026-10-28T02:11:49.103Z"
+              },
+              {
+                "field": "signals",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:49.103Z",
+                "expires_at": "2026-10-28T02:11:49.103Z"
+              }
+            ],
+            "match_reasons": [
+              "Returned by the catalog provider."
+            ],
+            "unverified_requirements": []
+          },
+          {
+            "product_ref": "p_282db0c647a5467cab87f70908a369dd",
+            "identity": {
+              "canonical_id": "scoped:c6f21633eb5f460529f1e88c969c48653f4fc073486c11438edf4c3c8895119a",
+              "manufacturer": null,
+              "model": null,
+              "variant": null,
+              "gtin": null,
+              "basis": "provider_scoped"
+            },
+            "title": "TEST COMPILED product 2 <script>bad()</script>",
+            "description": null,
+            "attributes": [],
+            "rating": 4.5,
+            "review_count": 7,
+            "reviews": [],
+            "thumbnail": {
+              "url": "https://m.media-amazon.com/images/I/fixture.jpg",
+              "alt": "TEST COMPILED product 2 <script>bad()</script>",
+              "expires_at": "2026-10-28T02:11:48.917Z"
+            },
+            "signals": [],
+            "offers": [
+              {
+                "offer_ref": "offer_43eaf804d54b962d32618ca0cf7c3814d7acabb9",
+                "merchant_id": "amazon_us",
+                "native_id": "B000000002",
+                "price": 20,
+                "currency": "USD",
+                "available": null,
+                "sponsored": false,
+                "signals": [],
+                "source": {
+                  "source_id": "serpapi",
+                  "retrieved_at": "2026-10-27T02:11:48.917Z",
+                  "expires_at": "2026-10-28T02:11:48.917Z"
+                },
+                "facts": {
+                  "title": "TEST COMPILED product 2 <script>bad()</script>",
+                  "description": null,
+                  "attributes": [],
+                  "rating": 4.5,
+                  "review_count": 7,
+                  "reviews": [],
+                  "thumbnail": {
+                    "url": "https://m.media-amazon.com/images/I/fixture.jpg",
+                    "alt": "TEST COMPILED product 2 <script>bad()</script>",
+                    "expires_at": "2026-10-28T02:11:48.917Z"
+                  }
+                }
+              }
+            ],
+            "retrieved_at": "2026-10-27T02:11:48.917Z",
+            "expires_at": "2026-10-28T02:11:48.725Z",
+            "freshness": [
+              {
+                "field": "identity",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:48.917Z",
+                "expires_at": "2026-10-28T02:11:48.917Z"
+              },
+              {
+                "field": "title",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:48.917Z",
+                "expires_at": "2026-10-28T02:11:48.917Z"
+              },
+              {
+                "field": "description",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:48.917Z",
+                "expires_at": "2026-10-28T02:11:48.917Z"
+              },
+              {
+                "field": "attributes",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:48.917Z",
+                "expires_at": "2026-10-28T02:11:48.917Z"
+              },
+              {
+                "field": "rating",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:48.917Z",
+                "expires_at": "2026-10-28T02:11:48.917Z"
+              },
+              {
+                "field": "reviews",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:48.917Z",
+                "expires_at": "2026-10-28T02:11:48.917Z"
+              },
+              {
+                "field": "images",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:48.917Z",
+                "expires_at": "2026-10-28T02:11:48.917Z"
+              },
+              {
+                "field": "signals",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:48.917Z",
+                "expires_at": "2026-10-28T02:11:48.917Z"
+              }
+            ],
+            "match_reasons": [
+              "Returned by the catalog provider."
+            ],
+            "unverified_requirements": []
+          }
+        ],
+        "expires_at": "2026-10-28T02:11:48.725Z"
+      }
+    },
+    {
+      "tool": "get_list_state",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "f99b98ef45ac4e0b8fbad3edc14ffa53",
+        "page_size": 30
+      },
+      "output": {
+        "contract_version": "4.0.0",
+        "request_id": "d151061dd71548e1a2c1f20680118734",
+        "data_mode": "live",
+        "accounting": {
+          "reserved_calls": 0,
+          "dispatched_calls": 0,
+          "confirmed_consumed_calls": 0,
+          "possibly_consumed_calls": 0,
+          "confirmed_free_calls": 0,
+          "cache_hits": 0,
+          "coalesced_calls": 0,
+          "quota_remaining": {
+            "workspace_remaining": 4,
+            "global_remaining": 6,
+            "resets_at": "2026-10-28T00:00:00.000Z"
+          }
+        },
+        "status": "success",
+        "workspace": {
+          "workspace_id": "f99b98ef45ac4e0b8fbad3edc14ffa53",
+          "created_at": "2026-10-27T02:11:48.725Z",
+          "expires_at": "2026-10-28T02:11:48.725Z",
+          "draft_version": 2,
+          "draft_product_refs": [
+            "p_36383bbc12db42368f9af8789dfc9eb5",
+            "p_282db0c647a5467cab87f70908a369dd"
+          ],
+          "label": null,
+          "latest_search_batch_id": "8214e317991e43c1bbb3d06cff0b6df4",
+          "active_list_id": null,
+          "replacement_warning": null
+        },
+        "products": [
+          {
+            "product_ref": "p_282db0c647a5467cab87f70908a369dd",
+            "identity": {
+              "canonical_id": "scoped:c6f21633eb5f460529f1e88c969c48653f4fc073486c11438edf4c3c8895119a",
+              "manufacturer": null,
+              "model": null,
+              "variant": null,
+              "gtin": null,
+              "basis": "provider_scoped"
+            },
+            "title": "TEST COMPILED product 2 <script>bad()</script>",
+            "description": null,
+            "attributes": [],
+            "rating": 4.5,
+            "review_count": 7,
+            "reviews": [],
+            "thumbnail": {
+              "url": "https://m.media-amazon.com/images/I/fixture.jpg",
+              "alt": "TEST COMPILED product 2 <script>bad()</script>",
+              "expires_at": "2026-10-28T02:11:48.917Z"
+            },
+            "signals": [],
+            "offers": [
+              {
+                "offer_ref": "offer_43eaf804d54b962d32618ca0cf7c3814d7acabb9",
+                "merchant_id": "amazon_us",
+                "native_id": "B000000002",
+                "price": 20,
+                "currency": "USD",
+                "available": null,
+                "sponsored": false,
+                "signals": [],
+                "source": {
+                  "source_id": "serpapi",
+                  "retrieved_at": "2026-10-27T02:11:48.917Z",
+                  "expires_at": "2026-10-28T02:11:48.917Z"
+                },
+                "facts": {
+                  "title": "TEST COMPILED product 2 <script>bad()</script>",
+                  "description": null,
+                  "attributes": [],
+                  "rating": 4.5,
+                  "review_count": 7,
+                  "reviews": [],
+                  "thumbnail": {
+                    "url": "https://m.media-amazon.com/images/I/fixture.jpg",
+                    "alt": "TEST COMPILED product 2 <script>bad()</script>",
+                    "expires_at": "2026-10-28T02:11:48.917Z"
+                  }
+                }
+              }
+            ],
+            "retrieved_at": "2026-10-27T02:11:48.917Z",
+            "expires_at": "2026-10-28T02:11:48.725Z",
+            "freshness": [
+              {
+                "field": "identity",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:48.917Z",
+                "expires_at": "2026-10-28T02:11:48.917Z"
+              },
+              {
+                "field": "title",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:48.917Z",
+                "expires_at": "2026-10-28T02:11:48.917Z"
+              },
+              {
+                "field": "description",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:48.917Z",
+                "expires_at": "2026-10-28T02:11:48.917Z"
+              },
+              {
+                "field": "attributes",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:48.917Z",
+                "expires_at": "2026-10-28T02:11:48.917Z"
+              },
+              {
+                "field": "rating",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:48.917Z",
+                "expires_at": "2026-10-28T02:11:48.917Z"
+              },
+              {
+                "field": "reviews",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:48.917Z",
+                "expires_at": "2026-10-28T02:11:48.917Z"
+              },
+              {
+                "field": "images",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:48.917Z",
+                "expires_at": "2026-10-28T02:11:48.917Z"
+              },
+              {
+                "field": "signals",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:48.917Z",
+                "expires_at": "2026-10-28T02:11:48.917Z"
+              }
+            ],
+            "match_reasons": [
+              "Returned by the catalog provider."
+            ],
+            "unverified_requirements": []
+          },
+          {
+            "product_ref": "p_36383bbc12db42368f9af8789dfc9eb5",
+            "identity": {
+              "canonical_id": "scoped:4072b5edc14d1913fb9b44f18b1f1c5fca9a3440f487ad002712e010d8f63166",
+              "manufacturer": null,
+              "model": null,
+              "variant": null,
+              "gtin": null,
+              "basis": "provider_scoped"
+            },
+            "title": "TEST COMPILED product 1 <script>bad()</script>",
+            "description": null,
+            "attributes": [],
+            "rating": 4.5,
+            "review_count": 7,
+            "reviews": [],
+            "thumbnail": {
+              "url": "https://m.media-amazon.com/images/I/fixture.jpg",
+              "alt": "TEST COMPILED product 1 <script>bad()</script>",
+              "expires_at": "2026-10-28T02:11:49.103Z"
+            },
+            "signals": [],
+            "offers": [
+              {
+                "offer_ref": "offer_37d6337079c9bc5f339705b7598852ba7b02b4d7",
+                "merchant_id": "amazon_us",
+                "native_id": "B000000001",
+                "price": 0,
+                "currency": "USD",
+                "available": null,
+                "sponsored": false,
+                "signals": [],
+                "source": {
+                  "source_id": "serpapi",
+                  "retrieved_at": "2026-10-27T02:11:49.103Z",
+                  "expires_at": "2026-10-28T02:11:49.103Z"
+                },
+                "facts": {
+                  "title": "TEST COMPILED product 1 <script>bad()</script>",
+                  "description": null,
+                  "attributes": [],
+                  "rating": 4.5,
+                  "review_count": 7,
+                  "reviews": [],
+                  "thumbnail": {
+                    "url": "https://m.media-amazon.com/images/I/fixture.jpg",
+                    "alt": "TEST COMPILED product 1 <script>bad()</script>",
+                    "expires_at": "2026-10-28T02:11:49.103Z"
+                  }
+                }
+              }
+            ],
+            "retrieved_at": "2026-10-27T02:11:49.103Z",
+            "expires_at": "2026-10-28T02:11:48.725Z",
+            "freshness": [
+              {
+                "field": "identity",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:49.103Z",
+                "expires_at": "2026-10-28T02:11:49.103Z"
+              },
+              {
+                "field": "title",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:49.103Z",
+                "expires_at": "2026-10-28T02:11:49.103Z"
+              },
+              {
+                "field": "description",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:49.103Z",
+                "expires_at": "2026-10-28T02:11:49.103Z"
+              },
+              {
+                "field": "attributes",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:49.103Z",
+                "expires_at": "2026-10-28T02:11:49.103Z"
+              },
+              {
+                "field": "rating",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:49.103Z",
+                "expires_at": "2026-10-28T02:11:49.103Z"
+              },
+              {
+                "field": "reviews",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:49.103Z",
+                "expires_at": "2026-10-28T02:11:49.103Z"
+              },
+              {
+                "field": "images",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:49.103Z",
+                "expires_at": "2026-10-28T02:11:49.103Z"
+              },
+              {
+                "field": "signals",
+                "source_id": "serpapi",
+                "retrieved_at": "2026-10-27T02:11:49.103Z",
+                "expires_at": "2026-10-28T02:11:49.103Z"
+              }
+            ],
+            "match_reasons": [
+              "Returned by the catalog provider."
+            ],
+            "unverified_requirements": []
+          }
+        ],
+        "next_cursor": null,
+        "search_batches": [
+          {
+            "search_batch_id": "74d99370d3834d609835b70a4004f98b",
+            "query_labels": [
+              "TEST fixture neutral pump"
+            ],
+            "product_refs": [
+              "p_282db0c647a5467cab87f70908a369dd"
+            ],
+            "expires_at": "2026-10-28T02:11:48.725Z",
+            "query_matches": [
+              {
+                "query": {
+                  "query_id": "8f8ec654-580f-4cb3-94fb-9f69139cb08f",
+                  "query": "TEST fixture neutral pump",
+                  "country": "US",
+                  "currency": "USD",
+                  "merchant_filter": [],
+                  "rating_comparison": "gte",
+                  "sort": "relevance",
+                  "exclude_sponsored": true,
+                  "unknown_sponsorship": "include_flagged",
+                  "required_features": [],
+                  "preferred_features": [],
+                  "excluded_terms": [],
+                  "constraints": [],
+                  "pages": 1,
+                  "max_results": 20
+                },
+                "matches": [
+                  {
+                    "product_ref": "p_282db0c647a5467cab87f70908a369dd",
+                    "offer_refs": [
+                      "offer_43eaf804d54b962d32618ca0cf7c3814d7acabb9"
+                    ]
+                  }
+                ],
+                "evidence_current": true
+              }
+            ]
+          },
+          {
+            "search_batch_id": "8214e317991e43c1bbb3d06cff0b6df4",
+            "query_labels": [
+              "TEST fixture neutral pump, item one",
+              "TEST fixture neutral pump"
+            ],
+            "product_refs": [
+              "p_36383bbc12db42368f9af8789dfc9eb5",
+              "p_282db0c647a5467cab87f70908a369dd"
+            ],
+            "expires_at": "2026-10-28T02:11:48.725Z",
+            "query_matches": [
+              {
+                "query": {
+                  "query_id": "query_fixture_strict_0001",
+                  "query": "TEST fixture neutral pump, item one",
+                  "country": "US",
+                  "currency": "USD",
+                  "merchant_filter": [],
+                  "rating_comparison": "gte",
+                  "sort": "relevance",
+                  "exclude_sponsored": true,
+                  "unknown_sponsorship": "include_flagged",
+                  "required_features": [],
+                  "preferred_features": [],
+                  "excluded_terms": [],
+                  "constraints": [],
+                  "pages": 1,
+                  "max_results": 20
+                },
+                "matches": [
+                  {
+                    "product_ref": "p_36383bbc12db42368f9af8789dfc9eb5",
+                    "offer_refs": [
+                      "offer_37d6337079c9bc5f339705b7598852ba7b02b4d7"
+                    ]
+                  }
+                ],
+                "evidence_current": true
+              },
+              {
+                "query": {
+                  "query_id": "query_fixture_0001",
+                  "query": "TEST fixture neutral pump",
+                  "country": "US",
+                  "currency": "USD",
+                  "merchant_filter": [],
+                  "rating_comparison": "gte",
+                  "sort": "relevance",
+                  "exclude_sponsored": true,
+                  "unknown_sponsorship": "include_flagged",
+                  "required_features": [],
+                  "preferred_features": [],
+                  "excluded_terms": [],
+                  "constraints": [],
+                  "pages": 1,
+                  "max_results": 20
+                },
+                "matches": [
+                  {
+                    "product_ref": "p_282db0c647a5467cab87f70908a369dd",
+                    "offer_refs": [
+                      "offer_43eaf804d54b962d32618ca0cf7c3814d7acabb9"
+                    ]
+                  }
+                ],
+                "evidence_current": true
+              }
+            ]
+          }
+        ],
+        "publications": []
+      }
+    },
+    {
+      "tool": "edit_list",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "f99b98ef45ac4e0b8fbad3edc14ffa53",
+        "client_request_id": "2f2e5e25-0377-4d77-8577-91a587d25929",
+        "expected_draft_version": 2,
+        "product_refs": [
+          "p_282db0c647a5467cab87f70908a369dd",
+          "p_36383bbc12db42368f9af8789dfc9eb5"
+        ],
+        "label": "TEST fixture combined list"
+      },
+      "output": {
+        "contract_version": "4.0.0",
+        "request_id": "2f2e5e25-0377-4d77-8577-91a587d25929",
+        "data_mode": "live",
+        "accounting": {
+          "reserved_calls": 0,
+          "dispatched_calls": 0,
+          "confirmed_consumed_calls": 0,
+          "possibly_consumed_calls": 0,
+          "confirmed_free_calls": 0,
+          "cache_hits": 0,
+          "coalesced_calls": 0,
+          "quota_remaining": {
+            "workspace_remaining": 4,
+            "global_remaining": 6,
+            "resets_at": "2026-10-28T00:00:00.000Z"
+          }
+        },
+        "status": "success",
+        "workspace": {
+          "workspace_id": "f99b98ef45ac4e0b8fbad3edc14ffa53",
+          "created_at": "2026-10-27T02:11:48.725Z",
+          "expires_at": "2026-10-28T02:11:48.725Z",
+          "draft_version": 3,
+          "draft_product_refs": [
+            "p_282db0c647a5467cab87f70908a369dd",
+            "p_36383bbc12db42368f9af8789dfc9eb5"
+          ],
+          "label": "TEST fixture combined list",
+          "latest_search_batch_id": "8214e317991e43c1bbb3d06cff0b6df4",
+          "active_list_id": null,
+          "replacement_warning": null
+        }
+      }
+    },
+    {
+      "tool": "publish_list",
+      "input": {
+        "contract_version": "4.0.0",
+        "workspace_id": "f99b98ef45ac4e0b8fbad3edc14ffa53",
+        "client_request_id": "cf137e11-5684-4beb-beae-fc8d87560834",
+        "expected_draft_version": 3,
+        "selection": {
+          "kind": "products",
+          "product_refs": [
+            "p_282db0c647a5467cab87f70908a369dd",
+            "p_36383bbc12db42368f9af8789dfc9eb5"
+          ]
+        },
+        "label": "TEST fixture combined list",
+        "affiliate_mode": "allow_unmonetized"
+      },
+      "output": {
+        "contract_version": "4.0.0",
+        "request_id": "cf137e11-5684-4beb-beae-fc8d87560834",
+        "data_mode": "live",
+        "accounting": {
+          "reserved_calls": 0,
+          "dispatched_calls": 0,
+          "confirmed_consumed_calls": 0,
+          "possibly_consumed_calls": 0,
+          "confirmed_free_calls": 0,
+          "cache_hits": 0,
+          "coalesced_calls": 0,
+          "quota_remaining": {
+            "workspace_remaining": 4,
+            "global_remaining": 6,
+            "resets_at": "2026-10-28T00:00:00.000Z"
+          }
+        },
+        "status": "success",
+        "workspace": {
+          "workspace_id": "f99b98ef45ac4e0b8fbad3edc14ffa53",
+          "created_at": "2026-10-27T02:11:48.725Z",
+          "expires_at": "2026-10-28T02:11:48.725Z",
+          "draft_version": 4,
+          "draft_product_refs": [
+            "p_282db0c647a5467cab87f70908a369dd",
+            "p_36383bbc12db42368f9af8789dfc9eb5"
+          ],
+          "label": "TEST fixture combined list",
+          "latest_search_batch_id": "8214e317991e43c1bbb3d06cff0b6df4",
+          "active_list_id": "9c8b3ae3aec64fe586d74936ccc9e7f8",
+          "replacement_warning": null
+        },
+        "publication": {
+          "list_id": "9c8b3ae3aec64fe586d74936ccc9e7f8",
+          "revision": 1,
+          "results_url": "https://aislemarker.xyz/list/6edd19c95065af1629f7acf77e6a3448",
+          "label": "TEST fixture combined list",
+          "item_count": 2,
+          "published_at": "2026-10-27T02:11:49.385Z",
+          "source_expires_at": "2026-10-28T02:11:48.725Z",
+          "expires_at": "2026-10-28T02:11:48.725Z",
+          "replaced_existing": false,
+          "affiliate_status": "configured",
+          "preview": [
+            {
+              "product_ref": "p_282db0c647a5467cab87f70908a369dd",
+              "title": "TEST COMPILED product 2 <script>bad()</script>",
+              "thumbnail": {
+                "url": "https://m.media-amazon.com/images/I/fixture.jpg",
+                "alt": "TEST COMPILED product 2 <script>bad()</script>",
+                "expires_at": "2026-10-28T02:11:48.917Z"
+              }
+            },
+            {
+              "product_ref": "p_36383bbc12db42368f9af8789dfc9eb5",
+              "title": "TEST COMPILED product 1 <script>bad()</script>",
+              "thumbnail": {
+                "url": "https://m.media-amazon.com/images/I/fixture.jpg",
+                "alt": "TEST COMPILED product 1 <script>bad()</script>",
+                "expires_at": "2026-10-28T02:11:49.103Z"
+              }
+            }
+          ],
+          "preview_truncated": false
+        }
+      }
+    }
+  ],
+  "invalid_examples_rejected": 5,
+  "fake_provider_dispatches": 2,
+  "ledger_rows": 2,
+  "real_provider_requests": 0,
+  "notes": [
+    "Inputs read from actual generated Markdown; only workspace/ref/version/request identifiers substituted.",
+    "Actual compiled production output validated by executable contracts, never substituted with illustrative output.",
+    "No merchant links followed; no deployment or host acceptance."
+  ]
+}

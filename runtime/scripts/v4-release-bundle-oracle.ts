@@ -9,11 +9,12 @@ import {Miniflare,convertV4MiniflareOptions} from 'miniflare';
 import {v4WorkerModules} from './v4-worker-bridge.ts';
 import {toolDefinitions,instructions} from '../src/contracts/v4/tools.ts';
 import {validateExchange} from '../src/contracts/v4/exchange.ts';
-import type {ToolName} from '../src/contracts/v4/operations.ts';
+import {contracts,type ToolName} from '../src/contracts/v4/operations.ts';
 
 const root=resolve(import.meta.dirname,'../..');
 const args=process.argv.slice(2);
-assert.equal(args.length,2,'Usage: v4-release-bundle-oracle.ts --report docs/v4/evidence/<name>.json');
+assert.ok(args.length===2||(args.length===3&&args[2]==='--examples-only'),'Usage: v4-release-bundle-oracle.ts --report docs/v4/evidence/<name>.json [--examples-only]');
+const examplesOnly=args[2]==='--examples-only';
 assert.equal(args[0],'--report');
 const reportPath=resolve(root,args[1]!);
 assert.ok(reportPath.startsWith(resolve(root,'docs/v4/evidence')+'/')&&reportPath.endsWith('.json'),'v4 report must have its own evidence destination');
@@ -40,7 +41,7 @@ const options=()=>convertV4MiniflareOptions({resourcePersistencePath:persistence
   if(status==='interrupted')throw new Error('TEST fixture interrupted');
   if(status==='timeout')return new Promise<Response>(resolve=>setTimeout(()=>resolve(Response.json({organic_results:[]})),16000));
   if(status==='malformed')return new Response('{bad');
-  const n=query.includes('SECOND')?2:1;
+  const n=query.includes('SECOND')||query==='TEST fixture neutral pump'?2:1;
   return Response.json({search_parameters:{amazon_domain:'amazon.com'},organic_results:[{asin:`B00000000${n}`,title:`TEST COMPILED product ${n} <script>bad()</script>`,sponsored:false,extracted_price:n===1?0:20,rating:4.5,reviews:7,thumbnail:'https://m.media-amazon.com/images/I/fixture.jpg'}]});
  }}]});
 async function start(){mf=new Miniflare(options());db=await mf.getD1Database('DB','production');compiled=await mf.getWorker('entry');}
@@ -61,8 +62,8 @@ async function rpc(method:string,params:unknown,bearer?:string){
  return{status:response.status,body};
 }
 function safeWire(value:unknown){const text=JSON.stringify(value);assert.ok(!text.includes(fixtureKey),'secret in model result');assert.ok(!/https?:\/\/(?:www\.)?amazon\.com(?:\/|%2f)/i.test(text),'purchase link in model result');}
-async function tool(name:ToolName,input:any,bearer:string,session='TEST_COMPILED_SESSION'){
- const result=await rpc('tools/call',{name,arguments:input,_meta:{'openai/session':session}},bearer);assert.equal(result.status,200);assert.ok(result.body?.result?.structuredContent,JSON.stringify(result));safeWire(result.body.result);const output=result.body.result.structuredContent;validateExchange(name,input,output);return output;
+async function tool(name:ToolName,input:any,bearer:string,session='TEST_COMPILED_SESSION',validInput=true){
+ const result=await rpc('tools/call',{name,arguments:input,_meta:{'openai/session':session}},bearer);assert.equal(result.status,200);assert.ok(result.body?.result?.structuredContent,JSON.stringify(result));safeWire(result.body.result);const output=result.body.result.structuredContent;if(validInput)validateExchange(name,input,output);else contracts[name].output.parse(output);return output;
 }
 const ok=(output:any)=>{assert.equal(output.status,'success',JSON.stringify(output));return output;};
 const search=(version:number,queries:string[],max=queries.length)=>({...mutation(),expected_draft_version:version,draft_mode:'keep',max_upstream_calls:max,queries:queries.map(query=>({query_id:crypto.randomUUID(),query:`TEST COMPILED ${query}`,max_results:1}))});
@@ -85,6 +86,35 @@ try{
  const discovered=(await rpc('tools/list',{},owner)).body.result.tools;assert.deepEqual(discovered,toolDefinitions());
  const init=(await rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'TEST',version:'1'}},owner)).body.result;assert.equal(init.instructions,instructions);
  assert.equal((await rpc('tools/call',{name:'get_product_details',arguments:{}},owner)).body.result.isError,true);
+ if(examplesOnly){
+  const names:ToolName[]=['open_workspace','search_products','get_list_state','edit_list','publish_list'];
+  const samples:Record<string,any>={},documentHashes:Record<string,string>={},exchanges:any[]=[];
+  for(const name of names){
+   const file=`submission/aislemarker/skills/aislemarker-shopping/references/commands/${name}.md`;
+   const text=await readFile(resolve(root,file),'utf8');documentHashes[file]=hash(text);
+   const match=text.match(/## Validated synthetic example input[\s\S]*?```json\n([\s\S]*?)```/);assert.ok(match,'Missing generated input '+name);samples[name]=JSON.parse(match[1]!);
+  }
+  const session='TEST_GENERATED_REFERENCE_SESSION';
+  const docOpen={...samples.open_workspace,client_request_id:crypto.randomUUID()};const opened=ok(await tool('open_workspace',docOpen,owner,session));exchanges.push({tool:'open_workspace',input:docOpen,output:opened});
+  const workspace_id=opened.workspace.workspace_id;
+  // Source example permits one new call for two queries; warm its second query explicitly.
+  const warm={...samples.search_products,workspace_id,client_request_id:crypto.randomUUID(),expected_draft_version:opened.workspace.draft_version,queries:[{...samples.search_products.queries[1],query_id:crypto.randomUUID()}],draft_mode:'keep'};
+  const warmed=ok(await tool('search_products',warm,owner,session));
+  const docSearch={...samples.search_products,workspace_id,client_request_id:crypto.randomUUID(),expected_draft_version:warmed.workspace.draft_version};
+  const searched=ok(await tool('search_products',docSearch,owner,session));assert.equal(searched.products.length,2);assert.equal(dispatches.length,2);assert.equal(await count(),2);exchanges.push({tool:'search_products',input:docSearch,output:searched});
+  const referenceMap:Record<string,string>={product_fixture_0001:searched.results[0].product_refs[0],product_fixture_0002:searched.results[1].product_refs[0]};assert.notEqual(referenceMap.product_fixture_0001,referenceMap.product_fixture_0002);
+  const docState={...samples.get_list_state,workspace_id};const state=ok(await tool('get_list_state',docState,owner,session));exchanges.push({tool:'get_list_state',input:docState,output:state});
+  const docEdit={...samples.edit_list,workspace_id,client_request_id:crypto.randomUUID(),expected_draft_version:state.workspace.draft_version,product_refs:samples.edit_list.product_refs.map((value:string)=>referenceMap[value])};
+  const edited=ok(await tool('edit_list',docEdit,owner,session));ordered(edited.workspace.draft_product_refs,docEdit.product_refs);exchanges.push({tool:'edit_list',input:docEdit,output:edited});
+  const docPublish={...samples.publish_list,workspace_id,client_request_id:crypto.randomUUID(),expected_draft_version:edited.workspace.draft_version,selection:{...samples.publish_list.selection,product_refs:samples.publish_list.selection.product_refs.map((value:string)=>referenceMap[value])}};
+  const published=ok(await tool('publish_list',docPublish,owner,session));exchanges.push({tool:'publish_list',input:docPublish,output:published});
+  const page=await request(new URL(published.publication.results_url).pathname);assert.equal(page.status,200);const html=await page.text();assert.ok(html.indexOf('TEST COMPILED product 2')<html.indexOf('TEST COMPILED product 1'));
+  const {examples}=await import('../src/contracts/v4/examples.ts');
+  for(const item of examples.invalid_inputs){const input:any=structuredClone(item.input);if(Object.hasOwn(input,'workspace_id'))input.workspace_id=workspace_id;if(Object.hasOwn(input,'client_request_id'))input.client_request_id=crypto.randomUUID();assert.equal((await tool(item.tool,input,owner,session,false)).status,'error');}
+  assert.equal(dispatches.length,2);assert.equal(await count(),2);
+  const report={passed:true,source_revision:sourceRevision,bundle_sha256:hash(await readFile(bundle)),document_hashes:documentHashes,substitutions:{workspace_id,product_references:referenceMap,versions:'Current returned draft versions',client_request_ids:'Fresh per-action nonces'},setup:{cache_warmup:warm,reason:'Preserve the documented one-call ceiling across two queries by explicitly prewarming the second query.'},exchanges,invalid_examples_rejected:examples.invalid_inputs.length,fake_provider_dispatches:dispatches.length,ledger_rows:await count(),real_provider_requests:0,notes:['Inputs read from actual generated Markdown; only workspace/ref/version/request identifiers substituted.','Actual compiled production output validated by executable contracts, never substituted with illustrative output.','No merchant links followed; no deployment or host acceptance.']};
+  await mkdir(dirname(reportPath),{recursive:true});await writeFile(reportPath,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:true,examples:exchanges.length,invalid:examples.invalid_inputs.length,fake:dispatches.length,bundle:report.bundle_sha256}));
+ }else{
  const opened=ok(await tool('open_workspace',{...mutation(),action:'create'},owner));const workspace_id=opened.workspace.workspace_id;
  for(const[name,input]of [['get_list_state',{contract_version:'4.0.0',workspace_id}],['edit_list',{...mutation(),workspace_id,expected_draft_version:0,product_refs:[]}],['publish_list',{...mutation(),workspace_id,expected_draft_version:0,selection:{kind:'draft'},affiliate_mode:'allow_unmonetized'}]] as const)assert.equal((await tool(name,input,attacker)).status,'error');
  const badMeta=await rpc('tools/call',{name:'open_workspace',arguments:{...mutation(),action:'create'},_meta:{'openai/session':17}},owner);assert.equal(badMeta.body.result.structuredContent.status,'error');
@@ -155,4 +185,5 @@ try{
  const artifact=resolve(root,'dist/runtime/v4/worker.mjs');await mkdir(dirname(artifact),{recursive:true});await writeFile(artifact,source);
  const report={passed:true,observed_at:new Date().toISOString(),source_revision:sourceRevision,bundle_path:'dist/runtime/v4/worker.mjs',bundle_sha256:hash(source),migrations,discovery_sha256:hash(JSON.stringify(discovered)),instructions_sha256:hash(init.instructions),checks,negative_controls:controls,fake_provider_dispatches:dispatches.length,dispatch_log:dispatches,budget_phase_rows:8,failure_phase_rows:await count(),real_provider_requests:0,fixture_notes:['Unmodified production bytes imported by local clock bridge; fixture controls absent from production bundle.','Admission counters reset between waves; only separate failure wave clears synthetic ledger after cap/restart proof.','No merchant destinations followed. No live credentials or deployment.']};
  await mkdir(dirname(reportPath),{recursive:true});await writeFile(reportPath,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
+ }
 }finally{try{await mf?.dispose();}finally{await rm(temp,{recursive:true,force:true});}}

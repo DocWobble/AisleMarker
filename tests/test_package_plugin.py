@@ -170,6 +170,60 @@ def test_v4_mcp_uses_initialize_and_accepts_only_covering_oauth_resource(resourc
         assert module.verify_public_url(client, 'https://aislemarker.xyz/mcp/v4') is expected
 
 
+def _verify_v4_challenge(challenge):
+    seen = []
+
+    def handler(request):
+        seen.append((request.method, request.url.path))
+        if request.url.path == '/mcp/v4':
+            return httpx.Response(401, headers={'WWW-Authenticate': challenge})
+        if request.url.path == '/.well-known/oauth-protected-resource/mcp':
+            return httpx.Response(200, json={
+                'resource': 'https://aislemarker.xyz/mcp',
+                'authorization_servers': ['https://auth.aislemarker.xyz'],
+            })
+        if request.url.path == '/.well-known/oauth-authorization-server':
+            return httpx.Response(200, json={
+                'issuer': 'https://auth.aislemarker.xyz',
+                'authorization_endpoint': 'https://auth.aislemarker.xyz/authorize',
+                'token_endpoint': 'https://auth.aislemarker.xyz/token',
+                'response_types_supported': ['code'],
+                'code_challenge_methods_supported': ['S256'],
+            })
+        return httpx.Response(404)
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        valid = module.verify_public_url(client, 'https://aislemarker.xyz/mcp/v4')
+    return valid, seen
+
+
+@pytest.mark.parametrize('challenge', [
+    'Bearer realm="contains, resource_metadata=https://aislemarker.xyz/.well-known/oauth-protected-resource/mcp,still realm"',
+    'Bearer resource_metadata="https://aislemarker.xyz/.well-known/oauth-protected-resource/mcp", resource_metadata="https://aislemarker.xyz/.well-known/oauth-protected-resource/mcp"',
+    'Bearer resource_metadata="https://aislemarker.xyz/.well-known/oauth-protected-resource/mcp", Resource_Metadata="https://aislemarker.xyz/.well-known/oauth-protected-resource/mcp"',
+    'Bearer resource_metadata="https://aislemarker.xyz/.well-known/oauth-protected-resource/mcp" junk',
+    'Bearer resource_metadata="https://aislemarker.xyz/.well-known/oauth-protected-resource/mcp',
+])
+def test_v4_mcp_rejects_malformed_bearer_parameters_before_metadata_requests(challenge):
+    valid, seen = _verify_v4_challenge(challenge)
+    assert not valid
+    assert seen == [('POST', '/mcp/v4')]
+
+
+@pytest.mark.parametrize('challenge', [
+    'Bearer resource_metadata="https://aislemarker.xyz/.well-known/oauth-protected-resource/mcp"',
+    r'Bearer realm="contains, escaped \" quote, resource_metadata=https://evil.example/metadata,still realm", unknown=token, resource_metadata="https://aislemarker.xyz/.well-known/oauth-protected-resource/mcp"',
+])
+def test_v4_mcp_accepts_valid_quoted_resource_metadata_with_or_without_realm(challenge):
+    valid, seen = _verify_v4_challenge(challenge)
+    assert valid
+    assert seen == [
+        ('POST', '/mcp/v4'),
+        ('GET', '/.well-known/oauth-protected-resource/mcp'),
+        ('GET', '/.well-known/oauth-authorization-server'),
+    ]
+
+
 def test_offline_development_archive_is_explicit_and_deterministic(tmp_path, monkeypatch, capsys):
     source = Path(__file__).parents[1] / 'submission/aislemarker'
     output = tmp_path / 'private-v4.zip'
