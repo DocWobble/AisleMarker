@@ -12,5 +12,5 @@ export default defineConfig({
       outboundService: async () => new Response('LOCAL TEST: outbound network disabled', { status: 599 }),
     },
   }))],
-  test: { include: ['test/core.test.ts', 'test/broker.test.ts', 'test/catalog-engine.test.ts', 'test/local-workspace.test.ts', 'test/legacy-workspace.test.ts', 'test/catalog-retention.test.ts', 'test/catalog-render.test.ts', 'test/providers/serpapi-amazon.test.ts', 'test/bundle-options.test.ts'] },
+  test: { include: ['test/core.test.ts', 'test/broker.test.ts', 'test/catalog-engine.test.ts', 'test/local-workspace.test.ts', 'test/legacy-workspace.test.ts', 'test/catalog-retention.test.ts', 'test/catalog-render.test.ts', 'test/providers/serpapi-amazon.test.ts', 'test/bundle-options.test.ts', 'test/providers/creators-amazon.test.ts'] },
 });
