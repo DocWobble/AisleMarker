@@ -174,3 +174,23 @@ view/click deltas were zero, refreshed-owner private projection retained only
 live facts, and no provider calls were added by the expiry phase. The detailed
 focused report has been overwritten by the next selected run; no global gates
 or unexecuted configurations were passed.
+
+## T12 predicate repair batch — focused newcomer execution
+
+Implemented the seven reviewer gaps in `runtime/scripts/v4-adverse-oracle.ts` only:
+
+1. Attacker victim edit, forged-reference edit, and publish replay now carry the victim `workspace_id`. The attacker also opens its own workspace under `TEST_SESSION`; editing it with valid victim refs returns structured `unknown_reference`. A real owner `get_list_state` cursor is replayed against the attacker workspace and returns `unknown_reference`. The report retains victim/attacker workspace versions, publication/revision counts, and provider-row delta.
+2. Public product order is parsed from the rendered `<strong>Product reference:</strong>` paragraphs and compared with exact selected refs. The selection-drift negative control calls this same parser/predicate.
+3. Every rendered `<img src>` is parsed, required to use HTTPS, and resolved to an origin. Each origin must be an exact token in parsed `img-src` (or `'self'` for the site origin); parsed `script-src` must equal exactly `'self'`. The report retains image origins and directive tokens.
+4. Every injected failure checks that the exact targeted source ID reports `error`, every unaffected source ID reports `success`, and the result source IDs match the configuration. Each fault retains source outcomes and intercepted operations.
+5. Immediately before the expiry jump, the author run captures currently admitted products and derives whole-product survivors whose product, offers, source, fields, and images all remain valid at the exact minimum deadline. The live projection must include every guaranteed ref and preserve source/native/fact bytes. Currently expired workspace refs must be absent; refs in the older publication are not used as a blacklist.
+6. After restart/source removal, the exact survivor source ID is required and the post-removal dispatch slice is inspected for zero removed-source operations and only the expected surviving-source traffic.
+7. Refresh issuance is derived from the independently checked frozen bridge instant and `expires_in`; the original refresh credentials remain private in memory. The isolated `OAUTH_KV` original grant record is read by its pinned `grant:userId:grantId` key, and only its numeric expiry is recorded. Refreshed access expiry is asserted not to exceed the original grant cap.
+
+The first focused invocation used a report path that failed the harness's evidence-directory guard before any case ran. The corrected final invocation completed only `newcomer_serpapi_tidal` using Node 24 at `/home/director/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node`. Esbuild transform and `git diff --check` passed. The focused run recorded 33 intercepted synthetic attempts, 33 D1 rows, and 15 case observations; its 15.3-second delayed failure remained within the 20-second bound. Source-attributed failure checks passed for all six injected faults. Removal observed survivor ID `serpapi` and zero Tidal operations in the post-removal slice. The expiry case preserved five guaranteed live SerpApi product refs and their source/native/fact bytes; the original grant expiry was recorded numerically and the refreshed access expiry did not exceed it. The A02 attacker own-reference and stolen-cursor outcomes were both `unknown_reference`, with zero provider delta and unchanged victim state/publication.
+
+The final detailed output is `T12-predicate-focused.json`: `actual_complete` is `false`, only `newcomer_serpapi_tidal` ran, all four unexecuted configurations remain `UNPROVEN`, and no global T12 acceptance is claimed. No app or SDK implementation, provider fixture, test configuration, deployment, live provider call, merchant visit, commit, or push was performed.
+
+## Coordinator integration after seven-gap focused run
+
+Reviewed the seven-gap diff and focused newcomer JSON (33intercepted/33D1/15cases, actual_completefalse). Tightened only the refresh helper: capture isolated KV original grant expiry BEFORE refresh, assert it is unchanged afterward, and require that independently observed grant cap itself is expired before accepting the special HTTP401 boundary. Returned access expires_in must be a positive safe integer; worker issuance uses the exact frozen clock. Preserve rotated refresh token privately if supplied. Source syntax transform and diff checks pass; this final helper tightening has not yet had a full run. No application/schema/SDK/client change.
