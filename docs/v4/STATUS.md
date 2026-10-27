@@ -25,15 +25,15 @@ The [quota-efficient protocol](../plans/2026-10-24-v4-provider-neutral-implement
 
 | Checkpoint | Assignments | Repair rounds | Repeated verification / reason | Interruptions | Outcome |
 | --- | --- | --- | --- | --- | --- |
-| T07 | Prior count unknown; new 0 | Prior count unknown; new 0 | None since adoption | None observed since adoption | In progress; submitted slices awaiting independent acceptance |
+| T07 | Prior count unknown; new 3 (Sol slice review, Luna privacy, privacy resume) | Prior count unknown; new 0 | Focused slice checks rerun for independent acceptance | None observed since adoption | Slices accepted; HTTP integration pending |
 | T08 | Not started | Not started | Not started | Not started | Pending T07; reassess efficiency after acceptance |
 
-Active recovery positions (none accepted by this entry):
+Active recovery positions (slice acceptance does not accept parent T07):
 
 | Slice | Owner | Candidate | Verification | Next unverified action |
 | --- | --- | --- | --- | --- |
-| T07 renderer/assets | Luna `v4_protocol` | Local uncommitted files; author report T07a-author.md | Author reports 5 focused tests and typechecks; independent acceptance pending | Review exact diff and rerun focused renderer checks before HTTP integration |
-| T07 publication secret guard | Luna `v4_contract_repair` | Local uncommitted files; author report T07-publisher-guard-author.md | Author reports 15 local-workspace tests and typechecks; independent acceptance pending | Review full PublicLink cleaning and fail-closed persistence regression |
+| T07 renderer/assets | Luna `v4_protocol` | `e9ddb20` | Sol ACCEPT: 5 renderer + 15 local tests, typechecks and independent probes; T07-slices-verification.md | Root may integrate HTTP |
+| T07 publication secret guard | Luna `v4_contract_repair` | `e9ddb20` | Sol ACCEPT; T07-slices-verification.md | Parent HTTP review reuses unchanged evidence |
 | T07 HTTP/metrics | Coordinator | Local uncommitted controller/migration/tests | Two controller tests previously observed passing; parent acceptance pending | Complete strict MIME regression, then integrate accepted renderer and actual Worker routes/privacy |
 
 ## Task tally
