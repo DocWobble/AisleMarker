@@ -19,6 +19,23 @@ Production remains v3; no v4 deployment or live provider calls have been perform
 7. Each bounded substep gets a local commit and remote push before a dependent task starts. Commit coherent partial work explicitly as WIP if interrupted; it does not increment acceptance. Never mark a task accepted before independent verification. Remote lag/dirty work is reported, not described as backed up.
 8. Update this ledger and the plan checkbox only after acceptance; preserve prior evidence and record any invalidation. An abrupt quota kill may leave an uncommitted last substep: recover its files instead of replaying the whole task.
 
+## Execution efficiency tracking
+
+The [quota-efficient protocol](../plans/2026-10-24-v4-provider-neutral-implementation.md#quota-efficient-execution-protocol--adopted-2026-10-26) governs new work. Default: one Luna author, then independent Sol review; a second author requires disjoint files and accepted interfaces. Reuse unchanged evidence and record reasons for repeated checks. Counts below cover observed work after protocol adoption unless stated otherwise; unknown prior counts are not zero. Token usage is unavailable unless explicitly observed.
+
+| Checkpoint | Assignments | Repair rounds | Repeated verification / reason | Interruptions | Outcome |
+| --- | --- | --- | --- | --- | --- |
+| T07 | Prior count unknown; new 0 | Prior count unknown; new 0 | None since adoption | None observed since adoption | In progress; submitted slices awaiting independent acceptance |
+| T08 | Not started | Not started | Not started | Not started | Pending T07; reassess efficiency after acceptance |
+
+Active recovery positions (none accepted by this entry):
+
+| Slice | Owner | Candidate | Verification | Next unverified action |
+| --- | --- | --- | --- | --- |
+| T07 renderer/assets | Luna `v4_protocol` | Local uncommitted files; author report T07a-author.md | Author reports 5 focused tests and typechecks; independent acceptance pending | Review exact diff and rerun focused renderer checks before HTTP integration |
+| T07 publication secret guard | Luna `v4_contract_repair` | Local uncommitted files; author report T07-publisher-guard-author.md | Author reports 15 local-workspace tests and typechecks; independent acceptance pending | Review full PublicLink cleaning and fail-closed persistence regression |
+| T07 HTTP/metrics | Coordinator | Local uncommitted controller/migration/tests | Two controller tests previously observed passing; parent acceptance pending | Complete strict MIME regression, then integrate accepted renderer and actual Worker routes/privacy |
+
 ## Task tally
 
 | Task | State | Accepted candidate | Evidence / next action |

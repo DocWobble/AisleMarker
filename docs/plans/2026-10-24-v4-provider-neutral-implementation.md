@@ -53,9 +53,37 @@ Verification handoff: the implementer supplies the exact candidate commit, permi
 
 If integration changes an accepted dependency, invalidate its acceptance and all affected downstream evidence until rerun. A report from an older source/build hash cannot close a newer gate.
 
-Maximum three active children plus coordinator. Normal allocation: two Luna implementers and one Sol verification lead; use three Luna children when no complex verification is ready. Reserve verification capacity as soon as a dependency is submitted. Schedule around file/test-resource ownership so verification of a frozen candidate can overlap disjoint work. One writer per file. Shared `model.ts`, `service.ts`, `store.ts`, `worker/tools.ts`, `worker/projection.ts` and contract files remain coordinator-owned until explicitly transferred for one narrow task. No simultaneous work on generated artifacts and their generators. Luna production edits are split into small named-symbol tasks (target ≤50 new/changed production lines per dispatch); larger waves below are queues, not single agent prompts. Read-only inventories and fixed test execution may be batched.
+Maximum three active children plus coordinator. Default allocation: coordinator and one Luna implementer; activate one independent Sol verifier when a candidate is ready. Add a second Luna only for disjoint files consuming already accepted interfaces. Do not fill idle slots with speculative work. One writer per file; shared integration and contract files remain coordinator-owned until explicitly transferred. No simultaneous work on generated artifacts and their generators. Assign complete bounded slices, including implementation, focused regressions, relevant typechecks and concise evidence; line count alone does not determine task boundaries.
 
 Use isolated implementation worktrees when code execution starts; publish each completed branch before integration. Do not initialize a project roster, change AGENTS policy, upgrade dependencies or redesign unrelated surfaces to perform this plan. If an A Team project roster is introduced separately, verify eligibility before routing named specialists.
+
+## Quota-efficient execution protocol — adopted 2026-10-26
+
+This protocol supersedes earlier scheduling and reporting defaults in this document. Product requirements, dependency gates and the 16-checkpoint denominator remain unchanged. Accepted checkpoints are not reopened merely to adopt this workflow.
+
+### Assignment and escalation
+
+Use fresh compact contexts for new assignments: objective, exact writable files, accepted prerequisite revisions, read-only interfaces, required behavior, oracle cases, exact checks, completion threshold, prohibited scope and stop conditions. Reuse the author for bounded repairs. Keep architecture, ambiguous requirements, shared integration and final acceptance with the coordinator. An author encountering an accepted-interface change or another writer's file reports the concrete blocker and stops dependent work.
+
+### Candidate-to-acceptance cycle
+
+1. Luna reproduces the required failure, implements the complete slice and runs focused checks without intermediate coordinator handoffs.
+2. Author submits changed files, observed commands/results, unresolved findings and candidate revision. Coordinator inspects and commits/pushes the coherent candidate before review; author evidence is not acceptance.
+3. Sol independently reviews the exact diff and relevant code/security/SQL boundaries in one pass, reruns focused checks and probes concrete failure cases. Luna may collect deterministic results but cannot accept its own work.
+4. Return demonstrated failures as bounded repair instructions with a failing example and explicit threshold. Give speculative concerns a bounded reproduction attempt; record unresolved release risks rather than silently waiving them or expanding implementation without evidence.
+5. Commit/push the repair and acceptance record before any dependent consumer begins. Run one appropriate combined regression at parent-checkpoint acceptance. Repeat earlier checks only for relevant source changes, interrupted/missing results or contradictory evidence; record the reason.
+
+Keep one candidate commit and one acceptance record per coherent slice; repairs and interruption recovery may require additional commits. Maintain one evidence report per slice, preserving rejection and repair history within it. Historical reports remain unchanged.
+
+### Recovery and measurement
+
+`docs/v4/STATUS.md` remains the restart authority: owner, candidate revision, verification result and next unverified action for active slices. Before a planned stop, commit/push coherent unfinished work explicitly as unaccepted WIP. After an abrupt interruption, inspect existing files, author reports and processes before rerunning work. Never commit an active writer's unfinished changes without coordination.
+
+For T07 onward, record assignment count, repair rounds, repeated verification runs with reasons, observed interruptions and acceptance outcome in the ledger's efficiency table. Count an assignment when work is actually dispatched, and a repair round when a rejected candidate receives bounded corrective work. Unknown historical counts stay unknown. Record token usage only when exposed; do not estimate quota costs. Reassess after T08 using observed results, without claiming percentage savings or causal speedup absent a baseline.
+
+### Immediate sequence
+
+Recover the submitted T07 renderer and publication guard; independently verify each before integration. Finish Worker routing and privacy text, then obtain independent HTTP/security acceptance. Continue T08–T15 in the existing order, retaining compiled-Worker proof, frozen-client checks, provider-extension challenges, deployment verification and genuine host acceptance. No production authorization is added by this protocol.
 
 ## Ordered implementation checklist
 
