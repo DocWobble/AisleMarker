@@ -5,7 +5,7 @@ Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
 Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
-Tally: **9 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
+Tally: **10 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
 Production remains v3; no v4 deployment or live provider calls have been performed by this execution.
 
 ## Restart procedure — read before changing code
@@ -27,7 +27,7 @@ The [quota-efficient protocol](../plans/2026-10-24-v4-provider-neutral-implement
 | --- | --- | --- | --- | --- | --- |
 | T07 | Prior count unknown; new 4 (Sol slice review, Luna privacy, privacy resume, Sol parent review) | Prior count unknown; new 0 | Independent slice checks; MIME regression, route wiring, currency assertion correction and privacy overlay checks | None observed since adoption | ACCEPT4b627db; core120/Worker134/privacy1 + independent HTTP/D1 probes |
 | T08 | 2 (Luna options; Sol parent review) | 1 coverage repair | Root initial run; Sol candidate run; Sol final repeat required for permanent header/expired-image/HEAD/click assertions. No unchanged full-suite repeat | None observed | ACCEPT3ea76f5;9groups/6controls/11fake/0real |
-| T09 | 4 (Luna references; Sol review; Luna parser repair; Sol repair review) | 1 (parser + generated-example replay) | Root generator dependency check; package RED/GREEN/drift controls; separate compiled examples replay required by review | None observed | REJECT7f15a69; repaired candidate awaiting focused independent review |
+| T09 | 4 (Luna references; Sol review; Luna parser repair; Sol repair review) | 1 (parser + generated-example replay) | Root generator dependency check; package RED/GREEN/drift controls; separate compiled examples replay required by review | None observed | ACCEPT43ad9c1 after two blockers repaired;31focusedtests,5actualcompiledexamples/5invalid,2fake/0real |
 
 Active recovery positions (slice acceptance does not accept parent T07):
 
@@ -50,8 +50,8 @@ Active recovery positions (slice acceptance does not accept parent T07):
 | T06 MCP integration | Accepted | `d3e93a1` | [Independent verification](evidence/T06-verification.md); actual source HTTP/OAuth/D1 flow; production bundle proof T08 |
 | T07 multi-merchant publication | Accepted | `4b627db` | [Independent HTTP/security review](evidence/T07-verification.md); core120/Worker134/privacy1, legacy/expiry/zero-call probes |
 | T08 compiled Worker acceptance | Accepted | `3ea76f5` | [Independent compiled proof](evidence/T08-verification.md);9groups/6controls/11fake/0real |
-| T09 client freeze | Candidate / independent review | `fb18d36` plus snapshot commit | [Freeze card](tasks/T09.md), [author observations](evidence/T09-author.md); coordinator decision pending |
-| T10 provider swap/addition | Pending T09 | — | Same frozen client |
+| T09 client freeze | Accepted / initial freeze adopted | `43ad9c1` | [Independent repaired acceptance](evidence/T09-verification.md), [manifest](freeze/manifest.json);55files frozen,31focusedtests and5compiledexamples |
+| T10 provider swap/addition | Ready / bounded adapters | — | Same frozen client; official Creators mapping and fictional retailer fixture |
 | T11 withheld provider | Pending T10 | — | Independent SDK challenge |
 | T12 adverse matrix | Pending T11 | — | A01–A11 across providers |
 | T13 deployment | Pending T12 | — | Exact tested build and rollback |
@@ -196,3 +196,7 @@ These substeps do not increment the 16-checkpoint tally until their parent T02/T
 ## Efficiency reassessment after T08
 
 Observed since adoption: T07 used four dispatches (including privacy environment recovery and the two review phases); T08 used two dispatches and one bounded coverage repair. No new quota interruption was observed. T08 reused T07 production/core/Worker regression evidence, running only focused options checks and compiled boundary scenarios. Its final compiled repeat was required by missing permanent assertions, not an unchanged-suite rerun. Existing primary-checkout Python environment avoided a new dependency installation. The initial wrong npm-exec launcher fetched Node26 into npm cache before failing; subsequent executions used cached Node24 and project dependency files were unchanged. These observations do not establish percentage quota savings or causal speedup; token cost is unavailable. Retain this workflow for T09 onward and continue recording justified repeats.
+
+## Initial freeze decision
+
+Coordinator adopts the initial v4 client snapshot in freeze/manifest.json after independent acceptance43ad9c1. Exact tools SHA2566d62b1e990b1c00530c7a06a867353da4b18750379ef7977a59bf35f8f5e7342; instructions SHA256e96e7fe5221cf0b106c700056b5ece1113a6f3f954ef8aa01d2f06246ae5166a. Later provider work must pass v4:freeze:check without replacing this snapshot. Repository source adoption is not installed-host migration or platform approval.

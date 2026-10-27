@@ -62,3 +62,41 @@ Skills preserve supplied-ZIP-only behavior, country/currency constraints, exact 
 | docs/v4/freeze/manifest.json | f0ac27612ee552958ab55ffd1f2043b033c46a5df10520a3dd934a94421c1d1d |
 
 T10 remains blocked on T09 independent acceptance and coordinator freeze decision.
+
+## Repair review — final ACCEPT at 43ad9c1
+
+**ACCEPT** repaired candidate `43ad9c1eedeab71da84b822c15dc4fbb23dcd865`. Both blockers recorded above are closed. The initial REJECT remains a factual record of the earlier candidate; this appended verdict is the current independent acceptance result. Coordinator still owns the initial freeze decision and downstream dispatch.
+
+Reviewed the complete parser repair and seven added package regressions. The new parser consumes the complete Bearer auth-param list, tracks quoted strings and quoted escapes, validates separators and rejects duplicate parameter names case-insensitively. Canonical ancestor-resource, segment/origin checks and dev-only offline/public-readiness boundaries remain in place.
+
+Independently reran the exact three original attacks, including a second resource_metadata pointing to evil.example. Each returned False after exactly one mocked POST; no metadata request occurred. The focused suite also covers valid realm-free metadata and a valid escaped quoted realm containing misleading comma/metadata text, both still accepted.
+
+Executed from `/home/director/worktrees/aislemarker-v4`:
+
+| Command | Observed result |
+| --- | --- |
+| `/home/director/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node runtime/scripts/v4-release-bundle-oracle.ts --report docs/v4/evidence/T09-reference-worker.json --examples-only` | exit 0; 5 successful documented commands, 5 invalid examples rejected, 2 intercepted fake dispatches / 2 D1 ledger rows / 0 real requests |
+| `PYTHONPATH=/home/director/worktrees/aislemarker-v4/src /home/director/aislemarker/.venv/bin/python -m pytest -q tests/test_package_plugin.py tests/test_v4_freeze.py` | exit 0; 31 passed (30 package + 1 freeze) |
+| `/home/director/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node runtime/scripts/freeze-v4-client.ts --check` | exit 0; 55 files plus archive/discovery/instructions verified |
+
+The regenerated replay report records exact source_revision `43ad9c1eedeab71da84b822c15dc4fbb23dcd865` and bundle `e0440a009a6893d50d2662032a689db6292032adc72f71fc8e7baea5e09ef68d`.
+
+The replay reads each of the five actual generated Markdown JSON inputs, not handwritten lookalikes. It obtains actual OAuth/workspace state, substitutes only workspace/product references, current returned versions and request nonces, validates real compiled outputs using validateExchange, and observes persisted selected order in anonymous HTTP HTML. An explicitly recorded setup request prewarms the second documented query so the original example's one-new-call ceiling across two queries remains unchanged. Query terms, field choices, budgets and other documented semantics are not rewritten. Invalid source examples are sent through actual compiled MCP and return error with unchanged independent dispatch and D1 totals; because their input is intentionally invalid, their actual output schemas are parsed separately rather than feeding invalid input into validateExchange.
+
+Separately inspected the persisted replay report: all five document hashes match current Markdown; each recorded input equals that document input modulo only the declared identifier/version substitutions; each actual output is success. Source example outputs are not substituted for actual outputs. This closes the generated-example-to-Worker evidence gap without claiming the static fixture response values are production facts.
+
+The shared baseline helper retains validateExchange by default. The optional invalid-input output-only branch is used only by the new examples-only mode. The fixture's extra named documentation query maps to the second synthetic product; baseline TEST COMPILED queries retain their prior behavior. Therefore a full T08 failure/restart rerun was not justified. Its accepted report and production artifact remain unchanged; no full core/Worker suite was repeated. The focused replay compiles into temporary storage and executes the same production hash without replacing the stored production artifact.
+
+Independent `git diff 7f15a69 --` checks confirmed unchanged submission/personal clients, v4 contract artifacts, freeze manifest, deterministic archive, T08 report, runtime/src and production artifact. Existing package/archive/source parity and independent freeze robustness evidence above remains reusable. No installed app IDs, client bytes or actual installed connection changed.
+
+Final reviewed hashes:
+
+| File | SHA-256 |
+| --- | --- |
+| scripts/package_plugin.py | 88ff784c30ddd2756170c44334ceeff23a50b3b9c455d14275029d764b517d62 |
+| runtime/scripts/v4-release-bundle-oracle.ts | 671b7fb62f193485aaae617929f7b2e0cac9989b1762b619a4e505482c521db6 |
+| docs/v4/evidence/T09-reference-worker.json | 696770bd7115269e6d3404a661599eea24c7f3cff220cc3b4cc73549e58b8941 |
+| docs/v4/freeze/manifest.json (unchanged) | f0ac27612ee552958ab55ffd1f2043b033c46a5df10520a3dd934a94421c1d1d |
+| dist/aislemarker-v4-development.zip (unchanged) | 22960ea87f450354b59baa52d93b5d478f07c0d828c961c13b49ee97484bf353 |
+
+No blocking finding remains for T09's local initial client freeze candidate. Public endpoint availability, installed-host provenance, actual shopper interactions and external review remain unproven/separate. No live URLs, provider requests, merchant visits, installation or deployment were performed in this follow-up.
