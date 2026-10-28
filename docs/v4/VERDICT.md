@@ -2,6 +2,10 @@
 
 **PUBLIC SUBMISSION: NOT READY.** Implementation checkpoints15/16 are accepted; T15 remains open. This verdict distinguishes a working deployed/private-host release from public review or availability.
 
+## Latest operational amendment
+
+R0 release automation and R4 runtime-help deployment/HTTPS acceptance are complete. Current live version99a5baa8.../module70861fc4...; sourceab57afd/artifactcommit7b2c100, exact frozen18fileclient, provider12unchanged,10savedrevisionrows preserved. [Evidence](evidence/R0-live-verification.json), [command](RELEASE_COMMAND.md). Fresh ChatGPT first-contact/natural-language R5 and finalvideo/portal evidence remain pending. Earlier candidate identities below describe accepted historical transitions.
+
 ## Candidate and live evidence
 
 - Client: frozen portable0.4.0, five commands at /mcp/v4, executable contract4.0.0,55files/archive/discovery/instructions unchanged. Backend providers remain server-side mappings; private ChatGPT App uses the same12frozen skill/reference files with a deployment-specific App binding.

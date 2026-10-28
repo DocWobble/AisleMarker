@@ -1,3 +1,9 @@
+# Current release-command update — 2026-10-28
+
+One-command build/deploy/push is verified end to end. The new first-contact catalog directory and five-command help are live as Worker99a5baa8-7257-4ea3-9606-b7b94983a8d0; exact bundle70861fc4... and frozen client archive22960ea8.... Deployed HTTPS/OAuth/isolation/max0 checks passed; provider ledger remains12 and saved revisions were preserved. See [operator command](v4/RELEASE_COMMAND.md), [live receipt summary](v4/evidence/R0-live-verification.json) and [restart ledger](v4/STATUS.md). Fresh actual ChatGPT discovery/natural-language proof and final edited video/permanent reviewer URL/public portal gates remain pending; tally15/16. Dated sections below retain historical evidence.
+
+---
+
 # Current v4 status — 2026-10-27
 
 **15/16 implementation checkpoints accepted. Production v4 and genuine private ChatGPT/human acceptance are complete; public submission remains incomplete.**

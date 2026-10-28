@@ -1,5 +1,8 @@
 # v4 deployment history and procedure
 
+Current deployment — 2026-10-28: the reviewed one-command release pipeline completed actual --apply from sourceab57afd and pushed artifactcommit7b2c100. Version99a5baa8-7257-4ea3-9606-b7b94983a8d0 at100%, exact1951465byte bundle70861fc4ace8592e12d21c19b9d3bb6866f81f2e1ea4d13e402cc34fc17ee4b7. Provider ledger12before/after; all10saved revision rows/hash preserved; bindings/caps unchanged. [Live acceptance](evidence/R0-live-verification.json), [receipt](evidence/pipeline-ab57afd258289c376b15399e50c832e490c3098e.json), [HTTPS max0 proof](evidence/T15-runtime-help-https.json), [maintained release command](RELEASE_COMMAND.md). The T14 and initial deployment procedures below are historical.
+
+
 Latest recorded deployment: renderer-only repair at2026-10-28UTC (2026-10-27Pacific), version1b1a52b0-065a-4f0f-9067-f80c7dedb1d6 at100%, exact1948872byte SHA256b90a4fd6e1848214787f1f7cafa20fb1d7d8b161d71faa0f2a3f8055ecdb6ab8. [Receipt](evidence/T14-visual-deployment.json), [tested artifact/review](evidence/T14-visual-verification.md), [reviewed one-off operator](evidence/T14-visual-deploy-operator.py). No migration or data reset; entire saved publication row/hash/expiry and provider count12before/12after were preserved. Prior v4 version32f0c0da... and exactef54... module are retained as the code rollback reference with v4/list-route compatibility; no rollback was executed.
 
 The initial zero-v4-state procedure below is historical and must not be rerun against current content. Do not weaken its initial-state guard to perform a later code update.

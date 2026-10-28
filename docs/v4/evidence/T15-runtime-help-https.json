@@ -1,0 +1,250 @@
+{
+  "observed_at": "2026-10-28T11:11:07.841534+00:00",
+  "provider_ceiling": 0,
+  "actual_host_visit": false,
+  "routes": [
+    {
+      "path": "/list/00000000000000000000000000000000",
+      "status": 404
+    },
+    {
+      "path": "/amzn/nonexistent-list",
+      "status": 404
+    },
+    {
+      "path": "/__fixture/clock",
+      "status": 404
+    },
+    {
+      "path": "/__fixture/reset",
+      "status": 404
+    }
+  ],
+  "assets": [
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "1630fc8a5c0ac23381d1a180b439fa271e69471b12f723abf965726a804f21ff"
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "sha256": "a01487c36a023182e3dbd4a03e62e17e0ba91d0245bd18cd9e9c85f24879d8f9"
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "sha256": "ee97e4a07368416ff5c5806bb65ee76699e900bb748572c7be0b2cf849f0a16b"
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "sha256": "5cfd73cca949b4f4ea8cb2358f676ce1e44e6ad17c129d593f5fe065921f7414"
+    },
+    {
+      "path": "/support",
+      "status": 200,
+      "sha256": "3849f891e833c680bd1d575bf3aac77dfbbe20d3cd25dfacab012ddc07e28d28"
+    },
+    {
+      "path": "/static/base.css",
+      "status": 200,
+      "sha256": "3042e58e988688e39a537fa25715eb41257dd70897d55cfa7d2368182762c5f6"
+    },
+    {
+      "path": "/static/app.js",
+      "status": 200,
+      "sha256": "1ef3a1c854c2714e93d5a44f5086ca4846fd6bf13da9785760c606267edc7068"
+    },
+    {
+      "path": "/static/horizon.svg",
+      "status": 200,
+      "sha256": "4b94668e3281da80c784b6f7c6c464421b6bab8e55084b4c98abc8ce6f7ecf5b"
+    },
+    {
+      "path": "/static/wordmark.svg",
+      "status": 200,
+      "sha256": "c9364a5234fb6154321aae8fe74ec3cd5eb01a157e3819c483ba69b611dcaf20"
+    },
+    {
+      "path": "/static/icons.svg",
+      "status": 200,
+      "sha256": "7bcadf45eeed6be17229e0b2bad0f487f3168625f73b8f87000e0a61b558a8b3"
+    },
+    {
+      "path": "/static/fonts/ShareTechMono-Regular.ttf",
+      "status": 200,
+      "sha256": "9ceab1f87414829af259c0f537573ae03ef7dd3147c0b27a36a1a0beb6732677"
+    },
+    {
+      "path": "/static/fonts/OFL.txt",
+      "status": 200,
+      "sha256": "dbe66a2dc62978c1e004fed0e586844e45ba1f5e8cb827420946e05b3dd3969d"
+    }
+  ],
+  "health": {
+    "status": "ok",
+    "runtime": "worker-d1",
+    "catalog_configured": true,
+    "live_requests_enabled": true,
+    "affiliate_configured": true
+  },
+  "unauthenticated_v4": 401,
+  "oauth_discovery": {
+    "resource_metadata_url": "https://aislemarker.xyz/.well-known/oauth-protected-resource/mcp",
+    "resource": "https://aislemarker.xyz/mcp",
+    "issuer": "https://aislemarker.xyz",
+    "pkce_s256": true
+  },
+  "tools": [
+    "open_workspace",
+    "search_products",
+    "get_list_state",
+    "edit_list",
+    "publish_list"
+  ],
+  "discovery_sha256": "6d62b1e990b1c00530c7a06a867353da4b18750379ef7977a59bf35f8f5e7342",
+  "instructions_sha256": "e96e7fe5221cf0b106c700056b5ece1113a6f3f954ef8aa01d2f06246ae5166a",
+  "base_instructions_sha256": "e96e7fe5221cf0b106c700056b5ece1113a6f3f954ef8aa01d2f06246ae5166a",
+  "initialized_instructions_sha256": "98518244979e46cc9ec9fa1ad6d9534532e0d7301cc2d4fbbc544e66a2791343",
+  "runtime_help_sha256": "3bf29aad4908046d9450d10113b96e6a2d71347bb7dbdd67f8c91a10793e62dc",
+  "runtime_help": {
+    "help_version": 1,
+    "argument_schema_source": "tools/list",
+    "catalogs": [
+      {
+        "merchant_id": "amazon_us",
+        "label": "Amazon US",
+        "search_selector": {
+          "merchant_filter": [
+            "amazon_us"
+          ]
+        },
+        "supported_markets": [
+          {
+            "country": "US",
+            "currency": "USD"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "name": "open_workspace",
+        "description": "Creates a temporary workspace or rotates its private capability. Makes zero provider calls; no shopper profile is collected.",
+        "required_arguments": [],
+        "optional_arguments": [],
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "search_products",
+        "description": "Runs one to five explicit searches in a single request. max_upstream_calls is required and sets one shared ceiling of 0 to 10 attempts across every source and page. Each query defaults to 20 results; combined maximum of 100 results. Each query outcome maps matching products to the specific qualifying offer references; use those offers facts for merchant-specific evidence. Country defaults to US; delivery ZIP is optional and only applies to US delivery-sensitive searches. draft_mode defaults to replace and can append or keep the draft.",
+        "required_arguments": [
+          "contract_version",
+          "client_request_id",
+          "expected_draft_version",
+          "queries",
+          "max_upstream_calls"
+        ],
+        "optional_arguments": [
+          "workspace_id",
+          "draft_mode"
+        ],
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true
+        }
+      },
+      {
+        "name": "get_list_state",
+        "description": "Reads workspace products, search batches, draft and publications without provider calls. Saved query criteria and matches are original dated evidence; evidence_current=false means they no longer establish present eligibility, so make a fresh explicit search before asserting stale eligibility. Returns a page_size of up to 30 and a cursor for the next page.",
+        "required_arguments": [
+          "contract_version"
+        ],
+        "optional_arguments": [
+          "workspace_id",
+          "cursor",
+          "page_size"
+        ],
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "edit_list",
+        "description": "Replaces the complete ordered private draft using saved product references and makes zero provider calls. An empty selection clears the draft; expected_draft_version is required.",
+        "required_arguments": [
+          "contract_version",
+          "client_request_id",
+          "expected_draft_version",
+          "product_refs"
+        ],
+        "optional_arguments": [
+          "workspace_id",
+          "label"
+        ],
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "publish_list",
+        "description": "Creates a new immutable public snapshot independent from earlier publications, from the draft or an explicit selection, and makes zero provider calls. Publication selects physical products and currently admitted offer facts; one strict query match does not guarantee every offer or the whole list meets SNAP eligibility. Returns the new AisleMarker URL; no purchase or checkout occurs. Source deadlines are preserved.",
+        "required_arguments": [
+          "contract_version",
+          "client_request_id",
+          "expected_draft_version"
+        ],
+        "optional_arguments": [
+          "workspace_id",
+          "selection",
+          "label",
+          "affiliate_mode"
+        ],
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true
+        }
+      }
+    ]
+  },
+  "legacy_tools": [
+    "open_workspace",
+    "search_products",
+    "get_list_state",
+    "edit_list",
+    "publish_list"
+  ],
+  "oauth_pkce": "DCR/consent-cookie/PKCE/code/token succeeded; no redirect followed off-origin",
+  "session": {
+    "workspace_sha256": "4904814e86826dabe55527418c6f12481c7be10abddfb9044e4fe733f420810d",
+    "persisted_across_requests": true,
+    "unrelated_grant_error": "capability_invalid"
+  },
+  "zero_budget": {
+    "status": "error",
+    "error": "call_limit_reached",
+    "source_errors": [
+      "call_limit_reached"
+    ],
+    "reserved_calls": 0,
+    "dispatched_calls": 0
+  },
+  "unadvertised_detail": "rejected",
+  "passed": true
+}

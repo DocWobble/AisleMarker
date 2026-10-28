@@ -6,7 +6,7 @@ Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-impleme
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
 Tally: **15 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
-Production v4 visual repair deployed: version1b1a52b0-065a-4f0f-9067-f80c7dedb1d6 at100%, tested moduleb90a4fd... downloaded/hash-verified. T13 and baseline T14 host/human accepted. Four-request live allowance2used; public-submission T15 remains incomplete.
+Production runtime-help release deployed through the one-command pipeline: version99a5baa8-7257-4ea3-9606-b7b94983a8d0 at100%, exact tested module70861fc4... downloaded/hash-verified. R0 automation and R4 deployed discovery/zero-call HTTPS accepted; T13 and original baseline T14 host/human remain historical accepted evidence. Four-request live allowance2used; fresh ChatGPT discovery/natural-language proof R5 and public-submission T15 remain incomplete. See [release command](RELEASE_COMMAND.md) and [live evidence](evidence/R0-live-verification.json).
 
 ## Restart procedure — read before changing code
 
@@ -300,3 +300,5 @@ Root reproduced dist/runtime/v4/worker-t12.mjs SHAef54bfc866618b2b2eff06fd440e7a
 - Real --check at ee5f846 stopped at Worker tests: the shared Python environment imported primary-checkout privacy code. Bounded reproduction showed144pass/1fail and exact obsolete Amazon-click wording. Corrected child PYTHONPATH to currentcheckout/src; regeneratedprivacy matches priorHEAD byte-for-byte. Also aligned esbuild cwd with compiledoracle to retain exacthash comparisons. Focused42tests/RuffPASS and independent sourceACCEPT; end-to-end rerun pending. No production mutation.
 
 - R0 real offline --check PASS at027ff51:10stages, exactcompiledWorker70861fc4...1951465bytes,9groups/6controls/11intercepted/0real;18fileclient SHA22960ea8...exactlyfrozenarchive. Focused42Python/RuffPASS; SolindependentACCEPT. Generatedsiteassets nowrebuiltfromcorrectworktree source. Evidence R0-offline-check.json; --apply actualdeployment/pushpath next, no paidqueries planned.
+
+- R0/R4 operational acceptance: actual --apply atab57afd built all10stages, deployed70861fc4... as99a5baa8.../100%, retained10revisionrows with identicaldigest, provider12->12, exact frozen18fileclient, sourcecheckpointf30f1641... and generated-only artifactcommit7b2c100 pushed/mirrorchecked. Actual HTTPS receipt T15-runtime-help-https.json passed12assets/OAuth/session/isolation/frozenbase+schemas/runtimecatalog+fivecommands/strictmax0. Independent subsequentD1providerrows12. No new paidrequest, shopperpublication, merchantvisit or recordedhostrun. R5 and finaleditedvideo/permanentURL/portal gates stillpending; tally15/16 unchanged.

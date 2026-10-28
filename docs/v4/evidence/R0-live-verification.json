@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "source_revision": "ab57afd258289c376b15399e50c832e490c3098e",
+  "artifact_commit": "7b2c100",
+  "live_version": "99a5baa8-7257-4ea3-9606-b7b94983a8d0",
+  "module_sha256": "70861fc4ace8592e12d21c19b9d3bb6866f81f2e1ea4d13e402cc34fc17ee4b7",
+  "module_bytes": 1951465,
+  "deployment_receipt": "pipeline-ab57afd258289c376b15399e50c832e490c3098e.json",
+  "https_receipt": "T15-runtime-help-https.json",
+  "provider_rows_before": 12,
+  "provider_rows_after_deployment": 12,
+  "independent_provider_rows_after_https": 12,
+  "real_provider_requests_added": 0,
+  "saved_revision_rows_preserved": 10,
+  "saved_revision_sha256": "6c26e68c84b3938b7e3bd5e0bfdc97d46990b7619c4f9364143afde47445d8f5",
+  "first_contact_catalog": "amazon_us",
+  "commands": [
+    "open_workspace",
+    "search_products",
+    "get_list_state",
+    "edit_list",
+    "publish_list"
+  ],
+  "actual_new_chatgpt_host_visit": false
+}
