@@ -13,9 +13,11 @@ import privacyAsset from './privacy.generated.json';
 import type { OAuthHelpers, OAuthResourceContext } from '@cloudflare/workers-oauth-provider';
 import { createOAuth, WORKSPACE_SCOPE } from './oauth';
 import { contracts as v4Contracts,type ToolName as V4ToolName } from '../contracts/v4/operations';
-import { toolDefinitions as v4ToolDefinitions,instructions as v4Instructions } from '../contracts/v4/tools';
+import { toolDefinitions as v4ToolDefinitions } from '../contracts/v4/tools';
 import { requestMeta } from '../contracts/common';
 import { v4Service } from './v4-service';
+import { runtimeInstructions } from './runtime-help';
+import { configuredProviders } from '../providers/configured';
 import { pruneCatalogEvidence } from '../core/catalog-retention';
 import type { StoredCatalogProduct } from '../core/catalog';
 import type { Product } from '../core/model';
@@ -61,7 +63,7 @@ const application = {
     const auth=ctx as OAuthResourceContext<{subject:string}>;
     if(!auth.auth?.scope.includes(WORKSPACE_SCOPE)||typeof auth.props?.subject!=='string')return json({message:'Workspace authorization required.'},401);
     const handler=createMcpHandler(()=>{
-     const server=new Server({name:'AisleMarker',version:'4.0.0'},{capabilities:{tools:{}},instructions:v4Instructions});
+     const server=new Server({name:'AisleMarker',version:'4.0.0'},{capabilities:{tools:{}},instructions:runtimeInstructions(configuredProviders(env))});
      const tools=v4ToolDefinitions() as Tool[];
      server.setRequestHandler('tools/list',async()=>({tools}));
      server.setRequestHandler('tools/call',async(req,context)=>{

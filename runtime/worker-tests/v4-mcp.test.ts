@@ -29,6 +29,24 @@ describe('authenticated versioned v4 MCP',()=>{
   expect((await rpc('tools/list',{},token)).body).toMatchObject({result:{tools:legacyTools()}});expect(calls).toBe(0);
   expect(await db.prepare('SELECT count(*) AS n FROM runtime_workspaces').first('n')).toBe(0);
  });
+ it('provides enabled catalogs and every exact command at first contact without provider calls',async()=>{
+  const token=(await issueToken('v4-help')).accessToken;
+  const init=await v4('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'TEST',version:'1'}},token);
+  const marker='\n\nAisleMarker runtime help (JSON data):\n';
+  expect(init.body.result.instructions).toContain(marker);
+  const help=JSON.parse(init.body.result.instructions.split(marker)[1]);
+  expect(help.commands.map((command:any)=>command.name)).toEqual(toolDefinitions().map(tool=>tool.name));
+  for(const command of help.commands){
+   const definition=toolDefinitions().find(tool=>tool.name===command.name)!;
+   expect(command.description).toBe(definition.description);
+   expect(command.required_arguments).toEqual(definition.inputSchema.required??[]);
+   expect(command.annotations).toEqual(definition.annotations);
+  }
+  expect(help.catalogs).toEqual([{merchant_id:'amazon_us',label:'Amazon US',search_selector:{merchant_filter:['amazon_us']},supported_markets:[{country:'US',currency:'USD'}]}]);
+  expect(JSON.stringify(help)).not.toContain('TEST_FIXTURE_MCP_API_KEY');
+  expect(calls).toBe(0);
+  expect(await db.prepare('SELECT count(*) AS n FROM runtime_provider_requests').first('n')).toBe(0);
+ });
  it('runs two authenticated searches then ordered edit state and immutable publication without non-search calls',async()=>{
   const token=(await issueToken('v4-shopping')).accessToken,opened=(await tool(token,'open_workspace',open())).structuredContent;
   const input=search(opened.workspace.draft_version,'TEST first'),first=(await tool(token,'search_products',input)).structuredContent;expect(first.status,JSON.stringify({results:first.results,error:first.error,calls})).toBe('success');

@@ -6,6 +6,10 @@ import type { StoredCatalogProduct } from '../src/core/catalog';
 import { RuntimeFault, settings } from '../src/core/model';
 import { CoreStore } from '../src/core/store';
 import type { ProviderRegistration, ProviderRequest } from '../src/providers/types';
+import { ProviderRegistry } from '../src/providers/registry';
+import { catalogDirectory } from '../src/providers/catalog-directory';
+import { creatorsAmazonProvider } from '../src/providers/creators-amazon';
+import { serpapiAmazonProvider } from '../src/providers/serpapi-amazon';
 import { exampleInventoryProvider, exampleOrganicProvider } from './provider-sdk-example';
 
 const db = Reflect.get(env, 'DB') as D1Database;
@@ -360,5 +364,50 @@ describe('ProviderBroker — synthetic transport fixtures only', () => {
     expect(snapshots.results[0]?.expires_at).toBe(h.clock() + 60_000);
     const persisted = await db.prepare('SELECT parameters_json,payload_json FROM runtime_snapshots').all();
     expect(JSON.stringify(persisted.results)).not.toContain('TEST_FIXTURE_CONFIG_SECRET');
+  });
+});
+
+describe('catalog directory projection', () => {
+  const registrationWithMarkets = (source: ProviderRegistration, markets: Array<{ countries: string[]; currencies: string[]; label?: string }>) => {
+    const merchants = source.adapter.descriptor.merchants.map((merchant, index) => ({ ...merchant,
+      ...(markets[index] ?? markets[0]), label: markets[index]?.label ?? markets[0]?.label ?? merchant.label }));
+    return { ...source, adapter: { ...source.adapter,
+      descriptor: { ...source.adapter.descriptor, merchants } } } as ProviderRegistration;
+  };
+
+  it('returns only enabled descriptors with exact selector and empty registries', () => {
+    const enabled = serpapiAmazonProvider('TEST_FIXTURE_SERPAPI_SECRET');
+    const disabled = { ...creatorsAmazonProvider({ clientId: 'TEST_FIXTURE_CLIENT', clientSecret: 'TEST_FIXTURE_SECRET' }), enabled: false };
+    expect(catalogDirectory(new ProviderRegistry([enabled, disabled]))).toEqual({ catalogs: [{
+      merchant_id: 'amazon_us', label: 'Amazon US', search_selector: { merchant_filter: ['amazon_us'] },
+      supported_markets: [{ country: 'US', currency: 'USD' }],
+    }] });
+    expect(catalogDirectory(new ProviderRegistry([]))).toEqual({ catalogs: [] });
+  });
+
+  it('discovers new merchants, unions duplicate merchant markets without cross-adapter combinations, and sorts deterministically', () => {
+    const amazonA = registrationWithMarkets(serpapiAmazonProvider('TEST_FIXTURE_SERPAPI_SECRET'), [
+      { countries: ['US'], currencies: ['USD'] },
+    ]);
+    const amazonB = registrationWithMarkets(creatorsAmazonProvider({ clientId: 'TEST_FIXTURE_CLIENT', clientSecret: 'TEST_FIXTURE_SECRET', partnerTag: 'aislemarker-20' }), [
+      { countries: ['CA'], currencies: ['CAD'], label: 'Amazon Canada' },
+    ]);
+    const organic = exampleOrganicProvider('TEST_FIXTURE_ORGANIC_API_SECRET');
+    const registry = new ProviderRegistry([organic, amazonB, amazonA]);
+    const descriptorsBefore = JSON.stringify(registry.registrations.map(item => item.adapter.descriptor));
+    const directory = catalogDirectory(registry);
+    expect(directory.catalogs.map(catalog => catalog.merchant_id)).toEqual(['amazon_us', 'organic_shop']);
+    expect(directory.catalogs[0]).toEqual({ merchant_id: 'amazon_us', label: 'Amazon Canada',
+      search_selector: { merchant_filter: ['amazon_us'] }, supported_markets: [
+        { country: 'CA', currency: 'CAD' }, { country: 'US', currency: 'USD' },
+      ] });
+    const reversed = catalogDirectory(new ProviderRegistry([amazonA, amazonB, organic]));
+    expect(reversed).toEqual(directory);
+    expect(JSON.stringify(registry.registrations.map(item => item.adapter.descriptor))).toBe(descriptorsBefore);
+    const serialized = JSON.stringify(directory);
+    for (const secret of ['TEST_FIXTURE_SERPAPI_SECRET', 'TEST_FIXTURE_CLIENT', 'TEST_FIXTURE_SECRET',
+      'serpapi', 'creators_amazon', 'serpapi.com', 'creatorsapi.amazon', 'api.amazon.com']) {
+      expect(serialized).not.toContain(secret);
+    }
   });
 });
