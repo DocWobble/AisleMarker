@@ -1,36 +1,26 @@
-# Public submission material inventory (preparation only)
+# T15 public submission inventory
 
-Read-only inventory from `docs/SUBMISSION.md`, `docs/RELEASE_READINESS.md`,
-`docs/v4/freeze/manifest.json`, the portable package manifest/README, and the
-argument and public-preflight portion of `scripts/package_plugin.py`. This is
-not T15 acceptance, a public verification, or a submission gate verdict.
+This is an evidence inventory for public submission preparation. It separates the frozen v4 client, deployed production service, private ChatGPT acceptance, and public portal gates. It does not accept T15 or establish public availability.
 
-| Requirement / evidence | Local artifact and observed state | Provenance / limit | Smallest external input needed |
+| Requirement / evidence | Observed current state | Evidence and limit | Remaining input or action |
 |---|---|---|---|
-| Publisher identity | `submission/aislemarker/plugin.json` has `author.name` and `extensions.com.openai.interface.developerName`, both `William O’Brien`. Present as supplied metadata; no verification receipt is listed. | `docs/SUBMISSION.md` explicitly says supplied values are not independently verified publisher/legal identity. `package_plugin.py` public mode requires both names but does not verify identity. | Authorized publisher identity verification/attestation in the publisher account, with its resulting receipt. |
-| Domain control | `submission/aislemarker/plugin.json` points to `https://aislemarker.xyz`; `docs/SUBMISSION.md` lists identity/domain attestations as incomplete. No attestation artifact is identified in the inspected materials. | URL is present; domain ownership/control is not established by package metadata. | Authorized publisher account and completion of the portal's domain challenge; retain the portal result. |
-| Hosted demo | `dist/review-demo/` is described in `docs/SUBMISSION.md` as a local public-list browser segment. `submission/aislemarker/plugin.json` has no `review.demo_recording_url`. | Existing segment is explicitly not the required hosted video containing the actual ChatGPT interaction. Public preflight requires a hosted HTTPS demo URL. | Hosted recording URL showing the ChatGPT workflow. |
-| Tool/skill scan | Frozen client package and development archive are listed in `docs/v4/freeze/manifest.json`; `dist/aislemarker-v4-development.zip` is the recorded deterministic offline archive. No portal tool/skill scan result path is identified. | Manifest says the archive is offline development only and portal scans are separate gates. `docs/RELEASE_READINESS.md` says successful portal tool/skill scans remain pending. | Authorized publisher portal upload of the candidate, then the portal-generated tool and skill scan results for that saved version. |
-| Attestations | `submission/aislemarker/plugin.json` contains commerce declaration and US publication country. No developer/domain attestation result artifact is identified. | These package declarations do not establish publisher identity or domain control; `docs/SUBMISSION.md` says no publisher verification or approval is claimed. | Complete required developer and domain attestations through the authorized publisher account and retain portal receipts. |
-| Reviewer cases and results | `submission/aislemarker/plugin.json` contains five positive and three negative `review.test_cases`. `docs/SUBMISSION.md` links `docs/release-oracle/reviewer-cases-current.json`. | Cases/rehearsals are present, but docs say they do not replace running them against the saved portal version after scans. The linked record describes development-connection rehearsals, not v4 portal review. | Portal-saved candidate/version after scans, then its reviewer execution/result record. |
-| Current public package preflight | `scripts/package_plugin.py` public CLI requires publisher/author names, category, country decision, contained listing images, HTTPS website/support/privacy/terms/MCP URLs, `review.demo_recording_url`, and exactly five positive plus three negative cases; unless `--offline --development`, it performs live URL checks. | The CLI source is present. No public archive/preflight result is cited; `--offline` is development-only and cannot bypass public verification. | Supply verified publisher values and hosted demo URL, then run public preflight against the final candidate with live endpoints available. |
+| Frozen portable client | `submission/aislemarker` version `0.4.0`; frozen package has 18 files. Provider-neutral endpoint is `/mcp/v4`; public/legacy `/mcp` remains unchanged. | [`freeze/manifest.json`](../freeze/manifest.json). Do not alter frozen files during this inventory. | None for freeze record. Public candidate generation remains a separate packaging step. |
+| v4 command contract | Contract `4.0.0`, exactly five commands: `open_workspace`, `search_products`, `get_list_state`, `edit_list`, `publish_list`. | T14 host readback in [`T14-host-setup.json`](T14-host-setup.json); schema and instructions are frozen. | Portal tool scan for a saved public candidate is absent. |
+| Production deployment | Version `1b1a52b0-065a-4f0f-9067-f80c7dedb1d6` at 100%; downloaded artifact SHA-256 `b90a4fd6e1848214787f1f7cafa20fb1d7d8b161d71faa0f2a3f8055ecdb6ab8`, 1,948,872 bytes. | [`T14-visual-deployment.json`](T14-visual-deployment.json) records deployment/readback and unchanged publication record. This is production service evidence, not portal acceptance. | None for this recorded deployment. |
+| Private-host genuine ChatGPT acceptance | T14 accepted, project tally 15/16. Owner-connected private App used two distinct searches, exact selection, owner-approved publication, and next-turn recovery; owner confirmed the repaired page style and link. | [`host-acceptance.md`](host-acceptance.md), [`T14-host-setup.json`](T14-host-setup.json), and [`T14-visual-verification.md`](T14-visual-verification.md). These do not show public listing or submission. | T15 public materials and portal gates remain. |
+| Hosted reviewer demo | No hosted genuine ChatGPT video recording URL is present. The demonstrated kitchen-tools list has its original expiry, `2026-10-28T23:51:04.442Z`, and is not a permanent demo. | Host acceptance and visual deployment record identify the original expiring publication. No permanent URL or recording receipt is recorded. | Owner requires a permanent hosted demo URL as the final packaging step. |
+| Frozen metadata collision | Frozen manifest includes `submission/aislemarker/plugin.json`; it lacks `review.demo_recording_url`. | [`freeze/manifest.json`](../freeze/manifest.json) and frozen `plugin.json`. | At the final packaging step, create a separately generated staging copy with only the authorized `review.demo_recording_url` overlay and document its provenance delta. This is planned, not implemented or validated. |
+| Publisher identity and domain | Package-supplied publisher/developer names and website are metadata only. No publisher identity or domain-control attestation receipt is recorded. | Current host evidence does not verify legal identity or domain ownership. | Authorized publisher account must complete required identity/domain attestations and retain receipts. Supplied names have not been verified. |
+| Portal tool and skill scans | No portal-generated tool or skill scan results are recorded. | Private App skill readback does not equal a public portal scan. | Upload the final public candidate through the authorized publisher portal and retain scan results for its saved version. |
+| Reviewer cases/results | The package contains five positive and three negative cases, but no saved public portal candidate/version with its accepted reviewer results is recorded. | Private-host workflow acceptance and offline T10–T12 evidence are separate from public portal review. | Run and retain all five positive and three negative reviewer outcomes against the saved portal version after scans. |
+| Public package preflight | Not run. Required public materials are incomplete. | No public archive/preflight result is cited. Public preflight must not be inferred from offline or development checks. | Once required materials are available, run preflight on the final staging candidate and record its result. |
+| Other-provider and Creator API status | Genuine visits to other providers, Creator credentials, and eligibility are unproven. | Offline T10–T12 results do not establish authenticated provider visits or API eligibility. | Obtain and record actual eligibility/credential and provider-visit evidence if required for the submission claim. |
+| Public submission status | No submission approval, portal publication, or public availability is established. | T14 is private-host acceptance; T15 remains unaccepted. | Complete the public candidate, attestations, portal scans, reviewer results, preflight, and submission process; record each observed receipt. |
 
-## Frozen-package collision to account for
+## Current evidence links
 
-`docs/v4/freeze/manifest.json` hashes `submission/aislemarker/plugin.json`,
-`submission/aislemarker/mcp.json`, `submission/aislemarker/README.md`, listing
-assets, skill instructions and generated command references. The package README
-states these client bytes are frozen. Public preparation nevertheless needs
-verified publisher identity values and a `review.demo_recording_url` in
-`plugin.json`; the current package has supplied names and no demo URL. This
-inventory records the collision only and does not authorize changing or
-unfreezing any client file.
-
-The archive entry `dist/aislemarker-v4-development.zip` and its manifest hash
-are frozen snapshot provenance, not a public artifact. The file is explicitly
-described as deterministic offline development output with no production-v4,
-host, human-visit, publisher, portal-scan, or approval proof.
-
-## Owner clarification (2026-10-27)
-
-The hosted reviewer demo URL must be permanent, rather than an expiring product-list URL, and setting it belongs at the final packaging step. Record the resulting hosted HTTPS recording URL and public preflight observation when available. This clarification concerns reviewer demo hosting; source-derived product lists retain their original expiry policy. No URL or verified-hosting receipt has been supplied or created by this inventory.
+- [T14 host acceptance](host-acceptance.md)
+- [T14 private-host setup and workflow evidence](T14-host-setup.json)
+- [T14 visual verification](T14-visual-verification.md)
+- [T14 exact deployment and readback](T14-visual-deployment.json)
+- [Frozen v4 package manifest](../freeze/manifest.json)

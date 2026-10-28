@@ -1,5 +1,21 @@
 # Public submission status
 
+## Current v4 record — T15 public submission preparation
+
+The current portable client package is [`submission/aislemarker`](../submission/aislemarker/), frozen at version **0.4.0**. The frozen client contains 18 files. Its provider-neutral endpoint is `https://aislemarker.xyz/mcp/v4`; the private ChatGPT host read back contract version **4.0.0** and exactly five commands: `open_workspace`, `search_products`, `get_list_state`, `edit_list`, and `publish_list`. The legacy `/mcp` endpoint remains unchanged. Frozen client contents are listed in [`docs/v4/freeze/manifest.json`](v4/freeze/manifest.json); do not edit those files as part of public packaging.
+
+**Current demonstrated states:** the client contract is frozen; production v4 is deployed and independently hash-verified; the owner-connected ChatGPT App is private and accepted through T14 (15/16 total project checkpoints). The genuine host flow completed two distinct product searches, exact selection, owner-approved publication, and next-turn recovery; the owner confirmed the repaired public page style and link. See [host acceptance](v4/evidence/host-acceptance.md), [T14 host setup](v4/evidence/T14-host-setup.json), [visual verification](v4/evidence/T14-visual-verification.md), and [deployment/readback](v4/evidence/T14-visual-deployment.json).
+
+This does **not** establish a public ChatGPT listing or portal submission. The deployed artifact is SHA-256 `b90a4fd6e1848214787f1f7cafa20fb1d7d8b161d71faa0f2a3f8055ecdb6ab8`, 1,948,872 bytes, production version `1b1a52b0-065a-4f0f-9067-f80c7dedb1d6` at 100%. The published kitchen-tools list used in the host demonstration retains its original expiry (`2026-10-28T23:51:04.442Z`); it is not the permanent reviewer demo. Provider usage was 2 of the 4 authorized requests.
+
+T15 remains **not accepted**. There is no hosted genuine ChatGPT video URL, publisher/domain attestation receipt, portal-generated tool/skill scan, saved candidate version with five positive and three negative reviewer results, submission approval, or public availability. Publisher names supplied in package metadata have not been identity-verified. Actual Creator API eligibility/credentials and genuine visits to other providers are unproven; offline T10–T12 checks are separate evidence. The public package preflight has not run because required materials are missing.
+
+The owner authorized a permanent hosted demo URL as the final packaging step. The frozen package manifest hashes `plugin.json`, which currently has no `review.demo_recording_url`. The approved approach is to preserve the frozen package and host evidence, then use a separately generated staging copy with only that metadata field overlaid at final packaging; document the source and delta. This is a plan, not an implemented, accepted, or portal-validated package. The complete itemized inventory and evidence limits are in [`docs/v4/evidence/submission-inventory.md`](v4/evidence/submission-inventory.md).
+
+## Historical v0.2/v3 preparation record
+
+The following record describes earlier submission preparation and saved v3 evidence. It is retained for historical context; its package version, interface, and gates are not the current v4 submission status.
+
 Public submission is the active objective. The portable source package is [submission/aislemarker](../submission/aislemarker/), version 0.2.0. Its manifest carries owner-supplied contact name William O’Brien, the AisleMarker.xyz website and existing policy/support routes, and US listing country. These supplied values are not independently verified publisher or legal-entity identity. The support page is recorded as displaying `hello@aislemarker.xyz`; no phone number is exposed.
 
 A local development archive was built at `dist/aislemarker-development.zip` with `scripts/package_plugin.py --development`; the development mode does not require public review materials. This is not a public submission-ready archive. A local public-list browser segment is recorded under `dist/review-demo/`, but the required hosted ChatGPT demonstration is still missing; publisher identity and public portal acceptance remain unverified.

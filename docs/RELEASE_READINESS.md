@@ -1,4 +1,14 @@
-# Current project status — 2026-10-18
+# Current v4 status — 2026-10-27
+
+**15/16 implementation checkpoints accepted. Production v4 and genuine private ChatGPT/human acceptance are complete; public submission remains incomplete.**
+
+The current five-command client is frozen at0.4.0/contract4.0.0 on /mcp/v4. Renderer repair is deployed as version1b1a52b0-065a-4f0f-9067-f80c7dedb1d6, exact tested bundleb90a4fd...; saved list data and original expiry were preserved. Actual two-search/ordered-selection/publication/next-turn recovery and the owner’s visual/manual-link confirmation are recorded in [v4 host acceptance](v4/evidence/host-acceptance.md). Two of four newly authorized provider requests were used; earlier allowances below are historical.
+
+The [v4 verdict](v4/VERDICT.md) and [running checkpoint ledger](v4/STATUS.md) are current authority. Final public preparation still requires the genuine recording, permanent demo URL as the last packaging step, and separate publisher/domain/portal scan/case/attestation receipts. Real nonbaseline provider credentials/visits remain explicitly unproven. No public submission or approval is claimed.
+
+---
+
+# Historical project status — 2026-10-18
 
 **Stage: hardened production candidate with actual ChatGPT acceptance; public submission remains incomplete.** This dated section supersedes older status and allowance figures below.
 

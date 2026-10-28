@@ -1,4 +1,8 @@
-# Initial v4 deployment procedure
+# v4 deployment history and procedure
+
+Latest recorded deployment: renderer-only repair at2026-10-28UTC (2026-10-27Pacific), version1b1a52b0-065a-4f0f-9067-f80c7dedb1d6 at100%, exact1948872byte SHA256b90a4fd6e1848214787f1f7cafa20fb1d7d8b161d71faa0f2a3f8055ecdb6ab8. [Receipt](evidence/T14-visual-deployment.json), [tested artifact/review](evidence/T14-visual-verification.md), [reviewed one-off operator](evidence/T14-visual-deploy-operator.py). No migration or data reset; entire saved publication row/hash/expiry and provider count12before/12after were preserved. Prior v4 version32f0c0da... and exactef54... module are retained as the code rollback reference with v4/list-route compatibility; no rollback was executed.
+
+The initial zero-v4-state procedure below is historical and must not be rerun against current content. Do not weaken its initial-state guard to perform a later code update.
 
 State: initial v4 uploaded at2026-10-27T19:00:21Z, version32f0c0da-ebab-45be-9bd4-dc036dfcff86 at100%. Downloaded module matches the tested SHA and provider ledger stayed10. See evidence/T13-deployment.json. T13 HTTPS/OAuth/session/isolation/zero-call acceptance is recorded in evidence/T13-live-verification.md after verifier repair; both attempts added zero provider requests. Genuine ChatGPT/human visits remain T14.
 
