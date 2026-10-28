@@ -1,6 +1,6 @@
 # T14 genuine host acceptance — incomplete
 
-**NOT ACCEPTED.** Real ChatGPT technical workflow completed; owner rejected public-page presentation and has not completed a merchant visit.
+**ACCEPT T14 baseline live-host/human checkpoint after visual repair.** The initial visual rejection below is historical and was repaired before acceptance. Real-source SDK replacement/addition remains bounded offline where credentials are unavailable; public submission is a separate gate.
 
 Conversation: https://chatgpt.com/c/6ae138da-d0d0-83e8-beec-387afc762f5c. App-backed private host: AisleMarker v4, App asdk_app_6ae13822ae60819193ffbf0944acbd7f; saved skill release pluginrel_6ae1387597648191a34efdf1ac691267. Twelve skill/reference files match frozen source exactly. Deployment-specific App binding is new, not claimed identical to the old frozen personal App ID. Portable owned AisleMarker package was separately migrated to frozen0.4.0.
 
@@ -11,3 +11,14 @@ Public page: https://aislemarker.xyz/list/5b47889b90b9f34e3f9dc16152c5924f. Orig
 First hostresponse included unsolicited externally-captioned imagecards; subsequent requests usedplaintext and noimages. This is recorded as hostpresentation, not attributed as catalogfacts. Owner found publicmerchantanchors but reported duplicate product/offer listing and missingapprovedvisualstyle. Independent check confirms CSS loads200and matches source; currentrenderer intentionallyuseslightcards, while docs/FRONTEND_ALPHA.md and docs/ui-contracts/desktop-results.jpg/mobile-results.jpg requiredarkCRT/mint/monotype/table+mobilecards. No merchant destination has been followed by the coordinator. Humanvisit remainspending; donotacceptT14orclaimreleasecomplete.
 
 Root assigned boundedrenderer/testrepair toLuna; independentreview, compiled/desktop+mobile checks and exactartifactdeployment/readback must precede human recheck. Frozenclient/schema/providerengine/budget/sourceexpiry must remainunchanged. Final permanentreviewer-demoURL staysT15lastpackagingstep.
+
+
+## Visual repair, exact deployment and human completion
+
+Renderer source49a0d47 restored the binding CRT visual contract with one canonical primary image/title, fractional rating bars, responsive rows/cards, visible merchant actions and collapsed full evidence. Independent Sol source review plus146core/144Worker/types/freeze passed; after its quota interruption root recovered outputs rather than repeating them. A precise historical expired-brand assertion was independently reviewed by Luna; root compiled proof passed9groups/6controls/11intercepted/0real and produced the exact b90a4fd6e1848214787f1f7cafa20fb1d7d8b161d71faa0f2a3f8055ecdb6ab8 module.
+
+Deployed checkpoint88667c0, deploymentae103061-9199-464c-9af5-b2560db951fb, version1b1a52b0-065a-4f0f-9067-f80c7dedb1d6 at100%. Downloaded SHA/1948872bytes match tested bytes. Before/after D1 providerrows12/12, entire immutable publication row digest7b300eec134566809f0bb30102148d0bb39029344649fe8e737610c4a217193c and original timestamp/expiry remain identical. No migration, quota reset, new search or republication.
+
+Root refreshed the exact user-visible public tab and observed the restored style. Independent anonymous HTTP200 body SHA e8098c67fba0ee07064c64614201989f19ae5ddfcac03c414b46cd88a2123f99 equals the root browser-tested preview HTML byte-for-byte. Root parsed that exact hash-matched body and confirmed two rows/two primary images, original product and merchant-anchor order, USD5.99/43.90 and expiry2026-10-28T23:51:04.442Z. Independent CSS/CSP/self-assets/collapsed-details checks are in T14-live-visual-verification.md. Its earlier receipt mismatch was a reviewer before/after-field misread, corrected by that reviewer; its unresolved selector checks are completed by root’s hash-bound body-parity assertions, not falsely attributed to the child.
+
+Owner explicitly confirmed after the live refresh: “Looks good, link works correctly.” This records human visual acceptance and manual merchant-visit confirmation; the agent did not follow merchant destinations and did not observe a purchase. T14 baseline live acceptance is complete. Total authorized real provider usage2of4 (two distinct SerpApi catalogcompleted rows); no recovery allowance used. The shopper/catalog data remains subject to its original expiry. The separate final permanent demo-recording URL is still T15 input.

@@ -1,0 +1,16 @@
+{
+  "public_body_sha256": "e8098c67fba0ee07064c64614201989f19ae5ddfcac03c414b46cd88a2123f99",
+  "independent_http_body_equal": true,
+  "rows": 2,
+  "primary_images": 2,
+  "merchant_order": [
+    "B0BZZ6NGWV",
+    "B000PK55QE"
+  ],
+  "prices_usd": [
+    5.99,
+    43.9
+  ],
+  "expiry": "2026-10-28T23:51:04.442Z",
+  "provider_requests_added": 0
+}

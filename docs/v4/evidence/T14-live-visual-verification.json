@@ -1,0 +1,34 @@
+{
+  "result": "PARTIAL_TECHNICAL_ACCEPT",
+  "deployment_receipt": {
+    "passed": true,
+    "bundle_sha256": "b90a4fd6e1848214787f1f7cafa20fb1d7d8b161d71faa0f2a3f8055ecdb6ab8",
+    "after_module_bytes": 1948872,
+    "after_module_sha256": "b90a4fd6e1848214787f1f7cafa20fb1d7d8b161d71faa0f2a3f8055ecdb6ab8",
+    "active_version_id": "1b1a52b0-065a-4f0f-9067-f80c7dedb1d6",
+    "provider_rows_before_after": [12, 12],
+    "publication_hash_before_after_equal": true,
+    "publication_expiry_before_after_equal": true
+  },
+  "anonymous_get": {
+    "status": 200,
+    "redirect_followed": false,
+    "body_bytes": 13129,
+    "body_sha256": "e8098c67fba0ee07064c64614201989f19ae5ddfcac03c414b46cd88a2123f99",
+    "csp": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://m.media-amazon.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+    "stylesheet_links": ["/static/base.css", "/static/v4-list.css"],
+    "script_sources": ["/static/v4-list.js"],
+    "inline_style_tags": 0,
+    "images": ["/static/wordmark.svg", "/static/horizon.svg", "https://m.media-amazon.com/images/I/71aCJl3BWGL._AC_UL320_.jpg", "https://m.media-amazon.com/images/I/41FaK0iSXLL._AC_UL320_.jpg"],
+    "heading_tags_observed": ["h1", "h2", "h2", "h2"],
+    "all_details_collapsed": true,
+    "html_references_amazon_hosts": ["m.media-amazon.com", "www.amazon.com"]
+  },
+  "not_confirmed_from_saved_response_metrics": [
+    "product row count (initial parser used the wrong class-token predicate)",
+    "literal merchant reference IDs and CTA order",
+    "prices (literal dollar-string check did not match)",
+    "whether external image origin is limited to the two primary product thumbnails"
+  ],
+  "release_acceptance": false
+}

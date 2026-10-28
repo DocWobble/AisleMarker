@@ -5,8 +5,8 @@ Implementation worktree: `/home/director/worktrees/aislemarker-v4`.
 Plan: [implementation checklist](../plans/2026-10-24-v4-provider-neutral-implementation.md).
 Authority: [Three Oracles](../specs/AisleMarker_v4_Three_Oracles.html).
 
-Tally: **14 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
-Production v4 uploaded: version32f0c0da-ebab-45be-9bd4-dc036dfcff86 at100%, tested moduleef54bfc... downloaded/hash-verified; T13 deployment/HTTPS accepted; T14 awaits genuine installed-v4 host access. Four-request live allowance authorized,0used.
+Tally: **15 / 16 implementation checkpoints accepted**. Planning P00 is complete and excluded from the denominator.
+Production v4 visual repair deployed: version1b1a52b0-065a-4f0f-9067-f80c7dedb1d6 at100%, tested moduleb90a4fd... downloaded/hash-verified. T13 and baseline T14 host/human accepted. Four-request live allowance2used; public-submission T15 remains incomplete.
 
 ## Restart procedure — read before changing code
 
@@ -60,8 +60,8 @@ Active recovery positions (slice acceptance does not accept parent T07):
 | T11 withheld provider | Bounded offline exercise revalidated after identity repair | `39be917` (adapterebbfb30) | [Independent evaluation](evidence/unknown-provider.md), [repair/revalidation](evidence/T12-identity-verification.md);11groups/20fake/20D1/0real, explicit reviewed engine transition; external-human/installed-host UNPROVEN |
 | T12 adverse matrix | Accepted offline | `b080c56` (harness `4175ff5`) | [Independent final acceptance](evidence/T12-verification.md); five configurations /136 intercepted=136D1,0real |
 | T13 deployment | Accepted | `8c06d10` verifier / deployed module `ef54bfc...` | [Final deployment/HTTPS acceptance](evidence/T13-live-verification.md);12assets/OAuth/frozen hashes/session/isolation/max0 PASS, ledger10→10 |
-| T14 genuine host handoff | In progress / host access pending | — | Owner authorized4real requests total,0used; install frozen v4 client and connect signed-in ChatGPT browser |
-| T15 release sign-off | Pending T14 | — | All visits/gates evidenced |
+| T14 genuine host handoff | Accepted baseline host/human after visual repair | `49a0d47` source / `88667c0` deployment checkpoint | [Host acceptance](evidence/host-acceptance.md); two real searches/ordered draft/publication/next-turn recovery; owner style+manual-link confirmation;2of4requests |
+| T15 release sign-off | Active / external evidence pending | — | Permanent hosted genuine demo last; publisher/domain attestation, portal scans/reviewer cases and unavailable real SDK visits remain explicit |
 
 ## Execution journal
 
@@ -286,3 +286,5 @@ Root reproduced dist/runtime/v4/worker-t12.mjs SHAef54bfc866618b2b2eff06fd440e7a
 - Genuine ChatGPT conversation https://chatgpt.com/c/6ae138da-d0d0-83e8-beec-387afc762f5c confirmed5v4tools/contract4.0.0/live, workspace05230f139156471080a2b960a0c9a9d8 empty after open/read. First distinct tongs query completed1catalog request (D1 row11 completed; total11),3products, source2026-10-27T23:52:07.128Z, original workspace deadline2026-10-28T23:51:04.442Z; draft empty/version1. Host rendered unsolicited image cards with external retailer captions; recorded as host presentation issue, no merchant links followed. Second silicone-spatula query submitted max1/draftkeep/plaintext/noimages; D1 query observed it running/row12 allocated, completion not yet accepted. Allowance at most2/4potentiallyspent; do not repeat either query after interruption.
 
 - T14 realhost performed bothdistinct searches (2/4realrequests), exactcross-batch selection, owner-approved affiliatepublication and next-turnrecovery. PublicURL https://aislemarker.xyz/list/5b47889b90b9f34e3f9dc16152c5924f; source/workspacedeadlineunchanged2026-10-28T23:51:04.442Z; version4/6products/2batches/1publication. Sol independently confirmed HTTP/D1 technicalresults, CSS/JS loaded. Owner rejected UX: duplicate primary product+offer presentation and wronglighttheme instead of documentedCRTvisualcontract; merchantanchorsfound butburied. T14 NOT accepted. Luna t14_visual_repair owns renderer/testonly, bounded originalstyle restoration assigned; no extra providerspermittedbyrepair. InitialT13historicaldeployment remainsaccepted; repairedartifact must get fresh targeted compiled/browser/deployment acceptance.
+
+- T14 baseline host/human accepted after exactvisualrepair deployment88667c0: liveversion1b1a52b0...100%, downloadedb90...1948872bytes; D1provider12->12 and exactpublicationrowhash/deadlinepreserved. Root refreshedusertab; ownerconfirmed Looks good, link works correctly. Independentanonymous200bodyhash equals rootbrowser-testedHTML; rootexact2rows/images/order/prices/expiry parserPASS completeschildselectorlimitations. Tally15/16;2of4realrequestsused. Source/clientproviderboundary unchanged; T15publicrelease notaccepted.
