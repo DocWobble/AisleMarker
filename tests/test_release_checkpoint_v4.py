@@ -104,3 +104,15 @@ def test_selected_bundle_parent_symlink_into_private_directory_is_rejected(tmp_p
 
     with pytest.raises(ValueError, match="contained regular file"):
         checkpoint(tmp_path, "linked/worker.mjs")
+
+
+def test_checkpoint_output_directory_symlink_is_rejected_before_write(tmp_path: Path):
+    fixture_tree(tmp_path)
+    outside = tmp_path / 'outside-output'
+    outside.mkdir()
+    (outside / 'sentinel').write_bytes(b'unchanged')
+    (tmp_path / 'dist/runtime/releases').symlink_to(outside, target_is_directory=True)
+    with pytest.raises(ValueError, match='[Ss]ymlink'):
+        checkpoint(tmp_path)
+    assert list(outside.iterdir()) == [outside / 'sentinel']
+    assert (outside / 'sentinel').read_bytes() == b'unchanged'

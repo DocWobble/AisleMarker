@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "targets": ["worker", "client"],
+  "migration_sha256": {
+    "0001_runtime_core.sql": "86902995d35fe59aad7d19a8956f07c23f5b9b3de40398fd632dfe97760af857",
+    "0002_worker_adapter.sql": "153c67c245bca37ecee85f4341a75f5f14d1894aebc89ff13fdfc8305ad8c7ca",
+    "0003_workspace_budget.sql": "4223842376e7b7857df08f4e677354b9490eff358b0544f4b14e5be2884d3a53",
+    "0004_site_metrics.sql": "47b68bea99159929d0432b8b0f78e4b35d8db23618f8e2332d20f2e264723322",
+    "0005_catalog_click_metrics.sql": "50022afec9ab85daa2866d2e986de935efc05edc1dc9f72cee5547f8b46f9c2a"
+  }
+}

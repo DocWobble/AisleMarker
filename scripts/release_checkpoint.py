@@ -47,6 +47,13 @@ def checkpoint(root: Path, bundle_path: str = "dist/runtime/worker.mjs") -> dict
     manifest = json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode()
     digest = hashlib.sha256(manifest).hexdigest()
     target = root / "dist/runtime/releases" / (digest + ".zip")
+    component = root
+    for part in target.relative_to(root).parts:
+        component = component / part
+        if component.is_symlink():
+            raise ValueError("Symlink checkpoint output is forbidden")
+    if target.exists() and not target.is_file():
+        raise ValueError("Checkpoint output must be a regular file")
     target.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as archive:
         for name, body in [*entries, ("RELEASE_INPUTS.json", manifest)]:
