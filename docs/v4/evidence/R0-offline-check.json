@@ -1,0 +1,28 @@
+{
+  "source_revision": "027ff51c4c449b0813da677c30503953eba898d5",
+  "status": "offline_check_passed",
+  "focused_python_tests": 42,
+  "ruff": "passed",
+  "stages": [
+    "worker-assets",
+    "privacy-asset",
+    "worker-bundle",
+    "core-tests",
+    "worker-tests",
+    "core-types",
+    "worker-types",
+    "frozen-client",
+    "compiled-oracle",
+    "client-package"
+  ],
+  "worker_sha256": "70861fc4ace8592e12d21c19b9d3bb6866f81f2e1ea4d13e402cc34fc17ee4b7",
+  "worker_bytes": 1951465,
+  "client_sha256": "22960ea87f450354b59baa52d93b5d478f07c0d828c961c13b49ee97484bf353",
+  "client_files": 18,
+  "client_matches_frozen_archive": true,
+  "real_provider_requests": 0,
+  "compiled_groups": 9,
+  "negative_controls": 6,
+  "intercepted_attempts": 11,
+  "deployment": "not_run_at_this_checkpoint"
+}
