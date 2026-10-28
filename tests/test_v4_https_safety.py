@@ -139,3 +139,17 @@ def test_zero_budget_result_rejects_wrong_errors_counts_empty_sources_or_product
     mutate(result)
     with pytest.raises(VerificationError):
         assert_zero_budget_result(result, 'query-test-0')
+
+
+@pytest.mark.parametrize('name', ['../outside.json', '/tmp/outside.json', 'existing.json'])
+def test_verification_refuses_unsafe_or_existing_report_before_network(tmp_path, monkeypatch, name):
+    from scripts import verify_v4_https as verifier
+
+    evidence = tmp_path / 'docs/v4/evidence'
+    evidence.mkdir(parents=True)
+    (evidence / 'existing.json').write_text('preserved evidence')
+    monkeypatch.setattr(verifier, 'ROOT', tmp_path)
+    monkeypatch.setattr(verifier.httpx, 'Client', lambda **kwargs: pytest.fail('network reached'))
+    with pytest.raises(ValueError):
+        verifier.verify(name)
+    assert (evidence / 'existing.json').read_text() == 'preserved evidence'

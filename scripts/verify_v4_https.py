@@ -1,4 +1,5 @@
 """HTTPS/OAuth acceptance on the deployed v4 route, with a hard zero-provider ceiling."""
+import argparse
 import base64
 import hashlib
 import itertools
@@ -170,10 +171,20 @@ def assert_zero_budget_result(result, expected_query_id):
                 for source in sources), 'Zero-budget source outcomes mismatch')
 
 
-def verify():
+def verify(report_name='T15-runtime-help-https.json'):
+    if (not isinstance(report_name, str) or Path(report_name).name != report_name
+            or not report_name.endswith('.json')):
+        raise ValueError('Report must be a JSON basename')
+    target = ROOT / 'docs/v4/evidence' / report_name
+    component = ROOT
+    for part in target.relative_to(ROOT).parts:
+        component = component / part
+        if component.is_symlink():
+            raise ValueError('Report symlink is forbidden')
+    if target.exists():
+        raise ValueError('Preserve existing evidence; choose a new report filename')
     evidence = {'observed_at': datetime.now(UTC).isoformat(), 'provider_ceiling': 0,
                 'actual_host_visit': False, 'routes': [], 'assets': []}
-    target = ROOT / 'docs/v4/evidence/T13-https.json'
     try:
         headers = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/139.0.0.0 Safari/537.36'}
         with httpx.Client(headers=headers, timeout=30, follow_redirects=False) as client:
@@ -283,8 +294,11 @@ def verify():
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--report', default='T15-runtime-help-https.json', help='Fresh JSON filename in docs/v4/evidence')
+    args = parser.parse_args()
     try:
-        verify()
+        verify(args.report)
     except Exception as error:  # noqa: BLE001 - don't echo ephemeral OAuth responses or credentials
         print(f'v4 HTTPS verification failed ({type(error).__name__}); inspect sanitized evidence.')
         raise SystemExit(1) from None
