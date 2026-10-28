@@ -69,5 +69,52 @@
   "created_by": "Owner completed connection and OAuth in prepared browser form",
   "portable_migration_commit": "40653de",
   "provider_limit": 4,
-  "provider_used": 0
+  "provider_used": 2,
+  "conversation_url": "https://chatgpt.com/c/6ae138da-d0d0-83e8-beec-387afc762f5c",
+  "workspace_id": "05230f139156471080a2b960a0c9a9d8",
+  "searches": [
+    {
+      "query": "stainless steel kitchen tongs",
+      "products": 3,
+      "retrieved_at": "2026-10-27T23:52:07.128Z",
+      "calls": 1
+    },
+    {
+      "query": "silicone kitchen spatulas",
+      "products": 3,
+      "retrieved_at": "2026-10-27T23:53:06.562Z",
+      "calls": 1
+    }
+  ],
+  "host_setup_observed": {
+    "contract_version": "4.0.0",
+    "data_mode": "live",
+    "five_tools": true,
+    "fresh_workspace_empty": true
+  },
+  "draft_expected_order": [
+    "p_147115b09c514d998b61185e4d1a68b9",
+    "p_d60775ffcd2341e188eae1607c83ed14"
+  ],
+  "workspace_deadline": "2026-10-28T23:51:04.442Z",
+  "first_response_host_image_cards": "External retailer-caption images appeared; second turn requested plain text and did not include them. No merchant link followed by coordinator.",
+  "publication": {
+    "url": "https://aislemarker.xyz/list/5b47889b90b9f34e3f9dc16152c5924f",
+    "published_at": "2026-10-27T23:55:37.070Z",
+    "expires_at": "2026-10-28T23:51:04.442Z",
+    "revision": 1,
+    "affiliate_mode": "required",
+    "owner_exact_selection_approval": true
+  },
+  "next_turn_recovery": {
+    "status": "success",
+    "contract_version": "4.0.0",
+    "draft_version": 4,
+    "products": 6,
+    "batches": 2,
+    "publications": 1,
+    "same_url_and_order": true,
+    "provider_dispatches": 0
+  },
+  "ux_verdict": "NOT ACCEPTED: owner identified duplicate presentation and visual-contract mismatch; human merchant visit pending"
 }

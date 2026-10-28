@@ -1,0 +1,311 @@
+{
+  "verdict": "TECHNICAL_POSTCONDITIONS_PASS_UX_NOT_ACCEPTED",
+  "http": {
+    "status": 200,
+    "date": "Tue, 27 Oct 2026 23:57:04 GMT",
+    "checks": {
+      "http_200": true,
+      "title": true,
+      "exact_order": true,
+      "prices": true,
+      "expiry": true,
+      "published_at": true,
+      "two_selected_affiliate_links": true,
+      "disclosure": true,
+      "no_runtime_fetch_urls": true,
+      "security_headers": true
+    },
+    "ordered_refs": [
+      "p_147115b09c514d998b61185e4d1a68b9",
+      "p_d60775ffcd2341e188eae1607c83ed14"
+    ],
+    "security_headers": {
+      "Strict-Transport-Security": "max-age=31536000",
+      "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://m.media-amazon.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "no-store"
+    }
+  },
+  "assets": [
+    {
+      "path": "/static/v4-list.css",
+      "status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "bytes": 1022,
+      "matches_source": true,
+      "sha256": "49cb594ce6a385c908dbcf9de3dd95b8335c8abe32348b40abad19781f3d1c92"
+    },
+    {
+      "path": "/static/v4-list.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "bytes": 1296,
+      "matches_source": true,
+      "sha256": "259d6eee0d3e947caaebad367ce55e549ea2e809e210124ef107fbcb199720ee"
+    }
+  ],
+  "d1": [
+    {
+      "query": 0,
+      "results": [
+        {
+          "n": 12
+        }
+      ],
+      "rows_written": 0
+    },
+    {
+      "query": 1,
+      "results": [],
+      "rows_written": 0
+    },
+    {
+      "query": 2,
+      "results": [
+        {
+          "version": 4,
+          "keys": [
+            "products",
+            "batches",
+            "draft",
+            "label",
+            "activeList"
+          ],
+          "products_count": 6,
+          "batches_count": 2,
+          "draft": [
+            "p_147115b09c514d998b61185e4d1a68b9",
+            "p_d60775ffcd2341e188eae1607c83ed14"
+          ],
+          "label": "Kitchen tools v4"
+        }
+      ],
+      "rows_written": 0
+    },
+    {
+      "query": 3,
+      "results": [
+        {
+          "operation": "v4:edit",
+          "state": "done",
+          "contract_version": "4.0.0",
+          "status": "success",
+          "top_keys": [
+            "contract_version",
+            "request_id",
+            "data_mode",
+            "accounting",
+            "status",
+            "workspace"
+          ]
+        },
+        {
+          "operation": "v4:publish",
+          "state": "done",
+          "contract_version": "4.0.0",
+          "status": "success",
+          "top_keys": [
+            "contract_version",
+            "request_id",
+            "data_mode",
+            "accounting",
+            "status",
+            "workspace",
+            "publication"
+          ]
+        },
+        {
+          "operation": "v4:search",
+          "state": "done",
+          "status": "success",
+          "top_keys": [
+            "status",
+            "draftVersion",
+            "searchBatchId",
+            "results",
+            "products",
+            "expiresAt",
+            "usage"
+          ],
+          "usage": {
+            "attempted": 1,
+            "cacheHits": 0,
+            "replayed": false,
+            "confirmed": 1,
+            "possible": 0
+          }
+        },
+        {
+          "operation": "v4:search",
+          "state": "done",
+          "status": "success",
+          "top_keys": [
+            "status",
+            "draftVersion",
+            "searchBatchId",
+            "results",
+            "products",
+            "expiresAt",
+            "usage"
+          ],
+          "usage": {
+            "attempted": 1,
+            "cacheHits": 0,
+            "replayed": false,
+            "confirmed": 1,
+            "possible": 0
+          }
+        },
+        {
+          "operation": "v4:wire:open_workspace",
+          "state": "done",
+          "contract_version": "4.0.0",
+          "status": "success",
+          "top_keys": [
+            "contract_version",
+            "request_id",
+            "status",
+            "data_mode",
+            "accounting",
+            "workspace",
+            "access_delivery"
+          ]
+        },
+        {
+          "operation": "v4:wire:search_products",
+          "state": "done",
+          "contract_version": "4.0.0",
+          "status": "success",
+          "top_keys": [
+            "contract_version",
+            "request_id",
+            "status",
+            "data_mode",
+            "accounting",
+            "workspace",
+            "search_batch_id",
+            "results",
+            "products",
+            "expires_at"
+          ]
+        },
+        {
+          "operation": "v4:wire:search_products",
+          "state": "done",
+          "contract_version": "4.0.0",
+          "status": "success",
+          "top_keys": [
+            "contract_version",
+            "request_id",
+            "status",
+            "data_mode",
+            "accounting",
+            "workspace",
+            "search_batch_id",
+            "results",
+            "products",
+            "expires_at"
+          ]
+        }
+      ],
+      "rows_written": 0
+    },
+    {
+      "query": 4,
+      "results": [
+        {
+          "name": "Kitchen tools v4",
+          "published_at": 1793145337070,
+          "expires_at": 1793231464442,
+          "keys": [
+            "version",
+            "publication",
+            "items"
+          ],
+          "refs": [
+            "p_147115b09c514d998b61185e4d1a68b9",
+            "p_d60775ffcd2341e188eae1607c83ed14"
+          ]
+        }
+      ],
+      "rows_written": 0
+    }
+  ],
+  "accounting": [
+    {
+      "results": [
+        {
+          "provider": "serpapi",
+          "operation": "catalog",
+          "state": "completed",
+          "created_at": 1793145184331
+        },
+        {
+          "provider": "serpapi",
+          "operation": "catalog",
+          "state": "completed",
+          "created_at": 1793145123931
+        }
+      ],
+      "rows_written": 0
+    },
+    {
+      "results": [
+        {
+          "operation": "v4:edit",
+          "state": "done",
+          "contract_version": "4.0.0",
+          "status": "success",
+          "accounting": "{\"reserved_calls\":0,\"dispatched_calls\":0,\"confirmed_consumed_calls\":0,\"possibly_consumed_calls\":0,\"confirmed_free_calls\":0,\"cache_hits\":0,\"coalesced_calls\":0,\"quota_remaining\":{\"workspace_remaining\":8,\"global_remaining\":8,\"resets_at\":\"2026-10-28T00:00:00.000Z\"}}"
+        },
+        {
+          "operation": "v4:publish",
+          "state": "done",
+          "contract_version": "4.0.0",
+          "status": "success",
+          "accounting": "{\"reserved_calls\":0,\"dispatched_calls\":0,\"confirmed_consumed_calls\":0,\"possibly_consumed_calls\":0,\"confirmed_free_calls\":0,\"cache_hits\":0,\"coalesced_calls\":0,\"quota_remaining\":{\"workspace_remaining\":8,\"global_remaining\":8,\"resets_at\":\"2026-10-28T00:00:00.000Z\"}}"
+        },
+        {
+          "operation": "v4:wire:search_products",
+          "state": "done",
+          "contract_version": "4.0.0",
+          "status": "success",
+          "accounting": "{\"reserved_calls\":1,\"dispatched_calls\":1,\"confirmed_consumed_calls\":1,\"possibly_consumed_calls\":0,\"confirmed_free_calls\":0,\"cache_hits\":0,\"coalesced_calls\":0,\"quota_remaining\":{\"workspace_remaining\":8,\"global_remaining\":8,\"resets_at\":\"2026-10-28T00:00:00.000Z\"}}"
+        },
+        {
+          "operation": "v4:wire:search_products",
+          "state": "done",
+          "contract_version": "4.0.0",
+          "status": "success",
+          "accounting": "{\"reserved_calls\":1,\"dispatched_calls\":1,\"confirmed_consumed_calls\":1,\"possibly_consumed_calls\":0,\"confirmed_free_calls\":0,\"cache_hits\":0,\"coalesced_calls\":0,\"quota_remaining\":{\"workspace_remaining\":9,\"global_remaining\":9,\"resets_at\":\"2026-10-28T00:00:00.000Z\"}}"
+        }
+      ],
+      "rows_written": 0
+    }
+  ],
+  "baseline_provider_rows_supplied_by_parent": 10,
+  "current_provider_rows": 12,
+  "provider_delta_from_supplied_baseline": 2,
+  "human_host_next_turn_recovery": "UNPROVEN by this verifier",
+  "human_visit_visual_acceptance": "NOT ACCEPTED; owner reports poor formatting and no visible links",
+  "diagnosis": "Public CSS loads 200 with correct MIME and matches source. CSP style-src self permits it. The v4 renderer deliberately serves a light system-font card stylesheet, differing from FRONTEND_ALPHA dark CRT/mint/mono/table contract. Merchant anchors are plain Amazon US text after repeated product metadata, not prominent product-title or CTA links. No browser visual judgment claimed.",
+  "execution": {
+    "initial_sandbox_HTTP": "exit 1 DNS unavailable",
+    "escalated_page_HTTP": "exit 0 HTTP200",
+    "default_urllib_js_probe": "exit 1 HTTP403",
+    "same_UA_asset_probes": "exit 0 both HTTP200",
+    "cloudflare_queries": "HTTP200 all rows_written0",
+    "provider_calls_by_verifier": 0,
+    "merchant_requests_by_verifier": 0
+  },
+  "offline_preview_fixture": {
+    "path": "/tmp/T14-public-snapshot.json",
+    "sha256": "c89f849bbfa687103a4fb3eb1693d506b69dc64a7dbdb53fe4689577e585d669",
+    "bytes": 11433,
+    "sql": "SELECT r.name,r.items_json,r.published_at,r.expires_at FROM runtime_revisions r JOIN runtime_lists l ON l.current_revision_id=r.id WHERE l.slug='5b47889b90b9f34e3f9dc16152c5924f'",
+    "mapping": "status=active; label=r.name; publishedAt/ expiresAt=ISO timestamps from revision integer milliseconds; items=envelope.items projected to product and links only",
+    "rows_written": 0,
+    "purpose": "Offline preview fixture from actual immutable published snapshot; not a new live API claim"
+  }
+}
