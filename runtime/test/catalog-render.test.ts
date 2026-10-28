@@ -29,6 +29,59 @@ function active(overrides:Partial<PublicListResult>={}):PublicListResult {
  ]}],...overrides};
 }
 
+describe('visual contract regression',()=>{
+ it('keeps secondary product metadata collapsed, shows the segmented rating and every offer CTA',()=>{
+  const value=active();
+  value.items[0]!.product.attributes=[
+   {name:'Material',value:'Steel'}, {name:'Color',value:'Blue'}, {name:'Size',value:'Large'},
+   {name:'Shipping terms',value:'A long source-specific shipping condition that belongs in expanded product details.'},
+  ];
+  value.items[0]!.links[1]!.url='https://shop-two.example/item';
+  const {html}=renderCatalogList(value,'TESTslug_123456789012');
+  expect(html).toContain('class="product-source-details"');
+  expect(html).toContain('class="rating-meter"');expect(html).toContain('class="rating-value"');
+  expect(html).toContain('fill-5');expect(html).toContain('fill-10');
+  expect(html).toContain('class="merchant-option"');expect(html).toContain('View on Shop Two ↗');expect(html).toContain('EUR');
+  expect(html).toContain('href="/#query"');expect(html).toContain('href="/#top-lists"');expect(html).toContain('href="/about"');
+  expect(html).toContain('href="/privacy"');expect(html).toContain('href="/terms"');expect(html).toContain('href="/support"');
+  const productInfo=html.slice(html.indexOf('<article class="product-info"'),html.indexOf('</article>'));
+  const detailsAt=productInfo.indexOf('<details class="product-source-details"');
+  const visibleProduct=productInfo.slice(0,detailsAt);
+  expect(visibleProduct).not.toContain('Product reference');expect(visibleProduct).not.toContain('Shipping terms');
+  expect(productInfo).toContain('Product source &amp; details');
+  const offerAt=html.indexOf('class="merchant-option"'), offerDetailsAt=html.indexOf('<details',offerAt);
+  expect(html.slice(offerAt,offerDetailsAt)).toContain('View on Shop Two ↗');
+ });
+ it('preserves raw compact specs, full description, canonical reviews, and distinct offer images',()=>{
+  const value=active(), item=value.items[0]!.product;
+  item.attributes=[{name:'Finish',value:'A&B <tool>'}];
+  item.description=`Short intro. ${'Long detail '.repeat(35)}UNTRUNCATED_DESCRIPTION_END`;
+  item.review_count=23;
+  item.offers[0]!.facts.thumbnail={url:'https://images.example/alternate-main-offer.jpg',alt:'Different offer photo',expires_at:expires};
+  const {html,imageOrigins}=renderCatalogList(value,'TESTslug_123456789012');
+  expect(html).toContain('A&amp;B &lt;tool&gt;');expect(html).not.toContain('A&amp;amp;B');
+  expect(html).toContain('UNTRUNCATED_DESCRIPTION_END');expect(html).toContain('Product reviews:</strong> 23');
+  expect(html).toContain('alternate-main-offer.jpg');expect(imageOrigins).toEqual(['https://images.example']);
+ });
+ it('suppresses a primary offer photo only when it exactly matches the product photo',()=>{
+  const value=active(), item=value.items[0]!.product;
+  item.offers[0]!.facts.thumbnail={url:'https://images.example/product-1.jpg',alt:'Same canonical photo',expires_at:expires};
+  const {html}=renderCatalogList(value,'TESTslug_123456789012');
+  expect(html.match(/src="https:\/\/images\.example\/product-1\.jpg"/g)).toHaveLength(1);
+  expect(html).toContain('Same canonical photo');
+ });
+ it('uses the approved site shell and a prominent single-card merchant action',()=>{
+  const {html}=renderCatalogList(active(),'TESTslug_123456789012');
+  expect(html).toContain('href="/static/base.css"');
+  expect(html).toContain('/static/wordmark.svg');expect(html).toContain('/static/horizon.svg');
+  expect(html).toContain('class="product-row"');expect(html).toContain('View on Shop One ↗');
+  expect(html.match(/<h2>/g)).toHaveLength(2);expect(html.match(/&lt;script&gt;product injection&lt;\/script&gt;/g)).toHaveLength(1);
+  expect(html).not.toContain('<h3>Offer one</h3>');
+  expect(html).toContain('offer-1-1.jpg');expect(html).toContain('offer-1-2.jpg');
+  expect(html).toContain('class="offer-details"');
+ });
+});
+
 describe('generic public catalog renderer',()=>{
  it('renders ordered rich safe facts with each offer’s own evidence, links, dates and disclosures',()=>{
   const {html,imageOrigins}=renderCatalogList(active(),'TESTslug_123456789012');
@@ -70,7 +123,9 @@ describe('generic public catalog renderer',()=>{
   ]}]});
   const {html,imageOrigins}=renderCatalogList(stale,'TESTslug_123456789012');
   expect(html).toContain('This list has expired.');expect(html).not.toContain('PRIVATE');expect(html).not.toContain('TEST-CANONICAL');
-  expect(html).not.toContain('https://private.example');expect(html).not.toContain('$0.00');expect(html).not.toContain('<img');expect(imageOrigins).toEqual([]);
+  expect(html).not.toContain('https://private.example');expect(html).not.toContain('$0.00');expect(html).not.toContain('https://images.example');expect(imageOrigins).toEqual([]);
+  const fixedImages=[...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map(match=>match[1]);
+  expect(fixedImages).toEqual(['/static/wordmark.svg','/static/horizon.svg']);
  });
 
  it('fails malformed dates and numeric values into unavailable text and keeps expiry click handling local',()=>{
