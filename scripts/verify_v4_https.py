@@ -236,6 +236,7 @@ def verify():
             evidence['base_instructions_sha256'] = help_validation['base_instructions_sha256']
             evidence['initialized_instructions_sha256'] = help_validation['initialized_instructions_sha256']
             evidence['runtime_help_sha256'] = help_validation['runtime_help_sha256']
+            evidence['runtime_help'] = help_validation['runtime_help']
             legacy = rpc(client, 'tools/list', {}, first, path='/mcp')['tools']
             expected_legacy = json.loads((ROOT / 'docs/runtime-contracts/tools.json').read_text())['tools']
             require(legacy == expected_legacy, 'Existing MCP discovery changed')
