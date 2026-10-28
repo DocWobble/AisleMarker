@@ -24,9 +24,11 @@ import argparse
 import asyncio
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
 from collections.abc import Callable
 from pathlib import Path
 
@@ -154,9 +156,9 @@ def build_commands(revision: str) -> list[tuple[str, list[str]]]:
         ('worker-assets', [sys.executable, 'scripts/build_worker_assets.py']),
         ('privacy-asset', [sys.executable, 'scripts/build_worker_assets.py', '--privacy-output',
                            'runtime/src/worker/privacy.generated.json']),
-        ('worker-bundle', [*npm, 'exec', '--', 'esbuild', 'runtime/src/worker/index.ts', '--bundle',
+        ('worker-bundle', ['sh', '../scripts/runtime-npm.sh', '--offline', '--yes=false', 'exec', '--', 'esbuild', 'src/worker/index.ts', '--bundle',
                            '--format=esm', '--platform=browser', '--target=es2023', '--external:cloudflare:*',
-                           '--external:node:*', f'--outfile={prefix}/worker.mjs']),
+                           '--external:node:*', f'--outfile=../{prefix}/worker.mjs']),
         ('core-tests', [*npm, 'run', 'test:core']),
         ('worker-tests', [*npm, 'run', 'test:worker']),
         ('core-types', [*npm, 'run', 'typecheck:core']),
@@ -177,11 +179,18 @@ def compiled_oracle_command(revision: str) -> list[str]:
 
 def _invoke(root: Path, argv: list[str], stage: str, runner: CommandRunner) -> subprocess.CompletedProcess:
     try:
-        result = runner(argv, cwd=root, text=True, capture_output=True, check=False)
+        environment = os.environ.copy()
+        environment['PYTHONPATH'] = str(root / 'src') + os.pathsep + environment.get('PYTHONPATH', '')
+        environment['npm_config_offline'] = 'true'
+        environment['npm_config_yes'] = 'false'
+        command_root = root / 'runtime' if stage == 'worker-bundle' else root
+        result = runner(argv, cwd=command_root, text=True, capture_output=True, check=False, env=environment)
     except (OSError, subprocess.SubprocessError):
         raise ReleaseError(stage, 'Command could not be started') from None
     if result.returncode != 0:
-        raise ReleaseError(stage, 'Command failed')
+        with tempfile.NamedTemporaryFile(mode='w', prefix='aislemarker-release-', suffix='.log', delete=False) as diagnostic:
+            diagnostic.write((result.stdout or '') + (result.stderr or ''))
+        raise ReleaseError(stage, f'Command failed; private diagnostic: {diagnostic.name}')
     return result
 
 
@@ -428,6 +437,7 @@ def run_pipeline(root: Path = ROOT, *, apply: bool = False, runner: CommandRunne
                 compiled_report = _compiled_oracle(root, runner, revision, worker_sha, argv)
             else:
                 _invoke(root, argv, stage, runner)
+            print(f'[{stage}] passed', flush=True)
         worker_file = _contained_output(root, worker_path, 'worker-bundle')
         client_file = _contained_output(root, client_path, 'client-package')
         worker_sha = sha256(worker_file.read_bytes())
@@ -504,7 +514,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         result = run_pipeline(apply=args.apply)
     except ReleaseError as error:
-        print(f'Release pipeline failed at {error.stage}; inspect sanitized local evidence.')
+        print(f'Release pipeline failed at {error.stage}: {error}')
         return 1
     print(json.dumps(result, sort_keys=True))
     return 0

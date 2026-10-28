@@ -97,7 +97,7 @@ def test_command_plan_uses_one_frozen_target_build_and_required_local_gates():
     assert names.count('frozen-client') == 1
     assert names.count('compiled-oracle') == 1
     assert names.count('client-package') == 1
-    assert f'--outfile=dist/runtime/pipeline/{head}/worker.mjs' in commands[2][1]
+    assert f'--outfile=../dist/runtime/pipeline/{head}/worker.mjs' in commands[2][1]
     assert f'docs/v4/evidence/pipeline-{head}-compiled.json' in commands[8][1]
     assert commands[-1][1][-1] == f'dist/runtime/pipeline/{head}/client-development.zip'
     assert all('shell' not in argv and 'eval' not in argv for _, argv in commands)
@@ -136,7 +136,7 @@ class FakeRunner:
     def _result(self, args, stdout='', returncode=0):
         return subprocess.CompletedProcess(args, returncode, stdout=stdout, stderr='')
 
-    def __call__(self, args, *, cwd, text, capture_output, check):
+    def __call__(self, args, *, cwd, text, capture_output, check, env=None):
         args = list(args)
         self.calls.append(args)
         output = ''
@@ -159,6 +159,8 @@ class FakeRunner:
         elif args[0] == 'gh':
             output = 'true'
         elif any('build_worker_assets.py' in arg for arg in args):
+            assert env['PYTHONPATH'].split(':')[0] == str(self.root / 'src')
+            assert env['npm_config_offline'] == 'true'
             if '--privacy-output' in args:
                 path = self.root / args[-1]
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -177,7 +179,9 @@ class FakeRunner:
         elif args[0] == 'sh' and 'esbuild' in args:
             output_arg = next(arg for arg in args if arg.startswith('--outfile='))
             relative = output_arg.removeprefix('--outfile=')
-            path = self.root / relative
+            assert cwd == self.root / 'runtime'
+            path = (cwd / relative).resolve()
+            relative = path.relative_to(self.root).as_posix()
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(b'worker-bundle')
             self.generated.add(relative)
