@@ -1,0 +1,10 @@
+{
+  "source_revision": "49a0d478b818fb64e2c340d9b859a0dd83f1f2ae",
+  "renderer_sha256": "d092eb13bfe320dd846cd482cb2f7cfec59ac0f8138cd4a3eaf71af9308d43b0",
+  "runtime_src_diff": [
+    "runtime/src/worker/catalog-render.ts"
+  ],
+  "unchanged_js": true,
+  "unchanged_safeHttps_and_imageTag": true,
+  "review": "Known spec escaping, full description, canonical review count, distinct primary offer thumbnail and desktop rating grid issues corrected. Additional offers retain visible prices/currency/CTAs; primary CTA/price visible. Expired markup contains only fixed same-origin wordmark/horizon; origin list empty. Full previous product/offer facts retained in compact view or collapsed details. Visual acceptance held by root."
+}

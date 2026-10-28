@@ -176,7 +176,7 @@ try{
  const viewsBefore=await db.prepare("SELECT SUM(count) AS n FROM runtime_site_metrics WHERE event='list_view'").first('n');
  const clicksBefore=await db.prepare('SELECT SUM(count) AS n FROM runtime_catalog_clicks').first('n');
  const deadline=Date.parse(published.publication.expires_at);await request('/__fixture/clock',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({now:deadline})});
- const expired=await request(path);assert.equal(expired.status,410);const expiredHtml=await expired.text();assert.ok(!expiredHtml.includes('TEST COMPILED product'));assert.ok(!expiredHtml.includes('href="https://www.amazon.com'));assert.ok(!expiredHtml.includes('<img'));
+ const expired=await request(path);assert.equal(expired.status,410);const expiredHtml=await expired.text();assert.ok(!expiredHtml.includes('TEST COMPILED product'));assert.ok(!expiredHtml.includes('href="https://www.amazon.com'));assert.deepEqual([...expiredHtml.matchAll(/<img\b[^>]*\bsrc="([^"]*)"/g)].map(match=>match[1]),['/static/wordmark.svg','/static/horizon.svg']);assert.equal((expiredHtml.match(/<img\b/g)??[]).length,2);
  const expiredHead=await request(path,{method:'HEAD'});assert.equal(expiredHead.status,410);assert.equal(await expiredHead.text(),'');assert.equal((await request('/api/catalog-events',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(event)})).status,410);
  assert.equal(await db.prepare("SELECT SUM(count) AS n FROM runtime_site_metrics WHERE event='list_view'").first('n'),viewsBefore);assert.equal(dispatches.length,11);assert.equal(await count(),3);
  assert.equal(await db.prepare('SELECT SUM(count) AS n FROM runtime_catalog_clicks').first('n'),clicksBefore);

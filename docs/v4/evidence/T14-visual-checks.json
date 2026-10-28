@@ -1,0 +1,94 @@
+[
+  {
+    "name": "core",
+    "command": [
+      "/home/director/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--config",
+      "vitest.core.config.ts"
+    ],
+    "exit": 0,
+    "seconds": 11.09,
+    "log": "/tmp/T14-core.log"
+  },
+  {
+    "name": "worker",
+    "command": [
+      "/home/director/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--config",
+      "vitest.worker.config.ts"
+    ],
+    "exit": 0,
+    "seconds": 15.7,
+    "log": "/tmp/T14-worker.log"
+  },
+  {
+    "name": "core-types",
+    "command": [
+      "/home/director/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "tsconfig.core.json"
+    ],
+    "exit": 0,
+    "seconds": 0.32,
+    "log": "/tmp/T14-core-types.log"
+  },
+  {
+    "name": "worker-types",
+    "command": [
+      "/home/director/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "tsconfig.worker.json"
+    ],
+    "exit": 0,
+    "seconds": 0.36,
+    "log": "/tmp/T14-worker-types.log"
+  },
+  {
+    "name": "freeze",
+    "command": [
+      "/home/director/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "scripts/freeze-v4-client.ts",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.13,
+    "log": "/tmp/T14-freeze.log"
+  },
+  {
+    "name": "compiled-oracle",
+    "command": [
+      "/home/director/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "scripts/v4-release-bundle-oracle.ts",
+      "--report",
+      "docs/v4/evidence/T14-visual-compiled.json"
+    ],
+    "exit": 1,
+    "seconds": 22.77,
+    "log": "/tmp/T14-compiled-oracle.log"
+  },
+  {
+    "name": "production-build",
+    "command": [
+      "node_modules/esbuild/bin/esbuild",
+      "src/worker/index.ts",
+      "--bundle",
+      "--format=esm",
+      "--platform=browser",
+      "--target=es2023",
+      "--external:cloudflare:*",
+      "--external:node:*",
+      "--outfile=../dist/runtime/v4/worker-t14-visual.mjs"
+    ],
+    "exit": 0,
+    "seconds": 0.03,
+    "log": "/tmp/T14-production-build.log"
+  }
+]

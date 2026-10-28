@@ -1,0 +1,55 @@
+{
+  "candidate": "49a0d47",
+  "preview": "http://127.0.0.1:33411/",
+  "fixture_sha256": "c89f849bbfa687103a4fb3eb1693d506b69dc64a7dbdb53fe4689577e585d669",
+  "fixture": "Existing published snapshot; local presentation preview, no provider dispatch",
+  "desktop": {
+    "viewport": [
+      1280,
+      720
+    ],
+    "document_width": 1265,
+    "product_rows": 2,
+    "primary_images": 2,
+    "product_headings": 2,
+    "row_heights": [
+      195.0859375,
+      194.0859375
+    ],
+    "merchant_cta_y": [
+      381.0390625,
+      576.125
+    ],
+    "merchant_cta_size": [
+      142,
+      56.390625
+    ],
+    "columns": 6
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "document_width": 375,
+    "product_rows": 2,
+    "primary_images": 2,
+    "product_headings": 2,
+    "row_heights": [
+      254.15625,
+      252.65625
+    ],
+    "merchant_cta_y": [
+      403.9375,
+      668.09375
+    ],
+    "merchant_cta_size": [
+      116,
+      44.59375
+    ]
+  },
+  "root_visual_observation": "DarkCRT/mint/mono/wordmark/horizon/navigation/table and mobilecards restored; one primary product image/title each, visible merchant CTAs; source disclosures collapsed. Original data/order/deadlines preserved.",
+  "viewport_restored": true,
+  "provider_requests_used": 2,
+  "production_deployed": false
+}
